@@ -49,9 +49,7 @@ File: `load64.toml`
       <td>vice_path</td>
       <td>string (filesystem path)</td>
       <td>yes</td>
-      <td>
-        <pre><code>vice_path = "/Applications/VICE"</code></pre>
-      </td>
+      <td>vice_path = "/Applications/VICE"</td>
       <td>
         Absolute path to the VICE installation directory. Must NOT reference a valid VICE binary. Validated during initialisation.
       </td>
@@ -149,56 +147,44 @@ Purpose: Provides game metadata
   <tbody>
     <tr>
       <td>id</td>
-      <td>string</td>
+      <td>integer</td>
       <td>yes</td>
-      <td>
-        <pre><code>id = "12345"</code></pre>
-      </td>
-      <td>GameBase ID for the game. Must be unique within the library.</td>
+      <td>12345</td>
+      <td>ID for the game. Must be unique within the library.</td>
     </tr>
     <tr>
       <td>title</td>
       <td>string</td>
       <td>yes</td>
-      <td>
-        <pre><code>title = "Wizball"</code></pre>
-      </td>
+      <td>"Wizball"</td>
       <td>Display title shown in the UI.</td>
     </tr>
     <tr>
       <td>publisher</td>
       <td>string</td>
       <td>no</td>
-      <td>
-        <pre><code>publisher = "Ocean Software"</code></pre>
-      </td>
+      <td>"Ocean Software"</td>
       <td>Name of the publishing company.</td>
     </tr>
     <tr>
       <td>year</td>
       <td>integer</td>
       <td>no</td>
-      <td>
-        <pre><code>year = 1987</code></pre>
-      </td>
+      <td>1987</td>
       <td>Original release year.</td>
     </tr>
     <tr>
       <td>genre</td>
       <td>string</td>
       <td>no</td>
-      <td>
-        <pre><code>genre = "Shooter"</code></pre>
-      </td>
+      <td>"Shooter"</td>
       <td>Primary genre classification.</td>
     </tr>
     <tr>
       <td>notes</td>
       <td>string</td>
       <td>no</td>
-      <td>
-        <pre><code>notes = "Side-scrolling shooter designed by Sensible Software."</code></pre>
-      </td>
+      <td>"Side-scrolling shooter designed by Sensible Software."</td>
       <td>Free-form descriptive notes displayed in the game details view.</td>
     </tr>
   </tbody>
@@ -223,24 +209,14 @@ Purpose: Defines VICE arguments and ROM order for multidisk games
       <td>profiles</td>
       <td>string array</td>
       <td>no</td>
-      <td>
-        <pre><code>profiles = [
-  "smups.toml",
-  "racing.toml"
-]</code></pre>
-      </td>
+      <td>["smups.toml", "racing.toml"]</td>
       <td>Specifies the custom profiles to merge</td>
     </tr>
     <tr>
       <td>roms</td>
       <td>string array</td>
       <td>no</td>
-      <td>
-        <pre><code>roms = [
-  "disk-a.d64",
-  "disk-b.d64"
-]</code></pre>
-      </td>
+      <td>["disk-a.d64", "disk-b.d64"]</td>
       <td>
         Specifies the rom order for multidisk games. If omitted, Load64 enumerates <code>roms/</code> in filesystem order.
       </td>
@@ -249,13 +225,7 @@ Purpose: Defines VICE arguments and ROM order for multidisk games
       <td>vice_args</td>
       <td>string array</td>
       <td>no</td>
-      <td>
-        <pre><code>vice_args = [
-  "-autostart-warp",
-  "+confirmonexit",
-  "!maximized"
-]</code></pre>
-      </td>
+      <td>["-autostart-warp", "+confirmonexit", "!maximized"]</td>
       <td>
         Specifies VICE arguments. A token beginning with <code>!</code> removes previously accumulated arguments matching that option name. The option name is defined as the substring following the leading <code>-</code> or <code>+</code> up to <code>=</code> or end of token. VICE arguments are merged with those from other sources with the following priority:
         <ol>
