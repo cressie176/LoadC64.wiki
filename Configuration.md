@@ -58,14 +58,14 @@ File: `load64.toml`
       <td>log_level</td>
       <td>string</td>
       <td>no</td>
-      <td>debug</td>
+      <td>"debug"</td>
       <td>One of: <code>trace</code>, <code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code></td>
     </tr>
     <tr>
       <td>log_file</td>
       <td>string (filesystem path)</td>
       <td>no</td>
-      <td>debug.log</td>
+      <td>"debug.log"</td>
       <td>An absolute or relative file path for capturing log output</td>
     </tr>    
   </tbody>
