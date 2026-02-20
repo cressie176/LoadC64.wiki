@@ -1,5 +1,3 @@
-# Load64 Configuration
-
 ## 1. Data Directory Structure
 
 The Load64 data directory contains the following structure:
