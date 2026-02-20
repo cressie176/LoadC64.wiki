@@ -257,9 +257,7 @@ Purpose: Defines how the game will be reflected in Load64's game library
       <td>hidden</td>
       <td>boolean</td>
       <td>no</td>
-      <td>
-        <pre><code>hidden = true</code></pre>
-      </td>
+      <td>true</td>
       <td>
         If set to <code>true</code>, the game is excluded from normal library views.
         <br>Defaults to <code>false</code> if omitted.
@@ -269,10 +267,7 @@ Purpose: Defines how the game will be reflected in Load64's game library
       <td>sort_title</td>
       <td>string</td>
       <td>no</td>
-      <td>
-        <pre><code>title = "Eidolon, The"
-sort_title = "Eidolon, The"</code></pre>
-      </td>
+      <td>"Eidolon, The"</td>
       <td>
         Overrides the value used for sorting in the library.
         <br>If omitted, <code>title</code> is used.
