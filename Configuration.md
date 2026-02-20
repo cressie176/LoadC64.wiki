@@ -17,9 +17,9 @@ The Load64 data directory contains the following structure:
 On application startup:
 
 1. If the data directory structure does not exist:
-  - Create it.
-  - Run the full first run initiation routine.
-  - Persist captured configuration to load64.toml.
+   - Create it.
+   - Run the full first run initiation routine.
+   - Persist captured configuration to load64.toml.
 2. If the data directory structure needs repairing:
    - Recreate any directories
    - Rerun the initiation routine
