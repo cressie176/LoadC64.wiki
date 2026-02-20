@@ -49,7 +49,7 @@ File: `load64.toml`
       <td>vice_path</td>
       <td>string (filesystem path)</td>
       <td>yes</td>
-      <td>vice_path = "/Applications/VICE"</td>
+      <td>"/Applications/VICE"</td>
       <td>
         Absolute path to the VICE installation directory. Must NOT reference a valid VICE binary. Validated during initialisation.
       </td>
