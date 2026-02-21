@@ -307,44 +307,27 @@ vice_args = [
 ]
 ```
 
-## 7.3 library.toml (optional)
+## 7.3 library.toml
 
-Purpose: Defines how the game will be reflected in Load64's game library
+**Purpose**: Defines how the game is represented within the Load64 library view<br/>
+**Location**: `<data-dir>/games/<slug>--<id>/library.toml`<br/>
+**Required**: No<br/>
 
-<table>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Type</th>
-      <th>Required</th>
-      <th>Example</th>
-      <th>Notes</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>hidden</td>
-      <td>boolean</td>
-      <td>no</td>
-      <td>true</td>
-      <td>
-        If set to <code>true</code>, the game is excluded from normal library views.
-        <br>Defaults to <code>false</code> if omitted.
-      </td>
-    </tr>
-    <tr>
-      <td>sort_title</td>
-      <td>string</td>
-      <td>no</td>
-      <td>"Eidolon, The"</td>
-      <td>
-        Overrides the value used for sorting in the library.
-        <br>If omitted, <code>title</code> is used.
-        <br>Typically used where leading articles would otherwise distort ordering.
-      </td>
-    </tr>
-  </tbody>
-</table>
+#### Format
+
+| Name       | Type    | Required | Notes                                                                                                      |
+|------------|---------|----------|------------------------------------------------------------------------------------------------------------|
+| hidden     | boolean | no       | If `true`, the game is excluded from normal library views. Defaults to `false` if omitted.               |
+| sort_title | string  | no       | Overrides the value used for sorting in the library. If omitted, `title` from `game.toml` is used.       |
+
+`sort_title` is typically used where leading articles would otherwise distort ordering, for example `"Eidolon, The"`.
+
+#### Example
+
+```toml
+hidden = true
+sort_title = "Eidolon, The"
+```
 
 ### 7.4 Media files
 
