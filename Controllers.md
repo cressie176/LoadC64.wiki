@@ -21,7 +21,7 @@ Device representation is not.
 Load!64 separates these concerns so that controller behaviour is
 deterministic and reproducible when launching VICE.
 
-## 2 Glossary
+# 2 Glossary
 
   -----------------------------------------------------------------------
   Name                    Definition
