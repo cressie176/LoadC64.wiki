@@ -37,7 +37,7 @@ Load!64 separates these concerns so that controller behaviour is deterministic a
 | Layer | Name                          | Description |
 |-------|------------------------------|------------|
 | 4     | Emulator Integration         | Converts Load!64’s canonical controls into emulator specific configuration such as VJM files and emulator device indices. |
-| 3     | Load!64 Model                | Defines the stable, emulator independent representation of a device, mapping raw event identifiers to canonical controls. |
+| 3     | Load!64 Device Model         | Defines the stable, emulator independent representation of a device, mapping raw event identifiers to canonical controls. |
 | 2     | OS Input Model               | The OS abstraction of a controller, exposing a GUID, a session scoped device index and a stream of input events. |
 | 1     | Controller Hardware          | The real controller held by the user, with physical buttons, sticks and triggers generating electrical signals. |
 
