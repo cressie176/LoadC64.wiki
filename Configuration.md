@@ -261,7 +261,7 @@ input = "space"
 order = 5
 ```
 
-### 7.2 launch.toml (optional)
+### 7.2 launch.toml
 
 **Purpose**: Defines VICE arguments and ROM order for multidisk games<br/>
 **Location**: `<data-dir>/games/<slug>--<id>/launch.toml`<br/>
