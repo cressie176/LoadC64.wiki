@@ -153,10 +153,41 @@ env_vars = [
   "SDL_JOYSTICK_MFI=0"
 ]
 
-[mapping]
-button_0 = "button_south"
-button_1 = "button_east"
-axis_0   = "left_stick_x"
+# Face buttons
+button_0  = "button_south"
+button_1  = "button_east"
+button_2  = "button_west"
+button_3  = "button_north"
+
+# Shoulders
+button_4  = "left_shoulder"
+button_5  = "right_shoulder"
+
+# Start / Select
+button_6  = "select"
+button_7  = "start"
+
+# Stick press
+button_8  = "left_stick_press"
+button_9  = "right_stick_press"
+
+# D-pad exposed as hat
+hat_0_up    = "dpad_up"
+hat_0_down  = "dpad_down"
+hat_0_left  = "dpad_left"
+hat_0_right = "dpad_right"
+
+# Left stick axes
+axis_0 = "left_stick_x"
+axis_1 = "left_stick_y"
+
+# Right stick axes
+axis_2 = "right_stick_x"
+axis_3 = "right_stick_y"
+
+# Analogue triggers
+axis_4 = "left_trigger"
+axis_5 = "right_trigger"
 ```
 
 ### 3.3.2 Creating Mappings
