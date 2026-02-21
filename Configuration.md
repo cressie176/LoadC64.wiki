@@ -2,16 +2,15 @@
 
 The Load64 data directory contains the following structure:
 
-    Load64/
-    ├── load64.toml
-    ├── cache/
-    │   ├── library.data
-    │   └── library-index.toml
-    ├── controllers/
-    ├── games/
-    ├── profiles/
-    └── state/
-        └── state.toml        
+```
+Load64/
+├── load64.toml
+├── cache/
+├── controllers/
+├── games/
+├── profiles/
+└── state/
+```
 
 ## 2. Initialisation
 
@@ -28,8 +27,11 @@ On application startup Load64 behaves as follows:
 
 ## 3. load64.toml
 
-Purpose: Defines the user configurable application and emulator settings required to run Load64.<br/>
-Location: `<data-dir>/load.toml`<br/>
+**Purpose**: Defines the user configurable application and emulator settings required to run Load64.<br/>
+**Location**: `<data-dir>/load.toml`<br/>
+**Required**: Yes<br/>
+
+#### Format
 
 | Name             | Type   | Required | Notes                                                                 |
 |------------------|--------|----------|-----------------------------------------------------------------------|
@@ -37,7 +39,7 @@ Location: `<data-dir>/load.toml`<br/>
 | log_level        | string | no       | One of: `trace`, `debug`, `info`, `warn`, `error`                     |
 | log_file         | string | no       | An absolute or relative file path for capturing log output            |
 
-#### Example:
+#### Example
 
 ```toml
 # VICE binaries
@@ -50,21 +52,23 @@ log_file  = "debug.log"
 
 ## 4. Cache
 
+```
+cache/
+├── library.data
+└── library-index.toml
+```
+
 ### library.data
 
 Location: `<data-dir>/cache/library.data`</br>
 Purpose: Stores the serialised, derived in memory library model used at runtime for fast startup and querying.<br/>
+Required: Yes<br/>
 
 ### library-index.toml
 
-Purpose: Contains the deterministic fingerprint of library input files used to determine whether the cached library remains valid.<br/>
-Location: `<data-dir>/cache/library-index.toml`</br>
-
-| Name            | Type   | Required | Notes                                                                 |
-|-----------------|--------|----------|-----------------------------------------------------------------------|
-| version         | integer| yes      | Cache index schema version. Increment if the algorithm changes.       |
-| hash_algorithm  | string | yes      | Hash algorithm used to compute the digest, e.g. `blake3`.             |
-| digest          | string | yes      | Lowercase hexadecimal hash of the canonical input byte sequence.      |
+**Purpose**: Contains the deterministic fingerprint of library input files used to determine whether the cached library remains valid.<br/>
+**Location**: `<data-dir>/cache/library-index.toml`</br>
+**Required**: Yes<br/>
 
 The cache index is generated using the following process:
 
@@ -83,7 +87,15 @@ The cache index is generated using the following process:
 6. Convert the hash to a lowercase hexadecimal string
 7. Persist the algorithm version, hash algorithm used and digest
 
-#### Example:
+#### Format
+
+| Name            | Type   | Required | Notes                                                                 |
+|-----------------|--------|----------|-----------------------------------------------------------------------|
+| version         | integer| yes      | Cache index schema version. Increment if the algorithm changes.       |
+| hash_algorithm  | string | yes      | Hash algorithm used to compute the digest, e.g. `blake3`.             |
+| digest          | string | yes      | Lowercase hexadecimal hash of the canonical input byte sequence.      |
+
+#### Example
 
 ```toml
 version = 1
@@ -93,8 +105,18 @@ digest = "6d3a2f0f0d7f2e0f9c1a9f6f6f2b5c3b0d9e4a0a2f4b1c8e3a9d2b1c0e7f1234"
 
 ## 5. State
 
-Purpose: Contains application state.<br/>
-Location: `<data-dir>/state/state.toml`<br/>
+```
+state/
+└── state.toml
+```
+
+### 5.1 state.toml
+
+**Purpose**: Contains application state.<br/>
+**Location**: `<data-dir>/state/state.toml`<br/>
+**Required**: Yes<br/>
+
+#### Format
 
 | Name                  | Type     | Required | Notes                                                                 |
 |-----------------------|----------|----------|-----------------------------------------------------------------------|
@@ -102,44 +124,65 @@ Location: `<data-dir>/state/state.toml`<br/>
 | last_window_width     | integer  | no       | Last window width in pixels.                                          |
 | last_window_height    | integer  | no       | Last window height in pixels.                                         |
 
+#### Example
+
+```toml
+last_game_id = 12345
+last_window_width = 1280
+last_window_height = 800
+```
+
 ## 6. Profiles
 
-Directory: `profiles/<profile name>`
-File: profile.toml
+```
+profiles/
+├── default/
+│   ├── profile.toml
+│   └── mappings/
+├── shmups/
+│   ├── profile.toml
+│   └── mappings/
+└── two-players/
+    └── profile.toml
+```
 
-  - Profile name
-  - Joystick configuration
-  - VICE arguments
+Profiles provide reusable launch configuration bundles that can be applied to one or more games. Profile names must:
 
-See the Games section for format specifics
+  - Match the slug pattern: ^[a-z0-9-]+$
+  - Not begin or end with -
 
-The joysticks subdirectory contains joystick mappings. E.g.
+ A game may reference one or more profiles from it's `launch.toml` configuration as follows:
 
-    └── profiles/
-        ├── default/
-        │   ├── profile.toml
-        │   └── joysticks/
-        │       ├── competition-pro.vjm    
-        │       └── logitech-f310.vjm
-        └── shumps/
-            ├── profile.toml
-            └── joysticks/
-                ├── competition-pro.vjm    
-                └── logitech-f310.vjm
+```toml
+profiles = ["two-player", "shmups"]
+```
+
+Profiles are applied in array order. Later profiles override earlier ones where conflicts occur. The default profile is implicitly applied before all other profiles.
+
+### 6.1 profile.toml
+
+**Purpose**: Defines reusable launch configuration (just vice arguments) that can be applied to one or more games via the `profiles` array in `game.toml`. <br/>
+**Location**: `<data-dir>/profiles/<profile>/profile.toml`<br/>
+**Required**: Yes<br/>
+
+See [Section 7.2 launch.toml](#72-launchtoml) for more details.
+
+### 6.2 mappings
 
 ## 7. Games
 
 Games reside in `games/<slug>--<id>/` which contains the following structure
 
-    └── games/
-        └── <slug>--<id>/
-            ├── game.toml
-            ├── launch.toml    
-            ├── library.toml
-            ├── media/
-            ├── roms/
-            ├── snapshots/
-            └── joysticks/
+```
+games/
+└── <slug>--<id>/
+    ├── game.toml
+    ├── launch.toml    
+    ├── library.toml
+    ├── mappings/
+    ├── media/
+    ├── roms/
+    └── snapshots/
 
 Slugs are intended to be stable, human readable identifiers derived from the title. They are not required to be globally unique, but the combination of slug and id must uniquely identify a game within a library.
 
@@ -153,65 +196,67 @@ The <slug> directory name must conform to the following pattern:
 
 The id field is required and must be the numeric GameBase identifier for the title.
 
-### 7.1. game.toml (required)
+### 7.1. game.toml
 
-Purpose: Provides game metadata
+**Purpose**: Provides game metadata
+**Location**: `<data-dir>/games/<slug>--<id>/game.toml`
+**Required**: Yes<br/>
 
-<table>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Type</th>
-      <th>Required</th>
-      <th>Example</th>
-      <th>Notes</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>id</td>
-      <td>integer</td>
-      <td>yes</td>
-      <td>12345</td>
-      <td>ID for the game. Must be unique within the library.</td>
-    </tr>
-    <tr>
-      <td>title</td>
-      <td>string</td>
-      <td>yes</td>
-      <td>"Wizball"</td>
-      <td>Display title shown in the UI.</td>
-    </tr>
-    <tr>
-      <td>publisher</td>
-      <td>string</td>
-      <td>no</td>
-      <td>"Ocean Software"</td>
-      <td>Name of the publishing company.</td>
-    </tr>
-    <tr>
-      <td>year</td>
-      <td>integer</td>
-      <td>no</td>
-      <td>1987</td>
-      <td>Original release year.</td>
-    </tr>
-    <tr>
-      <td>genre</td>
-      <td>string</td>
-      <td>no</td>
-      <td>"Shooter"</td>
-      <td>Primary genre classification.</td>
-    </tr>
-    <tr>
-      <td>notes</td>
-      <td>string</td>
-      <td>no</td>
-      <td>"Side-scrolling shooter designed by Sensible Software."</td>
-      <td>Free-form descriptive notes displayed in the game details view.</td>
-    </tr>
-  </tbody>
-</table>
+#### Format
+
+| Name      | Type        | Required | Notes                                                             |
+|-----------|-------------|----------|-------------------------------------------------------------------|
+| id        | integer     | yes      | ID for the game. Must be unique within the library.               |
+| title     | string      | yes      | Display title shown in the UI.                                    |
+| publisher | string      | no       | Name of the publishing company.                                   |
+| year      | integer     | no       | Original release year.                                            |
+| genre     | string      | no       | Primary genre classification.                                     |
+| notes     | string      | no       | Free-form descriptive notes displayed in the game details view.   |
+| controls  | table array | no       | Ordered list of control actions used for UI prompts and mappings. |
+
+#### Controls Format
+
+| Name  | Type   | Required | Notes                                                                |
+|-------|--------|----------|----------------------------------------------------------------------|
+| id    | string | yes      | Stable action identifier used by mapping files, e.g. `pick_up`.      |
+| label | string | yes      | Human-readable label shown in UI prompts.                            |
+| input | string | yes      | Canonical C64 input, e.g. `up`, `fire`, `space`.                     |
+
+#### Example
+
+```toml
+id = 54321
+title = "Atic Attack"
+publisher = "Ultimate Play The Game"
+year = 1983
+genre = "Action Adventure"
+notes = "Explore Atic Atac castle collecting keys and treasure."
+
+[controls.move_up]
+label = "Move Up"
+input = "up"
+order = 1
+
+[controls.move_down]
+label = "Move Down"
+input = "down"
+order = 2
+
+[controls.move_left]
+label = "Move Left"
+input = "left"
+order = 3
+
+[controls.move_right]
+label = "Move Right"
+input = "right"
+order = 4
+
+[controls.pick_up]
+label = "Pick up / Drop item"
+input = "space"
+order = 5
+```
 
 ### 7.2 launch.toml (optional)
 
