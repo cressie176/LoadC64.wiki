@@ -125,7 +125,9 @@ Additional buttons beyond this canonical set are not currently supported.
 
 ### 3.3.1 Device Configuration File
 
-**Location**: `<data-dir>/controllers/devices/<slug>--<guid>.toml`
+**Purpose**: Defines how a specific OS level Device maps raw input events to Load!64’s canonical logical controls so that behaviour remains stable across sessions and connection order changes.
+**Location**: `<data-dir>/devices/<slug>--<guid>.toml`
+**Required**: No
 
 #### Format
 
