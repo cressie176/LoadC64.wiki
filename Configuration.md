@@ -1,6 +1,6 @@
 ## 1. Data Directory Structure
 
-The Load64 data directory contains the following structure:
+The Load!64 data directory contains the following structure:
 
 ```
 Load64/
@@ -14,7 +14,7 @@ Load64/
 
 ## 2. Initialisation
 
-On application startup Load64 behaves as follows:
+On application startup Load!64 behaves as follows:
 
 1. Validates the data directory structure. If the structure is missing or invalid:
    - Creates or repairs the directory structure
@@ -27,7 +27,7 @@ On application startup Load64 behaves as follows:
 
 ## 3. load64.toml
 
-**Purpose**: Defines the user configurable application and emulator settings required to run Load64.<br/>
+**Purpose**: Defines the user configurable application and emulator settings required to run Load!64.<br/>
 **Location**: `<data-dir>/load.toml`<br/>
 **Required**: Yes<br/>
 
@@ -329,37 +329,41 @@ sort_title = "Eidolon, The"
 
 ### 7.4 Media files
 
-Game media files reside in `games/<slug>--<id>/media` and use the following naming convention:
+```
+media/
+├── cover-thumbnail.png
+├── gameplay-screen.png
+├── loading-screen.png
+└── title-screen.png
+```
 
-    └── games/
-         └── <slug>--<game id>/
-           └── media/
-                ├── cover-thumbnail.png
-                ├── gameplay-screen.png
-                ├── loading-screen.png
-                └── title-screen.png    
+| File                | Required | Purpose                                                              |
+| ------------------- | -------- | -------------------------------------------------------------------- |
+| cover-thumbnail.png | no       | Portrait thumbnail used in the main carousel and library grid views. |
+| gameplay-screen.png | no       | In-game screenshot displayed in the game details view.               |
+| loading-screen.png  | no       | Screenshot of the original C64 loading screen.                       |
+| title-screen.png    | no       | Screenshot of the title screen shown in the game details view.       |
 
-Cover thumbnails
-
-All cover thumbnails must conform to a fixed bounding box of 400 by 600 pixels. This is a hard maximum size. Images must:
-  - Preserve original aspect ratio.
-  - Not be cropped.
-  - Not be stretched.
-  - Be fully opaque.
-  - Be provided as JPEG or PNG.
-
-At load time, the image is scaled proportionally so that it fits entirely within a 400 by 600 pixel box. Any unused horizontal or vertical space is filled with a solid background colour defined by the application theme. This results in consistent visual height in portrait carousels while preserving original artwork. Images smaller than the bounding box are centred and upscaled.
-
-Screenshots
-  
-  - Will be displayed inside a fixed bounding box of 360 (h) by 280 (w) pixels.
-  - The aspect ratio will preserved.
-  - The images will not be cropped.
-  - The images must be opaque.
-  - Only jpegs and pngs are supported.  
-  
 Default images will be substituted where necessary 
 
+#### 7.4.1 Cover Thumbnails
+
+All cover thumbnails must conform to a fixed bounding box of 400 by 600 pixels. Load!64:
+
+  - Preserves original aspect ratio.
+  - Does not not crop or stretch images
+  - Support JPEG and PNG.
+
+At load time, the image is scaled proportionally so that it fits entirely within a 400 by 600 pixel box. This results in consistent visual height in portrait carousels while preserving original artwork. Images smaller than the bounding box are centred and upscaled.
+
+#### 7.4.2 Screenshots
+  
+All screenshots must conform to a fixed bounding box of 360 by 280 pixels. Load!64:
+
+  - Preserves original aspect ratio.
+  - Does not not crop or stretch images
+  - Support JPEG and PNG.
+  
 ## 7.5 Roms
 
 Game roms reside in `games/<slug>--<id>/roms`:
