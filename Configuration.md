@@ -26,7 +26,7 @@ On application startup Load64 behaves as follows:
 4. Attempts to load the game library data from the cache
    - If the game library data is missing, stale, or otherwise unreadable, audits the game library and caches it
 
-## 3. Load64 Configuration
+## 3. load64.toml
 
 Directory: `/`
 File: `load64.toml`
