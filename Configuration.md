@@ -60,9 +60,9 @@ cache/
 
 ### library.data
 
-Location: `<data-dir>/cache/library.data`</br>
-Purpose: Stores the serialised, derived in memory library model used at runtime for fast startup and querying.<br/>
-Required: Yes<br/>
+**Purpose**: Stores the serialised, derived in memory library model used at runtime for fast startup and querying.<br/>
+**Location**: `<data-dir>/cache/library.data`<br/>
+**Required**: Yes<br/>
 
 ### library-index.toml
 
