@@ -364,6 +364,7 @@ snapshots/
 ├── autosave-5m-<nn>.vsf
 ├── quickstart.vsf
 └── snapshot.vsf
+```
 
 The `snapshots/` directory stores VICE snapshot (`.vsf`) files associated with a specific game.  
 Snapshots can be selected from the Load64 UI when launching a game.
