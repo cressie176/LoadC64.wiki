@@ -15,7 +15,7 @@ The Load64 data directory contains the following structure:
 
 ## 2. Initialisation
 
-On application startup:
+On application startup Load64 behaves as follows:
 
 1. If the data directory structure does not exist:
    - Create it.
