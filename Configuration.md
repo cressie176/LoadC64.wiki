@@ -305,6 +305,7 @@ vice_args = [
   "+confirmonexit",
   "!maximized"
 ]
+```
 
 ## 7.3 library.toml (optional)
 
