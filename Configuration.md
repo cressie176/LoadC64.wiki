@@ -337,64 +337,68 @@ media/
 └── title-screen.png
 ```
 
-| File                | Required | Purpose                                                              |
-| ------------------- | -------- | -------------------------------------------------------------------- |
-| cover-thumbnail.png | no       | Portrait thumbnail used in the main carousel and library grid views. |
-| gameplay-screen.png | no       | In-game screenshot displayed in the game details view.               |
-| loading-screen.png  | no       | Screenshot of the original C64 loading screen.                       |
-| title-screen.png    | no       | Screenshot of the title screen shown in the game details view.       |
+| File                | Required | Height (px) | Width (px) | Notes                                                          |
+| ------------------- | -------- | ----------- | ---------- | -------------------------------------------------------------- |
+| cover-thumbnail.png | no       | 600         | 400        | Portrait thumbnail used in carousel and library views.         |
+| gameplay-screen.png | no       | 280         | 360        | In-game screenshot displayed in the game details view.         |
+| loading-screen.png  | no       | 280         | 360        | Screenshot of the original C64 loading screen.                 |
+| title-screen.png    | no       | 280         | 360        | Screenshot of the title screen shown in the game details view. |
 
-Default images will be substituted where necessary 
-
-#### 7.4.1 Cover Thumbnails
-
-All cover thumbnails must conform to a fixed bounding box of 400 by 600 pixels. Load!64:
-
-  - Preserves original aspect ratio.
-  - Does not not crop or stretch images
-  - Support JPEG and PNG.
-
-At load time, the image is scaled proportionally so that it fits entirely within a 400 by 600 pixel box. This results in consistent visual height in portrait carousels while preserving original artwork. Images smaller than the bounding box are centred and upscaled.
-
-#### 7.4.2 Screenshots
-  
-All screenshots must conform to a fixed bounding box of 360 by 280 pixels. Load!64:
-
-  - Preserves original aspect ratio.
-  - Does not not crop or stretch images
-  - Support JPEG and PNG.
+At load time, the image is scaled proportionally so that it fits entirely within a bounding box of the specified size. This results in consistent visual height in portrait carousels while preserving original artwork. Images smaller than the bounding box are centred and upscaled. Default images will be used if necessary. Load!64 supports both jpeg and png formats.
   
 ## 7.5 Roms
 
-Game roms reside in `games/<slug>--<id>/roms`:
+```
+roms/
+├── disk1.d64
+└── disk2.d64
+```
 
-    └── games/
-         └── <slug>--<game id>/
-            └── roms/
-                ├── disk1.d64
-                └── disk2.d64
-
-There is no enforced naming convention for game roms. See the launch.conf section for how to specify multidisk games
+There is no enforced naming convention for game roms. See [Section 7.2 launch.toml](#72-launchtoml) for how to configure multi-disk games.
 
 ## 7.6 Snapshots
 
-Game snapshots reside in `games/<slug>--<id>/snapshots` and follow the following naming convention:
-            
-    └── games/
-         └── <slug>--<game id>/
-            └── snapshots/
-                ├── autosave-10s-01.vsf
-                ├── autosave-10s-02.vsf
-                ├── autosave-10s-03.vsf
-                ├── autosave-10s-04.vsf
-                ├── autosave-10s-05.vsf
-                ├── autosave-10s-06.vsf    
-                ├── autosave-5m-01.vsf
-                ├── autosave-5m-02.vsf
-                ├── quickstart.vsf
-                └── custom-save-1.vsf
+```
+snapshots/
+├── autosave-10s-<nn>.vsf
+├── autosave-5m-<nn>.vsf
+├── quickstart.vsf
+└── snapshot.vsf
 
-Snapshots can be specified from the Load64 UI when launching a game. Load64 automatically creates looping autosave snapshots every ten seconds (cycling every minute), and every 5 minutes (cycling every hour). Quickstart snapshots are for launching directly into a games title screen, bypassing trainers and loading screens. Custom saves have no special behaviour. 
+The `snapshots/` directory stores VICE snapshot (`.vsf`) files associated with a specific game.  
+Snapshots can be selected from the Load64 UI when launching a game.
+
+### Autosave snapshots
+
+Load64 automatically creates rolling autosave snapshots at two intervals.
+
+#### 10 second autosaves
+
+- Created every 10 seconds.
+- Six slots are maintained: `autosave-10s-01.vsf` through `autosave-10s-06.vsf`.
+- Slots rotate sequentially and overwrite the oldest slot.
+- Provides approximately one minute of short-term rollback history.
+
+#### 5 minute autosaves
+
+- Created every 5 minutes.
+- Twelve slots are maintained: `autosave-5m-01.vsf` through `autosave-5m-12.vsf`.
+- Slots rotate sequentially and overwrite the oldest slot.
+- Provides approximately one hour of longer-term rollback history.
+
+Autosave files are managed exclusively by Load64. They are overwritten in a fixed rotation and should not be manually renamed.
+
+### quickstart.vsf
+
+`quickstart.vsf` is an optional snapshot intended to start the game in a ready-to-play state, for example at the title screen or the beginning of gameplay.
+
+If present, Load64 may offer “Quickstart” as a launch option to bypass intro and loading sequences. Only one `quickstart.vsf` is maintained per game and it is not rotated automatically.
+
+### snapshot.vsf
+
+`snapshot.vsf` represents a user-created snapshot saved from within VICE or via the Load64 UI.
+
+It has no special behaviour. It is not rotated and is not overwritten automatically. Additional custom `.vsf` files may be created and are treated as ordinary selectable snapshots.
 
 ## 7.7 Joysticks
 
