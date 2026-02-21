@@ -161,7 +161,7 @@ Profiles are applied in array order. Later profiles override earlier ones where 
 
 ### 6.1 profile.toml
 
-**Purpose**: Defines reusable launch configuration (just vice arguments) that can be applied to one or more games via the `profiles` array in `game.toml`. <br/>
+**Purpose**: Defines reusable launch configuration (vice arguments) that can be applied to one or more games.<br/>
 **Location**: `<data-dir>/profiles/<profile>/profile.toml`<br/>
 **Required**: Yes<br/>
 
