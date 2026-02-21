@@ -28,63 +28,22 @@ On application startup Load64 behaves as follows:
 
 ## 3. load64.toml
 
-Directory: `/`
-File: `load64.toml`
+| Name             | Type   | Required | Notes                                                                 |
+|------------------|--------|----------|-----------------------------------------------------------------------|
+| vice_x64sc_path  | string | yes      | Absolute path to the VICE x64sc binary.                               |
+| log_level        | string | no       | One of: `trace`, `debug`, `info`, `warn`, `error`                     |
+| log_file         | string | no       | An absolute or relative file path for capturing log output            |
 
-<table>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Type</th>
-      <th>Required</th>
-      <th>Example</th>
-      <th>Notes</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>vice_x64sc_path</td>
-      <td>string</td>
-      <td>yes</td>
-      <td>"/Applications/VICE/bin/x64sc"</td>
-      <td>
-        Absolute path to the VICE x64sc binary.
-      </td>
-    </tr>
-    <tr>
-      <td>vice_xvic_path</td>
-      <td>string</td>
-      <td>yes</td>
-      <td>"/Applications/VICE/bin/xvic"</td>
-      <td>
-        Absolute path to the VICE xvic binary.
-      </td>
-    </tr>
-    <tr>
-      <td>vice_x128_path</td>
-      <td>string</td>
-      <td>yes</td>
-      <td>"/Applications/VICE/bin/x128"</td>
-      <td>
-        Absolute path to the VICE x128 binary.
-      </td>
-    </tr>
-    <tr>
-      <td>log_level</td>
-      <td>string</td>
-      <td>no</td>
-      <td>"debug"</td>
-      <td>One of: <code>trace</code>, <code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code></td>
-    </tr>
-    <tr>
-      <td>log_file</td>
-      <td>string (filesystem path)</td>
-      <td>no</td>
-      <td>"debug.log"</td>
-      <td>An absolute or relative file path for capturing log output</td>
-    </tr>    
-  </tbody>
-</table>
+Example:
+
+```toml
+# VICE binaries
+vice_x64sc_path = "/Applications/VICE/bin/x64sc"
+
+# Logging
+log_level = "debug"
+log_file  = "debug.log"
+```
 
 ## 4. Cache
 
