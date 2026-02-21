@@ -94,7 +94,7 @@ Introduces:
   - Events
   - Event Identifiers
 
-Identifiers are stable only within a Running Session.
+Identifiers are stable only within a Session.
 
 ## 3.3 Layer 3: Load!64 Device Model
 
