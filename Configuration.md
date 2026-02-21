@@ -6,7 +6,7 @@ The Load64 data directory contains the following structure:
     ├── load64.toml
     ├── cache/
     │   ├── library.data
-    │   └── index.toml
+    │   └── library-index.toml
     ├── controllers/
     ├── games/
     ├── profiles/
@@ -55,17 +55,40 @@ Location: `<data-dir>/cache/library.data`
 
 Load64 caches the game library data from `library.data` for faster start-up. `library.data` is an internal, versioned binary representation of the fully resolved library model.
 
-### Cache Index
+### library-index.toml
 
-Location: `<data-dir>/cache/index.toml`
+Location: `<data-dir>/cache/library-index.toml`
 
-The cache index is generated from the relative path, size and mtime for the following files:
+The cache index is generated using the following process:
 
-- load64.toml
-- games/*/game.toml
-- games/*/library.toml
-- games/*/roms/\*
-- games/*/media/\*
+The Algorithm:
+
+1. Enumerate the following files:
+  - `load64.toml`
+  - `games/*/game.toml`
+  - `games/*/library.toml`
+  - `games/*/roms/*`
+  - `games/*/media/*`
+2. Record their path, size and mtime.
+3. Sort the file records by `path` in ascending lexicographic order.
+4. Build canonical string in the format `<path>\0<size>\0<mtime>\n`
+5. Compute a blake3 hash of the resulting byte sequence.
+6. Convert the hash to a lowercase hexadecimal string
+7. Persist the algorithm version, hash algorithm used and digest
+
+| Name            | Type   | Required | Notes                                                                 |
+|-----------------|--------|----------|-----------------------------------------------------------------------|
+| version         | integer| yes      | Cache index schema version. Increment if the algorithm changes.       |
+| hash_algorithm  | string | yes      | Hash algorithm used to compute the digest, e.g. `blake3`.             |
+| digest          | string | yes      | Lowercase hexadecimal hash of the canonical input byte sequence.      |
+
+Example:
+
+```toml
+version = 1
+hash_algorithm = "blake3"
+digest = "6d3a2f0f0d7f2e0f9c1a9f6f6f2b5c3b0d9e4a0a2f4b1c8e3a9d2b1c0e7f1234"
+```
 
 ## 5. State
 
