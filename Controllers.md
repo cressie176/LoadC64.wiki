@@ -125,11 +125,11 @@ Additional buttons beyond this canonical set are not currently supported.
 
 ### 3.3.1 Device Configuration File
 
-**Purpose**: Defines how a specific OS level Device maps raw input events to Load!64’s canonical logical controls so that behaviour remains stable across sessions and connection order changes.
-**Location**: `<data-dir>/devices/<slug>--<guid>.toml`
-**Required**: No
+**Purpose**: Defines how a specific OS level Device maps raw input events to Load!64’s canonical logical controls so that behaviour remains stable across sessions and connection order changes.<br/>
+**Location**: `<data-dir>/devices/<slug>--<guid>.toml`<br/>
+**Required**: No<br/>
 
-#### Format
+#### Parameters
 
 | Name               | Type         | Required | Notes |
 |--------------------|--------------|----------|-------|
@@ -141,7 +141,7 @@ Additional buttons beyond this canonical set are not currently supported.
 | mapping            | table        | yes      | Event Identifier to canonical logical control mapping |
 
 
-#### Mapping Format
+#### Mapping Parameters
 | Name        | Type   | Required | Notes |
 |-------------|--------|----------|-------|
 | button_0    | string | no       |       |
