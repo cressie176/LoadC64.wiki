@@ -161,7 +161,7 @@ Profiles are applied in array order. Later profiles override earlier ones where 
 
 ### 6.1 profile.toml
 
-**Purpose**: Defines reusable launch configuration (vice arguments) that can be applied to one or more games.<br/>
+**Purpose**: Defines reusable launch configuration that can be applied to one or more games.<br/>
 **Location**: `<data-dir>/profiles/<profile>/profile.toml`<br/>
 **Required**: Yes<br/>
 
@@ -269,11 +269,18 @@ order = 5
 
 #### Format
 
-| Name     | Type         | Required | Notes                                                                                                            |
-|----------|--------------|----------|------------------------------------------------------------------------------------------------------------------|
-| profiles | string array  | no       | Names of profiles to apply. Profiles are applied in array order; later profiles override earlier ones.          |
-| roms     | string array  | no       | ROM order for multidisk games. If omitted, Load64 enumerates `roms/` in filesystem order.                        |
-| vice_args| string array  | no       | Additional VICE command line arguments. If a token begins with `!` it removes previously accumulated arguments matching that option name. |
+| Name      | Type          | Required | Profile | Notes                                                                                                            |
+|-----------|---------------|----------|---------|------------------------------------------------------------------------------------------------------------------|
+| autosaves | table         | no       | yes     | Named autosave schedules keyed by frequency (e.g. `10s`, `5m`). See [Section 7.6.1 Autosave snapshots](#761-autosave-snapshots). |
+| profiles  | string array  | no       | no      | Names of profiles to apply. Profiles are applied in array order; later profiles override earlier ones.          |
+| roms      | string array  | no       | no      | ROM order for multidisk games. If omitted, Load64 enumerates `roms/` in filesystem order.                       |
+| vice_args | string array  | no       | yes     | Additional VICE command line arguments. If a token begins with `!` it removes previously accumulated arguments matching that option name. |
+
+#### Autosaves Format
+| Name      | Type    | Required | Notes                                                                 |
+|-----------|---------|----------|-----------------------------------------------------------------------|
+| retention | string  | yes      | Total history window to retain, e.g. `1m`, `1h`.                      |
+| enabled   | boolean | no       | Enables this autosave schedule. Defaults to `true` if omitted.        |
 
 #### VICE argument merging
 
@@ -292,6 +299,13 @@ Removal tokens:
 
 ```toml
 profiles = ["shmups", "racing"]
+
+[autosaves.10s]
+retention = "1m"
+
+[autosaves.5m]
+retention = "1h"
+enabled = false
 
 roms = [
   "disk-a.d64",
@@ -366,36 +380,29 @@ snapshots/
 └── snapshot.vsf
 ```
 
-The `snapshots/` directory stores VICE snapshot (`.vsf`) files associated with a specific game.  
-Snapshots can be selected from the Load64 UI when launching a game.
+The `snapshots/` directory stores VICE snapshot (`.vsf`) files associated with a specific game. Snapshots can be selected from the Load64 UI when launching a game.
 
-#### Autosave snapshots
+#### 7.6.1 Autosave snapshots
 
-Load64 automatically creates rolling autosave snapshots at two intervals.
+Load64 can be configured to automatically create rolling autosave snapshots at regular intervals. Autosave schedules are defined using named tables under `autosaves`, where the table name represents the save frequency.
 
-**10 second autosaves**
+Example:
 
-- Created every 10 seconds.
-- Six slots are maintained: `autosave-10s-01.vsf` through `autosave-10s-06.vsf`.
-- Slots rotate sequentially and overwrite the oldest slot.
-- Provides approximately one minute of short-term rollback history.
+```toml
+[autosaves.10s]
+retention = "1m"
 
-**5 minute autosaves**
+[autosaves.5m]
+retention = "1h"
+```
 
-- Created every 5 minutes.
-- Twelve slots are maintained: `autosave-5m-01.vsf` through `autosave-5m-12.vsf`.
-- Slots rotate sequentially and overwrite the oldest slot.
-- Provides approximately one hour of longer-term rollback history.
-
-Autosave files are managed exclusively by Load64. They are overwritten in a fixed rotation and should not be manually renamed.
-
-#### quickstart.vsf
+#### 7.6.2 quickstart.vsf
 
 `quickstart.vsf` is an optional snapshot intended to start the game in a ready-to-play state, for example at the title screen or the beginning of gameplay.
 
 If present, Load64 may offer “Quickstart” as a launch option to bypass intro and loading sequences. Only one `quickstart.vsf` is maintained per game and it is not rotated automatically.
 
-#### snapshot.vsf
+#### 7.6.3 snapshot.vsf
 
 `snapshot.vsf` represents a user-created snapshot saved from within VICE or via the Load64 UI.
 
