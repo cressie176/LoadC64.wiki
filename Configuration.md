@@ -13,7 +13,7 @@ The Load64 data directory contains the following structure:
     └── state/
         └── state.toml        
 
-## 2. Initialisation Behaviour
+## 2. Initialisation
 
 On application startup:
 
