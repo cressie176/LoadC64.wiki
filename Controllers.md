@@ -154,6 +154,8 @@ env_vars = [
   "SDL_JOYSTICK_MFI=0"
 ]
 
+[mapping]
+
 # Face buttons
 button_0  = "button_south"
 button_1  = "button_east"
@@ -216,18 +218,19 @@ Load!64 must determine which Device corresponds to which VICE Device Index to en
 
 # 4. Controller Labels
 
-Controller Labels define presentation only.
-
-Directory structure:
-
 ```
 devices/labels/ 
-├── xbox.toml 
+├── nintendo.toml
+├── logitech.toml 
 ├── playstation.toml 
-└── nintendo.toml
+└── xbox.toml 
 ```
 
-#### Format
+#### Parameters
+
+| Name               | Type         | Required | Notes |
+|--------------------|--------------|----------|-------|
+| <control_name>     | string       | yes      | Full Device GUID |
 
   ------------------------------------------------------------------------------------------------
   Name                                   Type           Required                 Notes
