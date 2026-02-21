@@ -195,36 +195,24 @@ axis_5 = "right_trigger"
 
 Mappings are created using the Load!64 "Configure Devices" workflow.
 
-If Controller Labels exist for the Device, Load!64 prompts using those
-labels, for example "Press A".
-
-If Controller Labels do not exist, Load!64 creates them first. For each
-canonical logical control, Load!64 asks the user to provide:
-
--   The label to display in prompts (for example label "X" for
-    `button_south`)
--   The physical Event Identifier (for example `button_0`)
-
-This produces both:
-
--   A Controller Labels file (presentation)
--   A Device mapping (behaviour)
-
-------------------------------------------------------------------------
+1. If Controller Labels exist for the Device, Load!64 prompts using those labels, for example "Press A".
+2. If Controller Labels do not exist, Load!64 asks the user to provide:
+  - The label to display in prompts (for example label "X" for `button_south`)
+  - The physical Event Identifier (for example `button_0`)
+  This produces both:
+  - A Controller Labels file (presentation)
+  - A Device mapping (behaviour)
 
 ## 3.4 Layer 4: Emulator Layer (VICE)
 
 VICE:
 
--   Enumerates Devices at startup.
--   Assigns VICE Device Indices.
--   Accepts VJM files.
--   Maps a VICE Device Index to C64 Port 1 or Port 2.
+  - Enumerates Devices at startup.
+  - Assigns VICE Device Indices.
+  - Accepts VJM files.
+  - Maps a VICE Device Index to C64 Port 1 or Port 2.
 
-Load!64 must determine which Device corresponds to which VICE Device
-Index to ensure correct port assignment.
-
-------------------------------------------------------------------------
+Load!64 must determine which Device corresponds to which VICE Device Index to ensure correct port assignment. The way it does this is TBD.
 
 # 4. Controller Labels
 
@@ -232,8 +220,12 @@ Controller Labels define presentation only.
 
 Directory structure:
 
-controllers/labels/ ├── xbox/ │ └── labels.toml ├── playstation/ │ └──
-labels.toml └── nintendo/ └── labels.toml
+```
+devices/labels/ 
+├── xbox.toml 
+├── playstation.toml 
+└── nintendo.toml
+```
 
 #### Format
 
