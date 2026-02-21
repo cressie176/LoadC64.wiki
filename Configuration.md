@@ -17,19 +17,14 @@ The Load64 data directory contains the following structure:
 
 On application startup Load64 behaves as follows:
 
-1. If the data directory structure does not exist:
-   - Create it.
-   - Run the full first run initiation routine.
-   - Persist captured configuration to load64.toml.
-2. If the data directory structure needs repairing:
-   - Recreate any directories
-   - Rerun the initiation routine
-   - Use the existing configuration where possible.
-   - Persist captured configuration to load64.toml
-3. Index the key files in games/<game> (i.e. game.toml, library.toml, media/**, roms/**)
-   - If the index is stale, missing or otherwise unreadable, perform a full audit and persist library.data
-4. Load library.data
-   - If library.data is missing, corrupt, or otherwise unreadable, perform a full audit and persist library.data
+1. If the data directory structure does not exist or needs repair:
+   - Creates or repairs the directory structure
+2. If the load64.toml is missing or invalid
+   - Asks the user for the missing configuration
+   - Persists captured configuration to load64.toml.
+3. Indexes the key files in games/<game> (i.e. game.toml, library.toml, media/**, roms/**)
+4. Attempts to load the game library data from the cache
+   - If the game library data is missing, stale, or otherwise unreadable, audits the game library and caches it
 
 ## 3. Load64 Configuration
 
