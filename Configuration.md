@@ -61,15 +61,15 @@ Location: `<data-dir>/cache/library-index.toml`
 
 The cache index is generated using the following process:
 
-The Algorithm:
-
 1. Enumerate the following files:
-  - `load64.toml`
-  - `games/*/game.toml`
-  - `games/*/library.toml`
-  - `games/*/roms/*`
-  - `games/*/media/*`
-2. Record their path, size and mtime.
+
+    - `load64.toml`
+    - `games/*/game.toml`
+    - `games/*/library.toml`
+    - `games/*/roms/*`
+    - `games/*/media/*`
+
+2. Record each files path, size and mtime.
 3. Sort the file records by `path` in ascending lexicographic order.
 4. Build canonical string in the format `<path>\0<size>\0<mtime>\n`
 5. Compute a blake3 hash of the resulting byte sequence.
