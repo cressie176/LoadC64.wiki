@@ -58,13 +58,13 @@ cache/
 └── library-index.toml
 ```
 
-### library.data
+### 4.1 library.data
 
 **Purpose**: Stores the serialised, derived in memory library model used at runtime for fast startup and querying.<br/>
 **Location**: `<data-dir>/cache/library.data`<br/>
 **Required**: Yes<br/>
 
-### library-index.toml
+### 4.2 library-index.toml
 
 **Purpose**: Contains the deterministic fingerprint of library input files used to determine whether the cached library remains valid.<br/>
 **Location**: `<data-dir>/cache/library-index.toml`<br/>
@@ -199,8 +199,8 @@ The id field is required and must be the numeric GameBase identifier for the tit
 
 ### 7.1. game.toml
 
-**Purpose**: Provides game metadata
-**Location**: `<data-dir>/games/<slug>--<id>/game.toml`
+**Purpose**: Provides game metadata<br/>
+**Location**: `<data-dir>/games/<slug>--<id>/game.toml`<br/>
 **Required**: Yes<br/>
 
 #### Format
