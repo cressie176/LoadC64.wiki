@@ -183,6 +183,7 @@ games/
     ├── media/
     ├── roms/
     └── snapshots/
+```
 
 Slugs are intended to be stable, human readable identifiers derived from the title. They are not required to be globally unique, but the combination of slug and id must uniquely identify a game within a library.
 
