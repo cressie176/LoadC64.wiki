@@ -59,6 +59,12 @@ Load64 caches the game library data from `library.data` for faster start-up. `li
 
 Location: `<data-dir>/cache/library-index.toml`
 
+| Name            | Type   | Required | Notes                                                                 |
+|-----------------|--------|----------|-----------------------------------------------------------------------|
+| version         | integer| yes      | Cache index schema version. Increment if the algorithm changes.       |
+| hash_algorithm  | string | yes      | Hash algorithm used to compute the digest, e.g. `blake3`.             |
+| digest          | string | yes      | Lowercase hexadecimal hash of the canonical input byte sequence.      |
+
 The cache index is generated using the following process:
 
 1. Enumerate the following files:
@@ -75,12 +81,6 @@ The cache index is generated using the following process:
 5. Compute a blake3 hash of the resulting byte sequence.
 6. Convert the hash to a lowercase hexadecimal string
 7. Persist the algorithm version, hash algorithm used and digest
-
-| Name            | Type   | Required | Notes                                                                 |
-|-----------------|--------|----------|-----------------------------------------------------------------------|
-| version         | integer| yes      | Cache index schema version. Increment if the algorithm changes.       |
-| hash_algorithm  | string | yes      | Hash algorithm used to compute the digest, e.g. `blake3`.             |
-| digest          | string | yes      | Lowercase hexadecimal hash of the canonical input byte sequence.      |
 
 Example:
 
