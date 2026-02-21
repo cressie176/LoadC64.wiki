@@ -1,9 +1,6 @@
 # 1 Why Controllers Are Complicated
 
-Controllers appear simple. In reality they sit at the boundary between
-hardware, operating systems, input APIs and the VICE emulator.
-
-A single Controller can:
+Controllers appear simple. In reality they sit at the boundary between hardware, operating systems, input APIs and the VICE emulator. A single Controller can:
 
   - Be reported under different names on different operating systems.
   - Present different button semantics depending on a hardware switch.
