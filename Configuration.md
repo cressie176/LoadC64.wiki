@@ -44,7 +44,7 @@ File: `load64.toml`
   <tbody>
     <tr>
       <td>vice_x64sc_path</td>
-      <td>string (filesystem path)</td>
+      <td>string</td>
       <td>yes</td>
       <td>"/Applications/VICE/bin/x64sc"</td>
       <td>
@@ -53,7 +53,7 @@ File: `load64.toml`
     </tr>
     <tr>
       <td>vice_xvic_path</td>
-      <td>string (filesystem path)</td>
+      <td>string</td>
       <td>yes</td>
       <td>"/Applications/VICE/bin/xvic"</td>
       <td>
@@ -62,7 +62,7 @@ File: `load64.toml`
     </tr>
     <tr>
       <td>vice_x128_path</td>
-      <td>string (filesystem path)</td>
+      <td>string</td>
       <td>yes</td>
       <td>"/Applications/VICE/bin/x128"</td>
       <td>
