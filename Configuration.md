@@ -263,51 +263,48 @@ order = 5
 
 ### 7.2 launch.toml (optional)
 
-Purpose: Defines VICE arguments and ROM order for multidisk games
+**Purpose**: Defines VICE arguments and ROM order for multidisk games<br/>
+**Location**: `<data-dir>/games/<slug>--<id>/launch.toml`<br/>
+**Required**: No<br/>
 
-<table>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Type</th>
-      <th>Required</th>
-      <th>Example</th>
-      <th>Notes</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>profiles</td>
-      <td>string array</td>
-      <td>no</td>
-      <td>["smups", "racing"]</td>
-      <td>Specifies the custom profiles to merge</td>
-    </tr>
-    <tr>
-      <td>roms</td>
-      <td>string array</td>
-      <td>no</td>
-      <td>["disk-a.d64", "disk-b.d64"]</td>
-      <td>
-        Specifies the rom order for multidisk games. If omitted, Load64 enumerates <code>roms/</code> in filesystem order.
-      </td>
-    </tr>
-    <tr>
-      <td>vice_args</td>
-      <td>string array</td>
-      <td>no</td>
-      <td>["-autostart-warp", "+confirmonexit", "!maximized"]</td>
-      <td>
-        Specifies VICE arguments. A token beginning with <code>!</code> removes previously accumulated arguments matching that option name. The option name is defined as the substring following the leading <code>-</code> or <code>+</code> up to <code>=</code> or end of token. VICE arguments are merged with those from other sources with the following priority:
-        <ol>
-          <li>The game's <code>launch.toml</code> file</li>
-          <li>Custom profiles</li>
-          <li>The default profile</li>
-        </ol>
-      </td>
-    </tr>
-  </tbody>
-</table>
+#### Format
+
+| Name     | Type         | Required | Notes                                                                                                            |
+|----------|--------------|----------|------------------------------------------------------------------------------------------------------------------|
+| profiles | string array  | no       | Names of profiles to apply. Profiles are applied in array order; later profiles override earlier ones.          |
+| roms     | string array  | no       | ROM order for multidisk games. If omitted, Load64 enumerates `roms/` in filesystem order.                        |
+| vice_args| string array  | no       | Additional VICE command line arguments. If a token begins with `!` it removes previously accumulated arguments matching that option name. |
+
+#### VICE argument merging
+
+VICE arguments are merged with the following priority (highest first):
+
+1. The game’s `launch.toml`
+2. Referenced profiles
+3. The default profile
+
+Removal tokens:
+
+- A token beginning with `!` removes previously accumulated arguments matching that option name.
+- The option name is defined as the substring following the leading `-` or `+` up to `=` or end of token.
+
+Example: `!autostart-warp` removes any previously applied `-autostart-warp` argument.
+
+#### Example
+
+```toml
+profiles = ["shmups", "racing"]
+
+roms = [
+  "disk-a.d64",
+  "disk-b.d64"
+]
+
+vice_args = [
+  "-autostart-warp",
+  "+confirmonexit",
+  "!maximized"
+]
 
 ## 7.3 library.toml (optional)
 
