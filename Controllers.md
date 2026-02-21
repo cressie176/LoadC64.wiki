@@ -55,7 +55,7 @@ A Controller is real hardware containing:
   - D-pad
   - Shoulder buttons
   - Trigger buttons
-  - Thumb sticks
+  - Thumbsticks
   - Start / Select buttons
   - Optional hardware mode switches
 
@@ -117,36 +117,26 @@ Additional buttons beyond this canonical set are not currently supported.
 | env_vars           | string array | no       | Environment variables in `KEY=VALUE` format |
 | mapping            | table        | yes      | Event Identifier to canonical logical control mapping |
 
-
 #### Mapping Parameters
-| Name        | Type   | Required | Notes |
-|-------------|--------|----------|-------|
-| button_0    | string | no       |       |
-| button_1    | string | no       |       |
-| button_2    | string | no       |       |
-| button_3    | string | no       |       |
-| button_4    | string | no       |       |
-| button_5    | string | no       |       |
-| button_6    | string | no       |       |
-| button_7    | string | no       |       |
-| button_8    | string | no       |       |
-| button_9    | string | no       |       |
-| button_10   | string | no       |       |
-| button_11   | string | no       |       |
-| button_12   | string | no       |       |
-| button_13   | string | no       |       |
-| button_14   | string | no       |       |
-| button_15   | string | no       |       |
-| axis_0      | string | no       |       |
-| axis_1      | string | no       |       |
-| axis_2      | string | no       |       |
-| axis_3      | string | no       |       |
-| axis_4      | string | no       |       |
-| axis_5      | string | no       |       |
-| hat_0_up    | string | no       |       |
-| hat_0_down  | string | no       |       |
-| hat_0_left  | string | no       |       |
-| hat_0_right | string | no       |       |
+| Name Pattern      | Type   | Required | Notes |
+|-------------------|--------|----------|-------|
+| button_&lt;n&gt;        | string | no       | Maps a digital button event identifier, where <n> is the zero based button index reported by the OS. |
+| axis_&lt;n&gt;          | string | no       | Maps an analogue axis event identifier, where <n> is the zero based axis index reported by the OS. |
+| hat_&lt;n&gt;_up        | string | no       | Maps the “up” direction of hat <n>, where <n> is the zero based hat index reported by the OS. |
+| hat_&lt;n&gt;_down      | string | no       | Maps the “down” direction of hat <n>, where <n> is the zero based hat index reported by the OS. |
+| hat_&lt;n&gt;_left      | string | no       | Maps the “left” direction of hat <n>, where <n> is the zero based hat index reported by the OS. |
+| hat_&lt;n&gt;_right     | string | no       | Maps the “right” direction of hat <n>, where <n> is the zero based hat index reported by the OS. |
+
+#### The D-Pad
+On many controllers the directional pad is exposed by the operating system as four independent digital buttons rather than as an analogue axis. In this representation, pressing up, down, left or right generates distinct button_<n> events with pressed and released states, just like any other face or shoulder button. Although some devices report the D-pad as a hat control, treating it conceptually as four discrete buttons aligns with its digital nature and simplifies mapping to canonical controls such as dpad_up, dpad_down, dpad_left and dpad_right. Load!64 therefore maps whichever OS event identifiers are present, whether hat or button based, onto these four canonical directional controls.
+
+#### Thumbsticks
+An analogue thumbstick does not emit discrete on or off signals like a button. A single thumbstick comprises two independent axes, one for horizontal movement, typically referred to as X, and one for vertical movement, typically referred to as Y. Each axis reports continuous positional data rather than a binary state.
+
+Each axis produces a signed value centred around zero, where zero represents the neutral resting position, one extreme represents full deflection in one direction and the opposite extreme represents full deflection in the other.
+
+Because a thumbstick inherently produces two continuous directional signals, Load!64 models these inputs as separate axis_<n> events carrying both an identifier and a positive or negative magnitude, rather than as simple button presses.
+
 
 #### Example
 
