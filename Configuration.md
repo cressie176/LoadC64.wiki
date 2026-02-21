@@ -28,8 +28,8 @@ On application startup Load64 behaves as follows:
 
 ## 3. load64.toml
 
-Location: `<data-dir>/load.toml`<br/>
 Purpose: Defines the user configurable application and emulator settings required to run Load64.<br/>
+Location: `<data-dir>/load.toml`<br/>
 
 | Name             | Type   | Required | Notes                                                                 |
 |------------------|--------|----------|-----------------------------------------------------------------------|
@@ -57,8 +57,8 @@ Purpose: Stores the serialised, derived in memory library model used at runtime 
 
 ### library-index.toml
 
-Location: `<data-dir>/cache/library-index.toml`</br>
 Purpose: Contains the deterministic fingerprint of library input files used to determine whether the cached library remains valid.<br/>
+Location: `<data-dir>/cache/library-index.toml`</br>
 
 | Name            | Type   | Required | Notes                                                                 |
 |-----------------|--------|----------|-----------------------------------------------------------------------|
@@ -93,8 +93,8 @@ digest = "6d3a2f0f0d7f2e0f9c1a9f6f6f2b5c3b0d9e4a0a2f4b1c8e3a9d2b1c0e7f1234"
 
 ## 5. State
 
-Location: `<data-dir>/state/state.toml`<br/>
 Purpose: Contains application state.<br/>
+Location: `<data-dir>/state/state.toml`<br/>
 
 | Name                  | Type     | Required | Notes                                                                 |
 |-----------------------|----------|----------|-----------------------------------------------------------------------|
