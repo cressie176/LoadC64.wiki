@@ -28,7 +28,8 @@ On application startup Load64 behaves as follows:
 
 ## 3. load64.toml
 
-Location: `<data-dir>/load.toml`
+Location: `<data-dir>/load.toml`</br>
+Purpose: Defines the user configurable application and emulator settings required to run Load64.</br>
 
 | Name             | Type   | Required | Notes                                                                 |
 |------------------|--------|----------|-----------------------------------------------------------------------|
@@ -36,7 +37,7 @@ Location: `<data-dir>/load.toml`
 | log_level        | string | no       | One of: `trace`, `debug`, `info`, `warn`, `error`                     |
 | log_file         | string | no       | An absolute or relative file path for capturing log output            |
 
-Example:
+#### Example:
 
 ```toml
 # VICE binaries
@@ -51,13 +52,15 @@ log_file  = "debug.log"
 
 ### library.data
 
-Location: `<data-dir>/cache/library.data`
+Location: `<data-dir>/cache/library.data`</br>
+Purpose: Stores the serialised, derived in memory library model used at runtime for fast startup and querying.</br>
 
 Load64 caches the game library data from `library.data` for faster start-up. `library.data` is an internal, versioned binary representation of the fully resolved library model.
 
 ### library-index.toml
 
-Location: `<data-dir>/cache/library-index.toml`
+Location: `<data-dir>/cache/library-index.toml`</br>
+Purpose: Contains the deterministic fingerprint of library input files used to determine whether the cached library remains valid.</br>
 
 | Name            | Type   | Required | Notes                                                                 |
 |-----------------|--------|----------|-----------------------------------------------------------------------|
@@ -82,7 +85,7 @@ The cache index is generated using the following process:
 6. Convert the hash to a lowercase hexadecimal string
 7. Persist the algorithm version, hash algorithm used and digest
 
-Example:
+#### Example:
 
 ```toml
 version = 1
@@ -92,12 +95,14 @@ digest = "6d3a2f0f0d7f2e0f9c1a9f6f6f2b5c3b0d9e4a0a2f4b1c8e3a9d2b1c0e7f1234"
 
 ## 5. State
 
-Location: `<data-dir>/state/state.toml`
+Location: `<data-dir>/state/state.toml`</br>
+Purpose: Contains application state.</br>
 
-Contains application state, including
-
-  - Last launched game id
-  - Last window size
+| Name                  | Type     | Required | Notes                                                                 |
+|-----------------------|----------|----------|-----------------------------------------------------------------------|
+| last_game_id          | integer  | no       | GameBase id of the last successfully launched game.                   |
+| last_window_width     | integer  | no       | Last window width in pixels.                                          |
+| last_window_height    | integer  | no       | Last window height in pixels.                                         |
 
 ## 6. Profiles
 
