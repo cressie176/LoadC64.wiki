@@ -146,7 +146,8 @@ name = "Logitech Dual Action"
 controller_labels = "logitech"
 
 vice_args = [
-  "-exampleflag"
+  "-joythreshold 15000",
+  "-joyfuzz 5000",
 ]
 
 env_vars = [
