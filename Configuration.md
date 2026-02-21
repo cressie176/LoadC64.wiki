@@ -17,14 +17,14 @@ The Load64 data directory contains the following structure:
 
 On application startup Load64 behaves as follows:
 
-1. If the data directory structure does not exist or needs repair:
+1. Validates the data directory structure. If the structure is missing or invalid:
    - Creates or repairs the directory structure
-2. If the load64.toml is missing or invalid
-   - Asks the user for the missing configuration
+2. Validates the load64.toml file. If the file is missing or invalid:
+   - Asks the user for any missing configuration.
    - Persists captured configuration to load64.toml.
-3. Indexes the game library
-4. Attempts to load the game library data from the cache
-   - If the game library data is missing, stale, or otherwise unreadable, audits the game library and caches it
+3. Indexes the game library.
+4. Loads the game library data from the cache. If the cache is stale, missing or invalid:
+   - Audits the game library and caches it
 
 ## 3. load64.toml
 
