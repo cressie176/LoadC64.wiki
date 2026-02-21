@@ -217,11 +217,13 @@ The id field is required and must be the numeric GameBase identifier for the tit
 
 #### Controls Format
 
-| Name  | Type   | Required | Notes                                                                |
-|-------|--------|----------|----------------------------------------------------------------------|
-| id    | string | yes      | Stable action identifier used by mapping files, e.g. `pick_up`.      |
-| label | string | yes      | Human-readable label shown in UI prompts.                            |
-| input | string | yes      | Canonical C64 input, e.g. `up`, `fire`, `space`.                     |
+| Name  | Type    | Required | Notes                                                                |
+|-------|---------|----------|----------------------------------------------------------------------|
+| id    | string  | yes      | Stable action identifier used by mapping files, e.g. `pick_up`.      |
+| label | string  | yes      | Human-readable label shown in UI prompts.                            |
+| input | string  | yes      | Canonical C64 input, e.g. `up`, `fire`, `space`.                     |
+| order | integer | yes      | The order in which this control should be treated by the Load64 UI.  |
+
 
 #### Example
 
