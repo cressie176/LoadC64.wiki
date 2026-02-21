@@ -7,6 +7,7 @@ The Load64 data directory contains the following structure:
     ├── cache/
     │   ├── library.data
     │   └── index.toml
+    ├── controllers/
     ├── games/
     ├── profiles/
     └── state/
@@ -24,10 +25,11 @@ On application startup:
    - Recreate any directories
    - Rerun the initiation routine
    - Use the existing configuration where possible.
-   - Persist captured configuration to load64.tml
+   - Persist captured configuration to load64.toml
 3. Index the key files in games/<game> (i.e. game.toml, library.toml, media/**, roms/**)
-   - If the index is stale or missing, perform a full audit and persist library.data
-   - Initialise the game library from library.data
+   - If the index is stale, missing or otherwise unreadable, perform a full audit and persist library.data
+4. Load library.data
+   - If library.data is missing, corrupt, or otherwise unreadable, perform a full audit and persist library.data
 
 ## 3. Load64 Configuration
 
@@ -46,12 +48,30 @@ File: `load64.toml`
   </thead>
   <tbody>
     <tr>
-      <td>vice_path</td>
+      <td>vice_x64sc_path</td>
       <td>string (filesystem path)</td>
       <td>yes</td>
-      <td>"/Applications/VICE"</td>
+      <td>"/Applications/VICE/bin/x64sc"</td>
       <td>
-        Absolute path to the VICE installation directory. Must NOT reference a valid VICE binary. Validated during initialisation.
+        Absolute path to the VICE x64sc binary.
+      </td>
+    </tr>
+    <tr>
+      <td>vice_xvic_path</td>
+      <td>string (filesystem path)</td>
+      <td>yes</td>
+      <td>"/Applications/VICE/bin/xvic"</td>
+      <td>
+        Absolute path to the VICE xvic binary.
+      </td>
+    </tr>
+    <tr>
+      <td>vice_x128_path</td>
+      <td>string (filesystem path)</td>
+      <td>yes</td>
+      <td>"/Applications/VICE/bin/x128"</td>
+      <td>
+        Absolute path to the VICE x128 binary.
       </td>
     </tr>
     <tr>
@@ -71,9 +91,11 @@ File: `load64.toml`
   </tbody>
 </table>
 
-## 3 Cache
+## 4. Cache
 
-Load64 caches the Game Library data for faster start-up. The cache validation check uses the relative path, size and mtime for the following files:
+Load64 caches the game library data from `library.data` for faster start-up. library.data is an internal, versioned binary representation of the fully resolved library model.
+
+The cache validation check uses the relative path, size and mtime for the following files:
 
 - load64.toml
 - games/*/game.toml
@@ -81,7 +103,7 @@ Load64 caches the Game Library data for faster start-up. The cache validation ch
 - games/*/roms/\*
 - games/*/media/\*
 
-## 4. State
+## 5. State
 
 Directory: `state/`
 File: `state.toml`
@@ -91,7 +113,7 @@ Contains application state, including
   - Last launched game id
   - Last window size
 
-## 5. Profiles
+## 6. Profiles
 
 Directory: `profiles/<profile name>`
 File: profile.toml
@@ -116,7 +138,7 @@ The joysticks subdirectory contains joystick mappings. E.g.
                 ├── competition-pro.vjm    
                 └── logitech-f310.vjm
 
-## 6. Games
+## 7. Games
 
 Games reside in `games/<slug>--<id>/` which contains the following structure
 
@@ -130,7 +152,19 @@ Games reside in `games/<slug>--<id>/` which contains the following structure
             ├── snapshots/
             └── joysticks/
 
-### 6.1. game.toml (required)
+Slugs are intended to be stable, human readable identifiers derived from the title. They are not required to be globally unique, but the combination of slug and id must uniquely identify a game within a library.
+
+The <slug> directory name must conform to the following pattern:
+
+  - Lowercase ASCII letters a to z
+  - Digits 0 to 9
+  - Hyphen character
+  - Must not begin or end with a hyphen
+  - Must not contain consecutive hyphens.
+
+The id field is required and must be the numeric GameBase identifier for the title.
+
+### 7.1. game.toml (required)
 
 Purpose: Provides game metadata
 
@@ -190,7 +224,7 @@ Purpose: Provides game metadata
   </tbody>
 </table>
 
-### 6.2 launch.toml (optional)
+### 7.2 launch.toml (optional)
 
 Purpose: Defines VICE arguments and ROM order for multidisk games
 
@@ -209,7 +243,7 @@ Purpose: Defines VICE arguments and ROM order for multidisk games
       <td>profiles</td>
       <td>string array</td>
       <td>no</td>
-      <td>["smups.toml", "racing.toml"]</td>
+      <td>["smups", "racing"]</td>
       <td>Specifies the custom profiles to merge</td>
     </tr>
     <tr>
@@ -238,7 +272,7 @@ Purpose: Defines VICE arguments and ROM order for multidisk games
   </tbody>
 </table>
 
-## 6.3 library.toml (optional)
+## 7.3 library.toml (optional)
 
 Purpose: Defines how the game will be reflected in Load64's game library
 
@@ -277,9 +311,9 @@ Purpose: Defines how the game will be reflected in Load64's game library
   </tbody>
 </table>
 
-### 6.4 Media files
+### 7.4 Media files
 
-Game media files reside in `games/<slug>--<id>/media` and use the following naming convension:
+Game media files reside in `games/<slug>--<id>/media` and use the following naming convention:
 
     └── games/
          └── <slug>--<game id>/
@@ -291,13 +325,16 @@ Game media files reside in `games/<slug>--<id>/media` and use the following nami
 
 Cover thumbnails
 
-  - Will be displayed inside a fixed bounding box of 360 (h) by 280 (w) pixels.
-  - The aspect ratio will preserved.
-  - The images will not be cropped.
-  - The images must be opaque.
-  - Only jpegs and pngs are supported.
+All cover thumbnails must conform to a fixed bounding box of 400 by 600 pixels. This is a hard maximum size. Images must:
+  - Preserve original aspect ratio.
+  - Not be cropped.
+  - Not be stretched.
+  - Be fully opaque.
+  - Be provided as JPEG or PNG.
 
-  Screenshots
+At load time, the image is scaled proportionally so that it fits entirely within a 400 by 600 pixel box. Any unused horizontal or vertical space is filled with a solid background colour defined by the application theme. This results in consistent visual height in portrait carousels while preserving original artwork. Images smaller than the bounding box are centred and upscaled.
+
+Screenshots
   
   - Will be displayed inside a fixed bounding box of 360 (h) by 280 (w) pixels.
   - The aspect ratio will preserved.
@@ -307,7 +344,7 @@ Cover thumbnails
   
 Default images will be substituted where necessary 
 
-## Roms
+## 7.5 Roms
 
 Game roms reside in `games/<slug>--<id>/roms`:
 
@@ -317,9 +354,9 @@ Game roms reside in `games/<slug>--<id>/roms`:
                 ├── disk1.d64
                 └── disk2.d64
 
-There is no enforced naming convension for game roms. See the launch.conf section for how to specify multidisk games
+There is no enforced naming convention for game roms. See the launch.conf section for how to specify multidisk games
 
-## Snapshots
+## 7.6 Snapshots
 
 Game snapshots reside in `games/<slug>--<id>/snapshots` and follow the following naming convention:
             
@@ -339,7 +376,7 @@ Game snapshots reside in `games/<slug>--<id>/snapshots` and follow the following
 
 Snapshots can be specified from the Load64 UI when launching a game. Load64 automatically creates looping autosave snapshots every ten seconds (cycling every minute), and every 5 minutes (cycling every hour). Quickstart snapshots are for launching directly into a games title screen, bypassing trainers and loading screens. Custom saves have no special behaviour. 
 
-## Joysticks
+## 7.7 Joysticks
 
 Game joystick mappings reside in `games/<slug>--<id>/joysticks`:
 
@@ -348,4 +385,4 @@ Game joystick mappings reside in `games/<slug>--<id>/joysticks`:
             └── joysticks/
                 └── logitech-f310.toml  
 
-There is no enforced naming convension for game roms. See the Joystick Configuration section for more details.
+There is no enforced naming convention for game roms. See the Joystick Configuration section for more details.
