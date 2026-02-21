@@ -22,7 +22,7 @@ On application startup Load64 behaves as follows:
 2. If the load64.toml is missing or invalid
    - Asks the user for the missing configuration
    - Persists captured configuration to load64.toml.
-3. Indexes the key files in games/<game> (i.e. game.toml, library.toml, media/**, roms/**)
+3. Indexes the game library
 4. Attempts to load the game library data from the cache
    - If the game library data is missing, stale, or otherwise unreadable, audits the game library and caches it
 
