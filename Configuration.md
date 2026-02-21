@@ -67,7 +67,7 @@ cache/
 ### library-index.toml
 
 **Purpose**: Contains the deterministic fingerprint of library input files used to determine whether the cached library remains valid.<br/>
-**Location**: `<data-dir>/cache/library-index.toml`</br>
+**Location**: `<data-dir>/cache/library-index.toml`<br/>
 **Required**: Yes<br/>
 
 The cache index is generated using the following process:
