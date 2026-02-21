@@ -1,4 +1,4 @@
-# 1 Why Controllers Are Complicated
+# 1 Controllers Are Complicated
 
 Controllers appear simple. In reality they sit at the boundary between hardware, operating systems, input APIs and the VICE emulator. A single Controller can:
 
@@ -34,7 +34,43 @@ Load!64 separates these concerns so that controller behaviour is deterministic a
 
 # 3. Layered Model
 
-## 3.1 Layer 1: Controller
+The layered model separates concerns that are often conflated in controller handling: physical hardware, operating system abstractions, application level modelling and emulator configuration. Each layer has a clearly defined responsibility and a well understood source of truth for its data.
+
+Without these boundaries, concepts bleed into one another. Device indices get treated as stable identifiers. Physical button labels are confused with logical intent. Emulator specific configuration leaks into core application logic. The result is fragile mappings that change when controllers are reconnected, appear on the wrong C64 port, or require constant manual reconfiguration.
+
+By defining explicit layers, Load!64 can anchor identity at the correct level, the Device GUID in the OS layer, normalise intent at the application layer using canonical logical controls, and isolate emulator specific behaviour at the integration layer. This makes joystick mappings predictable, portable and maintainable, rather than incidental side effects of connection order and platform quirks.
+
+```
++--------------------------------------------------------------+
+| Layer 4: Emulator Integration                                |
++--------------------------------------------------------------+
+| Converts Load!64’s canonical controls into emulator specific |
+| configuration such as VJM files and emulator device indices. |
++--------------------------------------------------------------+
+
++--------------------------------------------------------------+
+| Layer 3: Load!64 Device Model                                |
++--------------------------------------------------------------+
+| Defines the stable, emulator independent representation of a |
+| device, mapping raw event identifiers to canonical controls. |
++--------------------------------------------------------------+
+
++--------------------------------------------------------------+
+| Layer 2: Operating System Input Model                        |
++--------------------------------------------------------------+
+| The OS abstraction of a controller, exposing a GUID, a       |
+| session scoped device index and a stream of input events.    |
++--------------------------------------------------------------+
+
++--------------------------------------------------------------+
+| Layer 1: Controller Hardware                                 |
++--------------------------------------------------------------+
+| The real controller held by the user, with physical buttons, |
+| sticks and triggers generating electrical signals.           |
++--------------------------------------------------------------+
+```
+
+## 3.1 Layer 1: Controller Hardware
 
 A Controller is real hardware containing:
 
