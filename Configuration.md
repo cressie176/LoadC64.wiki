@@ -28,6 +28,8 @@ On application startup Load64 behaves as follows:
 
 ## 3. load64.toml
 
+Location: `<data-dir>/load.toml`
+
 | Name             | Type   | Required | Notes                                                                 |
 |------------------|--------|----------|-----------------------------------------------------------------------|
 | vice_x64sc_path  | string | yes      | Absolute path to the VICE x64sc binary.                               |
@@ -47,9 +49,17 @@ log_file  = "debug.log"
 
 ## 4. Cache
 
-Load64 caches the game library data from `library.data` for faster start-up. library.data is an internal, versioned binary representation of the fully resolved library model.
+### library.data
 
-The cache validation check uses the relative path, size and mtime for the following files:
+Location: `<data-dir>/cache/library.data`
+
+Load64 caches the game library data from `library.data` for faster start-up. `library.data` is an internal, versioned binary representation of the fully resolved library model.
+
+### Cache Index
+
+Location: `<data-dir>/cache/index.toml`
+
+The cache index is generated from the relative path, size and mtime for the following files:
 
 - load64.toml
 - games/*/game.toml
@@ -59,8 +69,7 @@ The cache validation check uses the relative path, size and mtime for the follow
 
 ## 5. State
 
-Directory: `state/`
-File: `state.toml`
+Location: `<data-dir>/state/state.toml`
 
 Contains application state, including
 
