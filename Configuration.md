@@ -288,8 +288,6 @@ Removal tokens:
 - A token beginning with `!` removes previously accumulated arguments matching that option name.
 - The option name is defined as the substring following the leading `-` or `+` up to `=` or end of token.
 
-Example: `!autostart-warp` removes any previously applied `-autostart-warp` argument.
-
 #### Example
 
 ```toml
