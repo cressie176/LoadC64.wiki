@@ -60,13 +60,13 @@ cache/
 └── library-index.toml
 ```
 
-### 4.1 library.data
+### 4.1 Library Data File
 
 **Purpose**: Stores the serialised, derived in memory library model used at runtime for fast startup and querying.<br/>
 **Location**: `<data-dir>/cache/library.data`<br/>
 **Required**: Yes<br/>
 
-### 4.2 library-index.toml
+### 4.2 Library Index File
 
 **Purpose**: Contains the deterministic fingerprint of library input files used to determine whether the cached library remains valid.<br/>
 **Location**: `<data-dir>/cache/library-index.toml`<br/>
@@ -112,7 +112,7 @@ state/
 └── state.toml
 ```
 
-### 5.1 state.toml
+### 5.1 State File
 
 **Purpose**: Contains application state.<br/>
 **Location**: `<data-dir>/state/state.toml`<br/>
