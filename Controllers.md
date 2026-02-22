@@ -211,9 +211,10 @@ When creating a new controller family, Load!64 gathers the following information
 The controller family configuration is then saved to `<data-dir>/controller-families/<slug>.toml`.
 
 **Important**: Controller family mappings serve as a **seed template** for devices in that family. Event identifiers are **per-device** and may vary even within a family due to driver variations, firmware versions, or mode switches (e.g., XInput vs DirectInput). Controller configurations are the **source of truth** for event identifiers. Families primarily capture:
-- Display labels (control_name)
-- Canonical control intent (canonical_name)
-- Display ordering (display_order)
+
+- Human friendly control names (e.g. "A", "B", "X", "Y", "Left Shoulder", "Left Trigger", etc.)
+- Canonical control name
+- Display ordering
 - Optional VICE arguments and environment variables
 
 When a device's actual event identifiers differ from the family template, create a controller configuration that overrides the specific events.
