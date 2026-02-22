@@ -27,7 +27,7 @@ Without these boundaries, concepts bleed into one another. Device indices get tr
 
 By defining explicit layers, Load!64 can anchor identity at the correct level (the Device GUID in the OS layer), normalise intent at the application layer using canonical logical controls, and isolate emulator specific behaviour at the integration layer. This makes joystick mappings predictable, portable and maintainable, rather than incidental side effects of connection order and platform quirks.
 
-## 2.1 Example Configuration Flow
+## 2.1 Configuration Flow
 
 The following diagram illustrates how physical button presses map through all four layers. Two streams converge at VJM generation: 
 
