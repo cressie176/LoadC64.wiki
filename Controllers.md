@@ -52,7 +52,7 @@ Controller Button => Canonical Control                   Game Control => Canonic
                          │                               │ label = "Pick Up / Drop"                │
                          ▼                               └────────────────────┬────────────────────┘
 ┌─────────────────────────────────────────────────┐                           │
-│ Session Context (runtime state)                │                           │
+│ Session Context (runtime state)                 │                           │
 │                                                 │                           │
 │ Player 1 Controller: 030000005e040000...        │                           │
 └────────────────────────┬────────────────────────┘                           │
