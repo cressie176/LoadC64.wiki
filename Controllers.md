@@ -197,7 +197,7 @@ controller-families/
 └── xbox.toml 
 ```
 
-**Purpose**: Defines a reusable template for a brand or series of controllers that share common characteristics. Provides seed control mappings, VICE arguments, and environment variables that can be referenced by multiple controller configurations. Event identifiers are per-device and may vary even within a family due to driver versions, firmware, or hardware mode switches (e.g., XInput vs DirectInput).<br/>
+**Purpose**: Defines a reusable configuration template for a brand or series of controllers that share common characteristics.<br/>
 **Location**: `<data-dir>/controller-families/<slug>.toml`<br/>
 **Required**: No<br/>
 
