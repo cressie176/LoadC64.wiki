@@ -199,7 +199,7 @@ This canonical set is deliberately limited to:
 Additional esoteric controls (guide buttons, touchpads, gyroscopes) are not supported because they have no meaningful C64 equivalent and would complicate the mapping interface without practical benefit.
 
 ### 2.4.1 Controller Families
-**Purpose**: Defines a reusable template for a brand or series of controllers that share common characteristics. Provides default control mappings, VICE arguments, and environment variables that can be referenced by multiple controller configurations.<br/>
+**Purpose**: Defines a reusable template for a brand or series of controllers that share common characteristics. Provides seed control mappings, VICE arguments, and environment variables that can be referenced by multiple controller configurations. Event identifiers are per-device and may vary even within a family due to driver versions, firmware, or hardware mode switches (e.g., XInput vs DirectInput).<br/>
 **Location**: `<data-dir>/controller-families/<slug>.toml`<br/>
 **Required**: No<br/>
 
@@ -220,13 +220,13 @@ When creating a new controller family, Load!64 gathers the following information
 
 The controller family configuration is then saved to `<data-dir>/controller-families/<slug>.toml`.
 
-**Important**: Controller family mappings serve as a **seed template** for devices in that family. Event identifiers in the family configuration represent typical defaults, but individual devices may report different event identifiers due to driver variations, firmware versions, or mode switches (e.g., XInput vs DirectInput). Controller configurations are the **source of truth** for event identifiers. Families primarily capture:
+**Important**: Controller family mappings serve as a **seed template** for devices in that family. Event identifiers are **per-device** and may vary even within a family due to driver variations, firmware versions, or mode switches (e.g., XInput vs DirectInput). Controller configurations are the **source of truth** for event identifiers. Families primarily capture:
 - Display labels (control_name)
 - Canonical control intent (canonical_name)
 - Display ordering (display_order)
 - Optional VICE arguments and environment variables
 
-When a device's actual event identifiers differ from the family defaults, create a controller configuration that overrides the specific events.
+When a device's actual event identifiers differ from the family template, create a controller configuration that overrides the specific events.
 
 #### Parameters
 | Name           | Type         | Required | Notes |
@@ -240,7 +240,7 @@ When a device's actual event identifiers differ from the family defaults, create
 |----------------|--------|----------|-------|
 | control_name   | string | yes      | Label printed on the physical controller button |
 | canonical_name | string | yes      | Load!64 canonical control name (e.g., button_south) |
-| event          | string | yes      | OS event identifier (e.g., button_0, axis_1) |
+| event          | string | yes      | OS event identifier (e.g., button_0, axis_1). May vary between devices in the same family due to driver or firmware differences. |
 | display_order  | number | yes      | Determines control ordering in UI and configuration prompts |
 
 #### Example
@@ -297,7 +297,7 @@ env_vars = [
 **Notes on display_order**:
 - The `display_order` must be unique within a controller family configuration.
 - Individual controller configurations can override control mappings from their family, including the `display_order`.
-- When overriding controls in a controller configuration, the `display_order` values only need to be unique within that controller's complete set of controls (combining family defaults and controller overrides).
+- When overriding controls in a controller configuration, the `display_order` values only need to be unique within that controller's complete set of controls (combining family template and controller overrides).
 
 ### 2.4.2 Controller Configuration
 
@@ -309,7 +309,7 @@ When a new controller is detected, Load!64:
 
 1. Attempts to determine the controller family from the device name
 2. Allows the user to confirm the detected family, select a different existing family, create a new controller family, or skip configuration
-3. Gathers control mappings (optional, defaults to family controls)
+3. Gathers control mappings (optional, inherits from family controls if not specified)
 4. Gathers VICE command line arguments (optional, overrides family arguments)
 5. Gathers environment variables (optional, overrides family variables)
 6. Saves the controller configuration file in `<data-dir>/controllers/<slug>--<guid>.toml`
@@ -328,10 +328,10 @@ When a new controller is detected, Load!64:
 #### Controls Parameters
 | Name           | Type   | Required | Notes |
 |----------------|--------|----------|-------|
-| control_name   | string | yes      | Label printed on the physical controller button |
-| canonical_name | string | yes      | Load!64 canonical control name (e.g., button_south) |
-| event          | string | yes      | OS event identifier (e.g., button_0, axis_1) |
-| display_order  | number | yes      | Determines control ordering in UI and configuration prompts |
+| control_name   | string | yes      | Label printed on the physical controller button (used as merge key) |
+| canonical_name | string | no       | Load!64 canonical control name (e.g., button_south). Optional in controller config; inherits from family if omitted. |
+| event          | string | no       | OS event identifier (e.g., button_0, axis_1). Optional in controller config; inherits from family if omitted. |
+| display_order  | number | no       | Determines control ordering in UI and configuration prompts. Optional in controller config; inherits from family if omitted. |
 
 #### Example
 
@@ -373,6 +373,20 @@ Controller configuration controls are **merged by control_name** with family con
 
 In the example above, the controller configuration overrides only the `event` field for controls "A" and "B", while inheriting their `canonical_name` and `display_order` from the logitech family.
 
+#### Validation
+
+When the audit process builds the controller configuration cache, it validates the merged configuration:
+
+**Required validations (fail on error)**:
+- All controls must have all required fields after merging (control_name, canonical_name, event, display_order)
+- All display_order values must be unique within the merged control set
+- All control_name values must be unique within the merged control set
+
+**Optional validations (warn but don't fail)**:
+- Duplicate event identifiers across different controls (may indicate configuration error, though multiple buttons can legitimately fire the same event)
+
+This approach allows controller configurations to use partial override syntax while ensuring the final merged configuration is complete and valid before runtime.
+
 ### 2.4.3 Game Configuration
 
 Game configuration defines which C64 ports are used by a game and which controls are available for each port. Games specify controls using canonical control names (e.g., fire, space) that can be mapped to physical controller inputs via the launch configuration. The detailed structure and parameters are documented separately.
@@ -388,7 +402,7 @@ The Emulator Integration Layer translates Load!64's canonical representation int
 
 ### 2.5.1 Port Assignment
 
-**Note**: JoyDevice numeric values shown below are macOS-specific (SDL). VICE JoyDevice mappings vary by platform. See VICE documentation for platform-specific values.
+**Note**: JoyDevice numeric values shown below are macOS-specific (SDL). VICE JoyDevice mappings vary by platform. See the VICE documentation for `-joydev1` and `-joydev2` command line options for platform-specific values.
 
 | Devices | Player 1 | Player 2 | Session | -joydev1           | -joydev2           |
 |---------|----------|----------|---------|--------------------|--------------------|
