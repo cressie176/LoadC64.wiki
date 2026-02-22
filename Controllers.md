@@ -187,13 +187,6 @@ Load!64 defines canonical controls:
 
 Additional buttons beyond this canonical set are not currently supported.
 
-This canonical set is deliberately limited to:
-- Keep the controller mapping UI simple and consistent
-- Focus on controls commonly used in C64 gaming contexts
-- Align with the VJM target control space (C64 joystick pins and keyboard matrix)
-
-Additional esoteric controls (guide buttons, touchpads, gyroscopes) are not supported because they have no meaningful C64 equivalent and would complicate the mapping interface without practical benefit.
-
 ### 2.4.1 Controller Families
 **Purpose**: Defines a reusable template for a brand or series of controllers that share common characteristics. Provides seed control mappings, VICE arguments, and environment variables that can be referenced by multiple controller configurations. Event identifiers are per-device and may vary even within a family due to driver versions, firmware, or hardware mode switches (e.g., XInput vs DirectInput).<br/>
 **Location**: `<data-dir>/controller-families/<slug>.toml`<br/>
