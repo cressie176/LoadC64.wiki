@@ -1,8 +1,6 @@
 # Overview
 
-A VICE keyboard mapping file (`.kvm` / `.vkm`) defines how host keyboard keysyms or scancodes map to the Commodore 64 keyboard matrix inside the VICE emulator.
-
-The file is read as a patch over the current keymap.
+A VICE keyboard mapping file (`.kvm` / `.vkm`) defines how host keyboard keysyms or scancodes map to the Commodore 64 keyboard matrix inside the VICE emulator. The file is read as a patch over the current keymap.
 
 Each normal mapping line uses the format:
 
