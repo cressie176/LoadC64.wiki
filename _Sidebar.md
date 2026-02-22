@@ -22,7 +22,7 @@
   - [Joysticks](Configuration#77-joysticks)
 
 **[Controllers](Controllers)**
-- [Controllers Are Complicated](Controllers#1-controllers-are-complicated)
+- [Introduction](Controllers#1-introduction)
 - [Layered Model](Controllers#2-layered-model)
   - [Configuration Flow](Controllers#21-configuration-flow)
   - [Controller Hardware Layer](Controllers#22-controller-hardware-layer)
