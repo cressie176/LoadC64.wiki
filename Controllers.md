@@ -302,7 +302,7 @@ When a new controller is detected, Load!64:
 3. Gathers control mappings (optional, overrides family parameters)
 4. Gathers VICE command line arguments (optional, overrides family parameters)
 5. Gathers environment variables (optional, overrides family parameters)
-6. Saves the controller configuration file in `<data-dir>/controllers/<device-name-slug>--<guid>.toml`
+6. Saves the controller configuration file
 
 #### Parameters
 
