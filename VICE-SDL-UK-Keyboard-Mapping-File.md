@@ -92,32 +92,6 @@ Row7    1!    ←     CTRL  2"    SPACE C=    Q     RUN/STOP
                          space
 ```
 
-
-# ASCII Keyboard With Mapping Annotations
-
-Each key is shown as:
-
-```
-C64 label | host key | VICE row col
-```
-
-Legend:
-- `VICE row col` is the matrix position used in normal mapping lines
-- `VICE -3 0` means RESTORE (negative row mapping)
-
-```
-[←|`¬|7 1] [1!|1|7 0] [2"|2|7 3] [3#|3|1 0] [4$|4|1 3] [5%|5|2 0] [6&|6|2 3] [7'|7|3 0] [8(|8|3 3] [9)|9|4 0] [0|0|4 3] [+|Minus|5 0] [-|Equal|5 3] [£|\|6 0] [CLR/HOME|Home|6 3] [DEL|Backspace|0 0] [F1|F1|0 4] [F3|F3|0 5] [F5|F5|0 6] [F7|F7|0 3]
-
-[CTRL|Tab|7 2] [Q|Q|7 6] [W|W|1 1] [E|E|1 6] [R|R|2 1] [T|T|2 6] [Y|Y|3 1] [U|U|3 6] [I|I|4 1] [O|O|4 6] [P|P|5 1] [@|[|5 6] [*|]|6 1] [RESTORE|Page Up|-3 0] [F2|F2|0 4] [F4|F4|0 5] [F6|F6|0 6] [F8|F8|0 3]
-
-[RUN/STOP|Esc|7 7] [SHIFT LOCK|Caps Lock|1 7] [A|A|1 2] [S|S|1 5] [D|D|2 2] [F|F|2 5] [G|G|3 2] [H|H|3 5] [J|J|4 2] [K|K|4 5] [L|L|5 2] [:|;|5 5] [;|'|6 2] [=|#|6 5] [RETURN|Enter|0 1]
-
-[CBM|Left Ctrl|7 5] [LSHIFT|Left Shift|1 7] [Z|Z|1 4] [X|X|2 7] [C|C|2 4] [V|V|3 7] [B|B|3 4] [N|N|4 7] [M|M|4 4] [,|,|5 7] [.|.|5 4] [/|/|6 7] [RSHIFT|Right Shift|6 4] [CRSR U/D|Up/Down|0 7] [CRSR L/R|Left/Right|0 2]
-
-[SPACE|Space|7 4]
-```
-
-
 # Host to C64 Mapping Summary (sdl_pos_uk.kvm)
 
 | C64 Key | Modern Key | VICE value |
