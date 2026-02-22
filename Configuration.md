@@ -14,23 +14,17 @@ Load64/
 
 ## 2. Initialisation
 
-CLAUDE: Can you improve this section
+On application startup, Load!64 performs the following steps:
 
-On application startup Load!64 behaves as follows:
+1. **Data directory validation**: Validates the data directory structure. If the structure is missing or invalid, creates or repairs it.
+2. **Configuration validation**: Validates the load64.toml file. If the file is missing or invalid, prompts the user for any missing configuration and persists it to load64.toml.
+3. **Game library indexing**: Indexes the game library by scanning the games directory.
+4. **Cache loading**: Loads the game library data from the cache. If the cache is stale, missing, or invalid, audits the game library and rebuilds the cache.
 
-1. Validates the data directory structure. If the structure is missing or invalid:
-   - Creates or repairs the directory structure
-2. Validates the load64.toml file. If the file is missing or invalid:
-   - Asks the user for any missing configuration.
-   - Persists captured configuration to load64.toml.
-3. Indexes the game library.
-4. Loads the game library data from the cache. If the cache is stale, missing or invalid:
-   - Audits the game library and caches it
-
-## 3. Load64 Configuration File
+## 3. Load!64 Configuration File
 
 **Purpose**: Defines the user configurable application and emulator settings required to run Load!64.<br/>
-**Location**: `<data-dir>/load.toml`<br/>
+**Location**: `<data-dir>/load64.toml`<br/>
 **Required**: Yes<br/>
 
 #### Parameters
@@ -38,8 +32,8 @@ On application startup Load!64 behaves as follows:
 | Name             | Type   | Required | Notes                                                                 |
 |------------------|--------|----------|-----------------------------------------------------------------------|
 | vice_x64sc_path  | string | yes      | Absolute path to the VICE x64sc binary.                               |
-| log_level        | string | no       | One of: `trace`, `debug`, `info`, `warn`, `error`                     |
-| log_file         | string | no       | An absolute or relative file path for capturing log output            |
+| log_level        | string | no       | One of: `trace`, `debug`, `info`, `warn`, `error`.                    |
+| log_file         | string | no       | An absolute or relative file path for capturing log output.           |
 
 #### Example
 
@@ -77,17 +71,20 @@ The cache index is generated using the following process:
 1. Enumerate the following files:
 
     - `load64.toml`
+    - `controllers/*.toml`
+    - `controller-families/*.toml`
     - `games/*/game.toml`
+    - `games/*/launch.toml`
     - `games/*/library.toml`
     - `games/*/roms/*`
     - `games/*/media/*`
 
-2. Record each files path, size and mtime.
+2. Record each file's path, size, and mtime.
 3. Sort the file records by `path` in ascending lexicographic order.
-4. Build canonical string in the format `<path>\0<size>\0<mtime>\n`
+4. Build canonical string in the format `<path>\0<size>\0<mtime>\n`.
 5. Compute a blake3 hash of the resulting byte sequence.
-6. Convert the hash to a lowercase hexadecimal string
-7. Persist the algorithm version, hash algorithm used and digest
+6. Convert the hash to a lowercase hexadecimal string.
+7. Persist the algorithm version, hash algorithm used, and digest.
 
 #### Parameters
 
@@ -140,17 +137,17 @@ last_window_height = 800
 **Location**: `<data-dir>/profiles/<profile-slug>.toml`<br/>
 **Required**: No<br/>
 
-A game may reference one or more profiles from it's `launch.toml` configuration as follows:
+A game may reference one or more profiles from its `launch.toml` configuration as follows:
 
 ```toml
 profiles = ["two-player", "shmups"]
 ```
 
-Profiles are applied in array order. Later profiles override earlier ones where conflicts occur. The default profile is implicitly applied before all other profiles. See the [Launch Configuration File](#72-launch-configuration-file) documentation for parameters.
+Profiles are applied in array order. Later profiles override earlier ones where conflicts occur. The `default` profile (if it exists) is implicitly applied before all other profiles. See the [Launch Configuration File](#72-launch-configuration-file) documentation for parameters.
 
 ## 7. Games
 
-Games reside in `games/<game-slug>--<id>/` which contains the following structure
+Games reside in `games/<game-slug>--<id>/` which contains the following structure:
 
 ```
 games/
@@ -166,9 +163,9 @@ games/
 
 The slug is derived from the game's title and may not be unique. The id is the game's GameBase id.
 
-### 7.1. Game Configuration File
+### 7.1 Game Configuration File
 
-**Purpose**: Provides game metadata (title, publisher, year, etc.) and controls<br/>
+**Purpose**: Provides game metadata (title, publisher, year, etc.) and controls.<br/>
 **Location**: `<data-dir>/games/<game-slug>--<id>/game.toml`<br/>
 **Required**: Yes<br/>
 
@@ -182,23 +179,23 @@ The slug is derived from the game's title and may not be unique. The id is the g
 | year      | integer     | no       | Original release year.                                            |
 | genre     | string      | no       | Primary genre classification.                                     |
 | notes     | string      | no       | Free-form descriptive notes displayed in the game details view.   |
-| ports     | table array | no       | CLAUDE: TODO   |
+| ports     | table array | no       | Joystick port assignments as specified in the game's manual.      |
 | controls  | table array | no       | Ordered list of control actions used for UI prompts and mappings. |
 
 #### Ports Parameters
 | Name          | Type    | Required | Notes                                                                   |
 |---------------|---------|----------|-------------------------------------------------------------------------|
-| id            | integer | yes      | CLAUDE: TODO  |
-| player        | integer | yes       | CLAUDE: TODO |
+| id            | integer | yes      | C64 joystick port number (1 or 2).                                      |
+| player        | integer | yes      | Player number associated with this port.                                |
 
 #### Controls Parameters
 
-| Name          | Type    | Required | Notes                                                                    |
-|---------------|---------|----------|--------------------------------------------------------------------------|
-| id            | string  | yes      | Stable control identifier, e.g. `fire` or `space`. (CLAUDE: Improve)     |
-| label         | string  | yes      | Human-readable label shown in UI prompts, e.g. `Fire` or `Pick Up/Drop`. |
-| alias         | string  | no       | CLAUDE: TODO. e.g. `pick_up`. Must be unique within the file.            |
-| display_order | integer | yes      | The order in which this control should be treated by the Load64 UI.      |
+| Name          | Type    | Required | Notes                                                                                                               |
+|---------------|---------|----------|---------------------------------------------------------------------------------------------------------------------|
+| id            | string  | yes      | Stable control identifier matching the key reference from the game manual, e.g. `fire` or `space`.                  |
+| label         | string  | yes      | Human-readable label shown in UI prompts, e.g. `Fire` or `Pick Up/Drop`.                                            |
+| alias         | string  | no       | Alternative identifier for use in launch.toml mappings, e.g. `pick_up` for clarity. Must be unique within the file. |
+| display_order | integer | yes      | Determines the display order of this control in the Load!64 UI.                                                      |
 
 #### Example
 
@@ -254,17 +251,19 @@ display_order = 6
 
 #### Parameters
 
-CLAUDE: Improve the notes. They should be short but helpful. Please review the parameter names and examples, I am not sure they are consistent.
-
 | Name      | Type          | Required | Profile | Notes                                                                                                            |
 |-----------|---------------|----------|---------|------------------------------------------------------------------------------------------------------------------|
-| autosaves | table array   | no       | yes     | Named autosave schedules keyed by frequency (e.g. `10s`, `5m`). See [Section 7.6.1 Autosave snapshots](#761-autosave-snapshots). |
 | profiles  | string array  | no       | no      | Names of profiles to apply. Profiles are applied in array order; later profiles override earlier ones.          |
-| controls | table         | no       | yes     | CLAUDE: TODO |
-| roms      | string array  | no       | no      | ROM order for multidisk games. If omitted, Load64 enumerates `roms/` in filesystem order.                       |
-| vice_args | string array  | no       | yes     | Additional VICE command line arguments. If a token begins with `!` it removes previously accumulated arguments matching that option name. |
+| autosaves | table array   | no       | yes     | Rolling autosave schedules with frequency and retention. See [Section 7.6.1](#761-autosave-snapshots).           |
+| controls  | table         | no       | yes     | Maps controller inputs to game control ids or aliases from game.toml.                                            |
+| roms      | string array  | no       | no      | ROM filenames in load order for multidisk games. If omitted, uses filesystem order.                              |
+| vice_args | string array  | no       | yes     | Additional VICE command line arguments. Prefix with `!` to remove previously accumulated arguments.              |
 
-CLAUDE: TODO at Controls Parameters (see the example)
+**Profile column**: Indicates whether this parameter can be defined in a profile file. Parameters marked 'no' can only be specified in the game's launch.toml.
+
+#### Controls Parameters
+
+The `controls` table maps Load!64's canonical controller input names to game control identifiers defined in game.toml. Keys are controller input names (e.g. `dpad_up`, `button_south`); values are control ids or aliases from game.toml (e.g. `up`, `fire`, `pick_up`).
 
 #### Autosaves Parameters
 | Name      | Type    | Required | Notes                                                                 |
@@ -278,7 +277,7 @@ VICE arguments are merged with the following priority (highest first):
 
 1. The game’s `launch.toml`
 2. Referenced profiles
-3. The default profile
+3. The `default` profile
 4. The controller configuration
 5. The controller family configuration
 
@@ -321,9 +320,9 @@ vice_args = [
 ]
 ```
 
-## 7.3 library.toml
+### 7.3 Library Configuration File
 
-**Purpose**: Defines how the game is represented within the Load64 library view<br/>
+**Purpose**: Defines how the game is represented within the Load!64 library view<br/>
 **Location**: `<data-dir>/games/<game-slug>--<id>/library.toml`<br/>
 **Required**: No<br/>
 
@@ -343,7 +342,7 @@ hidden = true
 sort_title = "Eidolon, The"
 ```
 
-### 7.4 Media files
+### 7.4 Media Files
 
 ```
 media/
@@ -360,9 +359,9 @@ media/
 | loading-screen.png  | no       | 800         | 1280       | Screenshot of the original C64 loading screen.                 |
 | title-screen.png    | no       | 800         | 1280       | Screenshot of the title screen shown in the game details view. |
 
-At load time, the image is scaled proportionally so that it fits entirely within a bounding box of the specified size. This results in consistent visual height in portrait carousels while preserving original artwork. Images smaller than the bounding box are centred and upscaled. Default images will be used if necessary. Load!64 supports both jpeg and png formats.
+When Load!64 loads images, they are scaled proportionally to fit entirely within the specified bounding box. This ensures consistent visual height in portrait carousels while preserving the original aspect ratio. Images smaller than the bounding box are centred and upscaled. Default images are used if custom images are not provided. Load!64 supports both JPEG and PNG formats.
   
-### 7.5 Roms
+### 7.5 ROMs
 
 ```
 roms/
@@ -370,9 +369,9 @@ roms/
 └── disk2.d64
 ```
 
-There is no enforced naming convention for game roms.
+There is no enforced naming convention for game ROMs.
 
-### 7.6 Snapshots
+### 7.6 Snapshot Files
 
 ```
 snapshots/
@@ -382,13 +381,19 @@ snapshots/
 └── snapshot.vsf
 ```
 
-The `snapshots/` directory stores VICE snapshot (`.vsf`) files associated with a specific game. Snapshots can be selected from the Load64 UI when launching a game.
+The `snapshots/` directory stores VICE snapshot (`.vsf`) files associated with a specific game. Snapshots can be selected from the Load!64 UI when launching a game.
 
 #### 7.6.1 Autosave snapshots
 
-CLAUDE: TODO - Improve this section. Explain the rotation. Mention the enabled flag. Describe the merge behaviour (autosaves can be specified in profiles too)
+Load!64 can be configured to automatically create rolling autosave snapshots at regular intervals. Each autosave schedule defines a frequency and retention period:
 
-Load64 can be configured to automatically create rolling autosave snapshots at regular intervals. Autosave schedules are defined using named tables under `autosaves`, where the table name represents the save frequency.
+- **Frequency**: How often to create snapshots (e.g. `10s`, `5m`).
+- **Retention**: Total history window to retain (e.g. `1m`, `1h`).
+- **Rotation**: When retention is exceeded, the oldest snapshot in that schedule is deleted.
+
+Autosave schedules can be defined in both profiles and game-specific launch.toml files. When multiple sources define autosaves, they are merged together. Each schedule can be individually enabled or disabled using the `enabled` flag (defaults to `true` if omitted).
+
+Snapshot filenames follow the pattern: `autosave-<frequency>-<index>.vsf`, where index increments with each new save.
 
 Example:
 
@@ -400,13 +405,14 @@ retention = "1m"
 [[autosaves]]
 frequency = "5m"
 retention = "1h"
+enabled = false
 ```
 
 #### 7.6.2 quickstart.vsf
 
-`quickstart.vsf` is an optional snapshot intended to start the game in a ready-to-play state, for example at the title screen or the beginning of gameplay. If present, Load64 offers “Quickstart” as a launch option to bypass intro and loading sequences. Only one `quickstart.vsf` is maintained per game.
+`quickstart.vsf` is an optional snapshot intended to start the game in a ready-to-play state, for example at the title screen or the beginning of gameplay. If present, Load!64 offers “Quickstart” as a launch option to bypass intro and loading sequences. Only one `quickstart.vsf` is maintained per game.
 
 #### 7.6.3 snapshot.vsf
 
-`snapshot.vsf` represents a user-created snapshot saved from within VICE or via the Load64 UI. It has no special behaviour. It is not rotated and is not overwritten automatically. Additional custom `.vsf` files may be created and are treated as ordinary selectable snapshots.
+`snapshot.vsf` represents a user-created snapshot saved from within VICE or via the Load!64 UI. It has no special behaviour. It is not rotated and is not overwritten automatically. Additional custom `.vsf` files may be created and are treated as ordinary selectable snapshots.
 
