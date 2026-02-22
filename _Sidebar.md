@@ -9,14 +9,15 @@
   - [Library Index File](Configuration#42-library-index-file)
 - [State](Configuration#5-state)
   - [State File](Configuration#51-state-file)
-- [Profiles](Configuration#6-profiles)
-- [Games](Configuration#7-games)
-  - [Game Configuration File](Configuration#71-game-configuration-file)
-  - [Launch Configuration File](Configuration#72-launch-configuration-file)
-  - [Library Configuration File](Configuration#73-library-configuration-file)
-  - [Media Files](Configuration#74-media-files)
-  - [ROMs](Configuration#75-roms)
-  - [Snapshot Files](Configuration#76-snapshot-files)
+- [Controllers](Configuration#6-controllers)
+- [Profiles](Configuration#7-profiles)
+- [Games](Configuration#8-games)
+  - [Game Configuration File](Configuration#81-game-configuration-file)
+  - [Launch Configuration File](Configuration#82-launch-configuration-file)
+  - [Library Configuration File](Configuration#83-library-configuration-file)
+  - [Media Files](Configuration#84-media-files)
+  - [ROMs](Configuration#85-roms)
+  - [Snapshot Files](Configuration#86-snapshot-files)
 
 **[Session](Session)**
 
@@ -31,6 +32,7 @@
 - [Glossary](Controllers#3-glossary)
 
 **Appendix**
+- **[Duration Formats](Duration-Formats)**
 - **[Slugs](Slugs)**
 - **[VICE Joystick Mapping File](VICE-Joystick-Mapping-File)**
 - **[VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File)**
