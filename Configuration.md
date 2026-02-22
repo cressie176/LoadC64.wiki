@@ -14,6 +14,8 @@ Load64/
 
 ## 2. Initialisation
 
+CLAUDE: Can you improve this section
+
 On application startup Load!64 behaves as follows:
 
 1. Validates the data directory structure. If the structure is missing or invalid:
@@ -47,7 +49,7 @@ vice_x64sc_path = "/Applications/VICE/bin/x64sc"
 
 # Logging
 log_level = "debug"
-log_file  = "debug.log"
+log_file  = "load64.log"
 ```
 
 ## 4. Cache
@@ -144,7 +146,7 @@ A game may reference one or more profiles from it's `launch.toml` configuration 
 profiles = ["two-player", "shmups"]
 ```
 
-Profiles are applied in array order. Later profiles override earlier ones where conflicts occur. The default profile is implicitly applied before all other profiles. See the [Launch File](#72-launch-file) documentation for parameters.
+Profiles are applied in array order. Later profiles override earlier ones where conflicts occur. The default profile is implicitly applied before all other profiles. See the [Launch Configuration File](#72-launch-configuration-file) documentation for parameters.
 
 ## 7. Games
 
@@ -195,7 +197,7 @@ The slug is derived from the game's title and may not be unique. The id is the g
 |---------------|---------|----------|--------------------------------------------------------------------------|
 | id            | string  | yes      | Stable control identifier, e.g. `fire` or `space`. (CLAUDE: Improve)     |
 | label         | string  | yes      | Human-readable label shown in UI prompts, e.g. `Fire` or `Pick Up/Drop`. |
-| alias         | string  | no       | CLAUDE: TODO, e.g. `pick_up`.                                            |
+| alias         | string  | no       | CLAUDE: TODO. e.g. `pick_up`. Must be unique within the file.            |
 | display_order | integer | yes      | The order in which this control should be treated by the Load64 UI.      |
 
 #### Example
@@ -250,16 +252,21 @@ display_order = 6
 **Location**: `<data-dir>/games/<game-slug>--<id>/launch.toml`<br/>
 **Required**: No<br/>
 
-#### Format
+#### Parameters
+
+CLAUDE: Improve the notes. They should be short but helpful. Please review the parameter names and examples, I am not sure they are consistent.
 
 | Name      | Type          | Required | Profile | Notes                                                                                                            |
 |-----------|---------------|----------|---------|------------------------------------------------------------------------------------------------------------------|
-| autosaves | table         | no       | yes     | Named autosave schedules keyed by frequency (e.g. `10s`, `5m`). See [Section 7.6.1 Autosave snapshots](#761-autosave-snapshots). |
+| autosaves | table array   | no       | yes     | Named autosave schedules keyed by frequency (e.g. `10s`, `5m`). See [Section 7.6.1 Autosave snapshots](#761-autosave-snapshots). |
 | profiles  | string array  | no       | no      | Names of profiles to apply. Profiles are applied in array order; later profiles override earlier ones.          |
+| controls | table         | no       | yes     | CLAUDE: TODO |
 | roms      | string array  | no       | no      | ROM order for multidisk games. If omitted, Load64 enumerates `roms/` in filesystem order.                       |
 | vice_args | string array  | no       | yes     | Additional VICE command line arguments. If a token begins with `!` it removes previously accumulated arguments matching that option name. |
 
-#### Autosaves Format
+CLAUDE: TODO at Controls Parameters (see the example)
+
+#### Autosaves Parameters
 | Name      | Type    | Required | Notes                                                                 |
 |-----------|---------|----------|-----------------------------------------------------------------------|
 | retention | string  | yes      | Total history window to retain, e.g. `1m`, `1h`.                      |
@@ -272,6 +279,8 @@ VICE arguments are merged with the following priority (highest first):
 1. The game’s `launch.toml`
 2. Referenced profiles
 3. The default profile
+4. The controller configuration
+5. The controller family configuration
 
 Removal tokens:
 
@@ -281,14 +290,24 @@ Removal tokens:
 #### Example
 
 ```toml
-profiles = ["shmups", "racing"]
+profiles = ["debug", "shmups"]
 
-[autosaves.10s]
+[[autosaves]]
+frequency = "10s"
 retention = "1m"
 
-[autosaves.5m]
+[[autosaves]]
+frequency = "5m"
 retention = "1h"
 enabled = false
+
+[controls]
+dpad_up = "up"
+dpad_down = "down"
+dpad_left = "left"
+dpad_right = "right"
+button_south = "fire"
+button_west = "pick_up"
 
 roms = [
   "disk-a.d64",
@@ -305,7 +324,7 @@ vice_args = [
 ## 7.3 library.toml
 
 **Purpose**: Defines how the game is represented within the Load64 library view<br/>
-**Location**: `<data-dir>/games/<slug>--<id>/library.toml`<br/>
+**Location**: `<data-dir>/games/<game-slug>--<id>/library.toml`<br/>
 **Required**: No<br/>
 
 #### Format
@@ -336,10 +355,10 @@ media/
 
 | File                | Required | Height (px) | Width (px) | Notes                                                          |
 | ------------------- | -------- | ----------- | ---------- | -------------------------------------------------------------- |
-| cover-thumbnail.png | no       | 600         | 400        | Portrait thumbnail used in carousel and library views.         |
-| gameplay-screen.png | no       | 280         | 360        | In-game screenshot displayed in the game details view.         |
-| loading-screen.png  | no       | 280         | 360        | Screenshot of the original C64 loading screen.                 |
-| title-screen.png    | no       | 280         | 360        | Screenshot of the title screen shown in the game details view. |
+| cover-thumbnail.png | no       | 360         | 270        | Portrait thumbnail used in carousel and library views.         |
+| gameplay-screen.png | no       | 800         | 1280       | In-game screenshot displayed in the game details view.         |
+| loading-screen.png  | no       | 800         | 1280       | Screenshot of the original C64 loading screen.                 |
+| title-screen.png    | no       | 800         | 1280       | Screenshot of the title screen shown in the game details view. |
 
 At load time, the image is scaled proportionally so that it fits entirely within a bounding box of the specified size. This results in consistent visual height in portrait carousels while preserving original artwork. Images smaller than the bounding box are centred and upscaled. Default images will be used if necessary. Load!64 supports both jpeg and png formats.
   
@@ -351,14 +370,14 @@ roms/
 └── disk2.d64
 ```
 
-There is no enforced naming convention for game roms. See [Section 7.2 launch.toml](#72-launchtoml) for how to configure multi-disk games.
+There is no enforced naming convention for game roms.
 
 ### 7.6 Snapshots
 
 ```
 snapshots/
-├── autosave-10s-<nn>.vsf
-├── autosave-5m-<nn>.vsf
+├── autosave-<frequency>-<index>.vsf
+├── autosave-<frequency>-<index>.vsf
 ├── quickstart.vsf
 └── snapshot.vsf
 ```
@@ -367,37 +386,27 @@ The `snapshots/` directory stores VICE snapshot (`.vsf`) files associated with a
 
 #### 7.6.1 Autosave snapshots
 
+CLAUDE: TODO - Improve this section. Explain the rotation. Mention the enabled flag. Describe the merge behaviour (autosaves can be specified in profiles too)
+
 Load64 can be configured to automatically create rolling autosave snapshots at regular intervals. Autosave schedules are defined using named tables under `autosaves`, where the table name represents the save frequency.
 
 Example:
 
 ```toml
-[autosaves.10s]
+[[autosaves]]
+frequency = "10s"
 retention = "1m"
 
-[autosaves.5m]
+[[autosaves]]
+frequency = "5m"
 retention = "1h"
 ```
 
 #### 7.6.2 quickstart.vsf
 
-`quickstart.vsf` is an optional snapshot intended to start the game in a ready-to-play state, for example at the title screen or the beginning of gameplay.
-
-If present, Load64 may offer “Quickstart” as a launch option to bypass intro and loading sequences. Only one `quickstart.vsf` is maintained per game and it is not rotated automatically.
+`quickstart.vsf` is an optional snapshot intended to start the game in a ready-to-play state, for example at the title screen or the beginning of gameplay. If present, Load64 offers “Quickstart” as a launch option to bypass intro and loading sequences. Only one `quickstart.vsf` is maintained per game.
 
 #### 7.6.3 snapshot.vsf
 
-`snapshot.vsf` represents a user-created snapshot saved from within VICE or via the Load64 UI.
+`snapshot.vsf` represents a user-created snapshot saved from within VICE or via the Load64 UI. It has no special behaviour. It is not rotated and is not overwritten automatically. Additional custom `.vsf` files may be created and are treated as ordinary selectable snapshots.
 
-It has no special behaviour. It is not rotated and is not overwritten automatically. Additional custom `.vsf` files may be created and are treated as ordinary selectable snapshots.
-
-## 7.7 Joysticks
-
-Game joystick mappings reside in `games/<slug>--<id>/joysticks`:
-
-    └── games/
-         └── <slug>--<game id>/
-            └── joysticks/
-                └── logitech-f310.toml  
-
-There is no enforced naming convention for game roms. See the Joystick Configuration section for more details.
