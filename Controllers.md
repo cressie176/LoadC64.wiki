@@ -352,7 +352,7 @@ env_vars = [
 
 #### Override Merge Behaviour
 
-Controller configuration controls are **merged by control_name** with family controls. Each control_name in the controller configuration overrides the matching entry from the family configuration. Unspecified fields (canonical_name, display_order) are inherited from the family definition.
+Controls are merged by control_name with controller family's controls. 
 
 **Merge rules**:
 - Match key: `control_name`
@@ -367,32 +367,29 @@ In the example above, the controller configuration overrides only the `event` fi
 
 When the audit process builds the controller configuration cache, it validates the merged configuration:
 
-**Required validations (fail on error)**:
+**Validation Errors (Fail)**:
 - All controls must have all required fields after merging (control_name, canonical_name, event, display_order)
 - All display_order values must be unique within the merged control set
 - All control_name values must be unique within the merged control set
 
-**Optional validations (warn but don't fail)**:
+**Validation Warnings (Continue)**:
 - Duplicate event identifiers across different controls (may indicate configuration error, though multiple buttons can legitimately fire the same event)
 
 This approach allows controller configurations to use partial override syntax while ensuring the final merged configuration is complete and valid before runtime.
 
 ### 2.4.3 Game Configuration
 
-Game configuration defines which C64 ports are used by a game and which controls are available for each port. Games specify controls using canonical control names (e.g., fire, space) that can be mapped to physical controller inputs via the launch configuration. The detailed structure and parameters are documented separately.
+Game configuration defines which C64 ports are used by a game and which controls are available for each port. Games specify controls using canonical control names (e.g., fire, space) that can be mapped to physical controller inputs via the launch configuration. See [Games Configuration](Configuration#71-game-configuration) for details.
 
 ### 2.4.4 Launch Configuration
 
-Launch configuration maps game-specific controls to canonical controls for each player. This allows the same controller to behave differently depending on the game's control scheme. For example, button_south might map to "fire" in one game and "jump" in another. The detailed structure and parameters are documented separately.
-
+Launch configuration maps game-specific controls to canonical controls for each player. This allows the same controller to behave differently depending on the game's control scheme. For example, button_south might map to "fire" in one game and "jump" in another. See [Launch Configuration](Configuration#72-launch-configuration) for details.
 
 ## 2.5 Emulator Integration Layer
 
 The Emulator Integration Layer translates Load!64's canonical representation into VICE-specific configuration. At startup, VICE enumerates connected Devices and assigns each a VICE Device Index. Load!64 generates VJM files that map OS-level events to C64 joystick or keyboard inputs, then passes these to VICE along with command line arguments that specify which VICE Device Index should control which C64 Port (Port 1 or Port 2). This layer isolates emulator specific details from the rest of the application.
 
 ### 2.5.1 Port Assignment
-
-**Note**: JoyDevice numeric values shown below are macOS-specific (SDL). VICE JoyDevice mappings vary by platform. See the VICE documentation for `-joydev1` and `-joydev2` command line options for platform-specific values.
 
 | Devices | Player 1 | Player 2 | Session | -joydev1           | -joydev2           |
 |---------|----------|----------|---------|--------------------|--------------------|
@@ -405,13 +402,15 @@ The Emulator Integration Layer translates Load!64's canonical representation int
 | 2       | Port 1   | Port 2   |         | 4 (HID joystick 0) | 5 (HID joystick 1) |
 | 2       | Port 1   | Port 2   | Swapped | 5 (HID joystick 1) | 4 (HID joystick 0) |
 
+JoyDevice numeric values shown above are macOS-specific (SDL). VICE JoyDevice mappings vary by platform. See the VICE documentation for `-joydev1` and `-joydev2` command line options for platform-specific values.
+
 ### 2.5.2 VICE Command Line Arguments
 
 VICE command line arguments (excluding joydev and joymap) can be specified at multiple levels (controller family, controller configuration, profiles, and launch configuration). When launching VICE, Load!64 combines arguments from all applicable sources along with the ROM path. Arguments specified at more specific levels (controller configuration) override those from more general levels (controller family). This allows fine-tuning of joystick thresholds, fuzz values, and other emulator parameters on a per-controller or per-game basis.
 
 ### 2.5.3 VICE Joystick Mapping (Generated)
 
-Load!64 generates VJM (VICE Joystick Mapping) files at launch time based on the active controller configuration and launch configuration. These files map OS-level input events (button presses, axis movements) to C64 joystick pins or keyboard matrix positions. The VJM file format and SDL keyboard mapping details are documented in the VICE-Joystick-Mapping-File-Format and VICE-SDL-UK-Keyboard-Mapping-File wiki pages.
+Load!64 generates VJM (VICE Joystick Mapping) files at launch time based on the active controller configuration and launch configuration. These files map OS-level input events (button presses, axis movements) to C64 joystick pins or keyboard matrix positions. The VJM file format and SDL keyboard mapping details are documented in the [VICE Joystick Mapping File](VICE-Joystick-Mapping-File) and [VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File) wiki pages.
 
 # 3. Glossary
 | Name               | Definition |
