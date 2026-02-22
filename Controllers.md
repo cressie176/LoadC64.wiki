@@ -98,11 +98,11 @@ Controller Button => Canonical Control                   Game Control => Canonic
                           └─────────────────────────┬─────────────────────────┘
                                                     │ 
                                                     ▼
-      ┌───────────────────────────────────────────────────────────────────────────────────────────┐
-      │ Layer 4: VICE CLI*                                                                        │
-      │                                                                                           │
-      │ x64sc -joydev1 0 -joydev2 4 -joymap generated.vjm games/atic-attack--28373/roms/disk1.d64 │
-      └───────────────────────────────────────────────────────────────────────────────────────────┘
+       ┌──────────────────────────────────────────────────────────────────────────────────────────┐
+       │ Layer 4: VICE CLI*                                                                       │
+       │                                                                                          │
+       │ x64sc -joydev1 0 -joydev2 4 -joymap generated.vjm games/atic-atac--28373/roms/disk1.d64  │
+       └──────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 \* VICE assigns Device indices at startup based on its own enumeration order, which is not guaranteed to align with OS Device Index order. When multiple controllers are connected, Load!64 cannot deterministically predict which VICE Device Index each controller will receive. Load!64 makes an educated guess and provides a swap button to correct port assignments if the guess is incorrect. For single-player games, connect only one controller to avoid this issue.
