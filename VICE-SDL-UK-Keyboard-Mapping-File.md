@@ -92,7 +92,7 @@ Row7    1!    ←     CTRL  2"    SPACE C=    Q     RUN/STOP
                          space
 ```
 
-# Host to C64 Mapping Summary (sdl_pos_uk.kvm)
+# Host to C64 Mapping Summary
 
 | C64 Key | Modern Key | VICE value |
 |-----|-----|-----|
