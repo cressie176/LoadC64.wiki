@@ -1,4 +1,4 @@
-# 1. Controllers Are Complicated
+# 1. Introduction
 
 Controllers appear simple. In reality they span the boundaries between hardware, operating systems, input APIs and the VICE emulator. A single Controller can:
 
