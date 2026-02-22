@@ -18,6 +18,8 @@
   - [ROMs](Configuration#75-roms)
   - [Snapshot Files](Configuration#76-snapshot-files)
 
+**[Session](Session)**
+
 **[Controllers](Controllers)**
 - [Introduction](Controllers#1-introduction)
 - [Layered Model](Controllers#2-layered-model)
