@@ -188,9 +188,6 @@ Load!64 defines canonical controls:
 Additional buttons beyond this canonical set are not currently supported.
 
 ### 2.4.1 Controller Families
-**Purpose**: Defines a reusable template for a brand or series of controllers that share common characteristics. Provides seed control mappings, VICE arguments, and environment variables that can be referenced by multiple controller configurations. Event identifiers are per-device and may vary even within a family due to driver versions, firmware, or hardware mode switches (e.g., XInput vs DirectInput).<br/>
-**Location**: `<data-dir>/controller-families/<slug>.toml`<br/>
-**Required**: No<br/>
 
 ```
 controller-families/ 
@@ -199,6 +196,10 @@ controller-families/
 ├── playstation.toml 
 └── xbox.toml 
 ```
+
+**Purpose**: Defines a reusable template for a brand or series of controllers that share common characteristics. Provides seed control mappings, VICE arguments, and environment variables that can be referenced by multiple controller configurations. Event identifiers are per-device and may vary even within a family due to driver versions, firmware, or hardware mode switches (e.g., XInput vs DirectInput).<br/>
+**Location**: `<data-dir>/controller-families/<slug>.toml`<br/>
+**Required**: No<br/>
 
 When creating a new controller family, Load!64 gathers the following information:
 
