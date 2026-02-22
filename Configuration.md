@@ -25,13 +25,13 @@ On application startup Load!64 behaves as follows:
 4. Loads the game library data from the cache. If the cache is stale, missing or invalid:
    - Audits the game library and caches it
 
-## 3. load64.toml
+## 3. Load64 Configuration File
 
 **Purpose**: Defines the user configurable application and emulator settings required to run Load!64.<br/>
 **Location**: `<data-dir>/load.toml`<br/>
 **Required**: Yes<br/>
 
-#### Format
+#### Parameters
 
 | Name             | Type   | Required | Notes                                                                 |
 |------------------|--------|----------|-----------------------------------------------------------------------|
@@ -87,7 +87,7 @@ The cache index is generated using the following process:
 6. Convert the hash to a lowercase hexadecimal string
 7. Persist the algorithm version, hash algorithm used and digest
 
-#### Format
+#### Parameters
 
 | Name            | Type   | Required | Notes                                                                 |
 |-----------------|--------|----------|-----------------------------------------------------------------------|
@@ -116,7 +116,7 @@ state/
 **Location**: `<data-dir>/state/state.toml`<br/>
 **Required**: Yes<br/>
 
-#### Format
+#### Parameters
 
 | Name                  | Type     | Required | Notes                                                                 |
 |-----------------------|----------|----------|-----------------------------------------------------------------------|
@@ -134,48 +134,25 @@ last_window_height = 800
 
 ## 6. Profiles
 
-```
-profiles/
-├── default/
-│   ├── profile.toml
-│   └── mappings/
-├── shmups/
-│   ├── profile.toml
-│   └── mappings/
-└── two-players/
-    └── profile.toml
-```
+**Purpose**: Defines reusable launch configuration that can be applied to one or more games.<br/>
+**Location**: `<data-dir>/profiles/<profile-slug>.toml`<br/>
+**Required**: No<br/>
 
-Profiles provide reusable launch configuration bundles that can be applied to one or more games. Profile names must:
-
-  - Match the slug pattern: ^[a-z0-9-]+$
-  - Not begin or end with -
-
- A game may reference one or more profiles from it's `launch.toml` configuration as follows:
+A game may reference one or more profiles from it's `launch.toml` configuration as follows:
 
 ```toml
 profiles = ["two-player", "shmups"]
 ```
 
-Profiles are applied in array order. Later profiles override earlier ones where conflicts occur. The default profile is implicitly applied before all other profiles.
-
-### 6.1 profile.toml
-
-**Purpose**: Defines reusable launch configuration that can be applied to one or more games.<br/>
-**Location**: `<data-dir>/profiles/<profile>/profile.toml`<br/>
-**Required**: Yes<br/>
-
-See [Section 7.2 launch.toml](#72-launchtoml) for more details.
-
-### 6.2 mappings
+Profiles are applied in array order. Later profiles override earlier ones where conflicts occur. The default profile is implicitly applied before all other profiles. See the [Launch File](#72-launch-file) documentation for parameters.
 
 ## 7. Games
 
-Games reside in `games/<slug>--<id>/` which contains the following structure
+Games reside in `games/<game-slug>--<id>/` which contains the following structure
 
 ```
 games/
-└── <slug>--<id>/
+└── <game-slug>--<id>/
     ├── game.toml
     ├── launch.toml    
     ├── library.toml
@@ -185,86 +162,92 @@ games/
     └── snapshots/
 ```
 
-Slugs are intended to be stable, human readable identifiers derived from the title. They are not required to be globally unique, but the combination of slug and id must uniquely identify a game within a library.
+The slug is derived from the game's title and may not be unique. The id is the game's GameBase id.
 
-The <slug> directory name must conform to the following pattern:
+### 7.1. Game Configuration File
 
-  - Lowercase ASCII letters a to z
-  - Digits 0 to 9
-  - Hyphen character
-  - Must not begin or end with a hyphen
-  - Must not contain consecutive hyphens.
-
-The id field is required and must be the numeric GameBase identifier for the title.
-
-### 7.1. game.toml
-
-**Purpose**: Provides game metadata<br/>
-**Location**: `<data-dir>/games/<slug>--<id>/game.toml`<br/>
+**Purpose**: Provides game metadata (title, publisher, year, etc.) and controls<br/>
+**Location**: `<data-dir>/games/<game-slug>--<id>/game.toml`<br/>
 **Required**: Yes<br/>
 
-#### Format
+#### Parameters
 
 | Name      | Type        | Required | Notes                                                             |
 |-----------|-------------|----------|-------------------------------------------------------------------|
-| id        | integer     | yes      | ID for the game. Must be unique within the library.               |
-| title     | string      | yes      | Display title shown in the UI.                                    |
+| id        | integer     | yes      | GameBase id for the game. Must be unique within the library.      |
+| title     | string      | yes      | Display title shown in the UI and used for the game slug.         |
 | publisher | string      | no       | Name of the publishing company.                                   |
 | year      | integer     | no       | Original release year.                                            |
 | genre     | string      | no       | Primary genre classification.                                     |
 | notes     | string      | no       | Free-form descriptive notes displayed in the game details view.   |
+| ports     | table array | no       | CLAUDE: TODO   |
 | controls  | table array | no       | Ordered list of control actions used for UI prompts and mappings. |
 
-#### Controls Format
+#### Ports Parameters
+| Name          | Type    | Required | Notes                                                                   |
+|---------------|---------|----------|-------------------------------------------------------------------------|
+| id            | integer | yes      | CLAUDE: TODO  |
+| player        | integer | yes       | CLAUDE: TODO |
 
-| Name  | Type    | Required | Notes                                                                |
-|-------|---------|----------|----------------------------------------------------------------------|
-| id    | string  | yes      | Stable action identifier used by mapping files, e.g. `pick_up`.      |
-| label | string  | yes      | Human-readable label shown in UI prompts.                            |
-| input | string  | yes      | Canonical C64 input, e.g. `up`, `fire`, `space`.                     |
-| order | integer | yes      | The order in which this control should be treated by the Load64 UI.  |
+#### Controls Parameters
 
+| Name          | Type    | Required | Notes                                                                    |
+|---------------|---------|----------|--------------------------------------------------------------------------|
+| id            | string  | yes      | Stable control identifier, e.g. `fire` or `space`. (CLAUDE: Improve)     |
+| label         | string  | yes      | Human-readable label shown in UI prompts, e.g. `Fire` or `Pick Up/Drop`. |
+| alias         | string  | no       | CLAUDE: TODO, e.g. `pick_up`.                                            |
+| display_order | integer | yes      | The order in which this control should be treated by the Load64 UI.      |
 
 #### Example
 
 ```toml
 id = 54321
-title = "Atic Attack"
+title = "Atic Atac"
 publisher = "Ultimate Play The Game"
 year = 1983
 genre = "Action Adventure"
 notes = "Explore Atic Atac castle collecting keys and treasure."
 
-[controls.move_up]
+[[ports]]
+id = 2
+player = 1
+
+[[controls]]
+id = "up"
 label = "Move Up"
-input = "up"
-order = 1
+display_order = 1
 
-[controls.move_down]
+[[controls]]
+id = "down"
 label = "Move Down"
-input = "down"
-order = 2
+display_order = 2
 
-[controls.move_left]
+[[controls]]
+id = "left"
 label = "Move Left"
-input = "left"
-order = 3
+display_order = 3
 
-[controls.move_right]
+[[controls]]
+id = "right"
 label = "Move Right"
-input = "right"
-order = 4
+display_order = 4
 
-[controls.pick_up]
-label = "Pick up / Drop item"
-input = "space"
-order = 5
+[[controls]]
+id = "fire"
+label = "Fire"
+display_order = 5
+
+[[controls]]
+id = "space"
+label = "Pick Up / Drop"
+alias = "pick_up"
+display_order = 6
 ```
 
-### 7.2 launch.toml
+### 7.2 Launch Configuration File
 
-**Purpose**: Defines VICE arguments and ROM order for multidisk games<br/>
-**Location**: `<data-dir>/games/<slug>--<id>/launch.toml`<br/>
+**Purpose**: Assigns controller inputs to game controls; defines VICE arguments and ROM order for multidisk games<br/>
+**Location**: `<data-dir>/games/<game-slug>--<id>/launch.toml`<br/>
 **Required**: No<br/>
 
 #### Format
