@@ -1,29 +1,27 @@
-# VICE Joystick Mapping File Format
-
-## Overview
+# Overview
 VICE joystick mapping files (.vjm) define how physical controller inputs are mapped to C64 joystick/keyboard actions.
 
-## File Format
+# File Format
 
 A joystick map is read in as a patch to the current map.
 
-### Comment Lines
+## Comment Lines
 Comment lines start with `#`:
 ```
 # This is a comment
 ```
 
-### Keyword Lines
+## Keyword Lines
 Keyword lines start with `!keyword`:
 - `!CLEAR` - Clear all existing mappings
 
-### Mapping Lines
+## Mapping Lines
 Normal mapping lines have the format:
 ```
 joynum inputtype inputindex action [action_parameters]
 ```
 
-## Input Types
+# Input Types
 
 | Value | Type   | Description                          |
 |-------|--------|--------------------------------------|
@@ -36,7 +34,7 @@ joynum inputtype inputindex action [action_parameters]
 - Each axis has 2 inputindex entries (positive/negative direction)
 - Each hat has 4 inputindex entries (up/down/left/right)
 
-## Actions
+# Actions
 
 | Value | Parameters        | Description                                    |
 |-------|-------------------|------------------------------------------------|
@@ -47,7 +45,7 @@ joynum inputtype inputindex action [action_parameters]
 | 4     | none              | UI activate                                    |
 | 5     | path&to&item      | UI function                                    |
 
-## Example Mapping
+# Example Mapping
 
 ```
 !CLEAR
@@ -69,7 +67,7 @@ joynum inputtype inputindex action [action_parameters]
 0 1 1 1 16  # Button 1 = Fire
 ```
 
-## Common Joystick Pins
+# Common Joystick Pins
 
 | Pin | Direction |
 |-----|-----------|
@@ -79,7 +77,7 @@ joynum inputtype inputindex action [action_parameters]
 | 8   | Right     |
 | 16  | Fire      |
 
-## Special Key: Restore
+# Special Key: Restore
 
 The Restore key on the C64 keyboard uses a special row value:
 ```
@@ -90,4 +88,3 @@ The Restore key on the C64 keyboard uses a special row value:
 
 - VICE Manual Section 1.2 - Keyboard and Joystick
 - VICE Manual Section 6 - Resource Configuration
-- [logitech-f310.md](logitech-f310.md) - Example controller configuration for Load!64
