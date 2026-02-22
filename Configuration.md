@@ -155,7 +155,6 @@ games/
     ├── game.toml
     ├── launch.toml    
     ├── library.toml
-    ├── mappings/
     ├── media/
     ├── roms/
     └── snapshots/
