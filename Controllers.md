@@ -223,6 +223,7 @@ When a device's actual event identifiers differ from the family template, create
 | Name           | Type         | Required | Notes |
 |----------------|--------------|----------|-------|
 | name           | string       | yes      | Display name for this controller family |
+| controls       | table        | no       | Control mappings |
 | vice_args      | string array | no       | VICE command line arguments |
 | env_vars       | string array | no       | Environment variables in `KEY=VALUE` format |
 
@@ -312,9 +313,9 @@ When a new controller is detected, Load!64:
 | id                 | string       | yes      | Full Device GUID |
 | name               | string       | yes      | Device display name |
 | family             | string       | no       | Controller family slug |
+| controls           | table        | no       | Control mappings (overrides controller family parameters) |
 | vice_args          | string array | no       | VICE command line arguments (overrides controller family parameters) |
 | env_vars           | string array | no       | Environment variables (overrides controller family parameters) |
-| controls           | table        | no       | Control mappings (overrides controller family parameters) |
 
 #### Controls Parameters
 | Name           | Type   | Required | Notes |
