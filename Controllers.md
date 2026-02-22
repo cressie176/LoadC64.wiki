@@ -208,8 +208,6 @@ When creating a new controller family, Load!64 gathers the following information
 3. VICE command line arguments (optional)
 4. Environment variables (optional)
 
-The controller family configuration is then saved to `<data-dir>/controller-families/<controller-family-slug>.toml`.
-
 **Important**: Controller family mappings serve as a **seed template** for devices in that family. Event identifiers are **per-device** and may vary even within a family due to driver variations, firmware versions, or mode switches (e.g., XInput vs DirectInput). Controller configurations are the **source of truth** for event identifiers. Families primarily capture:
 
 - Human friendly control names (e.g. "A", "B", "X", "Y", "Left Shoulder", "Left Trigger", etc.)
