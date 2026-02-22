@@ -35,77 +35,77 @@ The following diagram illustrates how physical button presses map through all fo
 2. The Game Control to Canonical Control Mapping
 
 ```
-Controller Button => Canonical Control                     Game Control => Canonical Control
-┌───────────────────────────────────────────────────┐      ┌─────────────────────────────────────────────┐
-│ Layer 1: Controller Hardware                      │      │ Layer 3: Game Model                         │
-│                                                   │      │                                             │
-│ Physical button "A"                               │      │ # games/atic-atac--28373/game.toml          │
-│ Physical button "X"                               │      │                                             │
-└─────────────────────────┬─────────────────────────┘      │ [[ports]]                                   │
-                          │                                │ id = 2                                      │
-                          ▼                                │ player = 1                                  │
-┌───────────────────────────────────────────────────┐      │                                             │
-│ Layer 2: OS / Driver                              │      │ [[controls]]                                │
-│                                                   │      │ id = "fire"                                 │
-│ Device GUID: 030000005e040000...                  │      │ label = "Fire"                              │
-│ Device Index: 0                                   │      │                                             │
-│ Device Name: Logitech Dual Action                 │      │ [[controls]]                                │
-│ Event: button_<n>                                 │      │ id = "space"                                │
-└─────────────────────────┬─────────────────────────┘      │ alias = "pick_up"                           │
-                          │                                │ label = "Pick Up / Drop"                    │
-                          ▼                                └──────────────────────┬──────────────────────┘
-┌───────────────────────────────────────────────────┐                             │
-│ Layer 3: Session                                  │                             │
-│                                                   │                             │
-│ Player 1 Controller: 030000005e040000...          │                             │
-└─────────────────────────┬─────────────────────────┘                             │
-                          │                                                       │
-                          ▼                                                       ▼
-┌───────────────────────────────────────────────────┐      ┌─────────────────────────────────────────────┐
-│ Layer 3: Controller Model                         │      │ Layer 3: Launch Configuration               │
-│                                                   │      │                                             │
-│ # controller-families/logitech.toml               │      │ # games/atic-atac--28373/launch.toml        │
-│ # controllers/logitech-dual-action--<guid>.toml   │      │                                             │
-│                                                   │      │                                             │
-│ [[controls]]                                      │      │ [[controls]]                                │
-│ control_name = "A"                                │      │ button_south = "fire"                       │
-│ canonical_name = "button_south"                   │      │ button_west = "pick_up"                     │
-│ event = "button_0"                                │      └──────────────────────┬──────────────────────┘
-│                                                   │                             │
-│ [[controls]]                                      │                             │
-│ control_name = "X"                                │                             │
-│ canonical_name = "button_west"                    │                             │
-│ event = "button_1"                                │                             │
-└─────────────────────────┬─────────────────────────┘                             │
-                          │                                                       │
-                          │                                                       │
-                          └───────────────────────────┬───────────────────────────┘
-                                                      │
-                                                      ▼
-                          ┌───────────────────────────────────────────────────────┐
-                          │ Layer 4: VJM Generation                               │
-                          │                                                       │
-                          │ 0 1 0 1 16                                            │
-                          │ │ │ │ │ └───── pin 16 (fire)                          │
-                          │ │ │ │ └─────── action 1 (joystick)                    │
-                          │ │ │ └───────── button index 0 (OS button_0)           │
-                          │ │ └─────────── input type 1 (button)                  │
-                          │ └───────────── VICE Device Index 0                    │
-                          │                                                       │
-                          │ 0 1 1 2 7 4                                           │
-                          │ │ │ │ └─┴─── row 7, col 4 (space)                     │
-                          │ │ │ │ └─────── action 2 (keyboard)                    │
-                          │ │ │ └───────── button index 1 (OS button_1)           │
-                          │ │ └─────────── input type 1 (button)                  │
-                          │ └───────────── VICE Device Index 0                    │
-                          └───────────────────────────┬───────────────────────────┘
-                                                      │
-                                                      ▼
-         ┌───────────────────────────────────────────────────────────────────────────────────────────┐
-         │ Layer 4: VICE CLI*                                                                        │
-         │                                                                                           │
-         │ x64sc -joydev1 0 -joydev2 4 -joymap generated.vjm games/atic-attack--28373/roms/disk1.d64 │
-         └───────────────────────────────────────────────────────────────────────────────────────────┘
+Controller Button => Canonical Control                   Game Control => Canonical Control
+┌─────────────────────────────────────────────────┐      ┌─────────────────────────────────────────┐
+│ Layer 1: Controller Hardware                    │      │ Layer 3: Game Model                     │
+│                                                 │      │                                         │
+│ Physical button "A"                             │      │ # games/atic-atac--28373/game.toml      │
+│ Physical button "X"                             │      │                                         │
+└────────────────────────┬────────────────────────┘      │ [[ports]]                               │
+                         │                               │ id = 2                                  │
+                         ▼                               │ player = 1                              │
+┌─────────────────────────────────────────────────┐      │                                         │
+│ Layer 2: OS / Driver                            │      │ [[controls]]                            │
+│                                                 │      │ id = "fire"                             │
+│ Device GUID: 030000005e040000...                │      │ label = "Fire"                          │
+│ Device Index: 0                                 │      │                                         │
+│ Device Name: Logitech Dual Action               │      │ [[controls]]                            │
+│ Event: button_<n>                               │      │ id = "space"                            │
+└────────────────────────┬────────────────────────┘      │ alias = "pick_up"                       │
+                         │                               │ label = "Pick Up / Drop"                │
+                         ▼                               └────────────────────┬────────────────────┘
+┌─────────────────────────────────────────────────┐                           │
+│ Layer 3: Session                                │                           │
+│                                                 │                           │
+│ Player 1 Controller: 030000005e040000...        │                           │
+└────────────────────────┬────────────────────────┘                           │
+                         │                                                    │
+                         ▼                                                    ▼
+┌─────────────────────────────────────────────────┐      ┌─────────────────────────────────────────┐
+│ Layer 3: Controller Model                       │      │ Layer 3: Launch Configuration           │
+│                                                 │      │                                         │
+│ # controller-families/logitech.toml             │      │ # games/atic-atac--28373/launch.toml    │
+│ # controllers/logitech-dual-action--<guid>.toml │      │                                         │
+│                                                 │      │ [[controls]]                            │
+│ [[controls]]                                    │      │ button_south = "fire"                   │
+│ control_name = "A"                              │      │ button_west = "pick_up"                 │
+│ canonical_name = "button_south"                 │      └────────────────────┬────────────────────┘
+│ event = "button_0"                              │                           │
+│                                                 │                           │
+│ [[controls]]                                    │                           │
+│ control_name = "X"                              │                           │
+│ canonical_name = "button_west"                  │                           │
+│ event = "button_1"                              │                           │
+└─────────────────────────┬───────────────────────┘                           │
+                          │                                                   │
+                          │                                                   │
+                          └─────────────────────────┬─────────────────────────┘
+                                                    │
+                                                    ▼
+                          ┌───────────────────────────────────────────────────┐
+                          │ Layer 4: VJM Generation                           │
+                          │                                                   │
+                          │ 0 1 0 1 16                                        │
+                          │ │ │ │ │ └───── pin 16 (fire)                      │
+                          │ │ │ │ └─────── action 1 (joystick)                │
+                          │ │ │ └───────── button index 0 (OS button_0)       │
+                          │ │ └─────────── input type 1 (button)              │
+                          │ └───────────── VICE Device Index 0                │
+                          │                                                   │
+                          │ 0 1 1 2 7 4                                       │
+                          │ │ │ │ └─┴─── row 7, col 4 (space)                 │
+                          │ │ │ │ └─────── action 2 (keyboard)                │
+                          │ │ │ └───────── button index 1 (OS button_1)       │
+                          │ │ └─────────── input type 1 (button)              │
+                          │ └───────────── VICE Device Index 0                │
+                          └─────────────────────────┬─────────────────────────┘
+                                                    │ 
+                                                    ▼
+      ┌───────────────────────────────────────────────────────────────────────────────────────────┐
+      │ Layer 4: VICE CLI*                                                                        │
+      │                                                                                           │
+      │ x64sc -joydev1 0 -joydev2 4 -joymap generated.vjm games/atic-attack--28373/roms/disk1.d64 │
+      └───────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 \* There is no simple, reliable way to map OS Device Index to VICE Device Index. If two controllers are connected, it is not possible to know which VICE will see as the first or second device. Load!64 will make an educated guess and provides a swap button to correct port assignments if needed. For single-player games, connect only one controller to avoid this issue.
