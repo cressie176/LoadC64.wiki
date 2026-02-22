@@ -38,7 +38,7 @@ Load!64 separates these concerns so that controller behaviour is deterministic a
 |-------|------------------------------|------------|
 | 4     | Emulator Integration         | Converts Load!64’s canonical controls into emulator specific configuration such as VJM files and emulator device indices. |
 | 3     | Load!64 Device Model         | Defines the stable, emulator independent representation of a device, mapping raw event identifiers to canonical controls. |
-| 2     | OS Input Model               | The OS abstraction of a controller, exposing a GUID, a session scoped device index and a stream of input events. |
+| 2     | OS / Driver                  | The OS abstraction of a controller, exposing a GUID, a session scoped device index and a stream of input events. |
 | 1     | Controller Hardware          | The real controller held by the user, with physical buttons, sticks and triggers generating electrical signals. |
 
 The layered model separates concerns that are often conflated in controller handling: physical hardware, operating system abstractions, application level modelling and emulator configuration. Each layer has a clearly defined responsibility and a well understood source of truth for its data.
@@ -47,7 +47,7 @@ Without these boundaries, concepts bleed into one another. Device indices get tr
 
 By defining explicit layers, Load!64 can anchor identity at the correct level, the Device GUID in the OS layer, normalise intent at the application layer using canonical logical controls, and isolate emulator specific behaviour at the integration layer. This makes joystick mappings predictable, portable and maintainable, rather than incidental side effects of connection order and platform quirks.
 
-## 3.1 Layer 1: Controller Hardware
+## 3.1 Controller Hardware Layer
 
 A Controller is real hardware containing:
 
@@ -61,7 +61,7 @@ A Controller is real hardware containing:
 
 No GUIDs, Device indices or Event identifiers exist here.
 
-## 3.2 Layer 2: Driver and OS Layer
+## 3.2 OS / Driver Layer
 
 Introduces:
 
@@ -73,7 +73,7 @@ Introduces:
 
 Identifiers are stable only within a Session.
 
-## 3.3 Layer 3: Load!64 Device Model
+## 3.3 Load!64 Device Model Layer
 
 Load!64 defines canonical logical controls:
 
