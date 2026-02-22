@@ -198,7 +198,7 @@ controller-families/
 ```
 
 **Purpose**: Defines a reusable configuration template for a brand or series of controllers that share common characteristics.<br/>
-**Location**: `<data-dir>/controller-families/<slug>.toml`<br/>
+**Location**: `<data-dir>/controller-families/<controller-family-slug>.toml`<br/>
 **Required**: No<br/>
 
 When creating a new controller family, Load!64 gathers the following information:
@@ -208,7 +208,7 @@ When creating a new controller family, Load!64 gathers the following information
 3. VICE command line arguments (optional)
 4. Environment variables (optional)
 
-The controller family configuration is then saved to `<data-dir>/controller-families/<slug>.toml`.
+The controller family configuration is then saved to `<data-dir>/controller-families/<controller-family-slug>.toml`.
 
 **Important**: Controller family mappings serve as a **seed template** for devices in that family. Event identifiers are **per-device** and may vary even within a family due to driver variations, firmware versions, or mode switches (e.g., XInput vs DirectInput). Controller configurations are the **source of truth** for event identifiers. Families primarily capture:
 
@@ -294,7 +294,7 @@ env_vars = [
 ### 2.4.2 Controller Configuration
 
 **Purpose**: Defines how a specific OS level Device maps raw input events to Load!64’s canonical controls.<br/>
-**Location**: `<data-dir>/controllers/<slug>--<guid>.toml`<br/>
+**Location**: `<data-dir>/controllers/<device-name-slug>--<guid>.toml`<br/>
 **Required**: No<br/>
 
 When a new controller is detected, Load!64:
@@ -304,7 +304,7 @@ When a new controller is detected, Load!64:
 3. Gathers control mappings (optional, overrides family parameters)
 4. Gathers VICE command line arguments (optional, overrides family parameters)
 5. Gathers environment variables (optional, overrides family parameters)
-6. Saves the controller configuration file in `<data-dir>/controllers/<slug>--<guid>.toml`
+6. Saves the controller configuration file in `<data-dir>/controllers/<device-name-slug>--<guid>.toml`
 
 #### Parameters
 
