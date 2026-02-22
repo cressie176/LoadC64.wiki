@@ -32,5 +32,5 @@
 - [Glossary](Controllers#3-glossary)
 
 **Appendix**
-- **[VICE Joystick Mapping File Format](VICE-Joystick-Mapping-File-Format)**
+- **[VICE Joystick Mapping File](VICE-Joystick-Mapping-File)**
 - **[VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File)**
