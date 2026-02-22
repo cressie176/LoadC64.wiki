@@ -201,7 +201,7 @@ controller-families/
 **Location**: `<data-dir>/controller-families/<controller-family-slug>.toml`<br/>
 **Required**: No<br/>
 
-When creating a new controller family, Load!64 gathers the following information:
+When creating a new controller family, Load!64 gathers the following information before saving the file:
 
 1. Controller family name
 2. Control mappings (control name, canonical name, event identifier, display order)
