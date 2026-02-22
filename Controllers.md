@@ -37,7 +37,7 @@ The following diagram illustrates how physical button presses map through all fo
 ```
 Controller Button => Canonical Control                   Game Control => Canonical Control
 ┌─────────────────────────────────────────────────┐      ┌─────────────────────────────────────────┐
-│ Layer 1: Controller Hardware                    │      │ Layer 3: Game Model                     │
+│ Layer 1: Controller Hardware                    │      │ Layer 3: Load!64 — Game Model           │
 │                                                 │      │                                         │
 │ Physical button "A"                             │      │ # games/atic-atac--28373/game.toml      │
 │ Physical button "X"                             │      │                                         │
@@ -55,14 +55,14 @@ Controller Button => Canonical Control                   Game Control => Canonic
                          │                               │ label = "Pick Up / Drop"                │
                          ▼                               └────────────────────┬────────────────────┘
 ┌─────────────────────────────────────────────────┐                           │
-│ Layer 3: Session                                │                           │
+│ Session Context (runtime state)                │                           │
 │                                                 │                           │
 │ Player 1 Controller: 030000005e040000...        │                           │
 └────────────────────────┬────────────────────────┘                           │
                          │                                                    │
                          ▼                                                    ▼
 ┌─────────────────────────────────────────────────┐      ┌─────────────────────────────────────────┐
-│ Layer 3: Controller Model                       │      │ Layer 3: Launch Configuration           │
+│ Layer 3: Load!64 — Controller Model             │      │ Layer 3: Load!64 — Launch Configuration │
 │                                                 │      │                                         │
 │ # controller-families/logitech.toml             │      │ # games/atic-atac--28373/launch.toml    │
 │ # controllers/logitech-dual-action--<guid>.toml │      │                                         │
@@ -108,7 +108,7 @@ Controller Button => Canonical Control                   Game Control => Canonic
       └───────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-\* There is no simple, reliable way to map OS Device Index to VICE Device Index. If two controllers are connected, it is not possible to know which VICE will see as the first or second device. Load!64 will make an educated guess and provides a swap button to correct port assignments if needed. For single-player games, connect only one controller to avoid this issue.
+\* VICE assigns Device indices at startup based on its own enumeration order, which is not guaranteed to align with OS Device Index order. When multiple controllers are connected, Load!64 cannot deterministically predict which VICE Device Index each controller will receive. Load!64 makes an educated guess and provides a swap button to correct port assignments if the guess is incorrect. For single-player games, connect only one controller to avoid this issue.
 
 ## 2.2 Controller Hardware Layer
 
@@ -154,6 +154,16 @@ Unlike buttons that emit discrete on or off signals, an analog thumbstick compri
 
 Load!64 models these inputs as separate axis_&lt;n&gt; events, each carrying both an identifier and a positive or negative magnitude. This preserves the analog nature of thumbstick input, allowing games or emulator configurations to interpret the degree of deflection rather than treating them as simple directional button presses.
 
+### 2.3.4 Axis Processing
+
+Thumbstick axes report continuous analog values, but practical use requires processing:
+
+- **Deadzones**: A small region around the center position (zero) where input is ignored, preventing drift from worn or imprecise hardware.
+- **Thresholds**: When mapping analog axes to digital directions (e.g., "up"/"down"), Load!64 applies a configurable threshold to determine when the axis value is significant enough to register as directional input.
+- **Inversion**: Some devices report axis directions inverted relative to expected behavior. Per-device configuration may specify axis inversion when needed.
+
+These parameters can be configured via VICE command line arguments (e.g., `-joythreshold`, `-joyfuzz`) in controller family or controller configuration files.
+
 ## 2.4 Load!64 Layer
 
 Load!64 defines canonical controls:
@@ -181,6 +191,13 @@ Load!64 defines canonical controls:
 
 Additional buttons beyond this canonical set are not currently supported.
 
+This canonical set is deliberately limited to:
+- Keep the controller mapping UI simple and consistent
+- Focus on controls commonly used in C64 gaming contexts
+- Align with the VJM target control space (C64 joystick pins and keyboard matrix)
+
+Additional esoteric controls (guide buttons, touchpads, gyroscopes) are not supported because they have no meaningful C64 equivalent and would complicate the mapping interface without practical benefit.
+
 ### 2.4.1 Controller Families
 **Purpose**: Defines a reusable template for a brand or series of controllers that share common characteristics. Provides default control mappings, VICE arguments, and environment variables that can be referenced by multiple controller configurations.<br/>
 **Location**: `<data-dir>/controller-families/<slug>.toml`<br/>
@@ -202,6 +219,14 @@ When creating a new controller family, Load!64 gathers the following information
 4. Environment variables (optional)
 
 The controller family configuration is then saved to `<data-dir>/controller-families/<slug>.toml`.
+
+**Important**: Controller family mappings serve as a **seed template** for devices in that family. Event identifiers in the family configuration represent typical defaults, but individual devices may report different event identifiers due to driver variations, firmware versions, or mode switches (e.g., XInput vs DirectInput). Controller configurations are the **source of truth** for event identifiers. Families primarily capture:
+- Display labels (control_name)
+- Canonical control intent (canonical_name)
+- Display ordering (display_order)
+- Optional VICE arguments and environment variables
+
+When a device's actual event identifiers differ from the family defaults, create a controller configuration that overrides the specific events.
 
 #### Parameters
 | Name           | Type         | Required | Notes |
@@ -335,6 +360,19 @@ env_vars = [
 ]
 ```
 
+#### Override Merge Behaviour
+
+Controller configuration controls are **merged by control_name** with family controls. Each control_name in the controller configuration overrides the matching entry from the family configuration. Unspecified fields (canonical_name, display_order) are inherited from the family definition.
+
+**Merge rules**:
+- Match key: `control_name`
+- Specified fields in controller config override family values
+- Unspecified fields inherit from family
+- Controls defined only in the family remain unchanged
+- Controls defined only in the controller config are added
+
+In the example above, the controller configuration overrides only the `event` field for controls "A" and "B", while inheriting their `canonical_name` and `display_order` from the logitech family.
+
 ### 2.4.3 Game Configuration
 
 Game configuration defines which C64 ports are used by a game and which controls are available for each port. Games specify controls using canonical control names (e.g., fire, space) that can be mapped to physical controller inputs via the launch configuration. The detailed structure and parameters are documented separately.
@@ -349,6 +387,8 @@ Launch configuration maps game-specific controls to canonical controls for each 
 The Emulator Integration Layer translates Load!64's canonical representation into VICE-specific configuration. At startup, VICE enumerates connected Devices and assigns each a VICE Device Index. Load!64 generates VJM files that map OS-level events to C64 joystick or keyboard inputs, then passes these to VICE along with command line arguments that specify which VICE Device Index should control which C64 Port (Port 1 or Port 2). This layer isolates emulator specific details from the rest of the application.
 
 ### 2.5.1 Port Assignment
+
+**Note**: JoyDevice numeric values shown below are macOS-specific (SDL). VICE JoyDevice mappings vary by platform. See VICE documentation for platform-specific values.
 
 | Devices | Player 1 | Player 2 | Session | -joydev1           | -joydev2           |
 |---------|----------|----------|---------|--------------------|--------------------|
