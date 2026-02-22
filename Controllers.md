@@ -125,13 +125,12 @@ No GUIDs, Device indices or Event identifiers exist here.
 
 Introduces:
 
-  - Device
-  - Device GUID
-  - Device Index
-  - Events
-  - Event Identifiers
+  - GUID (e.g. 030000005e040000...)
+  - Index (e.g. 0)
+  - Name (e.g. Logitech Dual Action)
+  - Events (e.g. button_0)
 
-Identifiers are stable only within a Session.
+At the OS or driver layer, each connected controller is exposed with a session scoped device index, a hardware identifier such as a GUID or VID and PID derived value, a human readable name, and a set of input events such as button_0, axis_1 or hat_0. The device index is assigned at enumeration time and may change between runs or if devices are reconnected. The hardware identifier is generally stable for a given physical device and input mode, but can differ across operating systems, driver stacks or controller modes, for example XInput versus DirectInput or USB versus Bluetooth. Event identifiers are typically stable within a specific device and mode, but they reflect how the driver exposes the device rather than a universal physical truth, so they should be treated as reliable within a chosen mode and environment rather than globally immutable.
 
 ### 2.3.1 Events
 - button_&lt;n&gt;
