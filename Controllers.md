@@ -101,11 +101,11 @@ Controller Button => Canonical Control                     Game Control => Canon
                           └───────────────────────────┬───────────────────────────┘
                                                       │
                                                       ▼
-    ┌─────────────────────────────────────────────────────────────────────────────────────────────────────┐
-    │ Layer 4: VICE CLI*                                                                                  │
-    │                                                                                                     │
-    │ x64sc -joydev1 0 -joydev2 4 -joymap generated.vjm <data-dir>/games/atic-attack-28373/roms/disk1.d64 │
-    └─────────────────────────────────────────────────────────────────────────────────────────────────────┘
+         ┌───────────────────────────────────────────────────────────────────────────────────────────┐
+         │ Layer 4: VICE CLI*                                                                        │
+         │                                                                                           │
+         │ x64sc -joydev1 0 -joydev2 4 -joymap generated.vjm games/atic-attack--28373/roms/disk1.d64 │
+         └───────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 \* There is no simple, reliable way to map OS Device Index to VICE Device Index. If two controllers are connected, it is not possible to know which VICE will see as the first or second device. Load!64 will make an educated guess and provides a swap button to correct port assignments if needed. For single-player games, connect only one controller to avoid this issue.
