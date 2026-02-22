@@ -29,10 +29,7 @@ By defining explicit layers, Load!64 can anchor identity at the correct level (t
 
 ## 2.1 Configuration Flow
 
-The following diagram illustrates how physical button presses map through all four layers. Two streams converge at VJM generation: 
-
-1. The Controller Button to Canonical Control Mapping
-2. The Game Control to Canonical Control Mapping
+The following diagram illustrates how physical button presses map through all four layers.
 
 ```
 Controller Button => Canonical Control                   Game Control => Canonical Control
