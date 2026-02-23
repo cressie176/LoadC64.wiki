@@ -186,24 +186,3 @@ Error: games/example--12345/roms/disk-b.d64
   - File not found (referenced in launch.toml)
 ```
 
-## Resolution Steps
-
-For users encountering audit failures:
-
-1. **Configuration errors**: Fix TOML syntax and required fields
-2. **Platform compatibility**: Install missing VICE binaries or update platforms list in game.toml
-3. **Media dimension errors**: Recapture screenshots with correct dimensions using VICE TCP Monitor
-4. **Missing ROM files**: Add missing files or update launch.toml references
-5. **Corrupted files**: Replace corrupted media/ROM/snapshot files
-
-After fixing issues, restart Load!64 or manually trigger cache rebuild to re-run audit.
-
-## Performance
-
-The audit process:
-- Scans all game directories recursively
-- Parses all TOML configuration files
-- Reads image file headers for dimension validation
-- Checks file existence and permissions
-
-For large libraries (1000+ games), initial audit may take several seconds. Subsequent startups use cached data unless files change.
