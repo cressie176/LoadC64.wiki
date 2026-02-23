@@ -1,5 +1,3 @@
-This glossary defines key terms used throughout the Load!64 documentation.
-
 | Term | Definition |
 |------|------------|
 | Audit | The validation process that ensures all configuration files, media, ROMs, and snapshots meet requirements before building the cache. |
