@@ -1,3 +1,4 @@
+## 1. Overview
 ```
 state/
 └── state.toml
@@ -8,14 +9,7 @@ state/
 
 Captures transient application data that changes during runtime but should persist across sessions. Unlike configuration files which define how the application should behave, the state file records what the application was doing when it last closed.
 
-## Lifecycle
-
-- **Creation**: Automatically created on first application launch if missing
-- **Updates**: Written whenever tracked state changes (e.g., game launch, window resize)
-- **Persistence**: Survives application restarts
-- **Reset**: Can be safely deleted; Load!64 will recreate with default values
-
-## Parameters
+## 2. Parameters
 
 | Name                  | Type     | Required | Default | Notes                                                                 |
 |-----------------------|----------|----------|---------|-----------------------------------------------------------------------|
@@ -23,7 +17,7 @@ Captures transient application data that changes during runtime but should persi
 | last_window_width     | integer  | no       | none    | Last window width in pixels. Used to restore window dimensions on startup. |
 | last_window_height    | integer  | no       | none    | Last window height in pixels. Used to restore window dimensions on startup. |
 
-## Example
+## 3. Example
 
 ```toml
 last_game_id = 12345
