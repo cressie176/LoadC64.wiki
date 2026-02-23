@@ -9,8 +9,6 @@ games/
        ├── loading-screen.png
        └── title-screen.png
 ```
-
-**Directory**: `<data-dir>/games/<game-slug>--<id>/media/`<br/>
 **Required**: No<br/>
 
 ## 2. Files
