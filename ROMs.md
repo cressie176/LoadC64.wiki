@@ -2,7 +2,7 @@
 games/
 └── <game-slug>--<id>/
     └── roms/
-        └── <rom-file-1>.d64
+        ├── <rom-file-1>.d64
         └── <rom-file-2>.d64
 ```
 
