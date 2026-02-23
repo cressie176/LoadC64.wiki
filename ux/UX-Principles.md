@@ -1,5 +1,3 @@
-# UX Principles
-
 ## Overview
 
 This document defines general user experience principles and standards that apply across all Load!64 screens and interfaces.

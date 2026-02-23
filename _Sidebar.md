@@ -37,9 +37,9 @@
 **[Audit](Audit)**
 
 **[User Experience](User-Experience)**
-- [UX Principles](ux/UX-Principles)
-- [Launch Game Screen](ux/Launch-Game-Screen)
-- [Now Playing Screen](ux/Now-Playing-Screen)
+- [UX Principles](ux-principles)
+- [Launch Game Screen](ux-launch-game-screen)
+- [Now Playing Screen](ux-now-playing-screen)
 
 **[Glossary](Glossary)**
 

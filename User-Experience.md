@@ -6,12 +6,12 @@ Load!64 is designed for controller-first interaction on media PCs where keyboard
 
 ### Principles
 
-- **[UX Principles](ux/UX-Principles)** - General user experience principles and standards that apply across all Load!64 screens
+- **[UX Principles](ux-principles)** - General user experience principles and standards that apply across all Load!64 screens
 
 ### Screen Designs
 
-- **[Launch Game Screen](ux/Launch-Game-Screen)** - Choose how to start a selected game (ROM, Quickstart, saves, or view controls)
-- **[Now Playing Screen](ux/Now-Playing-Screen)** - In-session overlay for managing the running game (swap disks/ports, screenshots, snapshots)
+- **[Launch Game Screen](ux-launch-game-screen)** - Choose how to start a selected game (ROM, Quickstart, saves, or view controls)
+- **[Now Playing Screen](ux-now-playing-screen)** - In-session overlay for managing the running game (swap disks/ports, screenshots, snapshots)
 
 ## Design Philosophy
 

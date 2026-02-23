@@ -1,5 +1,3 @@
-# Launch Game Screen
-
 ## Purpose
 
 The Launch Game screen allows the user to choose how to start a selected game.
