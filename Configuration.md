@@ -16,20 +16,6 @@
 
 The `platform_binaries` table maps platform identifiers to their corresponding VICE emulator binaries. At least one platform binary should be configured for Load!64 to launch games. Games requiring unconfigured platforms will be marked as unlaunchable.
 
-**Supported Platforms**:
-
-| Identifier | Platform           | VICE Binary  |
-|------------|--------------------|--------------|
-| c64        | Commodore 64       | x64sc        |
-| c64dtv     | C64 Direct-to-TV   | x64dtv       |
-| c128       | Commodore 128      | x128         |
-| vic20      | VIC-20             | xvic         |
-| plus4      | Commodore Plus/4   | xplus4       |
-| pet        | Commodore PET      | xpet         |
-| cbm2       | Commodore CBM-II   | xcbm2        |
-| cbm5x0     | Commodore CBM 5x0  | xcbm5x0      |
-| scpu64     | SuperCPU 64        | xscpu64      |
-
 **Parameters**:
 
 | Name       | Type   | Required | Notes                                                                      |
