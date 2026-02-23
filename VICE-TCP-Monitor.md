@@ -1,5 +1,3 @@
-# VICE TCP Monitor
-
 Reference guide for using VICE's binary monitor protocol in Load!64.
 
 ## Connection Setup
