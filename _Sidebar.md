@@ -4,14 +4,18 @@
 
 **[Load!64 Configuration](Load64-Configuration)**
 
-**[Controllers](Controllers)**
-- [Introduction](Controllers#1-introduction)
-- [Layered Model](Controllers#2-layered-model)
-  - [Configuration Flow](Controllers#21-configuration-flow)
-  - [Controller Hardware Layer](Controllers#22-controller-hardware-layer)
-  - [OS / Driver Layer](Controllers#23-os--driver-layer)
-  - [Load!64 Layer](Controllers#24-load64-layer)
-  - [Emulator Integration Layer](Controllers#25-emulator-integration-layer)
+**[Architecture](Architecture)**
+- [Introduction](Architecture#1-introduction)
+- [Layered Model](Architecture#2-layered-model)
+  - [Configuration Flow](Architecture#21-configuration-flow)
+  - [Controller Hardware Layer](Architecture#22-controller-hardware-layer)
+  - [OS / Driver Layer](Architecture#23-os--driver-layer)
+  - [Load!64 Layer](Architecture#24-load64-layer)
+  - [Emulator Integration Layer](Architecture#25-emulator-integration-layer)
+
+**[Controller Families](Controller-Families)**
+
+**[Controllers](Controllers)
 
 **[Profiles](Profiles)**
 
