@@ -1,13 +1,14 @@
+## 1. Overview
 Load!64 uses human-readable duration strings for time-based configuration parameters such as autosave frequency and retention.
 
-## Format
+## 2. Format
 
 Duration strings consist of one or more number-unit pairs where:
 - Numbers can be integers or decimals
 - Units are standard abbreviations (e.g., `s`, `m`, `h`, `d`)
 - Multiple units can be combined (e.g., `1h30m`)
 
-## Examples
+## 3. Examples
 
 | Duration String | Meaning                    |
 |-----------------|----------------------------|
@@ -18,7 +19,7 @@ Duration strings consist of one or more number-unit pairs where:
 | `1h30m`         | 1 hour and 30 minutes      |
 | `2m30s`         | 2 minutes and 30 seconds   |
 
-## Implementation
+## 4. Implementation
 
 Load!64 uses a standard duration parsing library for handling these formats. The library determines:
 - Supported units and their abbreviations
