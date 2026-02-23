@@ -1,4 +1,4 @@
-# Overview
+## Overview
 
 A VICE keyboard mapping file (`.kvm` / `.vkm`) defines how host keyboard keysyms or scancodes map to the Commodore 64 keyboard matrix inside the VICE emulator. It is useful when mapping keys to controller events.
 
@@ -14,9 +14,9 @@ Where:
 - `shiftflag` is a bitmask controlling modifier behaviour
 
 
-# File Structure
+## File Structure
 
-## Keyword Directives
+### Keyword Directives
 
 | Keyword | Description |
 |-----|-----|
@@ -33,7 +33,7 @@ Where:
 | `!UNDEF keysym` | Remove keysym mapping |
 
 
-# Shiftflag Bitmask Values
+## Shiftflag Bitmask Values
 
 | Hex | Decimal | Meaning |
 |-----|-----|-----|
@@ -54,7 +54,7 @@ Where:
 | `0x4000` | `16384` | Left Ctrl on emulated machine |
 
 
-# Negative Row Values
+## Negative Row Values
 
 | Row | Meaning |
 |-----|-----|
@@ -65,7 +65,7 @@ Where:
 | `-5` | Joyport keypad |
 
 
-# C64 Keyboard Matrix
+## C64 Keyboard Matrix
 
 This is the C64 keyboard matrix as referenced by `row` and `column`.
 
@@ -82,7 +82,7 @@ Row7    1!    ←     CTRL  2"    SPACE C=    Q     RUN/STOP
 ```
 
 
-# C64 Keyboard Layout
+## C64 Keyboard Layout
 
 ```
  arrow 1! 2" 3# 4$ 5% 6& 7' 8( 9) 0 + - £ clr del     f1/f2
@@ -92,7 +92,7 @@ Row7    1!    ←     CTRL  2"    SPACE C=    Q     RUN/STOP
                          space
 ```
 
-# Host to C64 Mapping Summary
+## Host to C64 Mapping Summary
 
 | C64 Key | Modern Key | VICE value |
 |-----|-----|-----|
@@ -113,7 +113,7 @@ Row7    1!    ←     CTRL  2"    SPACE C=    Q     RUN/STOP
 | CRSR Right | Right Arrow | `0 2` |
 
 
-# Function Keys
+## Function Keys
 
 | C64 Key | Modern Key | VICE value |
 |-----|-----|-----|
@@ -127,7 +127,7 @@ Row7    1!    ←     CTRL  2"    SPACE C=    Q     RUN/STOP
 | F8 | F8 | `0 3` (shifted) |
 
 
-# Joyport Keypad Mapping
+## Joyport Keypad Mapping
 
 Negative row `-5` with index `0` to `19`.
 
@@ -155,7 +155,7 @@ Negative row `-5` with index `0` to `19`.
 | NumPad + | `-5 19` | |
 
 
-# Notes
+## Notes
 
 - SDL does not emit events for dead keys. A nodeadkeys layout must be used.
 - Switching host layout while VICE is running may corrupt keycodes.
