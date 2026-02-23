@@ -7,6 +7,13 @@ cache/
 └── library-index.toml
 ```
 
+The audit process executes during cache rebuild when:
+
+- Cache files are missing
+- Cache index file is invalid or corrupted
+- Cache index digest does not match the recomputed hash (files have changed)
+- User manually triggers a library refresh
+
 ## 2. Game Library Data
 
 **Purpose**: Stores the serialized game library model in a binary format optimized for fast deserialization.<br/>
@@ -41,15 +48,7 @@ hash_algorithm = "blake3"
 digest = "6d3a2f0f0d7f2e0f9c1a9f6f6f2b5c3b0d9e4a0a2f4b1c8e3a9d2b1c0e7f1234"
 ```
 
-## 4. When Audit Runs
-
-The audit process executes during cache rebuild when:
-- Cache files are missing
-- Cache index file is invalid or corrupted
-- Cache index digest does not match the recomputed hash (files have changed)
-- User manually triggers a library refresh
-
-## 5. Cache Index Generation
+## 4. Cache Index Generation
 
 The cache index provides a deterministic fingerprint to detect when library files have changed using the following process:
 
@@ -69,7 +68,7 @@ The cache index provides a deterministic fingerprint to detect when library file
 
 **Cache validation**: On startup, Load!64 recomputes the index hash and compares it to the cached digest. If they differ, the cache is stale and audit runs to rebuild it.
 
-## 6. Validation Checks
+## 5. Validation Checks
 
 ### Configuration Files
 
