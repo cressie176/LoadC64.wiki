@@ -1,7 +1,7 @@
-## Overview
+## 1. Overview
 VICE joystick mapping files (.vjm) define how physical controller inputs are mapped to C64 joystick/keyboard actions.
 
-## File Format
+## 2. File Format
 
 A joystick map is read in as a patch to the current map.
 
@@ -11,17 +11,17 @@ Comment lines start with `#`:
 # This is a comment
 ```
 
-### Keyword Lines
+### 2.1 Keyword Lines
 Keyword lines start with `!keyword`:
 - `!CLEAR` - Clear all existing mappings
 
-### Mapping Lines
+### 2.2 Mapping Lines
 Normal mapping lines have the format:
 ```
 joynum inputtype inputindex action [action_parameters]
 ```
 
-## Input Types
+## 3. Input Types
 
 | Value | Type   | Description                          |
 |-------|--------|--------------------------------------|
@@ -34,7 +34,7 @@ joynum inputtype inputindex action [action_parameters]
 - Each axis has 2 inputindex entries (positive/negative direction)
 - Each hat has 4 inputindex entries (up/down/left/right)
 
-## Actions
+## 4. Actions
 
 | Value | Parameters        | Description                                    |
 |-------|-------------------|------------------------------------------------|
@@ -45,7 +45,7 @@ joynum inputtype inputindex action [action_parameters]
 | 4     | none              | UI activate                                    |
 | 5     | path&to&item      | UI function                                    |
 
-## Example Mapping
+## 5. Example
 
 ```
 !CLEAR
@@ -67,7 +67,7 @@ joynum inputtype inputindex action [action_parameters]
 0 1 1 1 16  # Button 1 = Fire
 ```
 
-## Common Joystick Pins
+## 6. Common Joystick Pins
 
 | Pin | Direction |
 |-----|-----------|
@@ -78,7 +78,7 @@ joynum inputtype inputindex action [action_parameters]
 | 16  | Fire      |
 
 
-### References
+### 7. References
 
 - VICE Manual Section 1.2 - Keyboard and Joystick
 - VICE Manual Section 6 - Resource Configuration
