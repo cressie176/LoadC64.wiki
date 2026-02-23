@@ -239,7 +239,7 @@ display_order = 3
 | Name      | Type          | Required | Profile | Notes                                                                                                            |
 |-----------|---------------|----------|---------|------------------------------------------------------------------------------------------------------------------|
 | profiles  | string array  | no       | no      | Names of profiles to apply. Profiles are applied in array order; later profiles override earlier ones.          |
-| autosaves | table array   | no       | yes     | Rolling autosave schedules with frequency and retention. See [Autosave snapshots](#461-autosave-snapshots).     |
+| autosaves | table array   | no       | yes     | Rolling autosave schedules with frequency and retention. See [Snapshots](Snapshots#autosave-snapshots).     |
 | controls  | table         | no       | yes     | Maps controller inputs to game control ids or aliases from game.toml.                                            |
 | roms      | table array   | no       | no      | Named ROM list for multi-disk games. Each entry has a display name and filename.                                 |
 | vice_args | string array  | no       | yes     | Additional VICE command line arguments. Prefix with `!` to remove previously accumulated arguments.              |
@@ -369,47 +369,3 @@ roms/
 
 There is no enforced naming convention for game ROMs.
 
-### 4.6 Snapshot Files
-
-```
-snapshots/
-├── autosave-<frequency>-<index>.vsf
-├── autosave-<frequency>-<index>.vsf
-├── quickstart.vsf
-└── snapshot.vsf
-```
-
-The `snapshots/` directory stores VICE snapshot (`.vsf`) files associated with a specific game. Snapshots can be selected from the Load!64 UI when launching a game.
-
-#### 4.6.1 Autosave snapshots
-
-Load!64 can be configured to automatically create rolling autosave snapshots at regular intervals. Each autosave schedule defines a frequency and retention period:
-
-- **Frequency**: How often to create snapshots. See [Duration Formats](Duration-Formats) for supported formats.
-- **Retention**: Total history window to retain. See [Duration Formats](Duration-Formats) for supported formats.
-- **Rotation**: When retention is exceeded, the oldest snapshot in that schedule is deleted.
-
-Autosave schedules can be defined in both profiles and game-specific launch.toml files. When multiple sources define autosaves, they are merged together. Each schedule can be individually enabled or disabled using the `enabled` flag (defaults to `true` if omitted).
-
-Snapshot filenames follow the pattern: `autosave-<frequency>-<index>.vsf`, where index increments with each new save.
-
-Example:
-
-```toml
-[[autosaves]]
-frequency = "10s"
-retention = "1m"
-
-[[autosaves]]
-frequency = "5m"
-retention = "1h"
-enabled = false
-```
-
-#### 4.6.2 quickstart.vsf
-
-`quickstart.vsf` is an optional snapshot intended to start the game in a ready-to-play state, for example at the title screen or the beginning of gameplay. If present, Load!64 offers “Quickstart” as a launch option to bypass intro and loading sequences. Only one `quickstart.vsf` is maintained per game.
-
-#### 4.6.3 snapshot.vsf
-
-`snapshot.vsf` represents a user-created snapshot saved from within VICE or via the Load!64 UI. It has no special behaviour. It is not rotated and is not overwritten automatically. Additional custom `.vsf` files may be created and are treated as ordinary selectable snapshots.
