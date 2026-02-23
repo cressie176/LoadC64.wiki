@@ -86,7 +86,7 @@ games/
 - **roms/**: Required directory containing game disk images (`.d64`) or tape images. See [ROMs](ROMs) for supported formats and configuration.
 - **snapshots/**: Optional directory storing VICE save state files (`.vsf`) including autosaves, quickstart snapshots, and user saves. See [Snapshots](Snapshots) for detailed information.
 
-See [Configuration](Configuration#4-games) for detailed parameter specifications for each file.
+See [Games](Games) for detailed parameter specifications for each file.
 
 ## profiles/
 
@@ -102,7 +102,7 @@ Special behavior:
 - The `default` profile is automatically applied to all games before other profiles
 - Games can reference multiple profiles which are merged in declaration order
 
-See [Configuration](Configuration#3-profiles) for detailed information.
+See [Profiles](Profiles) for detailed information.
 
 ## state/
 

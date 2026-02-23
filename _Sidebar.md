@@ -10,14 +10,12 @@
 
 **[Media](Media)**
 
+**[Profiles](Profiles)**
+
+**[Games](Games)**
+
 **[Configuration](Configuration)**
 - [Load!64 Configuration File](Configuration#1-load64-configuration-file)
-- [Controllers](Configuration#2-controllers)
-- [Profiles](Configuration#3-profiles)
-- [Games](Configuration#4-games)
-  - [Game Configuration File](Configuration#41-game-configuration-file)
-  - [Launch Configuration File](Configuration#42-launch-configuration-file)
-  - [Library Configuration File](Configuration#43-library-configuration-file)
 
 **[Audit](Audit)**
 - [Cache](Audit#cache)

@@ -26,7 +26,7 @@ Load!64 can be configured to automatically create rolling autosave snapshots at 
 - **Retention**: Total history window to retain. See [Duration Formats](Duration-Formats) for supported formats.
 - **Rotation**: When retention is exceeded, the oldest snapshot in that schedule is deleted.
 
-Autosave schedules can be defined in both [profiles](Configuration#3-profiles) and game-specific [launch.toml](Configuration#42-launch-configuration-file) files. When multiple sources define autosaves, they are merged together. Each schedule can be individually enabled or disabled using the `enabled` flag (defaults to `true` if omitted).
+Autosave schedules can be defined in both [profiles](Profiles) and game-specific [launch.toml](Configuration#42-launch-configuration-file) files. When multiple sources define autosaves, they are merged together. Each schedule can be individually enabled or disabled using the `enabled` flag (defaults to `true` if omitted).
 
 **Example configuration**:
 
