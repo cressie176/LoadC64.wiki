@@ -27,7 +27,7 @@ Refer to the VICE documentation for the complete list of supported formats.
 
 ## Multi-Disk Games
 
-Games with multiple disks should store all ROM files in the roms/ directory. The load order is defined in the game's [launch.toml](Configuration#42-launch-configuration-file) file.
+Games with multiple disks should store all ROM files in the roms/ directory. The load order is defined in the game's [launch.toml](Games#launch-configuration-file) file.
 
 Load!64 attaches only the first ROM at launch. Users can swap disks during gameplay via Load!64's UI using the [VICE TCP Monitor](VICE-TCP-Monitor#8-swap-disks-named-roms) detach/attach commands.
 
