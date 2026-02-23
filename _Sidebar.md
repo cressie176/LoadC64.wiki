@@ -35,7 +35,8 @@
   - [OS / Driver Layer](Controllers#23-os--driver-layer)
   - [Load!64 Layer](Controllers#24-load64-layer)
   - [Emulator Integration Layer](Controllers#25-emulator-integration-layer)
-- [Glossary](Controllers#3-glossary)
+
+**[Glossary](Glossary)**
 
 **Appendix**
 - **[Duration Formats](Duration-Formats)**
