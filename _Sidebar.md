@@ -14,8 +14,7 @@
 
 **[Games](Games)**
 
-**[Configuration](Configuration)**
-- [Load!64 Configuration File](Configuration#1-load64-configuration-file)
+**[Load!64 Configuration](Load64-Configuration)**
 
 **[Audit](Audit)**
 - [Cache](Audit#cache)
