@@ -7,7 +7,7 @@ snapshots/
 ├── autosave-<frequency>-<index>.vsf
 ├── autosave-<frequency>-<index>.vsf
 ├── quickstart.vsf
-└── snapshot.vsf
+└── user-snapshot.vsf
 ```
 
 **Directory**: `<data-dir>/games/<game-slug>--<id>/snapshots/`<br/>
