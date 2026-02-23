@@ -37,12 +37,6 @@
 **[State](State)**
 
 **[Audit](Audit)**
-- [Cache](Audit#cache)
-- [When Audit Runs](Audit#when-audit-runs)
-- [Cache Index Generation](Audit#cache-index-generation)
-- [Validation Checks](Audit#validation-checks)
-- [Audit Output](Audit#audit-output)
-- [Resolution Steps](Audit#resolution-steps)
 
 **[Glossary](Glossary)**
 
