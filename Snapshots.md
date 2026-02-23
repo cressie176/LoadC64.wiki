@@ -1,5 +1,3 @@
-# Snapshots
-
 Load!64 uses VICE snapshot files to save and restore game state, enabling features like quickstart, autosave, and manual save/restore.
 
 ## Location
