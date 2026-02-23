@@ -38,8 +38,8 @@
 
 **[User Experience](User-Experience)**
 - [UX Principles](ux-principles)
-- [Launch Game Screen](ux-launch-game-screen)
-- [Now Playing Screen](ux-now-playing-screen)
+- [Launch Game Screen](launch-game-screen)
+- [Now Playing Screen](now-playing-screen)
 
 **[Glossary](Glossary)**
 
