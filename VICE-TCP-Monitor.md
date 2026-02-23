@@ -7,14 +7,18 @@ Reference guide for using VICE's binary monitor protocol in Load!64.
 Launch VICE with both binary and text monitors:
 
 ```bash
-x64sc -binarymonitor -binarymonitoraddress 127.0.0.1:6502 \
-      -remotemonitor -remotemonitoraddress 127.0.0.1:6510
+x64sc -binarymonitor -binarymonitoraddress ip4://127.0.0.1:6502 \
+      -remotemonitor -remotemonitoraddress ip4://127.0.0.1:6510
 ```
 
 - **Binary monitor (port 6502)**: Structured protocol for most operations
 - **Text monitor (port 6510)**: Text-based commands for disk attach/detach
 
-Connection timing: Wait ~2 seconds after VICE starts before connecting.
+**Connection timing**: Use a retry loop rather than fixed delays:
+1. Attempt TCP connection
+2. Send Ping (0x81) command
+3. Wait for successful response
+4. Retry after brief delay if connection fails
 
 ## Binary Protocol Overview
 
@@ -139,9 +143,12 @@ RC RC [ IS { RI | RV RV } ... ]
 | RI    | Register ID (1 byte)                     |
 | RV    | Register value (2 bytes)                 |
 
-**Effect**: Emulation stops, enters monitor mode.
+**Effect**: Any binary monitor command causes the emulator to stop and enter monitor mode. Registers Get is a convenient no-side-effects command for this purpose. The emulator remains stopped until you send Exit (0xaa).
 
-**Important**: When paused, stop autosave timers to prevent unwanted snapshots.
+**Important**:
+- When paused, stop autosave timers to prevent unwanted snapshots
+- While paused, you will continue to receive asynchronous event responses (Request ID 0xffffffff)
+- The client must keep reading and demultiplexing responses even when paused
 
 **Minimum VICE version**: 3.5
 
@@ -165,33 +172,62 @@ RC RC [ IS { RI | RV RV } ... ]
 
 ### 6. Swap Joystick Ports
 
-**Commands**: Resource Get (0x51) and Resource Set (0x52)
+**Goal**: Swap which host controller feeds each C64 control port.
 
-**Resources**:
-- `JoyPort1Device` (integer)
-- `JoyPort2Device` (integer)
+**Resources to swap**:
+- `JoyDevice1` (integer) - Host controller for joystick emulation 1
+- `JoyDevice2` (integer) - Host controller for joystick emulation 2
 
-**Device IDs**:
-- 0 = None
-- 1 = Joystick
-- 2 = Paddles
-- 3 = Mouse (1351)
-- 11 = Joystick (hit keypad)
+**Important**: Keep `JoyPort1Device` and `JoyPort2Device` set to joystick (value 1). You are not changing device types, you are swapping which host controller feeds each port.
 
-#### Get Resource (0x51)
+**Method**: Use text monitor (port 6510) for simplicity, especially if already using it for disk operations.
+
+#### Recommended procedure (using text monitor):
+
+**A. Pause emulation (via binary monitor)**:
+1. Send Registers Get (0x31) via binary monitor
+2. Read events until you receive STOPPED event (Request ID 0xffffffff)
+
+**B. Read current mappings (via text monitor)**:
+```
+resourceget "JoyDevice1"\n
+resourceget "JoyDevice2"\n
+```
+Parse the returned integer values (typically 0, 1, or sentinel values for "none").
+
+**C. Write swapped values (via text monitor)**:
+```
+resourceset "JoyDevice1" "<old JoyDevice2 value>"\n
+resourceset "JoyDevice2" "<old JoyDevice1 value>"\n
+```
+
+**D. Optional verification (via text monitor)**:
+```
+resourceget "JoyDevice1"\n
+resourceget "JoyDevice2"\n
+```
+
+**E. Resume emulation (via binary monitor)**:
+```
+02 02 00 00 00 00 [request_id] aa
+```
+
+#### Using binary monitor (alternative):
+
+**Get Resource (0x51)**:
 
 **Command body**:
 ```
 NL | RN[0..NL-1]
 ```
 
-Example - Get JoyPort1Device:
+Example - Get JoyDevice1:
 ```
-02 02 0e 00 00 00 [request_id] 51 0d 4a 6f 79 50 6f 72 74 31 44 65 76 69 63 65
+02 02 0b 00 00 00 [request_id] 51 0a 4a 6f 79 44 65 76 69 63 65 31
 ```
 
-- NL: 0x0d (13 bytes)
-- RN: "JoyPort1Device"
+- NL: 0x0a (10 bytes)
+- RN: "JoyDevice1"
 
 **Response body**:
 ```
@@ -204,31 +240,25 @@ RT | VL | RV[0..VL-1]
 | VL    | Value length                             |
 | RV    | Resource value                           |
 
-#### Set Resource (0x52)
+**Set Resource (0x52)**:
 
 **Command body**:
 ```
 RT | NL | RN[0..NL-1] | VL | RV[0..VL-1]
 ```
 
-Example - Set JoyPort1Device to Joystick (1):
+Example - Set JoyDevice1 to value 1:
 ```
-02 02 0f 00 00 00 [request_id] 52 01 0d 4a 6f 79 50 6f 72 74 31 44 65 76 69 63 65 01 01
+02 02 0c 00 00 00 [request_id] 52 01 0a 4a 6f 79 44 65 76 69 63 65 31 01 01
 ```
 
 - RT: 0x01 (Integer)
-- NL: 0x0d (13 bytes)
-- RN: "JoyPort1Device"
+- NL: 0x0a (10 bytes)
+- RN: "JoyDevice1"
 - VL: 0x01 (1 byte)
-- RV: 0x01 (value 1 = Joystick)
+- RV: 0x01
 
 **Response**: Empty body.
-
-**Swap procedure**:
-1. Get current JoyPort1Device value
-2. Get current JoyPort2Device value
-3. Set JoyPort1Device to port 2's value
-4. Set JoyPort2Device to port 1's value
 
 **Minimum VICE version**: 3.5
 
@@ -321,11 +351,13 @@ attach 8 "/full/absolute/path/to/disk.d64"\n
 
 **Workflow**:
 1. Connect to text monitor (port 6510)
-2. Send `detach 8\n`
-3. Send `attach 8 "/path/to/new-disk.d64"\n`
-4. If paused, send Exit (0xaa) via binary monitor to resume
+2. Optionally pause emulation first (Registers Get 0x31 via binary monitor) to avoid racing drive emulation
+3. Send `detach 8\n`
+4. Send `attach 8 "/path/to/new-disk.d64"\n`
+5. Read responses until prompt appears to avoid buffer buildup
+6. If paused, send Exit (0xaa) via binary monitor to resume
 
-**Important**: Must use absolute paths. Text monitor responses can be ignored.
+**Important**: Must use absolute paths.
 
 **Minimum VICE version**: 3.5
 
@@ -373,27 +405,16 @@ Example - Write 0x09 to address 0x07e2 (infinite lives):
 
 ### 11. Capture Screenshot
 
-**Command**: Resource Set (0x52) with `VICE_SCREENSHOT`
+**Method**: Use text monitor (port 6510) `screenshot` command.
 
-**Command body**:
+**Text monitor protocol**:
 ```
-RT | NL | RN[0..NL-1] | VL | RV[0..VL-1]
-```
-
-Example - Save screenshot to `/path/to/screenshot.png`:
-```
-02 02 [length] [request_id] 52 00 11 56 49 43 45 5f 53 43 52 45 45 4e 53 48 4f 54 [path_length] [path bytes...]
+screenshot "/full/absolute/path/to/screenshot.png"\n
 ```
 
-- RT: 0x00 (String)
-- NL: 0x11 (17 bytes)
-- RN: "VICE_SCREENSHOT" (ASCII)
-- VL: [length of path]
-- RV: "/path/to/screenshot.png" (ASCII)
+**Supported formats**: PNG, BMP, PCX, IFF, PPM, DOODLE (format auto-detected from extension)
 
-**Response**: Empty body.
-
-**Format**: Always saves as PNG regardless of extension.
+**Response**: Text output can be ignored.
 
 **Naming convention**: Save alongside snapshots with matching base names:
 - `autosave-10s-001.vsf` → `autosave-10s-001.png`
