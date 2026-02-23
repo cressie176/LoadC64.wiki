@@ -1,5 +1,3 @@
-## Session
-
 The session stores runtime state that is scoped to the current application execution. Session data is not persisted to disk and is cleared when Load!64 exits.
 
 ### Parameters
