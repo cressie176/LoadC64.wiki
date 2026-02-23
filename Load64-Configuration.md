@@ -1,5 +1,3 @@
-## Load!64 Configuration File
-
 **Purpose**: Defines the user configurable application and emulator settings required to run Load!64.<br/>
 **Location**: `<data-dir>/load64.toml`<br/>
 **Required**: Yes<br/>
