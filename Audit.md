@@ -66,7 +66,7 @@ The cache index provides a deterministic fingerprint to detect when library file
 6. Convert the hash to a lowercase hexadecimal string.
 7. Persist the algorithm version, hash algorithm name, and digest.
 
-**Recommended hash algorithm**: [BLAKE3](https://github.com/BLAKE3-team/BLAKE3) - Extremely fast cryptographic hash function, ideal for file integrity checking. Rust implementation: [blake3 crate](https://crates.io/crates/blake3).
+Load!64 uses [BLAKE3](https://github.com/BLAKE3-team/BLAKE3) via the [blake3 crate](https://docs.rs/blake3/).
 
 **Cache validation**: On startup, Load!64 recomputes the index hash and compares it to the cached digest. If they differ, the cache is stale and audit runs to rebuild it.
 
