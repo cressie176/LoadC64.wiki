@@ -33,7 +33,16 @@ Games with multiple disks should store all ROM files in the roms/ directory. The
 
 ## ROM Configuration
 
-To specify ROM load order for multi-disk games, define the roms array in launch.toml:
+To specify ROM load order for multi-disk games, define the roms array in launch.toml.
+
+### Parameters
+
+| Name     | Type   | Required | Notes                                                          |
+|----------|--------|----------|----------------------------------------------------------------|
+| name     | string | yes      | Display label shown in Load!64 UI (e.g., "Disk A", "Side 1"). |
+| filename | string | yes      | ROM filename in the roms/ directory.                           |
+
+### Example
 
 ```toml
 [[roms]]
@@ -44,5 +53,3 @@ filename = "disk-a.d64"
 name = "Disk B"
 filename = "disk-b.d64"
 ```
-
-The `name` field is the display label shown in the Load!64 UI. The `filename` must match a file in the roms/ directory.
