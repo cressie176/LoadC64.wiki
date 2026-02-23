@@ -34,5 +34,6 @@
 **Appendix**
 - **[Duration Formats](Duration-Formats)**
 - **[Slugs](Slugs)**
+- **[VICE TCP Monitor](VICE-TCP-Monitor)**
 - **[VICE Joystick Mapping File](VICE-Joystick-Mapping-File)**
 - **[VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File)**

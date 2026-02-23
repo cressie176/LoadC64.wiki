@@ -22,6 +22,14 @@ On application startup, Load!64 performs the following steps:
 3. **Game library indexing**: Indexes the game library by scanning the games directory.
 4. **Cache loading**: Loads the game library data from the cache. If the cache is stale, missing, or invalid, audits the game library and rebuilds the cache.
 
+During the audit process, Load!64 validates:
+- Configuration file syntax and required fields
+- Media file dimensions (must match specified requirements)
+- ROM file existence and readability
+- Snapshot file validity
+
+If validation failures occur, Load!64 will warn the user and prevent the cache from loading until issues are resolved.
+
 ## 3. Load!64 Configuration File
 
 **Purpose**: Defines the user configurable application and emulator settings required to run Load!64.<br/>
@@ -200,6 +208,7 @@ CLAUDE: Please add the concept of the supported machine(s), e.g. VIC20, C64, C12
 | notes     | string      | no       | Free-form descriptive notes displayed in the game details view.   |
 | ports     | table array | no       | Joystick port assignments as specified in the game's manual.      |
 | controls  | table array | no       | Ordered list of control actions used for UI prompts and mappings. |
+| cheats    | table array | no       | Memory address cheats that can be applied during gameplay.        |
 
 #### Ports Parameters
 | Name          | Type    | Required | Notes                                                                   |
@@ -215,6 +224,23 @@ CLAUDE: Please add the concept of the supported machine(s), e.g. VIC20, C64, C12
 | label         | string  | yes      | Human-readable label shown in UI prompts, e.g. `Fire` or `Pick Up/Drop`.                                            |
 | alias         | string  | no       | Alternative identifier for use in launch.toml mappings, e.g. `pick_up` for clarity. Must be unique within the file. |
 | display_order | integer | yes      | Determines the display order of this control in the Load!64 UI.                                                      |
+
+#### Cheats Parameters
+
+| Name          | Type        | Required | Notes                                                                                                               |
+|---------------|-------------|----------|---------------------------------------------------------------------------------------------------------------------|
+| id            | string      | yes      | Stable cheat identifier, e.g. `infinite_lives` or `invincibility`.                                                  |
+| label         | string      | yes      | Human-readable label shown in UI, e.g. `Infinite Lives` or `Invincibility`.                                         |
+| description   | string      | no       | Detailed explanation of what the cheat does.                                                                         |
+| writes        | table array | yes      | Memory writes to perform. Each write specifies an address and value.                                                 |
+| display_order | integer     | yes      | Determines the display order of this cheat in the Load!64 UI.                                                        |
+
+#### Cheat Writes Parameters
+
+| Name    | Type    | Required | Notes                                                     |
+|---------|---------|----------|-----------------------------------------------------------|
+| address | integer | yes      | Memory address to modify (hexadecimal).                   |
+| value   | integer | yes      | Value to write to the memory address (0-255).             |
 
 #### Example
 
@@ -260,6 +286,48 @@ id = "space"
 label = "Pick Up / Drop"
 alias = "pick_up"
 display_order = 6
+
+[[cheats]]
+id = "infinite_lives"
+label = "Infinite Lives"
+description = "Sets lives counter to 9"
+display_order = 1
+
+  [[cheats.writes]]
+  address = 0x07e2
+  value = 0x09
+
+[[cheats]]
+id = "invincibility"
+label = "Invincibility"
+description = "Disables damage and enables wall pass-through"
+display_order = 2
+
+  [[cheats.writes]]
+  address = 0x0a40
+  value = 0xff
+
+  [[cheats.writes]]
+  address = 0x0a41
+  value = 0x01
+
+[[cheats]]
+id = "max_score"
+label = "Max Score"
+description = "Sets score to 999999 (writes 6 BCD digits)"
+display_order = 3
+
+  [[cheats.writes]]
+  address = 0x1200
+  value = 0x99
+
+  [[cheats.writes]]
+  address = 0x1201
+  value = 0x99
+
+  [[cheats.writes]]
+  address = 0x1202
+  value = 0x99
 ```
 
 ### 8.2 Launch Configuration File
