@@ -15,7 +15,7 @@
 
 **[Controller Families](Controller-Families)**
 
-**[Controllers](Controllers)
+**[Controllers](Controllers)**
 
 **[Profiles](Profiles)**
 
