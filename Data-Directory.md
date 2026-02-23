@@ -1,7 +1,5 @@
 The Load!64 data directory contains all application data, including configuration files, game libraries, controller mappings, and cached state.
 
-## Directory Structure
-
 ```
 Load64/
 ├── load64.toml
