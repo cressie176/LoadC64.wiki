@@ -7,7 +7,7 @@ load64.toml
 
 Defines the user configurable application and emulator settings required to run Load!64.
 
-## Parameters
+## 1. Parameters
 
 | Name               | Type   | Required | Notes                                                                 |
 |--------------------|--------|----------|-----------------------------------------------------------------------|
@@ -15,7 +15,7 @@ Defines the user configurable application and emulator settings required to run 
 | log_level          | string | no       | One of: `trace`, `debug`, `info`, `warn`, `error`.                   |
 | log_file           | string | no       | An absolute or relative file path for capturing log output.          |
 
-## Platform Binaries Parameters
+## 2. Platform Binaries Parameters
 
 | Name       | Type   | Required | Notes                                                                      |
 |------------|--------|----------|----------------------------------------------------------------------------|
@@ -29,7 +29,7 @@ Defines the user configurable application and emulator settings required to run 
 | cbm5x0     | string | no       | Absolute path to VICE xcbm5x0 binary for Commodore CBM 5x0.               |
 | scpu64     | string | no       | Absolute path to VICE xscpu64 binary for SuperCPU 64.                     |
 
-### Example
+## 3. Example
 
 ```toml
 [platform_binaries]
