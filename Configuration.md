@@ -30,17 +30,23 @@ On application startup, Load!64 performs the following steps:
 
 #### Parameters
 
-| Name             | Type   | Required | Notes                                                                 |
-|------------------|--------|----------|-----------------------------------------------------------------------|
-| vice_x64sc_path  | string | yes      | Absolute path to the VICE x64sc binary.                               |
-| log_level        | string | no       | One of: `trace`, `debug`, `info`, `warn`, `error`.                    |
-| log_file         | string | no       | An absolute or relative file path for capturing log output.           |
+| Name               | Type   | Required | Notes                                                                 |
+|--------------------|--------|----------|-----------------------------------------------------------------------|
+| platform_binaries  | table  | no       | Maps platform identifiers to VICE binary absolute paths.             |
+| log_level          | string | no       | One of: `trace`, `debug`, `info`, `warn`, `error`.                   |
+| log_file           | string | no       | An absolute or relative file path for capturing log output.          |
+
+#### Platform Binaries
+
+The `platform_binaries` table maps platform identifiers to their corresponding VICE emulator binaries. Keys are platform identifiers (C64, C128, VIC20, PLUS4, PET); values are absolute paths to VICE binaries. At least one platform binary should be configured for Load!64 to launch games. Games requiring unconfigured platforms will be marked as unlaunchable.
 
 #### Example
 
 ```toml
-# VICE binaries
-vice_x64sc_path = "/Applications/VICE/bin/x64sc"
+[platform_binaries]
+C64 = "/Applications/VICE/bin/x64sc"
+C128 = "/Applications/VICE/bin/x128"
+VIC20 = "/Applications/VICE/bin/xvic"
 
 # Logging
 log_level = "debug"
@@ -487,4 +493,3 @@ enabled = false
 #### 8.6.3 snapshot.vsf
 
 `snapshot.vsf` represents a user-created snapshot saved from within VICE or via the Load!64 UI. It has no special behaviour. It is not rotated and is not overwritten automatically. Additional custom `.vsf` files may be created and are treated as ordinary selectable snapshots.
-

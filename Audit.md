@@ -58,6 +58,8 @@ digest = "6d3a2f0f0d7f2e0f9c1a9f6f6f2b5c3b0d9e4a0a2f4b1c8e3a9d2b1c0e7f1234"
 - Required fields present: `id`, `title`
 - Valid data types for all fields
 - Unique game `id` across library
+- Valid platform identifiers (C64, C128, VIC20, PLUS4, PET)
+- At least one platform has installed VICE binary in load64.toml
 - Valid port assignments (1 or 2)
 - Valid control IDs and display order
 - Valid cheat addresses (hexadecimal) and values (0-255)
@@ -123,6 +125,7 @@ If all validations pass:
 1. Cache is rebuilt with validated data
 2. Library loads normally
 3. Games appear in UI
+4. Games without installed platforms are marked as unlaunchable
 
 ### Failure
 
@@ -137,6 +140,13 @@ If validations fail:
 Error: games/example--12345/game.toml
   - Missing required field: id
 
+Error: games/example--12345/game.toml
+  - Invalid platform identifier: C65 (valid: C64, C128, VIC20, PLUS4, PET)
+
+Warning: games/example--12345/game.toml
+  - No installed VICE binary for platforms: [VIC20, PLUS4]
+  - Game marked as unlaunchable
+
 Warning: games/example--12345/media/title-screen.png
   - Incorrect dimensions: 1920×1080 (expected 1280×800)
 
@@ -149,9 +159,10 @@ Error: games/example--12345/roms/disk-b.d64
 For users encountering audit failures:
 
 1. **Configuration errors**: Fix TOML syntax and required fields
-2. **Media dimension errors**: Recapture screenshots with correct dimensions using VICE TCP Monitor
-3. **Missing ROM files**: Add missing files or update launch.toml references
-4. **Corrupted files**: Replace corrupted media/ROM/snapshot files
+2. **Platform compatibility**: Install missing VICE binaries or update platforms list in game.toml
+3. **Media dimension errors**: Recapture screenshots with correct dimensions using VICE TCP Monitor
+4. **Missing ROM files**: Add missing files or update launch.toml references
+5. **Corrupted files**: Replace corrupted media/ROM/snapshot files
 
 After fixing issues, restart Load!64 or manually trigger cache rebuild to re-run audit.
 
