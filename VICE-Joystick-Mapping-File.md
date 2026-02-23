@@ -77,12 +77,6 @@ joynum inputtype inputindex action [action_parameters]
 | 8   | Right     |
 | 16  | Fire      |
 
-## Special Key: Restore
-
-The Restore key on the C64 keyboard uses a special row value:
-```
-0 1 8 2 -3 0  # Select button = Restore key
-```
 
 ### References
 
