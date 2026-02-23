@@ -23,6 +23,7 @@ Provides game metadata (title, publisher, year, etc.) and controls.
 | notes     | string      | no       | Free-form descriptive notes displayed in the game details view.   |
 | ports     | table array | no       | Joystick port assignments as specified in the game's manual.      |
 | controls  | table array | no       | Ordered list of control actions used for UI prompts and mappings. |
+| roms      | table array | no       | Named ROM list for multi-disk games. Each entry has a display name and filename. |
 | cheats    | table array | no       | Memory address cheats that can be applied during gameplay.        |
 
 **Platform selection**: Load!64 evaluates platforms in array order and selects the first one with a configured VICE binary in `load64.toml`. If no binaries are installed, the game is marked as unlaunchable in the UI with appropriate visual treatment (grayed out, disabled launch button, warning message).
@@ -34,7 +35,16 @@ Provides game metadata (title, publisher, year, etc.) and controls.
 | id            | integer | yes      | C64 joystick port number (1 or 2).                                      |
 | player        | integer | yes      | Player number associated with this port.                                |
 
-## 2.2. Controls Parameters
+## 2.2. ROMs Parameters
+
+| Name     | Type   | Required | Notes                                                          |
+|----------|--------|----------|----------------------------------------------------------------|
+| name     | string | yes      | Display name shown in Load!64 UI (e.g., "Disk A", "Side 1").  |
+| filename | string | yes      | ROM filename in the game's roms/ directory.                    |
+
+Load!64 attaches only the first ROM at launch. Users can swap disks during gameplay via Load!64's UI using the [VICE TCP Monitor](VICE-TCP-Monitor#8-swap-disks-named-roms) detach/attach commands.
+
+## 2.3. Controls Parameters
 
 | Name          | Type    | Required | Notes                                                                                                               |
 |---------------|---------|----------|---------------------------------------------------------------------------------------------------------------------|
@@ -43,7 +53,7 @@ Provides game metadata (title, publisher, year, etc.) and controls.
 | alias         | string  | no       | Alternative identifier for use in launch.toml mappings, e.g. `pick_up` for clarity. Must be unique within the file. |
 | display_order | integer | yes      | Determines the display order of this control in the Load!64 UI.                                                      |
 
-## 2.3. Cheats Parameters
+## 2.4. Cheats Parameters
 
 | Name          | Type        | Required | Notes                                                                                                               |
 |---------------|-------------|----------|---------------------------------------------------------------------------------------------------------------------|
@@ -53,7 +63,7 @@ Provides game metadata (title, publisher, year, etc.) and controls.
 | writes        | table array | yes      | Memory writes to perform. Each write specifies an address and value.                                                 |
 | display_order | integer     | yes      | Determines the display order of this cheat in the Load!64 UI.                                                        |
 
-## 2.3.1. Cheat Writes Parameters
+## 2.4.1. Cheat Writes Parameters
 
 | Name    | Type    | Required | Notes                                                     |
 |---------|---------|----------|-----------------------------------------------------------|
@@ -105,6 +115,14 @@ id = "space"
 label = "Pick Up / Drop"
 alias = "pick_up"
 display_order = 6
+
+[[roms]]
+name = "Disk A"
+filename = "disk-a.d64"
+
+[[roms]]
+name = "Disk B"
+filename = "disk-b.d64"
 
 [[cheats]]
 id = "infinite_lives"

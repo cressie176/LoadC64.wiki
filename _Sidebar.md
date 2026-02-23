@@ -49,6 +49,7 @@
 **Appendix**
 - [Duration Formats](Duration-Formats)
 - [Slugs](Slugs)
+- [VICE Argument Merging](VICE-Argument-Merging)
 - [VICE Joystick Mapping File](VICE-Joystick-Mapping-File)
 - [VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File)
 - [VICE TCP Monitor](VICE-TCP-Monitor)

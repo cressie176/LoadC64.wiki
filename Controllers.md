@@ -17,7 +17,7 @@ Defines how a specific OS level Device maps raw input events to Load!64's canoni
 | name               | string       | yes      | Device display name |
 | family             | string       | no       | Controller family slug |
 | controls           | table        | no       | Control mappings (overrides controller family parameters) |
-| vice_args          | string array | no       | VICE command line arguments (overrides controller family parameters) |
+| vice_args          | string array | no       | VICE command line arguments (overrides controller family parameters). See [VICE Argument Merging](VICE-Argument-Merging) for merging rules. |
 | env_vars           | string array | no       | Environment variables (overrides controller family parameters) |
 
 ## 3. Controls Parameters

@@ -24,7 +24,7 @@ When a device's actual event identifiers differ from the family template, create
 |----------------|--------------|----------|-------|
 | name           | string       | yes      | Display name for this controller family |
 | controls       | table        | no       | Control mappings |
-| vice_args      | string array | no       | VICE command line arguments |
+| vice_args      | string array | no       | VICE command line arguments. See [VICE Argument Merging](VICE-Argument-Merging) for merging rules. |
 | env_vars       | string array | no       | Environment variables in `KEY=VALUE` format |
 
 ## 3. Controls Parameters
