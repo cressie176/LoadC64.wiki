@@ -1,8 +1,13 @@
-## 1. Purpose and Location
+```
+games/
+└── <game-slug>--<id>/
+    └── launch.toml
+```
 
-**Purpose**: Assigns controller inputs to game controls; defines VICE arguments and ROM order for multidisk games<br/>
-**Location**: `<data-dir>/games/<game-slug>--<id>/launch.toml`<br/>
 **Required**: No<br/>
+**Auto-generated**: No<br/>
+
+Assigns controller inputs to game controls; defines VICE arguments and ROM order for multidisk games.
 
 ## 2. Parameters
 

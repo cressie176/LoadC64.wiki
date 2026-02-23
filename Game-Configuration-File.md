@@ -1,8 +1,13 @@
-## 1. Purpose and Location
+```
+games/
+└── <game-slug>--<id>/
+    └── game.toml
+```
 
-**Purpose**: Provides game metadata (title, publisher, year, etc.) and controls.<br/>
-**Location**: `<data-dir>/games/<game-slug>--<id>/game.toml`<br/>
 **Required**: Yes<br/>
+**Auto-generated**: No<br/>
+
+Provides game metadata (title, publisher, year, etc.) and controls.
 
 ## 2. Parameters
 

@@ -1,8 +1,13 @@
-## 1. Purpose and Location
+```
+games/
+└── <game-slug>--<id>/
+    └── library.toml
+```
 
-**Purpose**: Defines how the game is represented within the Load!64 library view<br/>
-**Location**: `<data-dir>/games/<game-slug>--<id>/library.toml`<br/>
 **Required**: No<br/>
+**Auto-generated**: No<br/>
+
+Defines how the game is represented within the Load!64 library view.
 
 ## 2. Parameters
 

@@ -1,16 +1,12 @@
-## 1. Location
-
 ```
 controller-families/
-├── nintendo.toml
-├── logitech.toml
-├── playstation.toml
-└── xbox.toml
+└── <controller-family-slug>.toml
 ```
 
-**Purpose**: Defines a reusable configuration template for a brand or series of controllers that share common characteristics.<br/>
-**Location**: `<data-dir>/controller-families/<controller-family-slug>.toml`<br/>
 **Required**: No<br/>
+**Auto-generated**: Yes (when user creates a new controller family)<br/>
+
+Defines a reusable configuration template for a brand or series of controllers that share common characteristics.
 
 When creating a new controller family, Load!64 gathers the following information before saving the file:
 

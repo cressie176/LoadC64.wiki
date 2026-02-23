@@ -1,8 +1,12 @@
-## 1. Location
+```
+controllers/
+└── <device-name-slug>--<guid>.toml
+```
 
-**Purpose**: Defines how a specific OS level Device maps raw input events to Load!64's canonical controls.<br/>
-**Location**: `<data-dir>/controllers/<device-name-slug>--<guid>.toml`<br/>
 **Required**: No<br/>
+**Auto-generated**: Yes (during first-time controller setup)<br/>
+
+Defines how a specific OS level Device maps raw input events to Load!64's canonical controls.
 
 When a new controller is detected, Load!64:
 

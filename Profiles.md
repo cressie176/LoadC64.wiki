@@ -1,10 +1,10 @@
-## Location
+```
+profiles/
+└── <profile-slug>.toml
+```
 
-**Directory**: `<data-dir>/profiles/`<br/>
-**Filename**: `<profile-slug>.toml`<br/>
 **Required**: No<br/>
-
-## Purpose
+**Auto-generated**: No<br/>
 
 Profiles define reusable launch configuration that can be applied to one or more games. They use the same structure and parameters as the [Launch Configuration File](Games#launch-configuration-file), allowing common settings to be shared across multiple games. This avoids duplication when many games share the same autosave schedules, control mappings, or VICE arguments.
 
