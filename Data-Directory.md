@@ -9,7 +9,7 @@ Load64/
 └── state/
 ```
 
-## 2. Contents
+## Contents
 
 | Path | Description | Reference |
 |------|-------------|-----------|
