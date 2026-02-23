@@ -5,17 +5,17 @@ VICE joystick mapping files (.vjm) define how physical controller inputs are map
 
 A joystick map is read in as a patch to the current map.
 
-### Comment Lines
+### 2.1 Comment Lines
 Comment lines start with `#`:
 ```
 # This is a comment
 ```
 
-### 2.1 Keyword Lines
+### 2.2 Keyword Lines
 Keyword lines start with `!keyword`:
 - `!CLEAR` - Clear all existing mappings
 
-### 2.2 Mapping Lines
+### 2.3 Mapping Lines
 Normal mapping lines have the format:
 ```
 joynum inputtype inputindex action [action_parameters]
