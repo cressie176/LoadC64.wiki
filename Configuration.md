@@ -20,43 +20,43 @@ The `platform_binaries` table maps platform identifiers to their corresponding V
 
 | Identifier | Platform           | VICE Binary  |
 |------------|--------------------|--------------|
-| C64        | Commodore 64       | x64sc        |
-| C64DTV     | C64 Direct-to-TV   | x64dtv       |
-| C128       | Commodore 128      | x128         |
-| VIC20      | VIC-20             | xvic         |
-| PLUS4      | Commodore Plus/4   | xplus4       |
-| PET        | Commodore PET      | xpet         |
-| CBM2       | Commodore CBM-II   | xcbm2        |
-| CBM5x0     | Commodore CBM 5x0  | xcbm5x0      |
-| SCPU64     | SuperCPU 64        | xscpu64      |
+| c64        | Commodore 64       | x64sc        |
+| c64dtv     | C64 Direct-to-TV   | x64dtv       |
+| c128       | Commodore 128      | x128         |
+| vic20      | VIC-20             | xvic         |
+| plus4      | Commodore Plus/4   | xplus4       |
+| pet        | Commodore PET      | xpet         |
+| cbm2       | Commodore CBM-II   | xcbm2        |
+| cbm5x0     | Commodore CBM 5x0  | xcbm5x0      |
+| scpu64     | SuperCPU 64        | xscpu64      |
 
 **Parameters**:
 
 | Name       | Type   | Required | Notes                                                                      |
 |------------|--------|----------|----------------------------------------------------------------------------|
-| C64        | string | no       | Absolute path to VICE x64sc binary for Commodore 64.                      |
-| C64DTV     | string | no       | Absolute path to VICE x64dtv binary for C64 Direct-to-TV.                 |
-| C128       | string | no       | Absolute path to VICE x128 binary for Commodore 128.                      |
-| VIC20      | string | no       | Absolute path to VICE xvic binary for VIC-20.                             |
-| PLUS4      | string | no       | Absolute path to VICE xplus4 binary for Commodore Plus/4.                 |
-| PET        | string | no       | Absolute path to VICE xpet binary for Commodore PET.                      |
-| CBM2       | string | no       | Absolute path to VICE xcbm2 binary for Commodore CBM-II.                  |
-| CBM5x0     | string | no       | Absolute path to VICE xcbm5x0 binary for Commodore CBM 5x0.               |
-| SCPU64     | string | no       | Absolute path to VICE xscpu64 binary for SuperCPU 64.                     |
+| c64        | string | no       | Absolute path to VICE x64sc binary for Commodore 64.                      |
+| c64dtv     | string | no       | Absolute path to VICE x64dtv binary for C64 Direct-to-TV.                 |
+| c128       | string | no       | Absolute path to VICE x128 binary for Commodore 128.                      |
+| vic20      | string | no       | Absolute path to VICE xvic binary for VIC-20.                             |
+| plus4      | string | no       | Absolute path to VICE xplus4 binary for Commodore Plus/4.                 |
+| pet        | string | no       | Absolute path to VICE xpet binary for Commodore PET.                      |
+| cbm2       | string | no       | Absolute path to VICE xcbm2 binary for Commodore CBM-II.                  |
+| cbm5x0     | string | no       | Absolute path to VICE xcbm5x0 binary for Commodore CBM 5x0.               |
+| scpu64     | string | no       | Absolute path to VICE xscpu64 binary for SuperCPU 64.                     |
 
 #### Example
 
 ```toml
 [platform_binaries]
-C64 = "/Applications/VICE/bin/x64sc"
-C64DTV = "/Applications/VICE/bin/x64dtv"
-C128 = "/Applications/VICE/bin/x128"
-VIC20 = "/Applications/VICE/bin/xvic"
-PLUS4 = "/Applications/VICE/bin/xplus4"
-PET = "/Applications/VICE/bin/xpet"
-CBM2 = "/Applications/VICE/bin/xcbm2"
-CBM5x0 = "/Applications/VICE/bin/xcbm5x0"
-SCPU64 = "/Applications/VICE/bin/xscpu64"
+c64 = "/Applications/VICE/bin/x64sc"
+c64dtv = "/Applications/VICE/bin/x64dtv"
+c128 = "/Applications/VICE/bin/x128"
+vic20 = "/Applications/VICE/bin/xvic"
+plus4 = "/Applications/VICE/bin/xplus4"
+pet = "/Applications/VICE/bin/xpet"
+cbm2 = "/Applications/VICE/bin/xcbm2"
+cbm5x0 = "/Applications/VICE/bin/xcbm5x0"
+scpu64 = "/Applications/VICE/bin/xscpu64"
 
 # Logging
 log_level = "debug"
