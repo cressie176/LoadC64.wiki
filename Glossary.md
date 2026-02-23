@@ -1,5 +1,3 @@
-# Glossary
-
 This glossary defines key terms used throughout the Load!64 documentation, with a focus on controller and emulation concepts.
 
 ## Controllers and Input
