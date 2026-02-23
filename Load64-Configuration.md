@@ -7,19 +7,15 @@ load64.toml
 
 Defines the user configurable application and emulator settings required to run Load!64.
 
-### Parameters
+## Parameters
 
 | Name               | Type   | Required | Notes                                                                 |
 |--------------------|--------|----------|-----------------------------------------------------------------------|
-| platform_binaries  | table  | no       | Maps platform identifiers to VICE binary absolute paths.             |
+| platform_binaries  | table  | no       | Maps platform identifiers to VICE binary absolute paths. At least one platform binary should be configured for Load!64 to launch games. Games requiring unconfigured platforms will be marked as unlaunchable.   |
 | log_level          | string | no       | One of: `trace`, `debug`, `info`, `warn`, `error`.                   |
 | log_file           | string | no       | An absolute or relative file path for capturing log output.          |
 
-### Platform Binaries
-
-The `platform_binaries` table maps platform identifiers to their corresponding VICE emulator binaries. At least one platform binary should be configured for Load!64 to launch games. Games requiring unconfigured platforms will be marked as unlaunchable.
-
-### Parameters
+## Platform Binaries Parameters
 
 | Name       | Type   | Required | Notes                                                                      |
 |------------|--------|----------|----------------------------------------------------------------------------|
@@ -33,7 +29,7 @@ The `platform_binaries` table maps platform identifiers to their corresponding V
 | cbm5x0     | string | no       | Absolute path to VICE xcbm5x0 binary for Commodore CBM 5x0.               |
 | scpu64     | string | no       | Absolute path to VICE xscpu64 binary for SuperCPU 64.                     |
 
-#### Example
+### Example
 
 ```toml
 [platform_binaries]
