@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Profiles define reusable launch configuration that can be applied to one or more games. They use the same structure and parameters as the [Launch Configuration File](Configuration#42-launch-configuration-file), allowing common settings to be shared across multiple games. This avoids duplication when many games share the same autosave schedules, control mappings, or VICE arguments.
+Profiles define reusable launch configuration that can be applied to one or more games. They use the same structure and parameters as the [Launch Configuration File](Games#launch-configuration-file), allowing common settings to be shared across multiple games. This avoids duplication when many games share the same autosave schedules, control mappings, or VICE arguments.
 
 ## Referencing Profiles
 
@@ -24,7 +24,7 @@ The `default` profile (if it exists) is implicitly applied before all other prof
 
 ## Supported Parameters
 
-See [Launch Configuration File](Configuration#42-launch-configuration-file) for the parameters table. Only parameters marked "Profile: yes" can be defined in profile files.
+See [Launch Configuration File](Games#launch-configuration-file) for the parameters table. Only parameters marked "Profile: yes" can be defined in profile files.
 
 Profile-compatible parameters include:
 - `autosaves` - Rolling autosave schedules

@@ -379,11 +379,11 @@ This approach allows controller configurations to use partial override syntax wh
 
 ### 2.4.3 Game Configuration
 
-Game configuration defines which C64 ports are used by a game and which controls are available for each port. Games specify controls using canonical control names (e.g., fire, space) that can be mapped to physical controller inputs via the launch configuration. See [Game Configuration File](Configuration#41-game-configuration-file) for details.
+Game configuration defines which C64 ports are used by a game and which controls are available for each port. Games specify controls using canonical control names (e.g., fire, space) that can be mapped to physical controller inputs via the launch configuration. See [Game Configuration File](Games#game-configuration-file) for details.
 
 ### 2.4.4 Launch Configuration
 
-Launch configuration maps game-specific controls to canonical controls for each player. This allows the same controller to behave differently depending on the game's control scheme. For example, button_south might map to "fire" in one game and "jump" in another. See [Launch Configuration File](Configuration#42-launch-configuration-file) for details.
+Launch configuration maps game-specific controls to canonical controls for each player. This allows the same controller to behave differently depending on the game's control scheme. For example, button_south might map to "fire" in one game and "jump" in another. See [Launch Configuration File](Games#launch-configuration-file) for details.
 
 ## 2.5 Emulator Integration Layer
 
