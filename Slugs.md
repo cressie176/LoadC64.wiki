@@ -8,7 +8,7 @@ Slug uniqueness requirements vary by context:
 - **Must be unique**: Controller families and profiles require globally unique slugs within their respective directories.
 - **Combined with ID**: Games and controllers combine slugs with unique IDs (e.g., `atic-atac--54321`) to ensure uniqueness while maintaining readability.
 
-## 3. Slug Formation Rules
+## 3. Format
 
 Valid slugs must conform to the following rules:
 
