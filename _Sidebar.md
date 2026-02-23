@@ -1,4 +1,6 @@
+<div align="center">
 <img src="assets/Load64.png" alt="Load!64 Logo" width="200">
+</div>
 
 **[Home](Home)**
 
@@ -33,6 +35,11 @@
 **[State](State)**
 
 **[Audit](Audit)**
+
+**[User Experience](User-Experience)**
+- [UX Principles](ux/UX-Principles)
+- [Launch Game Screen](ux/Launch-Game-Screen)
+- [Now Playing Screen](ux/Now-Playing-Screen)
 
 **[Glossary](Glossary)**
 
