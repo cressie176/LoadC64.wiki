@@ -62,9 +62,11 @@ The cache index provides a deterministic fingerprint to detect when library file
 2. Record each file's path, size, and mtime.
 3. Sort the file records by `path` in ascending lexicographic order.
 4. Build canonical string in the format `<path>\0<size>\0<mtime>\n`.
-5. Compute a blake3 hash of the resulting byte sequence.
+5. Compute a hash of the resulting byte sequence using BLAKE3.
 6. Convert the hash to a lowercase hexadecimal string.
-7. Persist the algorithm version, hash algorithm used, and digest.
+7. Persist the algorithm version, hash algorithm name, and digest.
+
+**Recommended hash algorithm**: [BLAKE3](https://github.com/BLAKE3-team/BLAKE3) - Extremely fast cryptographic hash function, ideal for file integrity checking. Rust implementation: [blake3 crate](https://crates.io/crates/blake3).
 
 **Cache validation**: On startup, Load!64 recomputes the index hash and compares it to the cached digest. If they differ, the cache is stale and audit runs to rebuild it.
 

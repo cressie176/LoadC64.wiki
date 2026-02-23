@@ -21,9 +21,4 @@ Duration strings consist of one or more number-unit pairs where:
 
 ## 4. Implementation
 
-Load!64 uses a standard duration parsing library for handling these formats. The library determines:
-- Supported units and their abbreviations
-- Validation rules and error messages
-- Parsing behavior for combined durations
-
-Refer to the library's documentation for comprehensive format specifications and validation details.
+Load!64 uses the [humantime](https://docs.rs/humantime/) Rust library for duration parsing. Refer to the library documentation for complete format specifications and validation details.
