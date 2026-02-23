@@ -152,8 +152,6 @@ The slug is derived from the game's title and may not be unique. The id is the g
 **Location**: `<data-dir>/games/<game-slug>--<id>/game.toml`<br/>
 **Required**: Yes<br/>
 
-CLAUDE: Please add the concept of the supported machine(s), e.g. VIC20, C64, C128. These should map to the Load!64 configuration where the binaries must be set. This will be an ordered list, and Load!64 will pick the first installed binary from the list. If there are no installed binaries, the UI should prevent launch and apply appropriate visual treatment. If you can think of a better word than "machines" please do.
-
 #### Parameters
 
 | Name      | Type        | Required | Notes                                                             |
@@ -163,10 +161,20 @@ CLAUDE: Please add the concept of the supported machine(s), e.g. VIC20, C64, C12
 | publisher | string      | no       | Name of the publishing company.                                   |
 | year      | integer     | no       | Original release year.                                            |
 | genre     | string      | no       | Primary genre classification.                                     |
+| platforms | string array| no       | Ordered list of compatible platforms (e.g., `["C64", "C128"]`). Load!64 uses the first installed platform. |
 | notes     | string      | no       | Free-form descriptive notes displayed in the game details view.   |
 | ports     | table array | no       | Joystick port assignments as specified in the game's manual.      |
 | controls  | table array | no       | Ordered list of control actions used for UI prompts and mappings. |
 | cheats    | table array | no       | Memory address cheats that can be applied during gameplay.        |
+
+**Platform identifiers**:
+- `C64` - Commodore 64
+- `C128` - Commodore 128
+- `VIC20` - VIC-20
+- `PLUS4` - Commodore Plus/4
+- `PET` - Commodore PET
+
+**Platform selection**: Load!64 evaluates platforms in array order and selects the first one with a configured VICE binary in `load64.toml`. If no binaries are installed, the game is marked as unlaunchable in the UI with appropriate visual treatment (grayed out, disabled launch button, warning message).
 
 #### Ports Parameters
 | Name          | Type    | Required | Notes                                                                   |
@@ -208,6 +216,7 @@ title = "Atic Atac"
 publisher = "Ultimate Play The Game"
 year = 1983
 genre = "Action Adventure"
+platforms = ["C64"]
 notes = "Explore Atic Atac castle collecting keys and treasure."
 
 [[ports]]
@@ -294,16 +303,15 @@ display_order = 3
 **Location**: `<data-dir>/games/<game-slug>--<id>/launch.toml`<br/>
 **Required**: No<br/>
 
-CLAUDE: Please rework the roms parameter so we can have a named list of roms, e.g. "Disk A" => "disk1.d64". Also add VICE's fliplist support.
-
 #### Parameters
 
 | Name      | Type          | Required | Profile | Notes                                                                                                            |
 |-----------|---------------|----------|---------|------------------------------------------------------------------------------------------------------------------|
 | profiles  | string array  | no       | no      | Names of profiles to apply. Profiles are applied in array order; later profiles override earlier ones.          |
-| autosaves | table array   | no       | yes     | Rolling autosave schedules with frequency and retention. See [Autosave snapshots](#861-autosave-snapshots).           |
+| autosaves | table array   | no       | yes     | Rolling autosave schedules with frequency and retention. See [Autosave snapshots](#861-autosave-snapshots).     |
 | controls  | table         | no       | yes     | Maps controller inputs to game control ids or aliases from game.toml.                                            |
-| roms      | string array  | no       | no      | ROM filenames in load order for multidisk games. If omitted, uses filesystem order.                              |
+| roms      | table array   | no       | no      | Named ROM list for multi-disk games. Each entry has a display name and filename.                                 |
+| fliplist  | boolean       | no       | no      | Enable VICE fliplist for automatic disk management. Defaults to `true` if `roms` is specified.                   |
 | vice_args | string array  | no       | yes     | Additional VICE command line arguments. Prefix with `!` to remove previously accumulated arguments.              |
 
 **Profile column**: Indicates whether this parameter can be defined in a profile file. Parameters marked 'no' can only be specified in the game's launch.toml.
@@ -311,6 +319,17 @@ CLAUDE: Please rework the roms parameter so we can have a named list of roms, e.
 #### Controls Parameters
 
 The `controls` table maps Load!64's [canonical control names](Controllers#24-load64-layer) to game control identifiers defined in game.toml. Keys are canonical control names (e.g. `dpad_up`, `button_south`); values are control ids or aliases from game.toml (e.g. `up`, `fire`, `pick_up`).
+
+#### ROMs Parameters
+
+| Name     | Type   | Required | Notes                                                          |
+|----------|--------|----------|----------------------------------------------------------------|
+| name     | string | yes      | Display name shown in Load!64 UI (e.g., "Disk A", "Side 1").  |
+| filename | string | yes      | ROM filename in the game's roms/ directory.                    |
+
+**Fliplist**: When `fliplist = true` (default if roms specified), Load!64 uses VICE's fliplist feature to pre-configure all disks for easy swapping during gameplay. Users can then use VICE's built-in fliplist commands or Load!64's disk swap UI to change disks without manually detaching/attaching.
+
+**Without fliplist**: When `fliplist = false`, Load!64 attaches only the first ROM at launch. Users must manually swap disks via Load!64's UI using the [VICE TCP Monitor](VICE-TCP-Monitor#8-swap-disks-named-roms) detach/attach commands.
 
 #### Autosaves Parameters
 | Name      | Type    | Required | Notes                                                                                                   |
@@ -356,10 +375,15 @@ dpad_right = "right"
 button_south = "fire"
 button_west = "pick_up"
 
-roms = [
-  "disk-a.d64",
-  "disk-b.d64"
-]
+[[roms]]
+name = "Disk A"
+filename = "disk-a.d64"
+
+[[roms]]
+name = "Disk B"
+filename = "disk-b.d64"
+
+fliplist = true
 
 vice_args = [
   "-autostart-warp",
