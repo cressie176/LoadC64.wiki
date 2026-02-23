@@ -1,3 +1,4 @@
+## 1. Overview
 ```
 games/
 └── <game-slug>--<id>/
@@ -21,11 +22,11 @@ Assigns controller inputs to game controls; defines VICE arguments and ROM order
 
 **Profile column**: Indicates whether this parameter can be defined in a profile file. Parameters marked 'no' can only be specified in the game's launch.toml.
 
-## 2.1. Controls Parameters
+## 3. Controls Parameters
 
 The `controls` table maps Load!64's [canonical control names](Controllers#24-load64-layer) to game control identifiers defined in game.toml. Keys are canonical control names (e.g. `dpad_up`, `button_south`); values are control ids or aliases from game.toml (e.g. `up`, `fire`, `pick_up`).
 
-## 2.2. ROMs Parameters
+## 4. ROMs Parameters
 
 | Name     | Type   | Required | Notes                                                          |
 |----------|--------|----------|----------------------------------------------------------------|
@@ -34,7 +35,7 @@ The `controls` table maps Load!64's [canonical control names](Controllers#24-loa
 
 Load!64 attaches only the first ROM at launch. Users can swap disks during gameplay via Load!64's UI using the [VICE TCP Monitor](VICE-TCP-Monitor#8-swap-disks-named-roms) detach/attach commands.
 
-## 2.3. Autosaves Parameters
+## 5. Autosaves Parameters
 
 | Name      | Type    | Required | Notes                                                                                                   |
 |-----------|---------|----------|---------------------------------------------------------------------------------------------------------|
@@ -42,7 +43,7 @@ Load!64 attaches only the first ROM at launch. Users can swap disks during gamep
 | retention | string  | yes      | Total history window to retain. See [Duration Formats](Duration-Formats) for format specification.      |
 | enabled   | boolean | no       | Enables this autosave schedule. Defaults to `true` if omitted.                                          |
 
-## 3. VICE Argument Merging
+## 6. VICE Argument Merging
 
 VICE arguments are merged with the following priority (highest first):
 
@@ -57,7 +58,7 @@ Removal tokens:
 - A token beginning with `!` removes previously accumulated arguments matching that option name.
 - The option name is defined as the substring following the leading `-` or `+` up to `=` or end of token.
 
-## 4. Example
+## 7. Example
 
 ```toml
 profiles = ["debug", "shmups"]
