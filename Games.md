@@ -1,7 +1,3 @@
-## Location
-
-Games reside in `games/<game-slug>--<id>/` which contains the following structure:
-
 ```
 games/
 └── <game-slug>--<id>/
@@ -12,9 +8,6 @@ games/
     ├── roms/
     └── snapshots/
 ```
-
-**Directory**: `<data-dir>/games/`<br/>
-**Format**: `<game-slug>--<id>/`<br/>
 
 The slug is derived from the game's title and may not be unique. The id is the game's GameBase id.
 
