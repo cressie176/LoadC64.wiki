@@ -1,5 +1,3 @@
-# State
-
 Load!64 persists application state between sessions to provide continuity and restore user preferences.
 
 ## Location
