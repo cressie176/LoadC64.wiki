@@ -1,25 +1,23 @@
 **[Home](Home)**
 
+**[Data Directory](Data-Directory)**
+
+**[State](State)**
+
 **[Configuration](Configuration)**
-- [Data Directory Structure](Configuration#1-data-directory-structure)
-- [Initialisation](Configuration#2-initialisation)
-- [Load!64 Configuration File](Configuration#3-load64-configuration-file)
-- [Cache](Configuration#4-cache)
-  - [Library Data File](Configuration#41-library-data-file)
-  - [Library Index File](Configuration#42-library-index-file)
-- [State](Configuration#5-state)
-  - [State File](Configuration#51-state-file)
-- [Controllers](Configuration#6-controllers)
-- [Profiles](Configuration#7-profiles)
-- [Games](Configuration#8-games)
-  - [Game Configuration File](Configuration#81-game-configuration-file)
-  - [Launch Configuration File](Configuration#82-launch-configuration-file)
-  - [Library Configuration File](Configuration#83-library-configuration-file)
-  - [Media Files](Configuration#84-media-files)
-  - [ROMs](Configuration#85-roms)
-  - [Snapshot Files](Configuration#86-snapshot-files)
+- [Load!64 Configuration File](Configuration#1-load64-configuration-file)
+- [Controllers](Configuration#2-controllers)
+- [Profiles](Configuration#3-profiles)
+- [Games](Configuration#4-games)
+  - [Game Configuration File](Configuration#41-game-configuration-file)
+  - [Launch Configuration File](Configuration#42-launch-configuration-file)
+  - [Library Configuration File](Configuration#43-library-configuration-file)
+  - [Media Files](Configuration#44-media-files)
+  - [ROMs](Configuration#45-roms)
+  - [Snapshot Files](Configuration#46-snapshot-files)
 
 **[Audit](Audit)**
+- [Cache](Audit#cache)
 - [When Audit Runs](Audit#when-audit-runs)
 - [Cache Index Generation](Audit#cache-index-generation)
 - [Validation Checks](Audit#validation-checks)

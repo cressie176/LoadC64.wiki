@@ -2,11 +2,56 @@
 
 The audit process validates the Load!64 game library and ensures all configuration files, media, ROMs, and snapshots meet requirements before building the cache.
 
+## Cache
+
+Load!64 uses a two-file caching system to enable fast application startup:
+
+```
+cache/
+├── library.data
+└── library-index.toml
+```
+
+### library.data
+
+**Purpose**: Stores the serialized game library model in a binary format optimized for fast deserialization.<br/>
+**Location**: `<data-dir>/cache/library.data`<br/>
+**Required**: Yes (auto-created by audit)<br/>
+
+This file contains the complete in-memory representation of the game library after parsing and validating all configuration files. On startup, Load!64 deserializes this file directly into memory, avoiding the need to re-parse hundreds or thousands of TOML files. This provides near-instantaneous library loading even for large collections.
+
+The file is regenerated whenever the audit process runs.
+
+### library-index.toml
+
+**Purpose**: Contains a deterministic fingerprint of all input files to detect when the cache becomes stale.<br/>
+**Location**: `<data-dir>/cache/library-index.toml`<br/>
+**Required**: Yes (auto-created by audit)<br/>
+
+This file stores a cryptographic hash computed from the paths, sizes, and modification times of all library input files. On startup, Load!64 recomputes this hash and compares it to the cached value. If they differ, the cache is stale and the audit process runs to rebuild it.
+
+**File format**:
+
+| Name            | Type    | Required | Notes                                                                 |
+|-----------------|---------|----------|-----------------------------------------------------------------------|
+| version         | integer | yes      | Cache index schema version. Increment if the algorithm changes.       |
+| hash_algorithm  | string  | yes      | Hash algorithm used to compute the digest, e.g. `blake3`.             |
+| digest          | string  | yes      | Lowercase hexadecimal hash of the canonical input byte sequence.      |
+
+**Example**:
+
+```toml
+version = 1
+hash_algorithm = "blake3"
+digest = "6d3a2f0f0d7f2e0f9c1a9f6f6f2b5c3b0d9e4a0a2f4b1c8e3a9d2b1c0e7f1234"
+```
+
 ## When Audit Runs
 
 The audit process executes during cache rebuild when:
-- Cache is missing or invalid
-- Cache index is stale (files have changed)
+- Cache files are missing
+- Cache index file is invalid or corrupted
+- Cache index digest does not match the recomputed hash (files have changed)
 - User manually triggers a library refresh
 
 ## Cache Index Generation
@@ -31,22 +76,6 @@ The cache index provides a deterministic fingerprint to detect when library file
 5. Compute a blake3 hash of the resulting byte sequence.
 6. Convert the hash to a lowercase hexadecimal string.
 7. Persist the algorithm version, hash algorithm used, and digest.
-
-**File format** (`cache/library-index.toml`):
-
-| Name            | Type   | Required | Notes                                                                 |
-|-----------------|--------|----------|-----------------------------------------------------------------------|
-| version         | integer| yes      | Cache index schema version. Increment if the algorithm changes.       |
-| hash_algorithm  | string | yes      | Hash algorithm used to compute the digest, e.g. `blake3`.             |
-| digest          | string | yes      | Lowercase hexadecimal hash of the canonical input byte sequence.      |
-
-**Example**:
-
-```toml
-version = 1
-hash_algorithm = "blake3"
-digest = "6d3a2f0f0d7f2e0f9c1a9f6f6f2b5c3b0d9e4a0a2f4b1c8e3a9d2b1c0e7f1234"
-```
 
 **Cache validation**: On startup, Load!64 recomputes the index hash and compares it to the cached digest. If they differ, the cache is stale and audit runs to rebuild it.
 

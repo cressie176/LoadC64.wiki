@@ -1,28 +1,4 @@
-## 1. Data Directory Structure
-
-The Load!64 data directory contains the following structure:
-
-```
-Load64/
-├── load64.toml
-├── cache/
-├── controllers/
-├── controller-families/
-├── games/
-├── profiles/
-└── state/
-```
-
-## 2. Initialisation
-
-On application startup, Load!64 performs the following steps:
-
-1. **Data directory validation**: Validates the data directory structure. If the structure is missing or invalid, creates or repairs it.
-2. **Configuration validation**: Validates the load64.toml file. If the file is missing or invalid, prompts the user for any missing configuration and persists it to load64.toml.
-3. **Game library indexing**: Indexes the game library by scanning the games directory.
-4. **Cache loading**: Loads the game library data from the cache. If the cache is stale, missing, or invalid, runs the [audit process](Audit) and rebuilds the cache.
-
-## 3. Load!64 Configuration File
+## 1. Load!64 Configuration File
 
 **Purpose**: Defines the user configurable application and emulator settings required to run Load!64.<br/>
 **Location**: `<data-dir>/load64.toml`<br/>
@@ -53,58 +29,7 @@ log_level = "debug"
 log_file  = "load64.log"
 ```
 
-## 4. Cache
-
-```
-cache/
-├── library.data
-└── library-index.toml
-```
-
-### 4.1 Library Data File
-
-**Purpose**: Stores the serialised, derived in memory library model used at runtime for fast startup and querying.<br/>
-**Location**: `<data-dir>/cache/library.data`<br/>
-**Required**: Yes<br/>
-
-### 4.2 Library Index File
-
-**Purpose**: Contains the deterministic fingerprint of library input files used to determine whether the cached library remains valid.<br/>
-**Location**: `<data-dir>/cache/library-index.toml`<br/>
-**Required**: Yes<br/>
-
-See [Audit](Audit#cache-index-generation) for details on how the cache index is generated and validated.
-
-## 5. State
-
-```
-state/
-└── state.toml
-```
-
-### 5.1 State File
-
-**Purpose**: Contains application state.<br/>
-**Location**: `<data-dir>/state/state.toml`<br/>
-**Required**: Yes<br/>
-
-#### Parameters
-
-| Name                  | Type     | Required | Notes                                                                 |
-|-----------------------|----------|----------|-----------------------------------------------------------------------|
-| last_game_id          | integer  | no       | GameBase id of the last successfully launched game.                   |
-| last_window_width     | integer  | no       | Last window width in pixels.                                          |
-| last_window_height    | integer  | no       | Last window height in pixels.                                         |
-
-#### Example
-
-```toml
-last_game_id = 12345
-last_window_width = 1280
-last_window_height = 800
-```
-
-## 6. Controllers
+## 2. Controllers
 
 **Purpose**: Defines controller families and device-specific configurations.<br/>
 **Location**: `<data-dir>/controllers/` and `<data-dir>/controller-families/`<br/>
@@ -117,13 +42,13 @@ Controllers and controller families are documented in detail on the [Controllers
 
 See the [Controllers](Controllers) page for complete documentation on the layered controller model, configuration file formats, and merge behavior.
 
-## 7. Profiles
+## 3. Profiles
 
 **Purpose**: Defines reusable launch configuration that can be applied to one or more games.<br/>
 **Location**: `<data-dir>/profiles/<profile-slug>.toml`<br/>
 **Required**: No<br/>
 
-Profiles use the same structure and parameters as the [Launch Configuration File](#82-launch-configuration-file), allowing common settings to be shared across multiple games. This avoids duplication when many games share the same autosave schedules, control mappings, or VICE arguments.
+Profiles use the same structure and parameters as the [Launch Configuration File](#42-launch-configuration-file), allowing common settings to be shared across multiple games. This avoids duplication when many games share the same autosave schedules, control mappings, or VICE arguments.
 
 A game may reference one or more profiles from its `launch.toml` configuration as follows:
 
@@ -133,9 +58,9 @@ profiles = ["two-player", "shmups"]
 
 Profiles are applied in array order. Later profiles override earlier ones where conflicts occur. The `default` profile (if it exists) is implicitly applied before all other profiles.
 
-**Supported parameters**: See [Launch Configuration File](#82-launch-configuration-file) for the parameters table. Only parameters marked "Profile: yes" can be defined in profile files.
+**Supported parameters**: See [Launch Configuration File](#42-launch-configuration-file) for the parameters table. Only parameters marked "Profile: yes" can be defined in profile files.
 
-## 8. Games
+## 4. Games
 
 Games reside in `games/<game-slug>--<id>/` which contains the following structure:
 
@@ -152,7 +77,7 @@ games/
 
 The slug is derived from the game's title and may not be unique. The id is the game's GameBase id.
 
-### 8.1 Game Configuration File
+### 4.1 Game Configuration File
 
 **Purpose**: Provides game metadata (title, publisher, year, etc.) and controls.<br/>
 **Location**: `<data-dir>/games/<game-slug>--<id>/game.toml`<br/>
@@ -303,7 +228,7 @@ display_order = 3
   value = 0x99
 ```
 
-### 8.2 Launch Configuration File
+### 4.2 Launch Configuration File
 
 **Purpose**: Assigns controller inputs to game controls; defines VICE arguments and ROM order for multidisk games<br/>
 **Location**: `<data-dir>/games/<game-slug>--<id>/launch.toml`<br/>
@@ -314,10 +239,9 @@ display_order = 3
 | Name      | Type          | Required | Profile | Notes                                                                                                            |
 |-----------|---------------|----------|---------|------------------------------------------------------------------------------------------------------------------|
 | profiles  | string array  | no       | no      | Names of profiles to apply. Profiles are applied in array order; later profiles override earlier ones.          |
-| autosaves | table array   | no       | yes     | Rolling autosave schedules with frequency and retention. See [Autosave snapshots](#861-autosave-snapshots).     |
+| autosaves | table array   | no       | yes     | Rolling autosave schedules with frequency and retention. See [Autosave snapshots](#461-autosave-snapshots).     |
 | controls  | table         | no       | yes     | Maps controller inputs to game control ids or aliases from game.toml.                                            |
 | roms      | table array   | no       | no      | Named ROM list for multi-disk games. Each entry has a display name and filename.                                 |
-| fliplist  | boolean       | no       | no      | Enable VICE fliplist for automatic disk management. Defaults to `true` if `roms` is specified.                   |
 | vice_args | string array  | no       | yes     | Additional VICE command line arguments. Prefix with `!` to remove previously accumulated arguments.              |
 
 **Profile column**: Indicates whether this parameter can be defined in a profile file. Parameters marked 'no' can only be specified in the game's launch.toml.
@@ -333,9 +257,7 @@ The `controls` table maps Load!64's [canonical control names](Controllers#24-loa
 | name     | string | yes      | Display name shown in Load!64 UI (e.g., "Disk A", "Side 1").  |
 | filename | string | yes      | ROM filename in the game's roms/ directory.                    |
 
-**Fliplist**: When `fliplist = true` (default if roms specified), Load!64 uses VICE's fliplist feature to pre-configure all disks for easy swapping during gameplay. Users can then use VICE's built-in fliplist commands or Load!64's disk swap UI to change disks without manually detaching/attaching.
-
-**Without fliplist**: When `fliplist = false`, Load!64 attaches only the first ROM at launch. Users must manually swap disks via Load!64's UI using the [VICE TCP Monitor](VICE-TCP-Monitor#8-swap-disks-named-roms) detach/attach commands.
+Load!64 attaches only the first ROM at launch. Users can swap disks during gameplay via Load!64's UI using the [VICE TCP Monitor](VICE-TCP-Monitor#8-swap-disks-named-roms) detach/attach commands.
 
 #### Autosaves Parameters
 | Name      | Type    | Required | Notes                                                                                                   |
@@ -389,8 +311,6 @@ filename = "disk-a.d64"
 name = "Disk B"
 filename = "disk-b.d64"
 
-fliplist = true
-
 vice_args = [
   "-autostart-warp",
   "+confirmonexit",
@@ -398,7 +318,7 @@ vice_args = [
 ]
 ```
 
-### 8.3 Library Configuration File
+### 4.3 Library Configuration File
 
 **Purpose**: Defines how the game is represented within the Load!64 library view<br/>
 **Location**: `<data-dir>/games/<game-slug>--<id>/library.toml`<br/>
@@ -420,7 +340,7 @@ hidden = true
 sort_title = "Eidolon, The"
 ```
 
-### 8.4 Media Files
+### 4.4 Media Files
 
 ```
 media/
@@ -439,7 +359,7 @@ media/
 
 When Load!64 loads images, they are scaled proportionally to fit entirely within the specified bounding box, maintaining the original aspect ratio. Images are letterboxed if necessary and centered both vertically and horizontally. Images smaller than the bounding box are centered and upscaled. Load!64 supports both JPEG and PNG formats.
   
-### 8.5 ROMs
+### 4.5 ROMs
 
 ```
 roms/
@@ -449,7 +369,7 @@ roms/
 
 There is no enforced naming convention for game ROMs.
 
-### 8.6 Snapshot Files
+### 4.6 Snapshot Files
 
 ```
 snapshots/
@@ -461,7 +381,7 @@ snapshots/
 
 The `snapshots/` directory stores VICE snapshot (`.vsf`) files associated with a specific game. Snapshots can be selected from the Load!64 UI when launching a game.
 
-#### 8.6.1 Autosave snapshots
+#### 4.6.1 Autosave snapshots
 
 Load!64 can be configured to automatically create rolling autosave snapshots at regular intervals. Each autosave schedule defines a frequency and retention period:
 
@@ -486,10 +406,10 @@ retention = "1h"
 enabled = false
 ```
 
-#### 8.6.2 quickstart.vsf
+#### 4.6.2 quickstart.vsf
 
 `quickstart.vsf` is an optional snapshot intended to start the game in a ready-to-play state, for example at the title screen or the beginning of gameplay. If present, Load!64 offers “Quickstart” as a launch option to bypass intro and loading sequences. Only one `quickstart.vsf` is maintained per game.
 
-#### 8.6.3 snapshot.vsf
+#### 4.6.3 snapshot.vsf
 
 `snapshot.vsf` represents a user-created snapshot saved from within VICE or via the Load!64 UI. It has no special behaviour. It is not rotated and is not overwritten automatically. Additional custom `.vsf` files may be created and are treated as ordinary selectable snapshots.
