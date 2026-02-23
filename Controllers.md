@@ -9,15 +9,6 @@ controllers/
 
 Defines how a specific OS level Device maps raw input events to Load!64's canonical controls.
 
-When a new controller is detected, Load!64:
-
-1. Attempts to determine the controller family from the device name
-2. Allows the user to confirm the detected controller family, select a different family, create a new family, or skip family configuration
-3. Gathers control mappings (optional, overrides family parameters)
-4. Gathers VICE command line arguments (optional, overrides family parameters)
-5. Gathers environment variables (optional, overrides family parameters)
-6. Saves the controller configuration file
-
 ## 2. Parameters
 
 | Name               | Type         | Required | Notes |
