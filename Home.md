@@ -18,6 +18,8 @@ Load!64 addresses the complexity of bridging modern gaming controllers with C64 
 3. **[Controllers](Controllers)** - Set up specific controller devices
 4. **[Games](Games)** - Add and configure games in your library
 5. **[Profiles](Profiles)** - Create reusable launch configurations
+6. **[Glossary](Glossary)** - Common terms and definitions
+
 
 ## Core Concepts
 
@@ -46,21 +48,9 @@ This separation makes controller mappings predictable, portable, and maintainabl
 - **[Session](Session)** - Runtime game state and configuration
 - **[State](State)** - Persistent application state across launches
 
-### Tools & Utilities
-
-- **[VICE TCP Monitor](VICE-TCP-Monitor)** - Runtime control and debugging
-- **[Audit](Audit)** - Validate configuration and detect issues
-- **[Glossary](Glossary)** - Common terms and definitions
-
 ## Appendix
 
 - **[Duration Formats](Duration-Formats)** - Time format specifications for autosaves
 - **[Slugs](Slugs)** - Naming conventions for files and directories
 - **[VICE Joystick Mapping File](VICE-Joystick-Mapping-File)** - VJM file format reference
 - **[VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File)** - Keyboard mapping details
-
-## Need Help?
-
-- Check the [Glossary](Glossary) for term definitions
-- Review [Architecture](Architecture) for design principles
-- See the [Audit](Audit) page for troubleshooting configuration issues
