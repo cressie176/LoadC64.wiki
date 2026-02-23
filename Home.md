@@ -1,3 +1,5 @@
+![Load!64 Logo](assets/Load64.png)
+
 # Load!64 Wiki
 
 Welcome to the Load!64 wiki. Load!64 is a C64 game launcher and emulator frontend that simplifies controller configuration, game management, and VICE emulator integration.
