@@ -3,14 +3,17 @@ games/
 └── <game-slug>--<id>/
     └── snapshots/
         ├── autosave-<frequency>-<index>.vsf
+        ├── autosave-<frequency>-<index>.png
         ├── quickstart.vsf
-        └── <user-defined>.vsf
+        ├── quickstart.png
+        ├── <user-defined>.vsf
+        └── <user-defined>.png
 ```
 
 **Required**: No<br/>
-**Auto-generated**: Yes (for autosave snapshots)<br/>
+**Auto-generated**: Yes (for autosave snapshots and their screenshots)<br/>
 
-VICE snapshot files (`.vsf` format) that save and restore game state, enabling features like quickstart, autosave, and manual save/restore.
+VICE snapshot files (`.vsf` format) that save and restore game state, enabling features like quickstart, autosave, and manual save/restore. When snapshots are taken with Load!64, a screenshot (`.png`) is automatically captured alongside each snapshot file for visual identification in the UI.
 
 ## Autosave Snapshots
 
