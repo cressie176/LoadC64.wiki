@@ -1,12 +1,6 @@
 **[Home](Home)**
 
 **[Architecture](Architecture)**
-- [Layered Model](Architecture#1-layered-model)
-- [Configuration Flow](Architecture#2-configuration-flow)
-- [Controller Hardware Layer](Architecture#3-controller-hardware-layer)
-- [OS / Driver Layer](Architecture#4-os--driver-layer)
-- [Load!64 Layer](Architecture#5-load64-layer)
-- [Emulator Integration Layer](Architecture#6-emulator-integration-layer)
 
 **[Data Directory](Data-Directory)**
 
