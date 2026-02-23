@@ -1,5 +1,3 @@
-## Duration Formats
-
 Load!64 uses human-readable duration strings for time-based configuration parameters such as autosave frequency and retention.
 
 ### Format
