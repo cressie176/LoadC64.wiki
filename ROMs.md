@@ -2,7 +2,8 @@
 games/
 └── <game-slug>--<id>/
     └── roms/
-        └── <rom-file>.d64
+        └── <rom-file-1>.d64
+        └── <rom-file-2>.d64
 ```
 
 **Required**: Yes<br/>
