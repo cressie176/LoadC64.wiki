@@ -81,6 +81,20 @@ The cache index provides a deterministic fingerprint to detect when library file
 
 ### Configuration Files
 
+**Controller Configuration**:
+
+When the audit process builds the controller configuration cache, it validates the merged configuration (after merging controller-specific overrides with controller family defaults):
+
+**Validation Errors (Fail)**:
+- All controls must have all required fields after merging (control_name, canonical_name, event, display_order)
+- All display_order values must be unique within the merged control set
+- All control_name values must be unique within the merged control set
+
+**Validation Warnings (Continue)**:
+- Duplicate event identifiers across different controls (may indicate configuration error, though multiple buttons can legitimately fire the same event)
+
+This approach allows controller configurations to use partial override syntax while ensuring the final merged configuration is complete and valid before runtime.
+
 **Game Configuration (game.toml)**:
 - Required fields present: `id`, `title`
 - Valid data types for all fields

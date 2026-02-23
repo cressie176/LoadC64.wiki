@@ -72,17 +72,3 @@ Controls are merged by control_name with controller family's controls.
 - Controls defined only in the controller config are added
 
 In the example above, the controller configuration overrides only the `event` field for controls "A" and "B", while inheriting their `canonical_name` and `display_order` from the logitech family.
-
-## 6. Validation
-
-When the audit process builds the controller configuration cache, it validates the merged configuration:
-
-**Validation Errors (Fail)**:
-- All controls must have all required fields after merging (control_name, canonical_name, event, display_order)
-- All display_order values must be unique within the merged control set
-- All control_name values must be unique within the merged control set
-
-**Validation Warnings (Continue)**:
-- Duplicate event identifiers across different controls (may indicate configuration error, though multiple buttons can legitimately fire the same event)
-
-This approach allows controller configurations to use partial override syntax while ensuring the final merged configuration is complete and valid before runtime.
