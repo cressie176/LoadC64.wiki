@@ -20,15 +20,7 @@ On application startup, Load!64 performs the following steps:
 1. **Data directory validation**: Validates the data directory structure. If the structure is missing or invalid, creates or repairs it.
 2. **Configuration validation**: Validates the load64.toml file. If the file is missing or invalid, prompts the user for any missing configuration and persists it to load64.toml.
 3. **Game library indexing**: Indexes the game library by scanning the games directory.
-4. **Cache loading**: Loads the game library data from the cache. If the cache is stale, missing, or invalid, audits the game library and rebuilds the cache.
-
-During the audit process, Load!64 validates:
-- Configuration file syntax and required fields
-- Media file dimensions (must match specified requirements)
-- ROM file existence and readability
-- Snapshot file validity
-
-If validation failures occur, Load!64 will warn the user and prevent the cache from loading until issues are resolved.
+4. **Cache loading**: Loads the game library data from the cache. If the cache is stale, missing, or invalid, runs the [audit process](Audit) and rebuilds the cache.
 
 ## 3. Load!64 Configuration File
 
@@ -75,41 +67,7 @@ cache/
 **Location**: `<data-dir>/cache/library-index.toml`<br/>
 **Required**: Yes<br/>
 
-The cache index is generated using the following process:
-
-1. Enumerate the following files:
-
-    - `load64.toml`
-    - `controllers/*.toml`
-    - `controller-families/*.toml`
-    - `games/*/game.toml`
-    - `games/*/launch.toml`
-    - `games/*/library.toml`
-    - `games/*/roms/*`
-    - `games/*/media/*`
-
-2. Record each file's path, size, and mtime.
-3. Sort the file records by `path` in ascending lexicographic order.
-4. Build canonical string in the format `<path>\0<size>\0<mtime>\n`.
-5. Compute a blake3 hash of the resulting byte sequence.
-6. Convert the hash to a lowercase hexadecimal string.
-7. Persist the algorithm version, hash algorithm used, and digest.
-
-#### Parameters
-
-| Name            | Type   | Required | Notes                                                                 |
-|-----------------|--------|----------|-----------------------------------------------------------------------|
-| version         | integer| yes      | Cache index schema version. Increment if the algorithm changes.       |
-| hash_algorithm  | string | yes      | Hash algorithm used to compute the digest, e.g. `blake3`.             |
-| digest          | string | yes      | Lowercase hexadecimal hash of the canonical input byte sequence.      |
-
-#### Example
-
-```toml
-version = 1
-hash_algorithm = "blake3"
-digest = "6d3a2f0f0d7f2e0f9c1a9f6f6f2b5c3b0d9e4a0a2f4b1c8e3a9d2b1c0e7f1234"
-```
+See [Audit](Audit#cache-index-generation) for details on how the cache index is generated and validated.
 
 ## 5. State
 

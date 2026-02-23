@@ -32,6 +32,7 @@
 - [Glossary](Controllers#3-glossary)
 
 **Appendix**
+- **[Audit](Audit)**
 - **[Duration Formats](Duration-Formats)**
 - **[Slugs](Slugs)**
 - **[VICE TCP Monitor](VICE-TCP-Monitor)**
