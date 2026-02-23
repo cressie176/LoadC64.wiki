@@ -1,11 +1,13 @@
 ## Location
 
 ```
-media/
-├── cover-thumbnail.png
-├── gameplay-screen.png
-├── loading-screen.png
-└── title-screen.png
+games/
+└── <game-slug>--<id>/
+    └──media/
+       ├── cover-thumbnail.png
+       ├── gameplay-screen.png
+       ├── loading-screen.png
+       └── title-screen.png
 ```
 
 **Directory**: `<data-dir>/games/<game-slug>--<id>/media/`<br/>
