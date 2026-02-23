@@ -1,3 +1,5 @@
+## Location
+
 All application data resides in a single data directory:
 
 ```
