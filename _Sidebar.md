@@ -19,23 +19,9 @@
 **[Profiles](Profiles)**
 
 **[Games](Games)**
-- [Game Configuration File](Games#game-configuration-file)
-  - [Parameters](Games#parameters)
-  - [Ports Parameters](Games#ports-parameters)
-  - [Controls Parameters](Games#controls-parameters)
-  - [Cheats Parameters](Games#cheats-parameters)
-  - [Cheat Writes Parameters](Games#cheat-writes-parameters)
-  - [Example](Games#example)
-- [Launch Configuration File](Games#launch-configuration-file)
-  - [Parameters](Games#parameters-1)
-  - [Controls Parameters](Games#controls-parameters-1)
-  - [ROMs Parameters](Games#roms-parameters)
-  - [Autosaves Parameters](Games#autosaves-parameters)
-  - [VICE argument merging](Games#vice-argument-merging)
-  - [Example](Games#example-1)
-- [Library Configuration File](Games#library-configuration-file)
-  - [Parameters](Games#parameters-2)
-  - [Example](Games#example-2)
+- [Game Configuration File](Game-Configuration-File)
+- [Launch Configuration File](Launch-Configuration-File)
+- [Library Configuration File](Library-Configuration-File)
 
 **[ROMs](ROMs)**
 
