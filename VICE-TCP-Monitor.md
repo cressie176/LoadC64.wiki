@@ -60,8 +60,6 @@ x64sc -binarymonitor -binarymonitoraddress ip4://127.0.0.1:6502 \
 
 All multi-byte values use **little endian** byte order.
 
----
-
 ## Operations
 
 ### 1. Check VICE Launch and Version
