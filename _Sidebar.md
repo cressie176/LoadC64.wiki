@@ -8,6 +8,8 @@
 
 **[ROMs](ROMs)**
 
+**[Media](Media)**
+
 **[Configuration](Configuration)**
 - [Load!64 Configuration File](Configuration#1-load64-configuration-file)
 - [Controllers](Configuration#2-controllers)
@@ -16,7 +18,6 @@
   - [Game Configuration File](Configuration#41-game-configuration-file)
   - [Launch Configuration File](Configuration#42-launch-configuration-file)
   - [Library Configuration File](Configuration#43-library-configuration-file)
-  - [Media Files](Configuration#44-media-files)
 
 **[Audit](Audit)**
 - [Cache](Audit#cache)

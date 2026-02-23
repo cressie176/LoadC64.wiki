@@ -82,7 +82,7 @@ games/
 - **game.toml**: Required file defining game metadata (title, publisher, year), platform compatibility, control definitions, and cheat codes
 - **launch.toml**: Optional file mapping controller inputs to game controls, defining ROM load order, autosave schedules, and VICE arguments
 - **library.toml**: Optional file controlling game visibility and sort order in the library view
-- **media/**: Optional directory containing cover thumbnails and screenshot images (PNG/JPEG)
+- **media/**: Optional directory containing cover thumbnails and screenshot images (PNG/JPEG). See [Media](Media) for file specifications.
 - **roms/**: Required directory containing game disk images (`.d64`) or tape images. See [ROMs](ROMs) for supported formats and configuration.
 - **snapshots/**: Optional directory storing VICE save state files (`.vsf`) including autosaves, quickstart snapshots, and user saves. See [Snapshots](Snapshots) for detailed information.
 
