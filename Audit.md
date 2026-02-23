@@ -72,15 +72,20 @@ The cache index provides a deterministic fingerprint to detect when library file
 
 The audit process validates the data directory to ensure all configuration files, media, ROMs, and snapshots meet requirements before building the cache.
 
-### Load!64 Configuration (load64.toml)
+**Severity levels**:
+- **Fatal**: Aborts the audit process and prevents cache generation
+- **Error**: Affected game excluded from cache, audit continues with remaining games
+- **Warning**: Recorded in state.toml, may affect launchability, audit continues
 
-See [[Load64 Configuration]] for field specifications.
+### Load!64 Configuration (load64.toml)
 
 | Check | Severity | Notes |
 |-------|----------|-------|
-| Valid data types for all fields | Error | Type mismatches prevent deserialization |
-| Log level is valid if specified | Error | See [[Load64 Configuration]] for valid log levels |
-| Platform binary paths are valid if specified | Error | Paths must be absolute and point to valid VICE binaries |
+| Valid data types for all fields | Fatal | Type mismatches prevent deserialization |
+| Log level is valid if specified | Fatal | Invalid log level prevents deserialization |
+| Platform binary paths are valid if specified | Fatal | Paths must be absolute and point to valid VICE binaries |
+
+See [[Load64 Configuration]] for field specifications.
 
 ### Controller Configuration
 
@@ -88,99 +93,104 @@ When building the controller configuration cache, the audit validates the merged
 
 | Check | Severity | Notes |
 |-------|----------|-------|
-| All controls have required fields (control_name, canonical_name, event, display_order) | Error | Final merged configuration must be complete |
-| All display_order values are unique | Error | Prevents ambiguous control ordering |
-| All control_name values are unique | Error | Prevents duplicate control definitions |
+| All controls have required fields (control_name, canonical_name, event, display_order) | Fatal | Final merged configuration must be complete |
+| All control_name values are unique | Fatal | Prevents duplicate control definitions |
+| All display_order values are unique | Warning | Non-unique values result in non-deterministic ordering |
 | Event identifiers are unique across controls | Warning | Multiple buttons can legitimately fire the same event |
 
 ### Game Configuration (game.toml)
 
-See [[Game Configuration File]] for field specifications.
-
 | Check | Severity | Notes |
 |-------|----------|-------|
-| Required fields present (id, title) | Error | Minimum fields for a valid game entry |
-| Valid data types for all fields | Error | Type mismatches prevent deserialization |
-| Game id is unique across library | Error | Duplicate IDs cause conflicts |
-| Platform identifiers are valid | Error | See [[Game Configuration File]] for valid platforms |
-| At least one platform has installed VICE binary | Warning | Game marked as unlaunchable if no platforms available |
-| Port assignments are valid | Error | See [[Game Configuration File]] for valid port values |
-| Control IDs and display order are valid | Error | Must reference defined controls |
-| Cheat addresses are hexadecimal | Error | Invalid format prevents parsing |
-| Cheat values are 0-255 | Error | Outside valid byte range |
+| Required fields present | Error | Game excluded from cache |
+| Valid data types for all fields | Error | Game excluded from cache |
+| Game id is unique across library | Fatal | Duplicate IDs cause cache conflicts |
+| Platform identifiers are valid | Error | Game excluded from cache |
+| At least one platform has installed VICE binary | Warning | Game marked as unlaunchable in state.toml |
+| Port assignments are valid | Error | Game excluded from cache |
+| Control IDs and display order are valid | Error | Game excluded from cache |
+| Cheat addresses are hexadecimal | Error | Game excluded from cache |
+| Cheat values are 0-255 | Error | Game excluded from cache |
+
+See [[Game Configuration File]] for field specifications.
 
 ### Launch Configuration (launch.toml)
 
-See [[Launch Configuration File]] for field specifications.
-
 | Check | Severity | Notes |
 |-------|----------|-------|
-| Profile references are valid | Error | Must reference existing [[Profiles]] |
-| Autosave frequency and retention formats are valid | Error | See [[Duration Formats]] for valid syntax |
-| Control mappings reference game.toml controls | Error | Unmapped controls cause runtime errors |
-| ROM filenames exist in roms/ directory | Error | Missing ROMs prevent game launch |
-| VICE arguments syntax is valid | Error | See [[VICE Argument Merging]] for syntax rules |
+| Profile references are valid | Error | Game excluded from cache |
+| Autosave frequency and retention formats are valid | Error | Game excluded from cache |
+| Control mappings reference game.toml controls | Error | Game excluded from cache |
+| ROM filenames exist in roms/ directory | Error | Game excluded from cache |
+| VICE arguments syntax is valid | Error | Game excluded from cache |
+
+See [[Launch Configuration File]] for field specifications. See also [[Profiles]], [[Duration Formats]], and [[VICE Argument Merging]].
 
 ### Library Configuration (library.toml)
 
-See [[Library Configuration File]] for field specifications.
-
 | Check | Severity | Notes |
 |-------|----------|-------|
-| Boolean and string values are valid | Error | Type mismatches prevent deserialization |
-| sort_title format is valid if specified | Error | Invalid format causes sorting errors |
+| Boolean and string values are valid | Error | Game excluded from cache |
+| sort_title format is valid if specified | Error | Game excluded from cache |
+
+See [[Library Configuration File]] for field specifications.
 
 ### Media Files
-
-See [[Media]] for file specifications.
 
 | Check | Severity | Notes |
 |-------|----------|-------|
 | File exists and is readable | Warning | Image excluded from cache |
-| Valid format | Warning | See [[Media]] for supported formats. Image excluded from cache |
-| Dimensions match requirements | Warning | See [[Media]] for required dimensions. Image excluded from cache |
+| Valid format | Warning | Image excluded from cache |
+| Dimensions match requirements | Warning | Image excluded from cache |
 | File is not corrupted or truncated | Warning | Image excluded from cache |
 
-### ROM Files
+See [[Media]] for file specifications.
 
-See [[ROMs]] for file specifications.
+### ROM Files
 
 | Check | Severity | Notes |
 |-------|----------|-------|
 | ROM files referenced in launch.toml exist | Warning | Game marked as unlaunchable in state.toml |
 | Files are readable | Warning | Game marked as unlaunchable in state.toml |
-| Supported format | Warning | See [[ROMs]] for supported formats. Game marked as unlaunchable in state.toml |
+| Supported format | Warning | Game marked as unlaunchable in state.toml |
 | Files are not corrupted | Warning | Game marked as unlaunchable in state.toml |
+
+See [[ROMs]] for file specifications.
 
 ### Snapshot Files
 
-See [[Snapshots]] for file specifications.
-
 | Check | Severity | Notes |
 |-------|----------|-------|
-| Valid VICE snapshot format | Warning | See [[Snapshots]] for supported formats. Snapshot marked as unlaunchable in state.toml |
+| Valid VICE snapshot format | Warning | Snapshot marked as unlaunchable in state.toml |
 | Not corrupted or truncated | Warning | Snapshot marked as unlaunchable in state.toml |
 | Readable by VICE version | Warning | Snapshot marked as unlaunchable in state.toml |
 
 Snapshot files are optional and do not cause validation failure if missing.
 
+See [[Snapshots]] for file specifications.
+
 ## 6. Example Output
 
 ```
+Fatal: load64.toml
+  - Invalid log level: verbose
+
 Error: games/example--12345/game.toml
   - Missing required field: id
+  - Game excluded from cache
 
-Error: games/example--12345/game.toml
-  - Invalid platform identifier: C65 (valid: C64, C128, VIC20, PLUS4, PET)
+Error: games/example--56789/game.toml
+  - Invalid platform identifier: C65
 
-Warning: games/example--12345/game.toml
+Warning: games/example--99999/game.toml
   - No installed VICE binary for platforms: [VIC20, PLUS4]
-  - Game marked as unlaunchable
+  - Game marked as unlaunchable in state.toml
 
-Warning: games/example--12345/media/title-screen.png
+Warning: games/example--99999/media/title-screen.png
   - Incorrect dimensions: 1920×1080 (expected 1280×800)
+  - Image excluded from cache
 
-Warning: games/example--12345/roms/disk-b.d64
+Warning: games/example--99999/roms/disk-b.d64
   - File not found (referenced in launch.toml)
-  - Game marked as unlaunchable
+  - Game marked as unlaunchable in state.toml
 ```
