@@ -36,7 +36,7 @@ This separation makes controller mappings predictable, portable, and maintainabl
 
 ### Configuration Files
 
-- **[Game Configuration File](Game-Configuration-File)** - Game metadata, ports, controls, and cheats
+- **[Game Configuration File](Game-Configuration-File)** - Game metadata, ports, and controls
 - **[Launch Configuration File](Launch-Configuration-File)** - Control mappings, autosaves, and VICE arguments
 - **[Library Configuration File](Library-Configuration-File)** - Library-wide game lists and metadata
 

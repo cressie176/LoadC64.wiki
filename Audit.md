@@ -111,8 +111,6 @@ When building the controller configuration cache, the audit validates the merged
 | At least one platform has installed VICE binary | Warning | Game marked as unlaunchable in state.toml |
 | Port assignments are valid | Error | Game excluded from cache |
 | Control IDs and display order are valid | Error | Game excluded from cache |
-| Cheat addresses are hexadecimal | Error | Game excluded from cache |
-| Cheat values are 0-255 | Error | Game excluded from cache |
 
 See [[Game Configuration File]] for field specifications.
 

@@ -359,47 +359,7 @@ attach 8 "/full/absolute/path/to/disk.d64"\n
 
 ---
 
-### 10. Apply Cheats (Memory Write)
-
-**Command**: Memory Set (0x02)
-
-**Command body**:
-```
-FX | SA SA | EA EA | MS | BI BI | MM[0..EA-SA]
-```
-
-| Field | Description                                         |
-|-------|-----------------------------------------------------|
-| FX    | Side effects? (0x00=false, >=0x01=true)             |
-| SA    | Start address (2 bytes, little endian)              |
-| EA    | End address inclusive (2 bytes, little endian)      |
-| MS    | Memspace (0x00=main, 0x01-0x04=drives 8-11)         |
-| BI    | Bank ID (2 bytes, use 0 for main memory)            |
-| MM    | Memory bytes to write (EA-SA+1 bytes)               |
-
-Example - Write 0x09 to address 0x07e2 (infinite lives):
-```
-02 02 07 00 00 00 [request_id] 02 00 e2 07 e2 07 00 00 00 09
-```
-
-- FX: 0x00 (no side effects - recommended for cheats)
-- SA: 0x07e2
-- EA: 0x07e2 (single byte)
-- MS: 0x00 (main memory)
-- BI: 0x0000
-- MM: 0x09
-
-**Response**: Empty body.
-
-**Important**: Set FX=0x00 for cheats to avoid hardware side effects.
-
-**Multiple writes**: For cheats requiring multiple addresses, send multiple Memory Set commands (one per address or range).
-
-**Minimum VICE version**: 3.5
-
----
-
-### 11. Capture Screenshot
+### 10. Capture Screenshot
 
 **Method**: Use text monitor (port 6510) `screenshot` command.
 
