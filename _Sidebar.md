@@ -19,6 +19,13 @@
   - [ROMs](Configuration#85-roms)
   - [Snapshot Files](Configuration#86-snapshot-files)
 
+**[Audit](Audit)**
+- [When Audit Runs](Audit#when-audit-runs)
+- [Cache Index Generation](Audit#cache-index-generation)
+- [Validation Checks](Audit#validation-checks)
+- [Audit Output](Audit#audit-output)
+- [Resolution Steps](Audit#resolution-steps)
+
 **[Session](Session)**
 
 **[Controllers](Controllers)**
@@ -32,7 +39,6 @@
 - [Glossary](Controllers#3-glossary)
 
 **Appendix**
-- **[Audit](Audit)**
 - **[Duration Formats](Duration-Formats)**
 - **[Slugs](Slugs)**
 - **[VICE TCP Monitor](VICE-TCP-Monitor)**
