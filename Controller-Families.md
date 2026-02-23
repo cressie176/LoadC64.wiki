@@ -9,13 +9,6 @@ controller-families/
 
 Defines a reusable configuration template for a brand or series of controllers that share common characteristics.
 
-When creating a new controller family, Load!64 gathers the following information before saving the file:
-
-1. Controller family name
-2. Control mappings (control name, canonical name, event identifier, display order)
-3. VICE command line arguments (optional)
-4. Environment variables (optional)
-
 **Important**: Controller family mappings serve as a **seed template** for devices in that family. Event identifiers are **per-device** and may vary even within a family due to driver variations, firmware versions, or mode switches (e.g., XInput vs DirectInput). Controller configurations are the **source of truth** for event identifiers. Families primarily capture:
 
 - Human friendly control names (e.g. "A", "B", "X", "Y", "Left Shoulder", "Left Trigger", etc.)
