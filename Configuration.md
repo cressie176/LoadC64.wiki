@@ -186,6 +186,8 @@ The slug is derived from the game's title and may not be unique. The id is the g
 **Location**: `<data-dir>/games/<game-slug>--<id>/game.toml`<br/>
 **Required**: Yes<br/>
 
+CLAUDE: Please add the concept of the supported machine(s), e.g. VIC20, C64, C128. These should map to the Load!64 configuration where the binaries must be set. This will be an ordered list, and Load!64 will pick the first installed binary from the list. If there are no installed binaries, the UI should prevent launch and apply appropriate visual treatment. If you can think of a better word than "machines" please do.
+
 #### Parameters
 
 | Name      | Type        | Required | Notes                                                             |
@@ -265,6 +267,8 @@ display_order = 6
 **Purpose**: Assigns controller inputs to game controls; defines VICE arguments and ROM order for multidisk games<br/>
 **Location**: `<data-dir>/games/<game-slug>--<id>/launch.toml`<br/>
 **Required**: No<br/>
+
+CLAUDE: Please rework the roms parameter so we can have a named list of roms, e.g. "Disk A" => "disk1.d64". Also add VICE's fliplist support.
 
 #### Parameters
 
