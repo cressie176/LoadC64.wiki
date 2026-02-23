@@ -1,5 +1,3 @@
-# Audit
-
 The audit process validates the Load!64 game library and ensures all configuration files, media, ROMs, and snapshots meet requirements before building the cache.
 
 ## Cache
