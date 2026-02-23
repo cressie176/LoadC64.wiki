@@ -17,7 +17,7 @@ Load64/
 **Type**: Configuration file<br/>
 **Required**: Yes<br/>
 
-Defines platform binaries (VICE emulator paths), logging settings, and other user-configurable options required to run Load!64. See [Configuration](Configuration#1-load64-configuration-file) for detailed parameters.
+Defines platform binaries (VICE emulator paths), logging settings, and other user-configurable options required to run Load!64. See [Load!64 Configuration](Load64-Configuration) for detailed parameters.
 
 ## cache/
 
