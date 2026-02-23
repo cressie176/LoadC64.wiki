@@ -414,18 +414,18 @@ screenshot "/full/absolute/path/to/screenshot.png"\n
 
 **Supported formats**: PNG, BMP, PCX, IFF, PPM, DOODLE (format auto-detected from extension)
 
-**Response**: Text output can be ignored.
+**Important**: Read responses until prompt appears to avoid buffer buildup, even if you ignore the text content.
 
 **Naming convention**: Save alongside snapshots with matching base names:
 - `autosave-10s-001.vsf` → `autosave-10s-001.png`
 - `quickstart.vsf` → `quickstart.png`
 
 **Workflow for autosaves**:
-1. Pause emulation (Registers Get 0x31)
+1. Pause emulation (Registers Get 0x31 via binary monitor)
 2. Stop autosave timers
-3. Capture screenshot (Resource Set with VICE_SCREENSHOT)
-4. Save snapshot (Dump 0x41)
-5. Resume emulation (Exit 0xaa)
+3. Capture screenshot (text monitor: `screenshot "/path/to/file.png"\n`, then read until prompt)
+4. Save snapshot (Dump 0x41 via binary monitor)
+5. Resume emulation (Exit 0xaa via binary monitor)
 6. Restart autosave timers
 
 **Minimum VICE version**: 3.5
