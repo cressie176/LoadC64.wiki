@@ -1,3 +1,4 @@
+## 1. Overview
 ```
 games/
 └── <game-slug>--<id>/
@@ -11,7 +12,7 @@ games/
 
 The slug is derived from the game's title and may not be unique. The id is the game's GameBase id.
 
-## Configuration Files
+## 2. Configuration Files
 
 Each game directory contains up to three TOML configuration files:
 
