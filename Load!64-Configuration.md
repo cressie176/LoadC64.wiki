@@ -1,10 +1,10 @@
-## 1. Load!64 Configuration File
+## Load!64 Configuration File
 
 **Purpose**: Defines the user configurable application and emulator settings required to run Load!64.<br/>
 **Location**: `<data-dir>/load64.toml`<br/>
 **Required**: Yes<br/>
 
-#### Parameters
+### Parameters
 
 | Name               | Type   | Required | Notes                                                                 |
 |--------------------|--------|----------|-----------------------------------------------------------------------|
@@ -12,11 +12,11 @@
 | log_level          | string | no       | One of: `trace`, `debug`, `info`, `warn`, `error`.                   |
 | log_file           | string | no       | An absolute or relative file path for capturing log output.          |
 
-#### Platform Binaries
+### Platform Binaries
 
 The `platform_binaries` table maps platform identifiers to their corresponding VICE emulator binaries. At least one platform binary should be configured for Load!64 to launch games. Games requiring unconfigured platforms will be marked as unlaunchable.
 
-**Parameters**:
+### Parameters
 
 | Name       | Type   | Required | Notes                                                                      |
 |------------|--------|----------|----------------------------------------------------------------------------|
