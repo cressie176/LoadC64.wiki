@@ -62,12 +62,6 @@ The index increments with each new save within that frequency schedule.
 
 If present, Load!64 offers "Quickstart" as a launch option, allowing users to bypass long loading sequences, cracktros, or unskippable intros.
 
-**Behavior**:
-- Only one `quickstart.vsf` per game
-- Manually created by user (via VICE or Load!64 UI)
-- Not automatically overwritten or rotated
-- Optional - if absent, quickstart option is not shown
-
 ### 4. Manual Snapshot
 
 **Filename**: `<user-defined>.vsf`<br/>
