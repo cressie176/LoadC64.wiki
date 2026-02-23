@@ -1,4 +1,4 @@
-## Location
+## 1. Overview
 
 ```
 games/
@@ -13,7 +13,7 @@ games/
 **Directory**: `<data-dir>/games/<game-slug>--<id>/media/`<br/>
 **Required**: No<br/>
 
-## Files
+## 2. Files
 
 | File                | Required | Height (px) | Width (px) | Notes                                                          |
 | ------------------- | -------- | ----------- | ---------- | -------------------------------------------------------------- |
@@ -22,10 +22,10 @@ games/
 | loading-screen.png  | no       | 800         | 1280       | Screenshot of the original C64 loading screen.                 |
 | title-screen.png    | no       | 800         | 1280       | Screenshot of the title screen shown in the game details view. |
 
-## Image Scaling
+## 3. Image Scaling
 
 When Load!64 loads images, they are scaled proportionally to fit entirely within the specified bounding box, maintaining the original aspect ratio. Images are letterboxed if necessary and centered both vertically and horizontally. Images smaller than the bounding box are centered and upscaled.
 
-## Supported Formats
+## 4. Supported Formats
 
 Load!64 supports both JPEG and PNG formats.
