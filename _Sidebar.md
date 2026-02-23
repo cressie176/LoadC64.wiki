@@ -1,3 +1,5 @@
+<img src="assets/Load64.png" alt="Load!64 Logo" width="200">
+
 **[Home](Home)**
 
 **[Architecture](Architecture)**
