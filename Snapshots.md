@@ -1,3 +1,4 @@
+## 1. Overview
 ```
 games/
 └── <game-slug>--<id>/
@@ -15,7 +16,7 @@ games/
 
 VICE snapshot files (`.vsf` format) that save and restore game state, enabling features like quickstart, autosave, and manual save/restore. When snapshots are taken with Load!64, a screenshot (`.png`) is automatically captured alongside each snapshot file for visual identification in the UI.
 
-## Autosave Snapshots
+## 2. Autosave Snapshots
 
 **Filename pattern**: `autosave-<frequency>-<index>.vsf`<br/>
 **Purpose**: Automatic rolling backups created at regular intervals during gameplay<br/>
@@ -29,7 +30,7 @@ Load!64 can be configured to automatically create rolling autosave snapshots at 
 
 Autosave schedules can be defined in both [profiles](Profiles) and game-specific [launch.toml](Games#launch-configuration-file) files. When multiple sources define autosaves, they are merged together. Each schedule can be individually enabled or disabled using the `enabled` flag (defaults to `true` if omitted).
 
-**Example configuration**:
+### 2.1 Example
 
 ```toml
 [[autosaves]]
@@ -53,7 +54,7 @@ This configuration creates two autosave schedules:
 
 The index increments with each new save within that frequency schedule.
 
-### Quickstart Snapshot
+### 3. Quickstart Snapshot
 
 **Filename**: `quickstart.vsf`<br/>
 **Purpose**: Bypasses loading screens and intro sequences<br/>
@@ -67,7 +68,7 @@ If present, Load!64 offers "Quickstart" as a launch option, allowing users to by
 - Not automatically overwritten or rotated
 - Optional - if absent, quickstart option is not shown
 
-### Manual Snapshot
+### 4. Manual Snapshot
 
 **Filename**: `<user-defined>.vsf`<br/>
 **Purpose**: User-created save point<br/>
