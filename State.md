@@ -1,19 +1,12 @@
-Load!64 persists application state between sessions to provide continuity and restore user preferences.
-
-## Location
-
 ```
 state/
 └── state.toml
 ```
 
-**File path**: `<data-dir>/state/state.toml`<br/>
-**Format**: TOML configuration file<br/>
-**Required**: Yes (auto-created)<br/>
+**Required**: Yes<br/>
+**Auto-generated**: Yes (on first launch)<br/>
 
-## Purpose
-
-The state file captures transient application data that changes during runtime but should persist across sessions. Unlike configuration files which define how the application should behave, the state file records what the application was doing when it last closed.
+Captures transient application data that changes during runtime but should persist across sessions. Unlike configuration files which define how the application should behave, the state file records what the application was doing when it last closed.
 
 ## Lifecycle
 

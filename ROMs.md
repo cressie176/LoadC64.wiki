@@ -1,13 +1,14 @@
-## Location
-
 ```
-roms/
-├── disk1.d64
-└── disk2.d64
+games/
+└── <game-slug>--<id>/
+    └── roms/
+        └── <rom-file>.d64
 ```
 
-**Directory**: `<data-dir>/games/<game-slug>--<id>/roms/`<br/>
 **Required**: Yes<br/>
+**Auto-generated**: No<br/>
+
+ROM files for the game. Load!64 supports VICE-compatible formats including `.d64`, `.d71`, `.d81`, `.t64`, `.prg`, and `.crt`.
 
 ## File Naming
 

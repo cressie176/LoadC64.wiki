@@ -1,18 +1,16 @@
-Load!64 uses VICE snapshot files to save and restore game state, enabling features like quickstart, autosave, and manual save/restore.
-
-## Location
-
 ```
-snapshots/
-├── autosave-<frequency>-<index>.vsf
-├── autosave-<frequency>-<index>.vsf
-├── quickstart.vsf
-└── user-snapshot.vsf
+games/
+└── <game-slug>--<id>/
+    └── snapshots/
+        ├── autosave-<frequency>-<index>.vsf
+        ├── quickstart.vsf
+        └── <user-defined>.vsf
 ```
 
-**Directory**: `<data-dir>/games/<game-slug>--<id>/snapshots/`<br/>
-**Format**: VICE Snapshot Format (`.vsf`)<br/>
 **Required**: No<br/>
+**Auto-generated**: Yes (for autosave snapshots)<br/>
+
+VICE snapshot files (`.vsf` format) that save and restore game state, enabling features like quickstart, autosave, and manual save/restore.
 
 ## Autosave Snapshots
 
