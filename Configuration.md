@@ -14,15 +14,49 @@
 
 #### Platform Binaries
 
-The `platform_binaries` table maps platform identifiers to their corresponding VICE emulator binaries. Keys are platform identifiers (C64, C128, VIC20, PLUS4, PET); values are absolute paths to VICE binaries. At least one platform binary should be configured for Load!64 to launch games. Games requiring unconfigured platforms will be marked as unlaunchable.
+The `platform_binaries` table maps platform identifiers to their corresponding VICE emulator binaries. At least one platform binary should be configured for Load!64 to launch games. Games requiring unconfigured platforms will be marked as unlaunchable.
+
+**Supported Platforms**:
+
+| Identifier | Platform           | VICE Binary  |
+|------------|--------------------|--------------|
+| C64        | Commodore 64       | x64sc        |
+| C64DTV     | C64 Direct-to-TV   | x64dtv       |
+| C128       | Commodore 128      | x128         |
+| VIC20      | VIC-20             | xvic         |
+| PLUS4      | Commodore Plus/4   | xplus4       |
+| PET        | Commodore PET      | xpet         |
+| CBM2       | Commodore CBM-II   | xcbm2        |
+| CBM5x0     | Commodore CBM 5x0  | xcbm5x0      |
+| SCPU64     | SuperCPU 64        | xscpu64      |
+
+**Parameters**:
+
+| Name       | Type   | Required | Notes                                                                      |
+|------------|--------|----------|----------------------------------------------------------------------------|
+| C64        | string | no       | Absolute path to VICE x64sc binary for Commodore 64.                      |
+| C64DTV     | string | no       | Absolute path to VICE x64dtv binary for C64 Direct-to-TV.                 |
+| C128       | string | no       | Absolute path to VICE x128 binary for Commodore 128.                      |
+| VIC20      | string | no       | Absolute path to VICE xvic binary for VIC-20.                             |
+| PLUS4      | string | no       | Absolute path to VICE xplus4 binary for Commodore Plus/4.                 |
+| PET        | string | no       | Absolute path to VICE xpet binary for Commodore PET.                      |
+| CBM2       | string | no       | Absolute path to VICE xcbm2 binary for Commodore CBM-II.                  |
+| CBM5x0     | string | no       | Absolute path to VICE xcbm5x0 binary for Commodore CBM 5x0.               |
+| SCPU64     | string | no       | Absolute path to VICE xscpu64 binary for SuperCPU 64.                     |
 
 #### Example
 
 ```toml
 [platform_binaries]
 C64 = "/Applications/VICE/bin/x64sc"
+C64DTV = "/Applications/VICE/bin/x64dtv"
 C128 = "/Applications/VICE/bin/x128"
 VIC20 = "/Applications/VICE/bin/xvic"
+PLUS4 = "/Applications/VICE/bin/xplus4"
+PET = "/Applications/VICE/bin/xpet"
+CBM2 = "/Applications/VICE/bin/xcbm2"
+CBM5x0 = "/Applications/VICE/bin/xcbm5x0"
+SCPU64 = "/Applications/VICE/bin/xscpu64"
 
 # Logging
 log_level = "debug"
@@ -97,13 +131,6 @@ The slug is derived from the game's title and may not be unique. The id is the g
 | ports     | table array | no       | Joystick port assignments as specified in the game's manual.      |
 | controls  | table array | no       | Ordered list of control actions used for UI prompts and mappings. |
 | cheats    | table array | no       | Memory address cheats that can be applied during gameplay.        |
-
-**Platform identifiers**:
-- `C64` - Commodore 64
-- `C128` - Commodore 128
-- `VIC20` - VIC-20
-- `PLUS4` - Commodore Plus/4
-- `PET` - Commodore PET
 
 **Platform selection**: Load!64 evaluates platforms in array order and selects the first one with a configured VICE binary in `load64.toml`. If no binaries are installed, the game is marked as unlaunchable in the UI with appropriate visual treatment (grayed out, disabled launch button, warning message).
 
