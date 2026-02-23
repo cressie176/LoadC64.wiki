@@ -1,3 +1,4 @@
+## 1. Overview
 ```
 profiles/
 └── <profile-slug>.toml
@@ -8,7 +9,7 @@ profiles/
 
 Profiles define reusable launch configuration that can be applied to one or more games. They use the same structure and parameters as the [Launch Configuration File](Games#launch-configuration-file), allowing common settings to be shared across multiple games. This avoids duplication when many games share the same autosave schedules, control mappings, or VICE arguments.
 
-## Referencing Profiles
+## 2. Referencing Profiles
 
 A game references profiles from its `launch.toml` configuration:
 
@@ -18,15 +19,10 @@ profiles = ["two-player", "shmups"]
 
 Profiles are applied in array order. Later profiles override earlier ones where conflicts occur.
 
-## Default Profile
+## 3. Default Profile
 
 The `default` profile (if it exists) is implicitly applied before all other profiles. This allows site-wide defaults to be defined once and automatically applied to all games.
 
-## Supported Parameters
+## 4. Parameters
 
 See [Launch Configuration File](Games#launch-configuration-file) for the parameters table. Only parameters marked "Profile: yes" can be defined in profile files.
-
-Profile-compatible parameters include:
-- `autosaves` - Rolling autosave schedules
-- `controls` - Controller input mappings
-- `vice_args` - VICE command line arguments
