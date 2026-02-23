@@ -1,0 +1,48 @@
+## Location
+
+```
+roms/
+├── disk1.d64
+└── disk2.d64
+```
+
+**Directory**: `<data-dir>/games/<game-slug>--<id>/roms/`<br/>
+**Required**: Yes<br/>
+
+## File Naming
+
+There is no enforced naming convention for game ROM files. Files can be named according to user preference.
+
+## Supported Formats
+
+Load!64 supports VICE-compatible ROM formats including:
+- `.d64` - Commodore 1541 disk image
+- `.d71` - Commodore 1571 disk image
+- `.d81` - Commodore 1581 disk image
+- `.t64` - Tape archive format
+- `.prg` - Program file
+- `.crt` - Cartridge image
+
+Refer to the VICE documentation for the complete list of supported formats.
+
+## Multi-Disk Games
+
+Games with multiple disks should store all ROM files in the roms/ directory. The load order is defined in the game's [launch.toml](Configuration#42-launch-configuration-file) file.
+
+Load!64 attaches only the first ROM at launch. Users can swap disks during gameplay via Load!64's UI using the [VICE TCP Monitor](VICE-TCP-Monitor#8-swap-disks-named-roms) detach/attach commands.
+
+## ROM Configuration
+
+To specify ROM load order for multi-disk games, define the roms array in launch.toml:
+
+```toml
+[[roms]]
+name = "Disk A"
+filename = "disk-a.d64"
+
+[[roms]]
+name = "Disk B"
+filename = "disk-b.d64"
+```
+
+The `name` field is the display label shown in the Load!64 UI. The `filename` must match a file in the roms/ directory.

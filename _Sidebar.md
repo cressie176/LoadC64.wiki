@@ -6,6 +6,8 @@
 
 **[Snapshots](Snapshots)**
 
+**[ROMs](ROMs)**
+
 **[Configuration](Configuration)**
 - [Load!64 Configuration File](Configuration#1-load64-configuration-file)
 - [Controllers](Configuration#2-controllers)
@@ -15,7 +17,6 @@
   - [Launch Configuration File](Configuration#42-launch-configuration-file)
   - [Library Configuration File](Configuration#43-library-configuration-file)
   - [Media Files](Configuration#44-media-files)
-  - [ROMs](Configuration#45-roms)
 
 **[Audit](Audit)**
 - [Cache](Audit#cache)

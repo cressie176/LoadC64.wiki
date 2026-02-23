@@ -359,13 +359,4 @@ media/
 
 When Load!64 loads images, they are scaled proportionally to fit entirely within the specified bounding box, maintaining the original aspect ratio. Images are letterboxed if necessary and centered both vertically and horizontally. Images smaller than the bounding box are centered and upscaled. Load!64 supports both JPEG and PNG formats.
   
-### 4.5 ROMs
-
-```
-roms/
-├── disk1.d64
-└── disk2.d64
-```
-
-There is no enforced naming convention for game ROMs.
 
