@@ -1,20 +1,21 @@
 ## Purpose
 
-The Launch Game screen allows the user to choose how to start a selected game.
+The Game Details screen provides a comprehensive view of a selected game and allows the user to choose how to start it.
 
 This screen is not the fastest path to play. Direct launch shortcuts are available from the carousel for ROM, Quickstart, and last Autosave. This screen exists to:
 
+- Display game information and metadata
 - Provide informed launch selection
 - Surface controller mapping
 - Expose asset or configuration issues
 - Provide access to game management
 
-Primary goal: launch the game.
+Primary goal: provide game details and launch options.
 Secondary goal: provide clarity and health visibility without clutter.
 
 ## UI Overview
 
-The Launch Game screen is designed for simplicity and controller-first interaction.
+The Game Details screen is designed for simplicity and controller-first interaction.
 There is only ever one primary focus region per screen.
 
 Layout is structurally stable across states. Only the list region changes when navigating into save lists or controls.
@@ -152,7 +153,7 @@ Each entry displays:
 ### Behaviour
 
 - Confirm launches selected save state.
-- Back returns to Launch Game screen with previous focus restored.
+- Back returns to Game Details screen with previous focus restored.
 - Incompatible or broken states remain visible but disabled, with reason shown in bottom bar.
 
 No deletion or editing actions are available here.
@@ -185,7 +186,7 @@ Displays:
 
 Navigation:
 
-- Back returns to main Launch Game view.
+- Back returns to main Game Details view.
 
 This panel must never block launching.
 

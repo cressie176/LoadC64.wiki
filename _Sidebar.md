@@ -38,7 +38,7 @@
 
 **[User Experience](User-Experience)**
 - [UX Principles](ux-principles)
-- [Launch Game Screen](launch-game-screen)
+- [Game Details Screen](game-details-screen)
 - [Now Playing Screen](now-playing-screen)
 
 **[Glossary](Glossary)**

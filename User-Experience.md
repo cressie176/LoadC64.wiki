@@ -10,7 +10,7 @@ Load!64 is designed for controller-first interaction on media PCs where keyboard
 
 ### Screen Designs
 
-- **[Launch Game Screen](ux-launch-game-screen)** - Choose how to start a selected game (ROM, Quickstart, saves, or view controls)
+- **[Game Details Screen](ux-game-details-screen)** - View game information and choose how to start a selected game (ROM, Quickstart, saves, or view controls)
 - **[Now Playing Screen](ux-now-playing-screen)** - In-session overlay for managing the running game (swap disks/ports, screenshots, snapshots)
 
 ## Design Philosophy
