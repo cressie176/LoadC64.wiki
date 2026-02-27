@@ -6,6 +6,7 @@ Load64/
 ├── controllers/
 ├── controller-families/
 ├── games/
+├── lists/
 ├── profiles/
 └── state/
 ```
@@ -19,5 +20,6 @@ Load64/
 | controllers/ | Device-specific controller configurations | [Controllers](Controllers) |
 | controller-families/ | Reusable controller configuration templates | [Controller Families](Controller-Families) |
 | games/ | Game library with metadata, ROMs, snapshots, and launch configurations | [Games](Games), [Media](Media), [ROMs](ROMs), [Snapshots](Snapshots) |
+| lists/ | User-defined game lists for organising and filtering the library | [Lists](Lists) |
 | profiles/ | Reusable launch configurations shared across multiple games | [Profiles](Profiles) |
 | state/ | Application runtime state persistence | [State](State) |

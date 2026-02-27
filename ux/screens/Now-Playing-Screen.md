@@ -1,19 +1,29 @@
-## Purpose
+## Primary Purpose
 
-The Now Playing screen is an in session overlay displayed after launching VICE. While this screen has focus:
+Prevent the user from continuing to use Load!64 while VICE is already running.
 
-- VICE is paused.
-- All interaction is handled by Load!64.
+## Secondary Purpose
 
-## Main Layout
+- Manage the running game session without exiting VICE
+- Swap joystick ports and disks
+- Capture screenshots and snapshots
+- View control mappings
+- Quit the game session
+
+The Now Playing screen is an in-session overlay displayed after launching VICE. While this screen has focus:
+
+- VICE is paused
+- All interaction is handled by Load!64
+
+## Main Screen Design
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Game Title – Publisher – Year (Paused)                                      │
+│  <Game Title> – <Publisher> – <Year> (Paused)                                │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  ACTIONS (focus)                             PREVIEW (no focus)              │
+│  ACTIONS                                     PREVIEW                         │
 │  ┌───────────────────────────────────┐      ┌──────────────────────────────┐ │
 │  │ > Resume Game                     │      │ Gameplay screenshot          │ │
 │  │   Swap joystick ports             │      │ 4:3                          │ │
@@ -24,16 +34,58 @@ The Now Playing screen is an in session overlay displayed after launching VICE. 
 │  │   Quit game                       │                                       │
 │  └───────────────────────────────────┘                                       │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ Bottom Bar                                                                   │
+│ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Only the Actions list is focusable.
+### TOP BAR
 
-The Preview panel is static and never receives focus. It should display:
+**Focusable:** No
+**Interactive:** No
+**Purpose:** Display game metadata with paused indicator
 
-- The game's gameplay screenshot.
-- Otherwise a neutral placeholder.
+Displays:
+- Game title, publisher, and year
+- "(Paused)" indicator to show VICE is paused
+
+### ACTIONS
+
+**Type:** Single-selection vertical list
+**Focusable:** Yes (primary focus region)
+**Interactive:** Yes
+**Constraints:** Only one item focused at a time
+**Purpose:** Manage the running game session
+
+| Action              | Behaviour                                               |
+|---------------------|---------------------------------------------------------|
+| Resume Game         | Hide/minimise Load!64 and unpause VICE                  |
+| Swap joystick ports | Immediately swap Port 1 and Port 2 mappings             |
+| Swap disks          | Open Disk Picker sub-view (if multiple disks available) |
+| Take screenshot     | Open Screenshot Picker sub-view                         |
+| Take snapshot       | Create timestamped VICE snapshot file                   |
+| View controls       | Open Controls screen overlay                            |
+| Quit game           | Open confirmation dialogue                              |
+
+### PREVIEW
+
+**Focusable:** No
+**Interactive:** No
+**Purpose:** Display gameplay screenshot
+
+The preview panel is static and never receives focus. It displays the game's gameplay screenshot or a neutral placeholder.
+
+The preview region is always 4:3.
+
+### BOTTOM BAR
+
+**Focusable:** No
+**Interactive:** No
+**Purpose:** Display contextual status messages
+
+Displays context-specific information based on the selected action:
+- Current port/disk mappings
+- Action confirmations (e.g., "Screenshot saved")
+- Action descriptions
 
 ## Navigation Model
 

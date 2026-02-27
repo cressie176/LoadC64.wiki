@@ -1,54 +1,104 @@
-## Purpose
+## Primary Purpose
 
-The Game Details screen provides a comprehensive view of a selected game and allows the user to choose how to start it.
+Configure game settings to optimise the carousel experience.
 
-This screen is not the fastest path to play. Direct launch shortcuts are available from the carousel for ROM, Quickstart, and last Autosave. This screen exists to:
+## Secondary Purpose
 
-- Display game information and metadata
-- Provide informed launch selection
-- Surface controller mapping
+- Setup save states for quick carousel launches
+- Manage screenshots for visual appeal across screens
+- Configure or review controller mappings
 - Expose asset or configuration issues
-- Provide access to game management
+- Display game metadata and play statistics
+- Launch games directly when needed
 
-Primary goal: provide game details and launch options.
-Secondary goal: provide clarity and health visibility without clutter.
+This screen is not the fastest path to play. Direct launch shortcuts are available from the carousel for Quickstart, Load ROM, and Continue.
 
-## UI Overview
-
-The Game Details screen is designed for simplicity and controller-first interaction.
-There is only ever one primary focus region per screen.
-
-Layout is structurally stable across states. Only the list region changes when navigating into save lists or controls.
-
-## Base Layout
+## Main Screen Design
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Game Title – Publisher – Year                                      [Manage] │
+│  <Game Title> – <Publisher> – <Year>                                [Manage] │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ MAIN ROW                                                                     │
 │                                                                              │
-│  LIST (focus)                               PREVIEW (no focus)               │
+│  LIST                                       PREVIEW                          │
 │  ┌───────────────────────────────┐          ┌──────────────────────────────┐ │
-│  │ > Load ROM                    │          │ Dynamic 4:3 preview          │ │
-│  │   Quickstart                  │          │                              │ │
-│  │   Autosaves (n)               │          │                              │ │
-│  │   Manual Saves (m)            │          │                              │ │
+│  │ > Quickstart                  │          │ Dynamic 4:3 preview          │ │
+│  │   Load ROM                    │          │                              │ │
+│  │   Autosaves (<n>)             │          │                              │ │
+│  │   Manual Saves (<m>)          │          │                              │ │
 │  │   View Controls               │          │                              │ │
 │  └───────────────────────────────┘          └──────────────────────────────┘ │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR (stats or error, mutually exclusive)                              │
+│ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-The screen is divided into regions:
+Layout is structurally stable across states. Only the LIST region changes when navigating into save lists or controls.
 
-1. **Top Bar** - Header with game metadata
-2. **Main Row** - Split between LIST and PREVIEW
-3. **Bottom Bar** - Stats or error messages
+### TOP BAR
 
-No mouse cursor. Controller focus only.
+**Focusable:** Manage button only
+**Interactive:** Manage button only
+**Purpose:** Display game metadata and provide access to game management
+
+Displays:
+- Game title, publisher, and year
+- Manage button (routes to Game Management screen)
+
+The header contains no focusable elements except the Manage action.
+
+### LIST
+
+**Type:** Single-selection vertical list
+**Focusable:** Yes (primary focus region)
+**Interactive:** Yes
+**Constraints:** Only one item focused at a time; unavailable items remain visible but disabled
+**Purpose:** Select launch options and access game features
+
+| Action              | Behaviour                         |
+|---------------------|-----------------------------------|
+| Quickstart          | Launch immediately                |
+| Load ROM            | Launch immediately                |
+| Autosaves (<n>)     | Open Autosave picker sub-view     |
+| Manual Saves (<m>)  | Open Manual Save picker sub-view  |
+| View Controls       | Open Controls overlay             |
+
+Unavailable options display "None available" as secondary text.
+
+### PREVIEW
+
+**Focusable:** No
+**Interactive:** No
+**Purpose:** Display visual preview of selected option
+
+The preview region is always 4:3 (800x600 native, scaled as required).
+
+Preview is driven by the currently highlighted list item:
+- Quickstart → latest quickstart save screenshot (fallback to loading screen if none)
+- Load ROM → loading-screen image
+- Save entry → selected save screenshot
+- Corrupt save → neutral "Save unavailable" panel
+- View Controls → loading screen image or last preview
+
+### BOTTOM BAR
+
+**Focusable:** No
+**Interactive:** No
+**Purpose:** Display stats or error messages (mutually exclusive)
+
+The bottom bar is the single source of truth for all warnings and errors.
+
+Priority order:
+1. If the highlighted item has an error → show that message
+2. Else if the game has a blocking issue → show that
+3. Else → show stats
+
+No inline error text appears in the list.
+
+Examples:
+- Normal: `Last played: 12 Feb 2026   Play count: 37   Total time: 14h 22m`
+- Error: `ROM file not found. Launch disabled. Use Manage to repair this game.`
 
 ## Top Bar (Header)
 
@@ -56,7 +106,7 @@ Displays:
 
 - Game title
 - Year and publisher for disambiguation
-- Manage button (routes to Game Management screen)
+- Manage action (routes to Game Management screen)
 
 The header contains no focusable elements except the Manage action.
 
@@ -68,8 +118,8 @@ Primary interactive region.
 
 Vertical list:
 
-- Load ROM
 - Quickstart
+- Load ROM
 - Autosaves
 - Manual Saves
 - View Controls
@@ -80,10 +130,10 @@ Only one item is focused at a time.
 
 Confirm on:
 
-- **Load ROM**
+- **Quickstart**
   Launch immediately.
 
-- **Quickstart**
+- **Load ROM**
   Launch immediately.
 
 - **Autosaves**
@@ -113,8 +163,8 @@ The preview region is always 4:3 (800x600 native, scaled as required).
 
 Preview is driven by the currently highlighted list item:
 
-- **Load ROM** → loading-screen image
 - **Quickstart** → latest quickstart save screenshot (fallback to loading screen if none)
+- **Load ROM** → loading-screen image
 - **Save entry** → selected save screenshot
 - **Corrupt save** → neutral "Save unavailable" panel
 - **View Controls** → loading screen image or last preview

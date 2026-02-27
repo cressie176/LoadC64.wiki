@@ -14,6 +14,8 @@
 
 **[Controllers](Controllers)**
 
+**[Lists](Lists)**
+
 **[Profiles](Profiles)**
 
 **[Games](Games)**
@@ -38,8 +40,9 @@
 
 **[User Experience](User-Experience)**
 - [UX Principles](ux-principles)
-- [Game Details Screen](game-details-screen)
-- [Now Playing Screen](now-playing-screen)
+- [Game Carousel Screen](ux-screens-game-carousel-screen)
+- [Game Details Screen](ux-screens-game-details-screen)
+- [Now Playing Screen](ux-screens-now-playing-screen)
 
 **[Glossary](Glossary)**
 
