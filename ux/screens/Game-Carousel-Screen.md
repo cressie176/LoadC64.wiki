@@ -45,9 +45,9 @@ Displays:
 
 ### BOTTOM BAR
 
-**Focusable:** No
-**Interactive:** No
-**Purpose:** Display metadata for selected game or error messages
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Display metadata for selected game or error messages<br/>
 
 The bottom bar details for the currently selected game:
 
@@ -58,11 +58,11 @@ The bottom bar details for the currently selected game:
 
 ### CAROUSEL
 
-**Type:** Horizontal scrolling carousel
-**Focusable:** Yes (primary focus region)
-**Interactive:** Yes
-**Constraints:** Single selection; loops infinitely in both directions; centred game rendered larger
-**Purpose:** Browse and select games
+**Type:** Horizontal scrolling carousel<br/>
+**Focusable:** Yes (primary focus region)<br/>
+**Interactive:** Yes<br/>
+**Constraints:** Single selection; loops infinitely in both directions; centred game rendered larger<br/>
+**Purpose:** Browse and select games<br/>
 
 The carousel renders a single active list. Lists are dynamic collections that games can be added to or removed from. 
 
@@ -166,9 +166,9 @@ TODO: Decide whether the Manage action should have an intersticial for Manage Li
 
 ### CONTEXT MENU
 
-**Type:** Single-selection vertical list
-**Focusable:** Yes (sole focus region while open)
-**Interactive:** Yes
+**Type:** Single-selection vertical list<br/>
+**Focusable:** Yes (sole focus region while open)<br/>
+**Interactive:** Yes<br/>
 
 ### Content
 
