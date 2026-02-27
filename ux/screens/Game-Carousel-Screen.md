@@ -4,7 +4,7 @@ Get players into their chosen game with minimal friction.
 
 ## Secondary Purpose
 
-- Manage game list membership (add/remove from lists)
+- Manage game list membership (add/remove/move/copy between lists)
 - Navigate to Game Details for more information and options
 
 The Game Carousel is controller friendly and keyboard efficient. Single character keys (0--9, A--Z) are reserved exclusively for alphabetical jump.
@@ -14,7 +14,7 @@ The Game Carousel is controller friendly and keyboard efficient. Single characte
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <List Name>                                                       [Manage]  │
+│  <List Name>                                          [Manage]  [Admin]      │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │                                   CAROUSEL                                   │
@@ -35,26 +35,31 @@ The Game Carousel is controller friendly and keyboard efficient. Single characte
 
 ### TOP BAR
 
-**Focusable:** No
-**Interactive:** No
-**Purpose:** Display active list name and provide access to management
+**Focusable:** [Manage] and [Admin] CTAs only<br/>
+**Interactive:** [Manage] and [Admin] CTAs only<br/>
+**Purpose:** Display active list name and provide access to list management and application administration<br/>
 
 Displays:
 - Active list name (e.g., All Games, Favourites)
-- Manage button (routes to game management)
+- [Manage] CTA (opens Manage overlay for the selected game)
+- [Admin] CTA (navigates to Admin Hub screen)
+
+Focus moves between CTAs and the carousel via Tab / Shift+Tab. The list name is display only and never focusable.
 
 ### BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display metadata for selected game or error messages<br/>
+**Purpose:** Display metadata for selected game, status messages, or error messages<br/>
 
 The bottom bar details for the currently selected game:
 
 - Title (truncated after 20 characters, indicated via an elipsis)
 - Publisher (truncated after 20 characters, indicated via an elipsis)
 - Year (no truncation)
-- Context Aware Message (no trunction)
+- Context Aware Message (no truncation)
+
+Status messages from list operations (add, remove, move, copy) replace the default metadata line temporarily. Messages are truncated to available width and do not require user dismissal.
 
 ### CAROUSEL
 
@@ -64,7 +69,7 @@ The bottom bar details for the currently selected game:
 **Constraints:** Single selection; loops infinitely in both directions; centred game rendered larger<br/>
 **Purpose:** Browse and select games<br/>
 
-The carousel renders a single active list. Lists are dynamic collections that games can be added to or removed from. 
+The carousel renders a single active list. Lists are dynamic collections that games can be added to or removed from.
 
 Initial built-in lists:
 
@@ -133,29 +138,24 @@ Behaviour:
 - Direct launch actions are blocked
 - Enter still opens Game Details
 
-## Context Menu Sub-View
+## Manage Overlay
 
-The carousel supports lightweight list management via a context menu anchored Manage action
+The [Manage] CTA opens a modal overlay for the selected game in the context of the active list. Manage handles game-level list membership only. List administration (create, rename, delete) belongs in the Admin Hub.
 
 ### Layout
-
-The menu overlays the carousel without replacing it. Focus moves into the menu; the carousel beneath is inactive.
-TODO: Decide whether this should be a dedicated screen
-TODO: Decide whether the Manage action should have an intersticial for Manage Lists and Manage Load!64. How else will the user get to the application level settings, controller configuration, profile configuration, etc.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <List Name>                                                       [Manage]  │
+│  <List Name>                                          [Manage]  [Admin]      │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │                                   CAROUSEL                                   │
 │                    ┌──────────────────────────────┐                          │
-│                    │ CONTEXT MENU                 │                          │
+│                    │ MANAGE OVERLAY               │                          │
 │                    │  > <Item 1>                  │                          │
 │                    │    <Item 2>                  │                          │
 │                    │    <Item 3>                  │                          │
-│                    │    <Item 4>                  │                          │
 │                    └──────────────────────────────┘                          │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -164,7 +164,11 @@ TODO: Decide whether the Manage action should have an intersticial for Manage Li
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### CONTEXT MENU
+While the overlay is open:
+- The overlay is the only focus region; carousel input is suspended
+- Back/Escape closes the overlay without side effects
+
+### MANAGE OVERLAY
 
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (sole focus region while open)<br/>
@@ -172,36 +176,98 @@ TODO: Decide whether the Manage action should have an intersticial for Manage Li
 
 ### Content
 
-Menu items are context-aware and adapt based on:
+Menu items are context-aware. Only valid items for the current context are rendered.
 
-- The active list being viewed
-- The selected game's membership in various lists
+When the selected game is **not** in the current list:
 
-Example items when viewing All Games:
+| Item               | Behaviour                                                                 |
+|--------------------|---------------------------------------------------------------------------|
+| Add to this list   | Adds the game to the active list. Closes overlay. Shows bottom bar status. |
 
-- TODO: Decide how to add the game to a list (it is not scaleable to have a menu item per list)
-- TODO: Decide if adding the game closes the menu
+When the selected game **is** in the current list:
 
-Example items when viewing a specific list (e.g., Favourites):
+| Item                   | Behaviour                                                                         |
+|------------------------|-----------------------------------------------------------------------------------|
+| Remove from this list  | Removes the game from the active list. Closes overlay. Updates carousel. Shows bottom bar status. |
+| Move to another list…  | Transitions to the LIST PICKER sub-view.                                          |
+| Copy to another list…  | Transitions to the LIST PICKER sub-view.                                          |
 
-- Remove from <Current List Name>
-- TODO: Decide how to add the game to another list (it is not scaleable to have a menu item per list)
-- TODO: Decide if removing the game closes the menu
+Add and Remove are mutually exclusive. Move and Copy are only shown when the game is in the current list.
 
 ### Navigation
 
 | Controller  | Keyboard | Behaviour                            |
 |-------------|----------|--------------------------------------|
-| D-Pad Up    | Up       | Move to previous menu item           |
-| D-Pad Down  | Down     | Move to next menu item               |
+| D-Pad Up    | Up       | Move to previous item                |
+| D-Pad Down  | Down     | Move to next item                    |
 | A / Select  | Enter    | Activate focused item                |
-| Back        | Escape   | Close menu; return focus to carousel |
+| Back        | Escape   | Close overlay; return focus to carousel |
 
-Closing the menu always restores focus to the previously selected game in the carousel.
+### Overlay Close Rules
+
+- Back/Escape closes the overlay without performing any action.
+- After any successful action, the overlay closes automatically.
+- No confirmation dialogs are shown for Add, Remove, Move, or Copy.
+
+## List Picker Sub-View
+
+The LIST PICKER sub-view is used by the Move and Copy actions in the Manage overlay. It replaces the overlay with a full-screen list of available target lists.
+
+### Layout
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <List Name>                                          [Manage]  [Admin]      │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│                              LIST PICKER                                     │
+│                    ┌──────────────────────────────┐                          │
+│                    │  > <List Name>               │                          │
+│                    │    <List Name>               │                          │
+│                    │    <List Name>               │                          │
+│                    └──────────────────────────────┘                          │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Title> - <Publisher> - <Year>                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+### LIST PICKER
+
+**Type:** Single-selection vertical list<br/>
+**Focusable:** Yes (sole focus region)<br/>
+**Interactive:** Yes<br/>
+**Constraints:** Shows all available lists except the current one<br/>
+
+### Behaviour per action
+
+**Move to another list:**
+- On confirm: remove the game from the current list; add it to the selected target list.
+- Return to carousel. Update carousel dataset as per Remove (move selection to nearest remaining item).
+- Bottom bar message: "Moved to &lt;Target List&gt;".
+
+**Copy to another list:**
+- On confirm: add the game to the selected target list. Do not modify the current list.
+- Return to carousel. Keep selection unchanged.
+- Bottom bar message: "Copied to &lt;Target List&gt;".
+
+### Navigation
+
+| Controller  | Keyboard | Behaviour                                           |
+|-------------|----------|-----------------------------------------------------|
+| D-Pad Up    | Up       | Move to previous list                               |
+| D-Pad Down  | Down     | Move to next list                                   |
+| A / Select  | Enter    | Confirm selection; execute action; return to carousel |
+| Back        | Escape   | Cancel; return to carousel without changes          |
 
 ## List Membership Behaviour
 
-Adding or removing a game from any list should provide immediate visual feedback via the bottom bar:
+All state-changing list operations provide immediate feedback via the bottom bar. Selection management after removal:
+
+- Remove the game from the carousel dataset.
+- Move selection to the nearest remaining item (prefer next, otherwise previous).
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -210,22 +276,76 @@ Adding or removing a game from any list should provide immediate visual feedback
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-- Added to <List>
-- Removed from <List>
+Status message examples:
 
-- If the list becomes empty, show an empty state
+- Added to &lt;List Name&gt;
+- Removed from &lt;List Name&gt;
+- Moved to &lt;Target List&gt;
+- Copied to &lt;Target List&gt;
+
+Messages are truncated to available width and do not require user dismissal.
+
+If the list becomes empty after a removal or move, show an empty state. Do not automatically switch to another list.
 
 Empty state template:
 
-{List Name} is empty\
-Use the menu to add games from All
+&lt;List Name&gt; is empty\
+Use Manage to add games from All Games
 
 Examples:
 - "Favourites is empty"
 - "Recently Played is empty"
 - "Multiplayer is empty"
 
-Do not automatically switch to another list.
+## Quit Confirmation
+
+Back/Escape from the Game Carousel (when no overlay or sub-view is open) does not navigate to any other screen. Instead it opens a quit confirmation modal.
+
+### Layout
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <List Name>                                          [Manage]  [Admin]      │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│                                   CAROUSEL                                   │
+│                    ┌──────────────────────────────┐                          │
+│                    │ Quit Load!64?                │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Title> - <Publisher> - <Year>                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+### QUIT CONFIRMATION
+
+**Type:** Single-selection vertical list<br/>
+**Focusable:** Yes (sole focus region while open)<br/>
+**Interactive:** Yes<br/>
+
+While the quit modal is open:
+- The modal is the only focus region; carousel input is suspended.
+- Back/Escape selects No (closes modal; returns to carousel).
+
+| Option | Behaviour                      |
+|--------|--------------------------------|
+| Yes    | Exit the application           |
+| No     | Close the modal; return to carousel |
+
+### Navigation
+
+| Controller  | Keyboard | Behaviour                    |
+|-------------|----------|------------------------------|
+| D-Pad Up    | Up       | Move to previous option      |
+| D-Pad Down  | Down     | Move to next option          |
+| A / Select  | Enter    | Activate focused option      |
+| Back        | Escape   | Select No; close modal       |
 
 ## State Model
 
@@ -237,7 +357,6 @@ The carousel state should include:
 Derived state:
 
 - can_launch
+- has_roms
 - has_autosave
 - has_quickstart
-
-List membership changes should deterministically update the active list without rebuilding unrelated UI state.

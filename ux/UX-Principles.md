@@ -96,9 +96,21 @@ CAROUSEL SCREEN
   │                                                ├─ (Manage ACTION) ───> MANAGE GAME SCREEN
   │                                                │                             │
   │                                                │  <───── (Escape / Back) ────┘
-  │  <─────────────────────── (Escape / Back) ─────┘  
+  │  <─────────────────────── (Escape / Back) ─────┘
   │
-  └─ (Escape / Back) ──────────────────────> EXIT CONFIRMATION DIALOG
+  ├─ ([Manage] CTA) ───────────────────────> MANAGE OVERLAY (modal)
+  │  <──────────────────────── (Escape / Back or action complete) ──────────────┘
+  │         │
+  │         └─ (Move / Copy) ──────────────> LIST PICKER SUB-VIEW
+  │            <──────────────────────────── (Escape / Back or confirm) ────────┘
+  │
+  ├─ ([Admin] CTA) ────────────────────────> ADMIN HUB SCREEN
+  │  <──────────────────────── (Escape / Back) ────────────────────────────────┘
+  │
+  └─ (Escape / Back) ──────────────────────> QUIT CONFIRMATION (modal)
+     <──────────────────────── (No / Escape / Back) ──────────────────────────┘
+           │
+           └─ (Yes) ────────────────────────> EXIT APPLICATION
 
 ```
 

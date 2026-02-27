@@ -39,6 +39,7 @@
 **[Audit](Audit)**
 
 **[User Experience](User-Experience)**
+- [Admin Hub Screen](admin-hub-screen)
 - [UX Principles](ux-principles)
 - [Game Carousel Screen](game-carousel-screen)
 - [Game Details Screen](game-details-screen)
