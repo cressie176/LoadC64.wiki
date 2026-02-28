@@ -1,8 +1,6 @@
-# User Experience
+## User Experience
 
-Load!64 is designed for controller-first interaction on media PCs where keyboard access may be inconvenient. The interface prioritizes simplicity, clarity, and predictable navigation.
-
-## UX Documentation
+Load!64 is designed for controller-first interaction on media PCs where keyboard access may be inconvenient. The interface prioritises simplicity, clarity, and predictable navigation.
 
 ### Principles
 
@@ -14,7 +12,7 @@ Load!64 is designed for controller-first interaction on media PCs where keyboard
 - **[Game Details Screen](ux-screens-game-details-screen)** - View game information and choose how to start a selected game (ROM, Quickstart, saves, or view controls)
 - **[Now Playing Screen](ux-screens-now-playing-screen)** - In-session overlay for managing the running game (swap disks/ports, screenshots, snapshots)
 
-## Design Philosophy
+### Design Philosophy
 
 Load!64 aims for simplicity over feature density. Unlike launchers such as LaunchBox or RetroArch, Load!64 focuses on:
 
