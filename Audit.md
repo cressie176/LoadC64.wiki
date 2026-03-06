@@ -95,9 +95,8 @@ When building the controller configuration cache, the audit validates the merged
 
 | Check | Severity | Notes |
 |-------|----------|-------|
-| All controls have required fields (control_name, canonical_name, event, display_order) | Fatal | Final merged configuration must be complete |
+| All controls have required fields (control_name, canonical_name, event) | Fatal | Final merged configuration must be complete |
 | All control_name values are unique | Fatal | Prevents duplicate control definitions |
-| All display_order values are unique | Warning | Non-unique values result in non-deterministic ordering |
 | Event identifiers are unique across controls | Warning | Multiple buttons can legitimately fire the same event |
 
 ### Game Configuration (game.toml)
@@ -110,7 +109,7 @@ When building the controller configuration cache, the audit validates the merged
 | Platform identifiers are valid | Error | Game excluded from cache |
 | At least one platform has installed VICE binary | Warning | Game marked as unlaunchable in state.toml |
 | Port assignments are valid | Error | Game excluded from cache |
-| Control IDs and display order are valid | Error | Game excluded from cache |
+| Control IDs are valid | Error | Game excluded from cache |
 
 See [[Game Configuration File]] for field specifications.
 

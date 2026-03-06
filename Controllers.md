@@ -17,7 +17,6 @@ Defines how a specific OS level Device maps raw input events to Load!64's canoni
 | name               | string       | yes      | Device display name |
 | family             | string       | no       | Controller family slug |
 | controls           | table        | no       | Control mappings (overrides controller family parameters) |
-| vice_args          | string array | no       | VICE command line arguments (overrides controller family parameters). See [VICE Argument Merging](VICE-Argument-Merging) for merging rules. |
 | env_vars           | string array | no       | Environment variables (overrides controller family parameters) |
 
 ## 3. Controls Parameters
@@ -27,7 +26,6 @@ Defines how a specific OS level Device maps raw input events to Load!64's canoni
 | control_name   | string | yes      | Label printed on the physical controller button (used as merge key) |
 | canonical_name | string | no       | Load!64 canonical control name (e.g., button_south). Optional in controller config; inherits from family if omitted. |
 | event          | string | no       | OS event identifier (e.g., button_0, axis_1). Optional in controller config; inherits from family if omitted. |
-| display_order  | number | no       | Determines control ordering in UI and configuration prompts. Optional in controller config; inherits from family if omitted. |
 
 ## 4. Example
 
@@ -45,14 +43,9 @@ event = "button_1"
 control_name = "B"
 event = "button_0"
 
-# Lower the threshold
-vice_args = [
-  "-joythreshold 10000",
-]
-
 # Enable SDL MFI
 env_vars = [
-  "SDL_JOYSTICK_MFI=1"
+  "SDL_JOYSTICK_MFI=0"
 ]
 ```
 
@@ -67,4 +60,4 @@ Controls are merged by control_name with controller family's controls.
 - Controls defined only in the family remain unchanged
 - Controls defined only in the controller config are added
 
-In the example above, the controller configuration overrides only the `event` field for controls "A" and "B", while inheriting their `canonical_name` and `display_order` from the logitech family.
+In the example above, the controller configuration overrides only the `event` field for controls "A" and "B", while inheriting their `canonical_name` from the logitech family.

@@ -183,7 +183,7 @@ Load!64 defines canonical controls:
 -   start
 -   back
 
-Additional buttons beyond this canonical set are not currently supported.
+Additional buttons beyond this canonical set are not currently supported. The canonical controls have the above natural order.
 
 ### 5.1. Controller Families
 

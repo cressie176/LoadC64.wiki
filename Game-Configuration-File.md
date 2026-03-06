@@ -45,12 +45,11 @@ Load!64 attaches only the first ROM at launch. Users can swap disks during gamep
 
 ## 2.3. Controls Parameters
 
-| Name          | Type    | Required | Notes                                                                                                               |
-|---------------|---------|----------|---------------------------------------------------------------------------------------------------------------------|
-| id            | string  | yes      | Stable control identifier matching the key reference from the game manual, e.g. `fire` or `space`.                  |
-| label         | string  | yes      | Human-readable label shown in UI prompts, e.g. `Fire` or `Pick Up/Drop`.                                            |
-| alias         | string  | no       | Alternative identifier for use in launch.toml mappings, e.g. `pick_up` for clarity. Must be unique within the file. |
-| display_order | integer | yes      | Determines the display order of this control in the Load!64 UI.                                                      |
+| Name  | Type   | Required | Notes                                                                                                               |
+|-------|--------|----------|---------------------------------------------------------------------------------------------------------------------|
+| id    | string | yes      | Stable control identifier matching the key reference from the game manual, e.g. `fire` or `space`.                  |
+| label | string | yes      | Human-readable label shown in UI prompts, e.g. `Fire` or `Pick Up/Drop`.                                            |
+| alias | string | no       | Alternative identifier for use in launch.toml mappings, e.g. `pick_up` for clarity. Must be unique within the file. |
 
 ## 3. Example
 
@@ -70,33 +69,27 @@ player = 1
 [[controls]]
 id = "up"
 label = "Move Up"
-display_order = 1
 
 [[controls]]
 id = "down"
 label = "Move Down"
-display_order = 2
 
 [[controls]]
 id = "left"
 label = "Move Left"
-display_order = 3
 
 [[controls]]
 id = "right"
 label = "Move Right"
-display_order = 4
 
 [[controls]]
 id = "fire"
 label = "Fire"
-display_order = 5
 
 [[controls]]
 id = "space"
 label = "Pick Up / Drop"
 alias = "pick_up"
-display_order = 6
 
 [[roms]]
 name = "Disk A"
