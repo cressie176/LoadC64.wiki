@@ -54,6 +54,7 @@ The header contains no focusable elements except the Manage action.
 **Focusable:** Yes (primary focus region)
 **Interactive:** Yes
 **Constraints:** Only one item focused at a time; unavailable items remain visible but disabled
+**Order:** Fixed (Quickstart, Load ROM, Autosaves, Manual Saves, View Controls)
 **Purpose:** Select launch options and access game features
 
 | Action              | Behaviour                         |
@@ -113,18 +114,6 @@ The header contains no focusable elements except the Manage action.
 ## Main Row - LIST Panel
 
 Primary interactive region.
-
-### Structure
-
-Vertical list:
-
-- Quickstart
-- Load ROM
-- Autosaves
-- Manual Saves
-- View Controls
-
-Only one item is focused at a time.
 
 ### Behaviour
 
@@ -188,9 +177,10 @@ This replaces the LIST panel region.
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Structure
-
-Vertical list sorted newest first.
+**Type:** Single-selection vertical list<br/>
+**Focusable:** Yes (primary focus region)<br/>
+**Interactive:** Yes<br/>
+**Order:** Newest first<br/>
 
 Each entry displays:
 
@@ -287,23 +277,7 @@ On entry:
 - Focus is placed on the first enabled Start Option.
 - Preview panel is not focused.
 
-Controller behaviour:
-
-- **Up and Down**
-  Move within current vertical list.
-
-- **A / Select**
-  Activate focused item.
-
-- **Back / Escape**
-  Exit sub-view or return to carousel.
-
-- **Manage**
-  Navigate to Game Management screen.
-
-No pointer interaction is supported.
-
-Only one focus region is active at any time.
+No pointer interaction is supported. Only one focus region is active at any time.
 
 ## Validation and Determinism
 

@@ -54,6 +54,7 @@ Displays:
 **Focusable:** Yes (primary focus region)
 **Interactive:** Yes
 **Constraints:** Only one item focused at a time
+**Order:** Fixed
 **Purpose:** Manage the running game session
 
 | Action              | Behaviour                                               |
@@ -86,15 +87,6 @@ Displays context-specific information based on the selected action:
 - Current port/disk mappings
 - Action confirmations (e.g., "Screenshot saved")
 - Action descriptions
-
-## Navigation Model
-
-- Up and Down move within the Actions list.
-- A or Select activates the selected action.
-- Back or Escape:
-  - From sub view: return to main list.
-
-There is always exactly one focus region.
 
 ## Actions
 
@@ -235,6 +227,11 @@ Cancel returns to Now Playing.
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+**Type:** Single-selection vertical list<br/>
+**Focusable:** Yes (sole focus region)<br/>
+**Interactive:** Yes<br/>
+**Order:** As defined in the game configuration (ROMs array order), followed by "Eject disk" and "Back"<br/>
+
 Selecting a disk:
 
 - Detaches current disk.
@@ -259,6 +256,11 @@ Some games require a save game disk. We have deliberately not added an additiona
 │  └──────────────────────────────┘          └──────────────────────────────┘  │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
+
+**Type:** Single-selection vertical list<br/>
+**Focusable:** Yes (primary focus region)<br/>
+**Interactive:** Yes<br/>
+**Order:** Fixed (Loading screen, Title screen, Gameplay, Back)<br/>
 
 #### Behaviour
 Moving the selection updates the preview to show:

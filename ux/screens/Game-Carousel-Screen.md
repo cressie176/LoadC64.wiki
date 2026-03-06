@@ -44,7 +44,7 @@ Displays:
 - [Manage] CTA (opens Manage overlay for the selected game)
 - [Admin] CTA (navigates to Admin Hub screen)
 
-Focus moves between CTAs and the carousel via Tab / Shift+Tab. The list name is display only and never focusable.
+The list name is display only and never focusable.
 
 ### BOTTOM BAR
 
@@ -67,6 +67,7 @@ Status messages from list operations (add, remove, move, copy) replace the defau
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
 **Constraints:** Single selection; loops infinitely in both directions; centred game rendered larger<br/>
+**Order:** Alphabetically by sort title within sections (0-9 → A → B → … → Z → wrap); lists themselves ordered All Games first, then remaining lists alphabetically<br/>
 **Purpose:** Browse and select games<br/>
 
 The carousel renders a single active list. Lists are dynamic collections that games can be added to or removed from.
@@ -76,7 +77,7 @@ Initial built-in lists:
 - All Games (implicit; cannot be removed)
 - Favourites (user curated)
 
-The first list is always All Games, after which lists are ordered alphabetically. The current list is selected from state, and defaults to All Games. Games are ordered alphabetically by sort title within the active list using the section model: 0-9 → A → B → ... → Z → wrap to 0-9. The centred game is the current selection and is rendered slightly larger for emphasis. The carousel loops.
+The current list is selected from state, and defaults to All Games. The centred game is the current selection and is rendered slightly larger for emphasis. The carousel loops.
 
 The user can always proceed from the carousel to the Game Details Screen, even for unlaunchable games. Direct launch actions (Quickstart, Load ROM, Continue) may also be available from the carousel. If the requested launch option is unavailable, navigation is prevented and the reason displayed in the bottom bar.
 
@@ -173,6 +174,7 @@ While the overlay is open:
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (sole focus region while open)<br/>
 **Interactive:** Yes<br/>
+**Order:** Context-dependent; only applicable items are rendered<br/>
 
 ### Content
 
@@ -193,15 +195,6 @@ When the selected game **is** in the current list:
 | Copy to another list…  | Transitions to the LIST PICKER sub-view.                                          |
 
 Add and Remove are mutually exclusive. Move and Copy are only shown when the game is in the current list.
-
-### Navigation
-
-| Controller  | Keyboard | Behaviour                            |
-|-------------|----------|--------------------------------------|
-| D-Pad Up    | Up       | Move to previous item                |
-| D-Pad Down  | Down     | Move to next item                    |
-| A / Select  | Enter    | Activate focused item                |
-| Back        | Escape   | Close overlay; return focus to carousel |
 
 ### Overlay Close Rules
 
@@ -240,6 +233,7 @@ The LIST PICKER sub-view is used by the Move and Copy actions in the Manage over
 **Focusable:** Yes (sole focus region)<br/>
 **Interactive:** Yes<br/>
 **Constraints:** Shows all available lists except the current one<br/>
+**Order:** Alphabetically by list name<br/>
 
 ### Behaviour per action
 
@@ -252,15 +246,6 @@ The LIST PICKER sub-view is used by the Move and Copy actions in the Manage over
 - On confirm: add the game to the selected target list. Do not modify the current list.
 - Return to carousel. Keep selection unchanged.
 - Bottom bar message: "Copied to &lt;Target List&gt;".
-
-### Navigation
-
-| Controller  | Keyboard | Behaviour                                           |
-|-------------|----------|-----------------------------------------------------|
-| D-Pad Up    | Up       | Move to previous list                               |
-| D-Pad Down  | Down     | Move to next list                                   |
-| A / Select  | Enter    | Confirm selection; execute action; return to carousel |
-| Back        | Escape   | Cancel; return to carousel without changes          |
 
 ## List Membership Behaviour
 
@@ -328,6 +313,7 @@ Back/Escape from the Game Carousel (when no overlay or sub-view is open) does no
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (sole focus region while open)<br/>
 **Interactive:** Yes<br/>
+**Order:** Fixed (Yes, No)<br/>
 
 While the quit modal is open:
 - The modal is the only focus region; carousel input is suspended.
@@ -337,15 +323,6 @@ While the quit modal is open:
 |--------|--------------------------------|
 | Yes    | Exit the application           |
 | No     | Close the modal; return to carousel |
-
-### Navigation
-
-| Controller  | Keyboard | Behaviour                    |
-|-------------|----------|------------------------------|
-| D-Pad Up    | Up       | Move to previous option      |
-| D-Pad Down  | Down     | Move to next option          |
-| A / Select  | Enter    | Activate focused option      |
-| Back        | Escape   | Select No; close modal       |
 
 ## State Model
 

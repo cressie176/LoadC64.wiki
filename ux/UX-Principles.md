@@ -59,34 +59,27 @@ Load!64 is designed for controller-first interaction.
 - Directional navigation (Up/Down/Left/Right) should behave predictably within each screen context.
 
 
-## Keyboard Navigation
+## General Navigation
 
-Load!64 supports keyboard input as an alternative to controller navigation, following these principles:
+Load!64 has a consistent navigation model across all screens. The rules below apply everywhere unless a screen explicitly documents an exception.
 
-### Tab Key Behavior
+### Lists
 
-Tab moves between focus areas and calls to action, but does NOT change list item selection.
+| Controller | Keyboard | Behaviour |
+|------------|----------|-----------|
+| D-Pad Up   | Up       | Move to previous item |
+| D-Pad Down | Down     | Move to next item |
+| A / Select | Enter    | Activate focused item |
 
-- **Tab**: Move focus forward between regions (e.g., from list to button, from button to another region)
-- **Shift+Tab**: Move focus backward between regions
-- **Arrow Keys**: Navigate within a focused region (e.g., up/down through list items)
+Lists are navigated exclusively with directional keys. Tab must never cycle through list items.
 
-Example flow on Game Details screen:
-1. Tab moves from the launch options list to the Manage button
-2. Tab again moves to the next focus region (if any)
-3. Arrow keys change which launch option is selected within the list
+### Back / Escape
 
-Tab should NEVER cycle through individual list items. Lists are navigated exclusively with arrow keys.
+| Controller | Keyboard | Behaviour |
+|------------|----------|-----------|
+| Back       | Escape   | Return to previous screen, or close current overlay or sub-view |
 
-### Escape / Back Button Behavior
-
-Escape (keyboard) and Back (controller) must behave identically and consistently:
-
-- **Overlays and sub-views**: Close the overlay or return to the parent view
-- **Screens**: Navigate backward through the screen journey
-- **Root screen**: Prompt for exit confirmation
-
-The navigation hierarchy forms a predictable stack. Forward navigation moves down the tree, backward navigation (Escape/Back) moves up:
+Escape (keyboard) and Back (controller) behave identically. The navigation hierarchy forms a predictable stack — forward navigation moves down the tree, backward navigation moves up:
 
 ```
 CAROUSEL SCREEN
@@ -111,12 +104,35 @@ CAROUSEL SCREEN
      <──────────────────────── (No / Escape / Back) ──────────────────────────┘
            │
            └─ (Yes) ────────────────────────> EXIT APPLICATION
-
 ```
 
 Rules:
 
-- Escape/Back NEVER skips screens in the navigation stack
-- Overlays always close before navigating to previous screen
+- Escape/Back never skips screens in the navigation stack
+- Overlays always close before navigating to the previous screen
 - Exit confirmation appears only from the root screen (Carousel)
-- Sub-views (e.g., save picker) return to their parent view with focus restored
+- Sub-views return to their parent view with focus restored
+
+### Tab
+
+Tab moves between focus regions (e.g., from a list to a CTA button). It never cycles through individual list items.
+
+| Keyboard   | Behaviour |
+|------------|-----------|
+| Tab        | Move focus forward to next region or CTA |
+| Shift+Tab  | Move focus backward to previous region or CTA |
+
+### Text Inputs
+
+When a text input is active:
+
+| Controller | Keyboard | Behaviour |
+|------------|----------|-----------|
+| A / Select | Enter    | Save and return |
+| Back       | Escape   | Cancel and return |
+
+The bottom bar always shows: `Enter to save. Escape to cancel.`
+
+### Keyboard Navigation
+
+Load!64 supports keyboard input as a full alternative to controller navigation. Single character keys (0–9, A–Z) are reserved for alphabetical jump on the Game Carousel and must not be used for navigation on other screens.
