@@ -23,6 +23,8 @@
 - [Launch Configuration File](Launch-Configuration-File)
 - [Library Configuration File](Library-Configuration-File)
 
+**[ID Strategy](ID-Strategy)**
+
 **[ROMs](ROMs)**
 
 **[Media](Media)**
