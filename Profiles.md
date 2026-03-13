@@ -1,28 +1,70 @@
 ## 1. Overview
+
 ```
-profiles/
-└── <profile-slug>.toml
+┌───────────────────────┐                                     
+│                       │                                     
+│  LaunchConfiguration  │                                     
+│                       │                                     
+└───────────────────────┘                                     
+           │                                                 
+           │                                                 
+           │                                                 
+           ○                                                 
+          ╱│╲                                                
+  ┌─────────────────┐        ┌─────────────────────────────────┐        ┌───────────────────────────────┐         ┌──────────────────────┐
+  │                 │       ╱│                                 │╲       │                               │        ╱│                      │
+  │   Controller    │┼─────○─│        ProfileController        │─○─────┼│            Profile            │┼──────○─│   AutosaveSchedule   │
+  │                 │       ╲│                                 │╱       │                               │        ╲│                      │
+  └─────────────────┘        ├─────────────────────────────────┤        ├───────────────────────────────┤         └──────────────────────┘
+                             │                                 │        │                               │         ┌──────────────────────┐
+                             │ profile_id: integer [pk, fk]    │        │ id: integer [pk]              │        ╱│                      │
+                             │ controller_id: integer [pk, fk] │        │ name: text [unique, required] │┼──────○─│     ViceArgument     │
+                             │                                 │        │ default: boolean [required]   │        ╲│                      │
+                             │                                 │        │                               │         └──────────────────────┘
+                             └─────────────────────────────────┘        └───────────────────────────────┘                                 
+                                    ┼                    ┼                                      
+                                    │                    │                                      
+                                    │                    │                                      
+                                ┌───┘                    └──┐                                   
+                                │                           │                                   
+                                ○                           ○                                   
+                               ╱│╲                         ╱│╲                                  
+                       ┌──────────────────┐      ┌───────────────────────┐                       
+                       │                  │      │                       │                       
+                       │    KeyMapping    │      │  EnvironmentVariable  │                       
+                       │                  │      │                       │                       
+                       └──────────────────┘      └───────────────────────┘
 ```
 
-**Required**: No<br/>
-**Auto-generated**: No<br/>
+Profiles define reusable configuration that can be applied to one or more games, avoiding duplication when many games share the same autosave schedules, control mappings, key mappings, environment variables, or VICE arguments.
 
-Profiles define reusable launch configuration that can be applied to one or more games. They use the same structure and parameters as the [Launch Configuration File](Games#launch-configuration-file), allowing common settings to be shared across multiple games. This avoids duplication when many games share the same autosave schedules, control mappings, or VICE arguments.
+A game's [launch configuration](Launch-Configuration) references one or more profiles by name. Profiles are applied in order — later profiles override earlier ones where conflicts occur.
 
-## 2. Referencing Profiles
+At most one profile may be marked as the default. The default profile is automatically applied to any launch configuration that does not explicitly reference any profiles. If a launch configuration does reference profiles and also requires the default profile, it must include it explicitly alongside the others.
 
-A game references profiles from its `launch.toml` configuration:
+## 2. Tables
 
-```toml
-profiles = ["two-player", "shmups"]
-```
+### Profile
 
-Profiles are applied in array order. Later profiles override earlier ones where conflicts occur.
+| Field   | Type    | PK  | FK  | Nullable | Unique | Description                                                         |
+|---------|---------|-----|-----|----------|--------|---------------------------------------------------------------------|
+| id      | integer | yes |     |          |        | Surrogate primary key.                                              |
+| name    | text    |     |     |          | yes    | Display name for the profile (e.g. `"multiplayer"`).                 |
+| default | boolean |     |     |          |        | Whether this is the default profile. At most one row may be `true`. |
 
-## 3. Default Profile
+### ProfileController
 
-The `default` profile (if it exists) is implicitly applied before all other profiles. This allows site-wide defaults to be defined once and automatically applied to all games.
+| Field         | Type    | PK  | FK             | Nullable | Unique | Description                          |
+|---------------|---------|-----|----------------|----------|--------|--------------------------------------|
+| profile_id    | integer | yes | Profile.id     |          | 1      | Reference to the profile.            |
+| controller_id | integer | yes | Controller.id  |          | 1      | Reference to the controller.         |
 
-## 4. Parameters
+## 3. Example
 
-See [Launch Configuration File](Games#launch-configuration-file) for the parameters table. Only parameters marked "Profile: yes" can be defined in profile files.
+**profile**
+
+| id | name        | default |
+|----|-------------|---------|
+| 1  | default     | true    |
+| 2  | multiplayer | false   |
+| 3  | shmups      | false   |

@@ -9,7 +9,6 @@ games/
        ├── loading-screen.png
        └── title-screen.png
 ```
-**Required**: No<br/>
 
 ## 2. Files
 

@@ -6,7 +6,6 @@
 
 **[Architecture](Architecture)**
 
-**[Data Directory](Data-Directory)**
 
 **[Load!64 Configuration](Load64-Configuration)**
 
@@ -14,14 +13,22 @@
 
 **[Controllers](Controllers)**
 
+**[Controller Controls](Controller-Controls)**
+
 **[Lists](Lists)**
 
 **[Profiles](Profiles)**
 
 **[Games](Games)**
-- [Game Configuration File](Game-Configuration-File)
-- [Launch Configuration File](Launch-Configuration-File)
-- [Library Configuration File](Library-Configuration-File)
+- [Launch Configuration](Launch-Configuration)
+- [Game Controls](Game-Controls)
+- [Player Controls](Player-Controls)
+- [Control Assignments](Control-Assignments)
+- [Third-Party Games](Third-Party-Games)
+
+**[Machines](Machines)**
+
+**[Platforms](Platforms)**
 
 **[ID Strategy](ID-Strategy)**
 
@@ -40,6 +47,7 @@
 
 **[Audit](Audit)**
 
+
 **[User Experience](User-Experience)**
 - [Admin Hub Screen](admin-hub-screen)
 - [UX Principles](ux-principles)
@@ -49,10 +57,16 @@
 
 **[Glossary](Glossary)**
 
+**[Vice Arguments](Vice-Arguments)**
+
+**[Environment Variables](Environment-Variables)**
+
+**[Key Mappings](Key-Mappings)**
+
 **Appendix**
 - [Duration Formats](Duration-Formats)
-- [Slugs](Slugs)
-- [VICE Argument Merging](VICE-Argument-Merging)
+
+
 - [VICE Joystick Mapping File](VICE-Joystick-Mapping-File)
 - [VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File)
 - [VICE TCP Monitor](VICE-TCP-Monitor)

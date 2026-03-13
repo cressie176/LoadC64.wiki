@@ -1,8 +1,9 @@
 ## 1. Overview
-The session stores runtime state that is scoped to the current application execution. Session data is not persisted to disk and is cleared when Load!64 exits.
 
-### Parameters
+The session stores runtime state scoped to the current application execution. Session data is not persisted to disk and is cleared when Load!64 exits.
 
-| Name                   | Type    | Notes                                                                                           |
-|------------------------|---------|-------------------------------------------------------------------------------------------------|
-| ports_swapped          | boolean | Indicates whether the user has manually swapped joystick port assignments during this session. |
+## 2. Fields
+
+| Name                    | Type    | Description                                                                                     |
+|-------------------------|---------|-------------------------------------------------------------------------------------------------|
+| ports_swapped           | boolean | Whether the user has manually swapped joystick port assignments during this session.            |

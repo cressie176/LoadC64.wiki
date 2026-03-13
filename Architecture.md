@@ -4,7 +4,7 @@ Load!64's architecture addresses several challenges when bridging modern hardwar
 
 **Controllers** span hardware, operating systems, input APIs and the emulator. A single controller can be reported under different names, present different button semantics depending on hardware switches, and receive different device indices based on connection order. For example, the Logitech F310 is often detected as "Logitech Dual Action" and includes an X/D hardware switch that changes its behavior between XInput and DirectInput modes.
 
-**Games** require stable configuration across launches. Control schemes vary between titles, multi-disk games need predictable ROM ordering, and users expect saved states and autosave schedules to persist reliably.
+**Games** require stable configuration across launches. Control schemes vary between titles — some games use Commodore-specific keys such as `RUN/STOP`, `RESTORE`, or `C=` that have no direct equivalent on a modern keyboard and must be remapped. Most games use joystick ports, but which port a game expects (port 1 or port 2, or both for two-player games) varies and must be recorded per game. Multi-disk games require disks to be swapped during play, and not always in a fixed sequential order — the required disk may depend on in-game choices.
 
 **Emulator integration** must map modern inputs to C64 hardware. VICE assigns device indices at startup in its own enumeration order, requires VJM files for joystick mappings, and accepts numerous command-line arguments that affect behavior.
 
@@ -25,7 +25,7 @@ Without these boundaries, concepts bleed into one another. Device indices get tr
 
 By defining explicit layers, Load!64 can anchor identity at the correct level (the Device GUID in the OS layer), normalise intent at the application layer using canonical logical controls, and isolate emulator specific behaviour at the integration layer. This makes joystick mappings predictable, portable and maintainable, rather than incidental side effects of connection order and platform quirks.
 
-## 2. Configuration Flow
+## 2. Controller Configuration Flow
 
 The following diagram illustrates how physical button presses map through all four layers.
 
@@ -34,43 +34,40 @@ Controller Button => Canonical Control                   Game Control => Canonic
 ┌─────────────────────────────────────────────────┐      ┌─────────────────────────────────────────┐
 │ Layer 1: Controller Hardware                    │      │ Layer 3: Load!64 — Game Model           │
 │                                                 │      │                                         │
-│ Physical button "A"                             │      │ # games/atic-atac--28373/game.toml      │
-│ Physical button "X"                             │      │                                         │
-└────────────────────────┬────────────────────────┘      │ [[ports]]                               │
-                         │                               │ id = 2                                  │
-                         ▼                               │ player = 1                              │
+│ Physical button "A"                             │      │ GameControl                             │
+│ Physical button "X"                             │      │   joystick_action = "fire"              │
+└────────────────────────┬────────────────────────┘      │   description = "Attack"                │
+                         │                               │                                         │
+                         ▼                               │ GameControl                             │
+┌─────────────────────────────────────────────────┐      │   machine_key = "space"                 │
+│ Layer 2: OS / Driver                            │      │   description = "Pick Up / Drop"        │
+│                                                 │      └────────────────────┬────────────────────┘
+│ Device GUID: 030000005e040000...                │                           │
+│ Device Index: 0                                 │                           │
+│ Device Name: Logitech Dual Action               │                           │
+│ Event: button_<n>                               │                           │
+└────────────────────────┬────────────────────────┘                           ▼
+                         │                               ┌─────────────────────────────────────────┐
+                         ▼                               │ Layer 3: Load!64 — Launch Configuration │
 ┌─────────────────────────────────────────────────┐      │                                         │
-│ Layer 2: OS / Driver                            │      │ [[controls]]                            │
-│                                                 │      │ id = "fire"                             │
-│ Device GUID: 030000005e040000...                │      │ label = "Fire"                          │
-│ Device Index: 0                                 │      │                                         │
-│ Device Name: Logitech Dual Action               │      │ [[controls]]                            │
-│ Event: button_<n>                               │      │ id = "space"                            │
-└────────────────────────┬────────────────────────┘      │ alias = "pick_up"                       │
-                         │                               │ label = "Pick Up / Drop"                │
-                         ▼                               └────────────────────┬────────────────────┘
-┌─────────────────────────────────────────────────┐                           │
-│ Session Context (runtime state)                 │                           │
+│ Session Context (runtime state)                 │      │ ControlAssignment                       │
+│                                                 │      │   canonical_name = "button_south"       │
+│ Player 1 Controller: 030000005e040000...        │      │   GameControl (fire)                    │
+└────────────────────────┬────────────────────────┘      │                                         │
+                         │                               │ ControlAssignment                       │
+                         ▼                               │   canonical_name = "button_west"        │
+┌─────────────────────────────────────────────────┐      │   GameControl (space)                   │
+│ Layer 3: Load!64 — Controller Model             │      └────────────────────┬────────────────────┘
 │                                                 │                           │
-│ Player 1 Controller: 030000005e040000...        │                           │
-└────────────────────────┬────────────────────────┘                           │
-                         │                                                    │
-                         ▼                                                    ▼
-┌─────────────────────────────────────────────────┐      ┌─────────────────────────────────────────┐
-│ Layer 3: Load!64 — Controller Model             │      │ Layer 3: Load!64 — Launch Configuration │
-│                                                 │      │                                         │
-│ # controller-families/logitech.toml             │      │ # games/atic-atac--28373/launch.toml    │
-│ # controllers/logitech-dual-action--<guid>.toml │      │                                         │
-│                                                 │      │ [[controls]]                            │
-│ [[controls]]                                    │      │ button_south = "fire"                   │
-│ control_name = "A"                              │      │ button_west = "pick_up"                 │
-│ canonical_name = "button_south"                 │      └────────────────────┬────────────────────┘
-│ event = "button_0"                              │                           │
+│ ControllerControl                               │                           │
+│   name = "A"                                    │                           │
+│   canonical_name = "button_south"               │                           │
+│   event = "button_0"                            │                           │
 │                                                 │                           │
-│ [[controls]]                                    │                           │
-│ control_name = "X"                              │                           │
-│ canonical_name = "button_west"                  │                           │
-│ event = "button_1"                              │                           │
+│ ControllerControl                               │                           │
+│   name = "X"                                    │                           │
+│   canonical_name = "button_west"                │                           │
+│   event = "button_1"                            │                           │
 └─────────────────────────┬───────────────────────┘                           │
                           │                                                   │
                           │                                                   │
@@ -88,7 +85,7 @@ Controller Button => Canonical Control                   Game Control => Canonic
                           │ └───────────── VICE Device Index 0                │
                           │                                                   │
                           │ 0 1 1 2 7 4                                       │
-                          │ │ │ │ └─┴─── row 7, col 4 (space)                 │
+                          │ │ │ │ └─┴───── row 7, col 4 (space)               │
                           │ │ │ │ └─────── action 2 (keyboard)                │
                           │ │ │ └───────── button index 1 (OS button_1)       │
                           │ │ └─────────── input type 1 (button)              │
@@ -160,46 +157,13 @@ These parameters can be configured via VICE command line arguments (e.g., `-joyt
 
 ## 5. Load!64 Layer
 
-Load!64 defines canonical controls:
+Load!64 is responsible for the stable, emulator-independent representation of both controllers and games.
 
--   button_south
--   button_east
--   button_west
--   button_north
--   dpad_up
--   dpad_down
--   dpad_left
--   dpad_right
--   left_shoulder
--   right_shoulder
--   left_trigger
--   right_trigger
--   left_stick_x
--   left_stick_y
--   left_stick_press
--   right_stick_x
--   right_stick_y
--   right_stick_press
--   start
--   back
+**Controllers** are modelled through [Controller Families](Controller-Families) and [Controllers](Controllers). A controller family defines the canonical button names and OS event identifiers for a brand or series. Individual controllers can override specific events where the driver reports them differently. Load!64 uses a fixed set of [canonical control names](Control-Assignments#2-canonical-control-names) to represent controller inputs in an emulator-independent way.
 
-Additional buttons beyond this canonical set are not currently supported. The canonical controls have the above natural order.
+**Games** are modelled through [Games](Games), [Game Controls](Game-Controls), [Players](Player-Controls), and [Launch Configurations](Launch-Configuration). A game's controls are defined as either joystick actions (e.g. `fire`, `up`) or machine keys (e.g. `f1`, `space`). Players define which joystick ports a game uses. [Control Assignments](Control-Assignments) map canonical controller buttons to game controls, allowing the same physical button to mean different things in different games.
 
-### 5.1. Controller Families
-
-See [Controller Families](Controller-Families) for detailed information.
-
-### 5.2. Controller Configuration
-
-See [Controller Configuration](Controller-Configuration) for detailed information.
-
-### 5.3. Game Configuration
-
-Game configuration defines which C64 ports are used by a game and which controls are available for each port. Games specify controls using canonical control names (e.g., fire, space) that can be mapped to physical controller inputs via the launch configuration. See [Game Configuration File](Games#game-configuration-file) for details.
-
-### 5.4. Launch Configuration
-
-Launch configuration maps game-specific controls to canonical controls for each player. This allows the same controller to behave differently depending on the game's control scheme. For example, button_south might map to "fire" in one game and "jump" in another. See [Launch Configuration File](Games#launch-configuration-file) for details.
+**Profiles** define reusable launch settings — autosave schedules, VICE arguments, key remappings, environment variables, and controller assignments — that can be shared across multiple games. See [Profiles](Profiles) for details. A [Launch Configuration](Launch-Configuration) ties everything together for a specific game, referencing profiles and defining any game-specific overrides.
 
 ## 6. Emulator Integration Layer
 
@@ -222,8 +186,16 @@ JoyDevice numeric values shown above are macOS-specific (SDL). VICE JoyDevice ma
 
 ### 6.2. VICE Command Line Arguments
 
-VICE command line arguments (excluding joydev and joymap) can be specified at multiple levels (controller family, controller configuration, profiles, and launch configuration). When launching VICE, Load!64 combines arguments from all applicable sources along with the ROM path. Arguments specified at more specific levels (controller configuration) override those from more general levels (controller family). This allows fine-tuning of joystick thresholds, fuzz values, and other emulator parameters on a per-controller or per-game basis.
+VICE command line arguments (excluding joydev and joymap) can be specified on profiles and launch configurations. When launching VICE, Load!64 combines arguments from all applicable sources along with the ROM path. See [VICE Arguments](Vice-Arguments) for merging rules.
 
 ### 6.3. VICE Joystick Mapping (Generated)
 
 Load!64 generates VJM (VICE Joystick Mapping) files at launch time based on the active controller configuration and launch configuration. These files map OS-level input events (button presses, axis movements) to C64 joystick pins or keyboard matrix positions. The VJM file format and SDL keyboard mapping details are documented in the [VICE Joystick Mapping File](VICE-Joystick-Mapping-File) and [VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File) wiki pages.
+
+### 6.4. Key Remapping
+
+Some games use Commodore-specific keys (`RUN/STOP`, `RESTORE`, `C=`) or unconventional key bindings that are awkward on a modern keyboard. Load!64 generates a keyboard mapping file (`.kvm`) at launch time to remap host keys to machine keys as defined in the game's [Key Mappings](Key-Mappings). This allows, for example, `Escape` to act as `RUN/STOP` or `Left Arrow` to act as `CRSR LEFT` without the user having to reconfigure VICE manually.
+
+### 6.5. Disk Swapping
+
+Multi-disk games require the user to swap disks during play. Load!64 exposes a disk swap option in the UI during an active session, allowing the user to select the next disk from the game's ROM list via the [VICE TCP Monitor](VICE-TCP-Monitor). The order is not assumed to be sequential — the user chooses which disk to attach based on what the game requests.

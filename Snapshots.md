@@ -3,68 +3,133 @@
 games/
 └── <game-slug>--<id>/
     └── snapshots/
-        ├── autosave-<frequency>-<index>.vsf
-        ├── autosave-<frequency>-<index>.png
+        ├── autosave-<timestamp>.vsf
+        ├── autosave-<timestamp>.png
         ├── quickstart.vsf
         ├── quickstart.png
         ├── <user-defined>.vsf
         └── <user-defined>.png
 ```
 
-**Required**: No<br/>
-**Auto-generated**: Yes (for autosave snapshots and their screenshots)<br/>
-
 VICE snapshot files (`.vsf` format) that save and restore game state, enabling features like quickstart, autosave, and manual save/restore. When snapshots are taken with Load!64, a screenshot (`.png`) is automatically captured alongside each snapshot file for visual identification in the UI.
 
 ## 2. Autosave Snapshots
 
-**Filename pattern**: `autosave-<frequency>-<index>.vsf`<br/>
-**Purpose**: Automatic rolling backups created at regular intervals during gameplay<br/>
-**Management**: Automatically created and rotated by Load!64<br/>
-
-Load!64 can be configured to automatically create rolling autosave snapshots at regular intervals. Each autosave schedule defines a frequency and retention period:
-
-- **Frequency**: How often to create snapshots. See [Duration Formats](Duration-Formats) for supported formats.
-- **Retention**: Total history window to retain. See [Duration Formats](Duration-Formats) for supported formats.
-- **Rotation**: When retention is exceeded, the oldest snapshot in that schedule is deleted.
-
-Autosave schedules can be defined in both [profiles](Profiles) and game-specific [launch.toml](Games#launch-configuration-file) files. When multiple sources define autosaves, they are merged together. Each schedule can be individually enabled or disabled using the `enabled` flag (defaults to `true` if omitted).
-
-### 2.1 Example
-
-```toml
-[[autosaves]]
-frequency = "10s"
-retention = "1m"
-
-[[autosaves]]
-frequency = "5m"
-retention = "1h"
-enabled = false
+```
+┌───────────────────────┐
+│                       │
+│  LaunchConfiguration  │
+│                       │
+└───────────────────────┘
+            │
+            │
+            │
+            ○
+           ╱│╲
+┌───────────────────────────────────────┐            ┌──────────────────────────────────────────┐
+│                                       │           ╱│                                          │
+│         AutosaveConfiguration         │──────────○─│                 Autosave                 │
+│                                       │           ╲│                                          │
+├───────────────────────────────────────┤            ├──────────────────────────────────────────┤
+│ id: integer [pk]                      │            │ id: integer [pk]                         │
+│ launch_configuration_id: integer [fk] │            │ autosave_configuration_id: integer [fk]  │
+│ autosave_schedule_id: integer [fk]    │            │ scheduled_at: timestamp [required]       │
+│ enabled: boolean                      │            │ path: text [required]                    │
+└───────────────────────────────────────┘            └──────────────────────────────────────────┘
+            ┼
+            ○
+            │
+            │
+            ┼
+┌───────────────────────────────┐         ┌───────────────────────────────────────┐
+│                               │        ╱│                                       │
+│            Profile            │───────○─│           AutosaveSchedule            │
+│                               │        ╲│                                       │
+└───────────────────────────────┘         ├───────────────────────────────────────┤
+                                          │ id: integer [pk]                      │
+                                          │ profile_id: integer [fk]              │
+                                          │ frequency: text [required]            │
+                                          │ retention: text [required]            │
+                                          └───────────────────────────────────────┘
 ```
 
-This configuration creates two autosave schedules:
-1. High-frequency: Save every 10 seconds, keep 1 minute of history (6 snapshots)
-2. Low-frequency: Save every 5 minutes, keep 1 hour of history (12 snapshots) - currently disabled
+Load!64 can be configured to automatically create rolling autosave snapshots at regular intervals during gameplay. Autosave schedules are defined in [profiles](Profiles) or game-specific launch configurations, and are merged when both define schedules. Each `AutosaveConfiguration` links a launch configuration to a schedule and can be individually enabled or disabled.
 
-**Filename examples**:
-- `autosave-10s-0.vsf`
-- `autosave-10s-1.vsf`
-- `autosave-5m-0.vsf`
+When a snapshot is due, Load!64 records an `Autosave` row with the time it was scheduled. The snapshot file path is derived at runtime from the game directory and `scheduled_at` timestamp — it is not stored in the database. If multiple schedules fire at the same time for the same game, they deduplicate to a single snapshot file since the derived path is identical.
 
-The index increments with each new save within that frequency schedule.
+When the number of autosaves for a schedule exceeds its retention count, Load!64 deletes the oldest. When the last `Autosave` row for a given `scheduled_at` and game is deleted, Load!64 also deletes the snapshot file and its associated screenshot from disk.
 
-### 3. Quickstart Snapshot
+### 2.1 Tables
 
-**Filename**: `quickstart.vsf`<br/>
-**Purpose**: Bypasses loading screens and intro sequences<br/>
-**Management**: Manually created by user<br/>
+#### AutosaveSchedule
 
-If present, Load!64 offers "Quickstart" as a launch option, allowing users to bypass long loading sequences, cracktros, or unskippable intros.
+| Field      | Type    | PK  | FK         | Nullable | Unique | Description                                                                            |
+|------------|---------|-----|------------|----------|--------|----------------------------------------------------------------------------------------|
+| id         | integer | yes |            |          |        | Surrogate primary key.                                                                 |
+| profile_id | integer |     | Profile.id | yes      |        | The profile this schedule belongs to.                                                  |
+| frequency  | text    |     |            |          |        | How often to snapshot (e.g. `"10s"`, `"5m"`). See [Duration Formats](Duration-Formats) |
+| retention  | integer |     |            |          |        | Number of autosaves to retain. When exceeded, the oldest is deleted.                   |
 
-### 4. Manual Snapshot
+#### AutosaveConfiguration
 
-**Filename**: `<user-defined>.vsf`<br/>
-**Purpose**: User-created save point<br/>
-**Management**: Manually created and managed by user<br/>
+| Field                    | Type    | PK  | FK                      | Nullable | Unique | Description                                              |
+|--------------------------|---------|-----|-------------------------|----------|--------|----------------------------------------------------------|
+| id                       | integer | yes |                         |          |        | Surrogate primary key.                                   |
+| launch_configuration_id  | integer |     | LaunchConfiguration.id  |          |        | The launch configuration this applies to.                |
+| autosave_schedule_id     | integer |     | AutosaveSchedule.id     |          |        | The schedule driving this autosave.                      |
+| enabled                  | boolean |     |                         |          |        | Whether this autosave is active. Defaults to `true`.     |
 
+#### Autosave
+
+| Field                      | Type      | PK  | FK                        | Nullable | Unique | Description                                                                                   |
+|----------------------------|-----------|-----|---------------------------|----------|--------|-----------------------------------------------------------------------------------------------|
+| id                         | integer   | yes |                           |          |        | Surrogate primary key.                                           |
+| autosave_configuration_id  | integer   |     | AutosaveConfiguration.id  |          |        | The configuration that triggered this autosave.                  |
+| scheduled_at               | timestamp |     |                           |          |        | When this autosave was scheduled.                                |
+
+### 2.2 Example
+
+Two schedules fire at `2025-01-01T12:00:00Z` for the same game. They deduplicate to one file.
+
+**autosave_schedule**
+
+| id | profile_id | frequency | retention |
+|----|------------|-----------|-----------|
+| 1  | 1          | 10s       | 6         |
+| 2  | 1          | 5m        | 12        |
+
+**autosave_configuration**
+
+| id | launch_configuration_id | autosave_schedule_id | enabled |
+|----|-------------------------|----------------------|---------|
+| 1  | 1                       | 1                    | true    |
+| 2  | 1                       | 2                    | true    |
+
+**autosave**
+
+| id | autosave_configuration_id | scheduled_at         |
+|----|---------------------------|----------------------|
+| 1  | 1                         | 2025-01-01T12:00:00Z |
+| 2  | 2                         | 2025-01-01T12:00:00Z |
+
+Both rows share the same `scheduled_at`, so Load!64 derives the same path (`games/wizball--2/snapshots/autosave-20250101120000.vsf`) for both and writes only one file.
+
+## 3. Quickstart Snapshot
+
+A quickstart snapshot is saved to the fixed filename `quickstart.vsf`. If present, Load!64 offers "Quickstart" as a launch option, allowing users to bypass long loading screens, cracktros, or unskippable intros.
+
+It can be created from either:
+- **Load!64 UI** — via the Quicksave feature during an active session
+- **VICE directly** — using VICE's built-in snapshot save
+
+Taking a new quickstart snapshot overwrites the existing one. To delete a quickstart snapshot, use the file system directly.
+
+## 4. Manual Snapshots
+
+Manual snapshots are user-defined save points created during gameplay and named by the user. They are stored alongside autosave and quickstart snapshots in the game's `snapshots/` directory.
+
+They can be created from either:
+- **Load!64 UI** — via the Snapshot feature during an active session
+- **VICE directly** — using VICE's built-in snapshot save
+
+Multiple manual snapshots can exist for a game simultaneously. To delete a manual snapshot, use the file system directly.

@@ -27,7 +27,6 @@ This screen performs no state mutation. It is strictly navigational.
 │  │   Controllers                 │                                           │
 │  │   Profiles                    │                                           │
 │  │   Lists                       │                                           │
-│  │   Audit                       │                                           │
 │  └───────────────────────────────┘                                           │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤

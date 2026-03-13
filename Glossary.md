@@ -1,6 +1,6 @@
 | Term | Definition |
 |------|------------|
-| Audit | The validation process that ensures all configuration files, media, ROMs, and snapshots meet requirements before building the cache. |
+
 | C64 Port | The physical joystick socket on a Commodore 64. There are two ports: Port 1 and Port 2. Most single-player games expect the joystick to be plugged into Port 2 because Port 1 shares electrical connections with certain keyboard keys, which can cause conflicts. |
 | Cache | Load!64's two-file system for fast application startup, consisting of library.data (serialized game library) and library-index.toml (fingerprint for staleness detection). |
 | Canonical Control Names | Load!64's standardized naming scheme for controller inputs, for example `dpad_up`, `button_south`, `left_stick_x`, `left_trigger`. |

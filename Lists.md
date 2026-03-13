@@ -1,38 +1,52 @@
 ## 1. Overview
+
 ```
-lists/
-└── <list-title-slug>.toml
+┌───────────────────────────────┐             ┌─────────────────────────────────────────────────────┐             ┌───────────────────────────────┐
+│                               │╲           ╱│                                                     │╲           ╱│                               │
+│             Game              │─○─────────○─│                    GameListEntry                    │─○─── ─────○─│           GameList            │
+│                               │╱           ╲│                                                     │╱           ╲│                               │
+└───────────────────────────────┘             ├─────────────────────────────────────────────────────┤             ├───────────────────────────────┤
+                                              │ game_id: integer [pk, fk(Game), unique(1)]          │             │ id: integer [pk]              │
+                                              │ game_list_id: integer [pk, fk(GameList), unique(1)] │             │ name: text [unique, required] │
+                                              └─────────────────────────────────────────────────────┘             └───────────────────────────────┘
 ```
 
-**Required**: No<br/>
-**Auto-generated**: No<br/>
+Lists are user-defined named collections of games, used to organise and filter the library. A game may belong to zero or more lists, and a list may contain zero or more games. Games within a list are sorted alphabetically by the game's `sort_title`.
 
-Lists define named collections of games for organising and filtering the library. Each list is stored as a TOML file named after the list's slug.
+In addition to user-defined lists, Load!64 provides a built-in `"All Games"` list which is computed dynamically and contains every game in the library. This name is reserved and cannot be used for a user-defined list.
 
-## 2. Reserved Names
+## 2. Tables
 
-The name `"All Games"` is reserved for the implicit list that includes every game in the library. A user-defined list cannot use this name.
+### GameList
 
-## 3. Parameters
+| Field | Type    | PK  | FK  | Nullable | Unique | Description                                                                   |
+|-------|---------|-----|-----|----------|--------|-------------------------------------------------------------------------------|
+| id    | integer | yes |     |          |        | Surrogate primary key.                                                        |
+| name  | text    |     |     |          | yes    | Human-readable display name (e.g. `"Favourites"`). Must not be `"All Games"`. |
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| name | String | Yes | Human-readable display name for the list (e.g. `"Favourites"`). Must not be `"All Games"`. |
-| games | Array of Strings | Yes | Ordered array of game references in `<game-slug>--<id>` format (e.g. `["atic-atac--54321", "wizball--98765"]`). |
+### GameListEntry
+
+| Field        | Type    | PK  | FK          | Nullable | Unique | Description            |
+|--------------|---------|-----|-------------|----------|--------|------------------------|
+| game_id      | integer | yes | Game.id     |          | 1      | Reference to the game. |
+| game_list_id | integer | yes | GameList.id |          | 1      | Reference to the list. |
 
 ## 4. Example
 
-```toml
-name = "Favourites"
-games = [
-    "atic-atac--54321",
-    "wizball--98765",
-    "boulder-dash-ii--11223",
-]
-```
+**game_list**
 
-The file for this list would be saved as `lists/favourites.toml`.
+| id | name        |
+|----|-------------|
+| 1  | Favourites  |
+| 2  | Multiplayer |
+| 3  | New         |
 
-## 5. Game References
+**game_game_list**
 
-Each entry in the `games` array uses the `<game-slug>--<id>` format. See [Slugs](Slugs) for slug rules and [Games](Games) for how game slugs and IDs are assigned.
+| game_id | game_list_id |
+|---------|--------------|
+| 1       | 1            |
+| 2       | 1            |
+| 3       | 1            |
+| 4       | 2            |
+| 2       | 2            |

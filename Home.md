@@ -16,6 +16,7 @@ Load!64 addresses the complexity of bridging modern gaming controllers with C64 
 1. **[Load!64 Configuration](Load64-Configuration)** - Configure VICE binaries and data directories
 2. **[Controller Families](Controller-Families)** - Define reusable templates for controller brands or series
 3. **[Controllers](Controllers)** - Set up specific controller devices
+4. **[Controller Controls](Controller-Controls)** - Button and axis mappings for controller families and controllers
 4. **[Games](Games)** - Add and configure games in your library
 5. **[Profiles](Profiles)** - Create reusable launch configurations
 6. **[User Experience](User-Experience)** - UI design principles and screen layouts
@@ -37,12 +38,19 @@ This separation makes controller mappings predictable, portable, and maintainabl
 
 ### Configuration Files
 
-- **[Game Configuration File](Game-Configuration-File)** - Game metadata, ports, and controls
-- **[Launch Configuration File](Launch-Configuration-File)** - Control mappings, autosaves, and VICE arguments
-- **[Library Configuration File](Library-Configuration-File)** - Library-wide game lists and metadata
+- **[Launch Configuration File](Launch-Configuration)** - Control mappings, autosaves, and VICE arguments
 
 ### Game Features
 
+- **[Machines](Machines)** - Supported Commodore platforms and VICE binaries
+- **[Platforms](Platforms)** - Platform identifiers enum
+- **[Game Controls](Game-Controls)** - Named inputs a game exposes for controller mapping
+- **[Player Controls](Player-Controls)** - Assignment of game controls to players and joystick ports
+- **[Control Assignments](Control-Assignments)** - Physical controller button bindings for game and player controls
+- **[VICE Arguments](Vice-Arguments)** - VICE command line arguments defined on profiles and launch configurations
+- **[Environment Variables](Environment-Variables)** - OS environment variables set when launching VICE
+- **[Key Mappings](Key-Mappings)** - Host keyboard key remappings for profiles and launch configurations
+- **[Third-Party Games](Third-Party-Games)** - Links to external metadata sources such as GameBase64
 - **[ROMs](ROMs)** - Multi-disk game support with runtime swapping
 - **[Media](Media)** - Screenshots, videos, and game artwork
 - **[Snapshots](Snapshots)** - Autosave, quickstart, and manual save states
@@ -52,6 +60,6 @@ This separation makes controller mappings predictable, portable, and maintainabl
 ## Appendix
 
 - **[Duration Formats](Duration-Formats)** - Time format specifications for autosaves
-- **[Slugs](Slugs)** - Naming conventions for files and directories
+
 - **[VICE Joystick Mapping File](VICE-Joystick-Mapping-File)** - VJM file format reference
 - **[VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File)** - Keyboard mapping details

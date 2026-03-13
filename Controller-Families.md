@@ -1,75 +1,51 @@
 ## 1. Overview
 ```
-controller-families/
-└── <controller-family-slug>.toml
+┌───────────────────────────────┐               ┌────────────────────────────────────────────────────────────────────────────┐
+│                               │              ╱│                                                                            │
+│       ControllerFamily        │─────────────○─│                             ControllerControl                              │
+│                               │              ╲│                                                                            │
+├───────────────────────────────┤               └────────────────────────────────────────────────────────────────────────────┘
+│ id: integer [pk]              │               
+│ name: text [required, unique] │               
+│ default: boolean [required]   │               
+├───────────────────────────────┤               
+│ There can be at most one      │               
+│ default controller family     │               
+└───────────────────────────────┘                                                                                             
+                │                                                                                                             
+                │                                                                                                             
+                │                                                                                                             
+                ○                                                                                                             
+               ╱│╲                                                                                                            
+    ┌────────────────────────┐   
+    │                        │   
+    │   EnvironmentVariable  │   
+    │                        │   
+    └────────────────────────┘         
 ```
 
-**Required**: No<br/>
-**Auto-generated**: Yes (when user creates a new controller family)<br/>
+A controller family defines a reusable template for a brand or series of controllers that share common characteristics. It captures the human-readable names for each control (e.g. `"A"`, `"Left Trigger"`), their canonical Load!64 names, and the OS event identifiers used to detect input.
 
-Defines a reusable configuration template for a brand or series of controllers that share common characteristics.
+Controller family mappings serve as a **seed template** for devices in that family. Event identifiers are **per-device** and may vary even within a family due to driver variations, firmware versions, or mode switches (e.g. XInput vs DirectInput). Controller configurations are the **source of truth** for event identifiers. When a device's actual event identifiers differ from the family template, create a controller configuration that overrides the specific events.
 
-**Important**: Controller family mappings serve as a **seed template** for devices in that family. Event identifiers are **per-device** and may vary even within a family due to driver variations, firmware versions, or mode switches (e.g., XInput vs DirectInput). Controller configurations are the **source of truth** for event identifiers. Families primarily capture:
+At most one controller family may be marked as the default. When a family is the default, its configuration is automatically applied to all controllers.
 
-- Human friendly control names (e.g. "A", "B", "X", "Y", "Left Shoulder", "Left Trigger", etc.)
-- Canonical control name
-- Optional environment variables
+A controller family may also define environment variables to be set when launching VICE. This is rarely needed but exists to work around SDL and VICE bugs. For example, some controllers (such as the Logitech F310 in D-mode) are not detected by VICE on macOS because SDL's MFi Game Controller API fails to enumerate them. Setting `SDL_JOYSTICK_MFI=0` disables MFi support and allows the controller to be detected. See [VICE bug #2201](https://sourceforge.net/p/vice-emu/bugs/2201/) for details.
 
-When a device's actual event identifiers differ from the family template, create a controller configuration that overrides the specific events.
+## 2. Tables
 
-## 2. Parameters
+### ControllerFamily
 
-| Name           | Type         | Required | Notes |
-|----------------|--------------|----------|-------|
-| name           | string       | yes      | Display name for this controller family |
-| controls       | table        | no       | Control mappings |
-| env_vars       | string array | no       | Environment variables in `KEY=VALUE` format |
+| Field   | Type    | PK  | FK  | Nullable | Unique | Description                                                        |
+|---------|---------|-----|-----|----------|--------|--------------------------------------------------------------------|
+| id      | integer | yes |     |          |        | Surrogate primary key.                                             |
+| name    | text    |     |     |          | yes    | Display name for the family (e.g. `"Logitech"`).                   |
+| default | boolean |     |     |          | yes    | Whether this is the default family. At most one row may be `true`. |
 
-## 3. Controls Parameters
+## 3. Example
 
-| Name           | Type   | Required | Notes |
-|----------------|--------|----------|-------|
-| control_name   | string | yes      | Label printed on the physical controller button |
-| canonical_name | string | yes      | Load!64 canonical control name (e.g., button_south) |
-| event          | string | yes      | OS event identifier (e.g., button_0, axis_1). May vary between devices in the same family due to driver or firmware differences. |
+**controller_family**
 
-## 4. Example
-
-```toml
-name = "Logitech"
-
-[[controls]]
-control_name = "A"
-canonical_name = "button_south"
-event = "button_0"
-
-[[controls]]
-control_name = "B"
-canonical_name = "button_east"
-event = "button_1"
-
-[[controls]]
-control_name = "X"
-canonical_name = "button_west"
-event = "button_2"
-
-[[controls]]
-control_name = "Y"
-canonical_name = "button_north"
-event = "button_3"
-
-[[controls]]
-control_name = "Start"
-canonical_name = "start"
-event = "button_7"
-
-[[controls]]
-control_name = "Back"
-canonical_name = "back"
-event = "button_8"
-
-env_vars = [
-  "SDL_JOYSTICK_MFI=0"
-]
-```
-
+| id | name     | default |
+|----|----------|---------|
+| 1  | Logitech | false   |

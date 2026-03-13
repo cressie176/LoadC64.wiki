@@ -1,63 +1,56 @@
 ## 1. Overview
 ```
-controllers/
-└── <device-name-slug>--<guid>.toml
+┌───────────────────────────────┐           ┌───────────────────────────────────────────────┐
+│                               │          ╱│                                               │
+│       ControllerFamily        │─────────○─│                  Controller                   │
+│                               │          ╲│                                               │
+└───────────────────────────────┘           ├───────────────────────────────────────────────┤
+                                            │ id: integer [pk]                              │
+                                            │ controller_family: integer [fk]               │
+                                            │ hardware_guid: text [required, unique]        │
+                                            │ name: text [required, unique]                 │
+                                            └───────────────────────────────────────────────┘
+                                                      │                         │            
+                                                      │                         │            
+                                                      │                         │            
+                                                      ○                         ○            
+                                                     ╱│╲                       ╱│╲           
+                                            ┌───────────────────┐   ┌───────────────────────┐
+                                            │                   │   │                       │
+                                            │ ControllerControl │   │  EnvironmentVariable  │
+                                            │                   │   │                       │
+                                            └───────────────────┘   └───────────────────────┘
 ```
 
-**Required**: No<br/>
-**Auto-generated**: Yes (during first-time controller setup)<br/>
+A controller defines how a specific physical device maps raw OS input events to Load!64's canonical controls. It is identified by its hardware GUID and may optionally belong to a controller family, inheriting that family's control mappings as a base. Any controls or environment variables defined on the controller override the family values.
 
-Defines how a specific OS level Device maps raw input events to Load!64's canonical controls.
+## 2. Tables
 
-## 2. Parameters
+### Controller
 
-| Name               | Type         | Required | Notes |
-|--------------------|--------------|----------|-------|
-| id                 | string       | yes      | Full Device GUID |
-| name               | string       | yes      | Device display name |
-| family             | string       | no       | Controller family slug |
-| controls           | table        | no       | Control mappings (overrides controller family parameters) |
-| env_vars           | string array | no       | Environment variables (overrides controller family parameters) |
+| Field                | Type    | PK  | FK                  | Nullable | Unique | Description                                                        |
+|----------------------|---------|-----|---------------------|----------|--------|--------------------------------------------------------------------|
+| id                   | integer | yes |                     |          |        | Surrogate primary key.                                             |
+| controller_family_id | integer |     | ControllerFamily.id | yes      |        | The family this controller belongs to.                             |
+| hardware_guid        | text    |     |                     |          | yes    | OS-level hardware GUID identifying the physical device.            |
+| name                 | text    |     |                     |          | yes    | Display name for the controller (e.g. `"Logitech Dual Action"`).   |
 
-## 3. Controls Parameters
+## 3. Override Merge Behaviour
 
-| Name           | Type   | Required | Notes |
-|----------------|--------|----------|-------|
-| control_name   | string | yes      | Label printed on the physical controller button (used as merge key) |
-| canonical_name | string | no       | Load!64 canonical control name (e.g., button_south). Optional in controller config; inherits from family if omitted. |
-| event          | string | no       | OS event identifier (e.g., button_0, axis_1). Optional in controller config; inherits from family if omitted. |
+When a controller belongs to a family, its `ControllerControl` rows are merged with the family's by `name`:
+
+- Specified fields on the controller override the family values
+- Unspecified fields inherit from the family
+- Controls defined only in the family remain unchanged
+- Controls defined only in the controller are added
+
+The same merge behaviour applies to environment variables.
 
 ## 4. Example
 
-``` toml
-id = "030000005e040000..."
-name = "Logitech Dual Action"
-family = "logitech"
+**controller**
 
-# Swap the A and B button events
-[[controls]]
-control_name = "A"
-event = "button_1"
-
-[[controls]]
-control_name = "B"
-event = "button_0"
-
-# Enable SDL MFI
-env_vars = [
-  "SDL_JOYSTICK_MFI=0"
-]
-```
-
-## 5. Override Merge Behaviour
-
-Controls are merged by control_name with controller family's controls.
-
-**Merge rules**:
-- Match key: `control_name`
-- Specified fields in controller config override family values
-- Unspecified fields inherit from family
-- Controls defined only in the family remain unchanged
-- Controls defined only in the controller config are added
-
-In the example above, the controller configuration overrides only the `event` field for controls "A" and "B", while inheriting their `canonical_name` from the logitech family.
+| id | controller_family_id | hardware_guid          | name                 |
+|----|----------------------|------------------------|----------------------|
+| 1  | 1                    | 030000005e040000eafd.. | Logitech Dual Action |
+| 2  | null                 | 050000004c050000cc09.. | DualSense Edge       |

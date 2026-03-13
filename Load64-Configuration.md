@@ -1,55 +1,20 @@
 ## 1. Overview
 
-```
-load64.toml
-```
+Defines user-configurable application settings for Load!64. Platform binaries are configured via [Machines](Machines).
 
-**Required**: Yes<br/>
-**Auto-generated**: No<br/>
+If `games_directory` is not set, Load!64 will prompt the user to provide it on startup. Once set, an [audit](Audit) is run to discover games and populate the database.
 
-Defines the user configurable application and emulator settings required to run Load!64.
+## 2. Tables
 
-## 2. Parameters
+### Load64Configuration
 
-| Name               | Type   | Required | Notes                                                                 |
-|--------------------|--------|----------|-----------------------------------------------------------------------|
-| platform_binaries  | table  | no       | Maps platform identifiers to VICE binary absolute paths. At least one platform binary should be configured for Load!64 to launch games. Games requiring unconfigured platforms will be marked as unlaunchable.   |
-| log_level          | string | no       | One of: `trace`, `debug`, `info`, `warn`, `error`.                   |
-| log_file           | string | no       | An absolute or relative file path for capturing log output.          |
+| Field             | Type    | PK  | FK  | Nullable | Unique | Description                                                                                  |
+|-------------------|---------|-----|-----|----------|--------|----------------------------------------------------------------------------------------------|
+| games_directory   | text    |     |     | yes      |        | Absolute path to the directory containing game folders. Load!64 prompts for this if not set. |
+| show_splashscreen | boolean |     |     |          |        | Whether to show the splashscreen on startup. Defaults to `true`.                             |
 
-## 3. Platform Binaries Parameters
+## 3. Example
 
-| Name       | Type   | Required | Notes                                                                      |
-|------------|--------|----------|----------------------------------------------------------------------------|
-| c64        | string | no       | Absolute path to VICE x64sc binary for Commodore 64.                      |
-| c64dtv     | string | no       | Absolute path to VICE x64dtv binary for C64 Direct-to-TV.                 |
-| c128       | string | no       | Absolute path to VICE x128 binary for Commodore 128.                      |
-| vic20      | string | no       | Absolute path to VICE xvic binary for VIC-20.                             |
-| plus4      | string | no       | Absolute path to VICE xplus4 binary for Commodore Plus/4.                 |
-| pet        | string | no       | Absolute path to VICE xpet binary for Commodore PET.                      |
-| cbm2       | string | no       | Absolute path to VICE xcbm2 binary for Commodore CBM-II.                  |
-| cbm5x0     | string | no       | Absolute path to VICE xcbm5x0 binary for Commodore CBM 5x0.               |
-| scpu64     | string | no       | Absolute path to VICE xscpu64 binary for SuperCPU 64.                     |
-
-## 4. Example
-
-```toml
-[platform_binaries]
-c64 = "/Applications/VICE/bin/x64sc"
-c64dtv = "/Applications/VICE/bin/x64dtv"
-c128 = "/Applications/VICE/bin/x128"
-vic20 = "/Applications/VICE/bin/xvic"
-plus4 = "/Applications/VICE/bin/xplus4"
-pet = "/Applications/VICE/bin/xpet"
-cbm2 = "/Applications/VICE/bin/xcbm2"
-cbm5x0 = "/Applications/VICE/bin/xcbm5x0"
-scpu64 = "/Applications/VICE/bin/xscpu64"
-
-# Logging
-log_level = "debug"
-log_file  = "load64.log"
-```
-
-
-  
-
+| games_directory        | show_splashscreen |
+|------------------------|-------------------|
+| /Users/steve/Games/C64 | true              |
