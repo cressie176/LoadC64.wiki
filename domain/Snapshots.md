@@ -72,20 +72,20 @@ When the number of autosaves for a schedule exceeds its retention count, Load!64
 
 #### AutosaveConfiguration
 
-| Field                    | Type    | PK  | FK                      | Nullable | Unique | Description                                              |
-|--------------------------|---------|-----|-------------------------|----------|--------|----------------------------------------------------------|
-| id                       | integer | yes |                         |          |        | Surrogate primary key.                                   |
-| launch_configuration_id  | integer |     | LaunchConfiguration.id  |          |        | The launch configuration this applies to.                |
-| autosave_schedule_id     | integer |     | AutosaveSchedule.id     |          |        | The schedule driving this autosave.                      |
-| enabled                  | boolean |     |                         |          |        | Whether this autosave is active. Defaults to `true`.     |
+| Field                   | Type    | PK  | FK                     | Nullable | Unique | Description                                          |
+|-------------------------|---------|-----|------------------------|----------|--------|------------------------------------------------------|
+| id                      | integer | yes |                        |          |        | Surrogate primary key.                               |
+| launch_configuration_id | integer |     | LaunchConfiguration.id |          |        | The launch configuration this applies to.            |
+| autosave_schedule_id    | integer |     | AutosaveSchedule.id    |          |        | The schedule driving this autosave.                  |
+| enabled                 | boolean |     |                        |          |        | Whether this autosave is active. Defaults to `true`. |
 
 #### Autosave
 
-| Field                      | Type      | PK  | FK                        | Nullable | Unique | Description                                                                                   |
-|----------------------------|-----------|-----|---------------------------|----------|--------|-----------------------------------------------------------------------------------------------|
-| id                         | integer   | yes |                           |          |        | Surrogate primary key.                                           |
-| autosave_configuration_id  | integer   |     | AutosaveConfiguration.id  |          |        | The configuration that triggered this autosave.                  |
-| scheduled_at               | timestamp |     |                           |          |        | When this autosave was scheduled.                                |
+| Field                     | Type      | PK  | FK                       | Nullable | Unique | Description                                     |
+|---------------------------|-----------|-----|--------------------------|----------|--------|-------------------------------------------------|
+| id                        | integer   | yes |                          |          |        | Surrogate primary key.                          |
+| autosave_configuration_id | integer   |     | AutosaveConfiguration.id |          |        | The configuration that triggered this autosave. |
+| scheduled_at              | timestamp |     |                          |          |        | When this autosave was scheduled.               |
 
 ### 2.2 Example
 

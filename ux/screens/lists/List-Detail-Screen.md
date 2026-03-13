@@ -119,7 +119,7 @@ If the list contains games, a warning is shown:
 <List Name> contains <n> game(s). Deleting it will not remove the games from your library.
 ```
 
-| Option | Behaviour                                                              |
-|--------|------------------------------------------------------------------------|
-| Yes    | Delete the list and return to Lists screen                             |
-| No     | Close the overlay and return to List Detail                            |
+| Option | Behaviour                                          |
+|--------|----------------------------------------------------|
+| Yes    | Delete the list and return to Lists screen         |
+| No     | Close the overlay and return to List Detail        |

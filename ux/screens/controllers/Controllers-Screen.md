@@ -67,11 +67,11 @@ The list updates automatically as controllers are connected or disconnected.
 
 Row behaviour by state:
 
-| State                          | Selectable | Behaviour on selection                                                        |
-|--------------------------------|------------|-------------------------------------------------------------------------------|
-| Connected, not configured      | Yes        | Auto-creates a configuration from HID data and navigates to Controller Detail |
-| Connected, configured          | Yes        | Navigates to Controller Detail                                                |
-| Disconnected, configured       | Yes        | Navigates to Controller Detail                                                |
+| State                     | Selectable | Behaviour on selection                                                        |
+|---------------------------|------------|-------------------------------------------------------------------------------|
+| Connected, not configured | Yes        | Auto-creates a configuration from HID data and navigates to Controller Detail |
+| Connected, configured     | Yes        | Navigates to Controller Detail                                                |
+| Disconnected, configured  | Yes        | Navigates to Controller Detail                                                |
 
 ### BOTTOM BAR
 

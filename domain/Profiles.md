@@ -1,16 +1,16 @@
 ## 1. Overview
 
 ```
-┌───────────────────────┐                                     
-│                       │                                     
-│  LaunchConfiguration  │                                     
-│                       │                                     
-└───────────────────────┘                                     
-           │                                                 
-           │                                                 
-           │                                                 
-           ○                                                 
-          ╱│╲                                                
+┌───────────────────────┐
+│                       │
+│  LaunchConfiguration  │
+│                       │
+└───────────────────────┘
+           │
+           │
+           │
+           ○
+          ╱│╲
   ┌─────────────────┐        ┌─────────────────────────────────┐        ┌───────────────────────────────┐         ┌──────────────────────┐
   │                 │       ╱│                                 │╲       │                               │        ╱│                      │
   │   Controller    │┼─────○─│        ProfileController        │─○─────┼│            Profile            │┼──────○─│   AutosaveSchedule   │
@@ -21,18 +21,18 @@
                              │ controller_id: integer [pk, fk] │        │ name: text [unique, required] │┼──────○─│     ViceArgument     │
                              │                                 │        │ default: boolean [required]   │        ╲│                      │
                              │                                 │        │                               │         └──────────────────────┘
-                             └─────────────────────────────────┘        └───────────────────────────────┘                                 
-                                    ┼                    ┼                                      
-                                    │                    │                                      
-                                    │                    │                                      
-                                ┌───┘                    └──┐                                   
-                                │                           │                                   
-                                ○                           ○                                   
-                               ╱│╲                         ╱│╲                                  
-                       ┌──────────────────┐      ┌───────────────────────┐                       
-                       │                  │      │                       │                       
-                       │    KeyMapping    │      │  EnvironmentVariable  │                       
-                       │                  │      │                       │                       
+                             └─────────────────────────────────┘        └───────────────────────────────┘
+                                    ┼                    ┼
+                                    │                    │
+                                    │                    │
+                                ┌───┘                    └──┐
+                                │                           │
+                                ○                           ○
+                               ╱│╲                         ╱│╲
+                       ┌──────────────────┐      ┌───────────────────────┐
+                       │                  │      │                       │
+                       │    KeyMapping    │      │  EnvironmentVariable  │
+                       │                  │      │                       │
                        └──────────────────┘      └───────────────────────┘
 ```
 
@@ -49,15 +49,15 @@ At most one profile may be marked as the default. The default profile is automat
 | Field   | Type    | PK  | FK  | Nullable | Unique | Description                                                         |
 |---------|---------|-----|-----|----------|--------|---------------------------------------------------------------------|
 | id      | integer | yes |     |          |        | Surrogate primary key.                                              |
-| name    | text    |     |     |          | yes    | Display name for the profile (e.g. `"multiplayer"`).                 |
+| name    | text    |     |     |          | yes    | Display name for the profile (e.g. `"multiplayer"`).                |
 | default | boolean |     |     |          |        | Whether this is the default profile. At most one row may be `true`. |
 
 ### ProfileController
 
-| Field         | Type    | PK  | FK             | Nullable | Unique | Description                          |
-|---------------|---------|-----|----------------|----------|--------|--------------------------------------|
-| profile_id    | integer | yes | Profile.id     |          | 1      | Reference to the profile.            |
-| controller_id | integer | yes | Controller.id  |          | 1      | Reference to the controller.         |
+| Field         | Type    | PK  | FK            | Nullable | Unique | Description                  |
+|---------------|---------|-----|---------------|----------|--------|------------------------------|
+| profile_id    | integer | yes | Profile.id    |          | 1      | Reference to the profile.    |
+| controller_id | integer | yes | Controller.id |          | 1      | Reference to the controller. |
 
 ## 3. Example
 

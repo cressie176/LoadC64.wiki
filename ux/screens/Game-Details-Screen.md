@@ -57,13 +57,13 @@ The header contains no focusable elements except the Manage action.
 **Order:** Fixed (Quickstart, Load ROM, Autosaves, Manual Saves, View Controls)
 **Purpose:** Select launch options and access game features
 
-| Action              | Behaviour                         |
-|---------------------|-----------------------------------|
-| Quickstart          | Launch immediately                |
-| Load ROM            | Launch immediately                |
-| Autosaves (<n>)     | Open Autosave picker sub-view     |
-| Manual Saves (<m>)  | Open Manual Save picker sub-view  |
-| View Controls       | Open Controls overlay             |
+| Action             | Behaviour                        |
+|--------------------|----------------------------------|
+| Quickstart         | Launch immediately               |
+| Load ROM           | Launch immediately               |
+| Autosaves (<n>)    | Open Autosave picker sub-view    |
+| Manual Saves (<m>) | Open Manual Save picker sub-view |
+| View Controls      | Open Controls overlay            |
 
 Unavailable options display "None available" as secondary text.
 

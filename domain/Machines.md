@@ -28,7 +28,7 @@ A machine represents a specific Commodore platform (e.g. C64, C128) and the VICE
 
 **machine**
 
-| id | name | binary          |
-|----|------|-----------------|
-| 1  | c64  | /usr/bin/x64sc  |
-| 2  | c128 | /usr/bin/x128   |
+| id | name | binary         |
+|----|------|----------------|
+| 1  | c64  | /usr/bin/x64sc |
+| 2  | c128 | /usr/bin/x128  |

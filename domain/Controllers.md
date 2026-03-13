@@ -10,11 +10,11 @@
                                             │ hardware_guid: text [required, unique]        │
                                             │ name: text [required, unique]                 │
                                             └───────────────────────────────────────────────┘
-                                                      │                         │            
-                                                      │                         │            
-                                                      │                         │            
-                                                      ○                         ○            
-                                                     ╱│╲                       ╱│╲           
+                                                      │                         │
+                                                      │                         │
+                                                      │                         │
+                                                      ○                         ○
+                                                     ╱│╲                       ╱│╲
                                             ┌───────────────────┐   ┌───────────────────────┐
                                             │                   │   │                       │
                                             │ ControllerControl │   │  EnvironmentVariable  │
@@ -28,12 +28,12 @@ A controller defines how a specific physical device maps raw OS input events to 
 
 ### Controller
 
-| Field                | Type    | PK  | FK                  | Nullable | Unique | Description                                                        |
-|----------------------|---------|-----|---------------------|----------|--------|--------------------------------------------------------------------|
-| id                   | integer | yes |                     |          |        | Surrogate primary key.                                             |
-| controller_family_id | integer |     | ControllerFamily.id | yes      |        | The family this controller belongs to.                             |
-| hardware_guid        | text    |     |                     |          | yes    | OS-level hardware GUID identifying the physical device.            |
-| name                 | text    |     |                     |          | yes    | Display name for the controller (e.g. `"Logitech Dual Action"`).   |
+| Field                | Type    | PK  | FK                  | Nullable | Unique | Description                                                      |
+|----------------------|---------|-----|---------------------|----------|--------|------------------------------------------------------------------|
+| id                   | integer | yes |                     |          |        | Surrogate primary key.                                           |
+| controller_family_id | integer |     | ControllerFamily.id | yes      |        | The family this controller belongs to.                           |
+| hardware_guid        | text    |     |                     |          | yes    | OS-level hardware GUID identifying the physical device.          |
+| name                 | text    |     |                     |          | yes    | Display name for the controller (e.g. `"Logitech Dual Action"`). |
 
 ## 3. Override Merge Behaviour
 

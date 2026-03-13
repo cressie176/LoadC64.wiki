@@ -47,6 +47,6 @@ Create a new user-defined game list.
 
 ### Validation Rules
 
-| Name | Type   | Required | Notes                                                          |
-|------|--------|----------|----------------------------------------------------------------|
-| Name | String | Yes      | Must not be empty, "All Games", or duplicate an existing list  |
+| Name | Type   | Required | Notes                                                         |
+|------|--------|----------|---------------------------------------------------------------|
+| Name | String | Yes      | Must not be empty, "All Games", or duplicate an existing list |

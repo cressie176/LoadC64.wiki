@@ -31,12 +31,12 @@ Load!64 Global ID     one per abstract game in the Load!64 catalogue
 Load!64 Local ID      one per library entry, allocated on import
 ```
 
-| Identifier          | Scope          | Assigned by       | Purpose                                        |
-|---------------------|----------------|-------------------|------------------------------------------------|
-| ROM Hash            | ROM file       | Computed locally  | Identify a specific ROM file by content        |
-| ROMSet ID (rsid)    | ROM collection | Computed locally  | Identify a specific variant or multi-disk set  |
-| Load!64 Global ID   | Catalogue      | Load!64 catalogue | Identify the abstract game across all variants |
-| Load!64 Local ID    | Installation   | Allocated locally | Identify a library entry on this machine       |
+| Identifier        | Scope          | Assigned by       | Purpose                                        |
+|-------------------|----------------|-------------------|------------------------------------------------|
+| ROM Hash          | ROM file       | Computed locally  | Identify a specific ROM file by content        |
+| ROMSet ID (rsid)  | ROM collection | Computed locally  | Identify a specific variant or multi-disk set  |
+| Load!64 Global ID | Catalogue      | Load!64 catalogue | Identify the abstract game across all variants |
+| Load!64 Local ID  | Installation   | Allocated locally | Identify a library entry on this machine       |
 
 ## 3. ROM Hash
 
@@ -92,7 +92,7 @@ The rsid is a 64-character hex string — precise and stable, but unwieldy for d
                                    └──────────┬────────────┘
                                               │
                                               │       ┌───────────────────────┐
-              ┌───────────────────────┐       │       │   Load!64 Catalogue   │       
+              ┌───────────────────────┐       │       │   Load!64 Catalogue   │
               │  Local Library        │       │       ├───────────────────────┤
               ├───────────────────────┤       │──────<│ PK  gid               │
               │ PK  lid               │       │       │     moby_games_id     │

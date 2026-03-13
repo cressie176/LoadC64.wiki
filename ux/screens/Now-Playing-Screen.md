@@ -29,8 +29,8 @@ The Now Playing screen is an in-session overlay displayed after launching VICE. 
 │  │   Swap joystick ports             │      │ 4:3                          │ │
 │  │   Swap disks                      │      │                              │ │
 │  │   Take screenshot                 │      │                              │ │
-│  │   Take snapshot                   │      │                              │ │
-│  │   View controls                   │      └──────────────────────────────┘ │
+│  │   Take snapshot                   │      └──────────────────────────────┘ │
+│  │   View controls                   │                                       │
 │  │   Quit game                       │                                       │
 │  └───────────────────────────────────┘                                       │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -265,7 +265,7 @@ Some games require a save game disk. We have deliberately not added an additiona
 #### Behaviour
 Moving the selection updates the preview to show:
 - The existing screenshot for that type, or
-- A neutral “No screenshot yet” placeholder.
+- A neutral "No screenshot yet" placeholder.
 
 Pressing A:
 - Captures new screenshot.

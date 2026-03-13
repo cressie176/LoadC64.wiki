@@ -41,14 +41,14 @@ When a controller belongs to a family, its `ControllerControl` rows are merged w
 
 Exactly one of `controller_family_id` or `controller_id` must be set (check constraint).
 
-| Field                | Type                    | PK  | FK                  | Nullable | Unique                                              | Description                                                                       |
-|----------------------|-------------------------|-----|---------------------|----------|-----------------------------------------------------|-----------------------------------------------------------------------------------|
-| id                   | integer                 | yes |                     |          |                                                     | Surrogate primary key.                                                            |
-| controller_family_id | integer                 |     | ControllerFamily.id | yes      |                                                     | The family this control belongs to. Null if owned by a controller.                |
-| controller_id        | integer                 |     | Controller.id       | yes      |                                                     | The controller this control belongs to. Null if owned by a controller family.     |
-| name                 | text                    |     |                     |          | unique(controller_family_id), unique(controller_id) | Label printed on the physical button (e.g. `"A"`).                                |
-| event                | text                    |     |                     |          |                                                     | OS event identifier (e.g. `"button_0"`). May vary between devices in the family.  |
-| canonical_name       | canonical_control_names |     |                     |          |                                                     | Load!64 canonical control name (e.g. `"button_south"`).                           |
+| Field                | Type                    | PK  | FK                  | Nullable | Unique                                              | Description                                                                      |
+|----------------------|-------------------------|-----|---------------------|----------|-----------------------------------------------------|----------------------------------------------------------------------------------|
+| id                   | integer                 | yes |                     |          |                                                     | Surrogate primary key.                                                           |
+| controller_family_id | integer                 |     | ControllerFamily.id | yes      |                                                     | The family this control belongs to. Null if owned by a controller.               |
+| controller_id        | integer                 |     | Controller.id       | yes      |                                                     | The controller this control belongs to. Null if owned by a controller family.    |
+| name                 | text                    |     |                     |          | unique(controller_family_id), unique(controller_id) | Label printed on the physical button (e.g. `"A"`).                               |
+| event                | text                    |     |                     |          |                                                     | OS event identifier (e.g. `"button_0"`). May vary between devices in the family. |
+| canonical_name       | canonical_control_names |     |                     |          |                                                     | Load!64 canonical control name (e.g. `"button_south"`).                          |
 
 ## 3. Example
 

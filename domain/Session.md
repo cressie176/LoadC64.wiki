@@ -4,6 +4,6 @@ The session stores runtime state scoped to the current application execution. Se
 
 ## 2. Fields
 
-| Name                    | Type    | Description                                                                                     |
-|-------------------------|---------|-------------------------------------------------------------------------------------------------|
-| ports_swapped           | boolean | Whether the user has manually swapped joystick port assignments during this session.            |
+| Name          | Type    | Description                                                                          |
+|---------------|---------|--------------------------------------------------------------------------------------|
+| ports_swapped | boolean | Whether the user has manually swapped joystick port assignments during this session. |

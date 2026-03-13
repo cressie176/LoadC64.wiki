@@ -65,18 +65,18 @@ Load!64 has a consistent navigation model across all screens. The rules below ap
 
 ### Lists
 
-| Controller | Keyboard | Behaviour |
-|------------|----------|-----------|
-| D-Pad Up   | Up       | Move to previous item |
-| D-Pad Down | Down     | Move to next item |
-| A / Select | Enter    | Activate focused item |
+| Controller | Keyboard | Behaviour              |
+|------------|----------|------------------------|
+| D-Pad Up   | Up       | Move to previous item  |
+| D-Pad Down | Down     | Move to next item      |
+| A / Select | Enter    | Activate focused item  |
 
 Lists are navigated exclusively with directional keys. Tab must never cycle through list items.
 
 ### Back / Escape
 
-| Controller | Keyboard | Behaviour |
-|------------|----------|-----------|
+| Controller | Keyboard | Behaviour                                                      |
+|------------|----------|----------------------------------------------------------------|
 | Back       | Escape   | Return to previous screen, or close current overlay or sub-view |
 
 Escape (keyboard) and Back (controller) behave identically. The navigation hierarchy forms a predictable stack — forward navigation moves down the tree, backward navigation moves up:
@@ -117,19 +117,19 @@ Rules:
 
 Tab moves between focus regions (e.g., from a list to a CTA button). It never cycles through individual list items.
 
-| Keyboard   | Behaviour |
-|------------|-----------|
-| Tab        | Move focus forward to next region or CTA |
-| Shift+Tab  | Move focus backward to previous region or CTA |
+| Keyboard  | Behaviour                                        |
+|-----------|--------------------------------------------------|
+| Tab       | Move focus forward to next region or CTA         |
+| Shift+Tab | Move focus backward to previous region or CTA    |
 
 ### Text Inputs
 
 When a text input is active:
 
-| Controller | Keyboard | Behaviour |
-|------------|----------|-----------|
-| A / Select | Enter    | Save and return |
-| Back       | Escape   | Cancel and return |
+| Controller | Keyboard | Behaviour             |
+|------------|----------|-----------------------|
+| A / Select | Enter    | Save and return       |
+| Back       | Escape   | Cancel and return     |
 
 The bottom bar always shows: `Enter to save. Escape to cancel.`
 

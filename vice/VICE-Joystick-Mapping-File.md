@@ -23,12 +23,12 @@ joynum inputtype inputindex action [action_parameters]
 
 ## 3. Input Types
 
-| Value | Type   | Description                          |
-|-------|--------|--------------------------------------|
-| 0     | axis   | Analog stick axis                    |
-| 1     | button | Button press                         |
-| 2     | hat    | D-pad/hat switch                     |
-| 3     | ball   | Trackball (rare)                     |
+| Value | Type   | Description           |
+|-------|--------|-----------------------|
+| 0     | axis   | Analog stick axis     |
+| 1     | button | Button press          |
+| 2     | hat    | D-pad/hat switch      |
+| 3     | ball   | Trackball (rare)      |
 
 **Note:**
 - Each axis has 2 inputindex entries (positive/negative direction)
@@ -36,14 +36,14 @@ joynum inputtype inputindex action [action_parameters]
 
 ## 4. Actions
 
-| Value | Parameters        | Description                                    |
-|-------|-------------------|------------------------------------------------|
-| 0     | none              | No action                                      |
-| 1     | port pin          | Joystick (pin: 1=up, 2=down, 4=left, 8=right, 16=fire) |
-| 2     | row col           | Keyboard key press (see [VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File) for row/col values) |
-| 3     | none              | Map                                            |
-| 4     | none              | UI activate                                    |
-| 5     | path&to&item      | UI function                                    |
+| Value | Parameters   | Description                                                                                                        |
+|-------|--------------|--------------------------------------------------------------------------------------------------------------------|
+| 0     | none         | No action                                                                                                          |
+| 1     | port pin     | Joystick (pin: 1=up, 2=down, 4=left, 8=right, 16=fire)                                                             |
+| 2     | row col      | Keyboard key press (see [VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File) for row/col values) |
+| 3     | none         | Map                                                                                                                |
+| 4     | none         | UI activate                                                                                                        |
+| 5     | path&to&item | UI function                                                                                                        |
 
 ## 5. Example
 

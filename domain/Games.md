@@ -5,29 +5,29 @@
 │           Machine           │──┼────────────────────┐                 ┌─────────────────────○─│        ThirdPartyGame         │
 │                             │╱                      │                 │                      ╲│                               │
 └─────────────────────────────┘                       │                 │                       └───────────────────────────────┘
-                                                      ○                 │                                                        
-                                                     ╱│╲                ┼                                                        
+                                                      ○                 │
+                                                     ╱│╲                ┼
 ┌─────────────────────────────┐                ┌───────────────────────────────┐                ┌───────────────────────────────┐
 │                             │╲               │                               │╲              ╱│                               │
 │         GameControl         │─○─────────────┼│             Game              │─○────────────○─│           GameList            │
 │                             │╱               │                               │╱              ╲│                               │
 └─────────────────────────────┘                ├───────────────────────────────┤                └───────────────────────────────┘
-                                               │ id: integer [pk]              │                                                 
+                                               │ id: integer [pk]              │
 ┌─────────────────────────────┐                │ title: text [required]        │                ┌───────────────────────────────┐
 │                             │╲               │ sort_title: text [required]   │                │                               │
 │           Player            │─○──────────────│ year: integer                 │┼──────────────┼│            ROMSet             │
 │                             │╱               │ publisher: text               │                │                               │
 └─────────────────────────────┘                │ notes: text                   │                └───────────────────────────────┘
-                                               └───────────────────────────────┘                                                 
-                                                               ┼                                                                 
-                                                               │                                                                 
-                                                               │                                                                 
-                                                               ┼                                                                 
-                                                   ┌───────────────────────┐                                                     
-                                                   │                       │                                                     
-                                                   │  LaunchConfiguration  │                                                     
-                                                   │                       │                                                     
-                                                   └───────────────────────┘                                                     
+                                               └───────────────────────────────┘
+                                                               ┼
+                                                               │
+                                                               │
+                                                               ┼
+                                                   ┌───────────────────────┐
+                                                   │                       │
+                                                   │  LaunchConfiguration  │
+                                                   │                       │
+                                                   └───────────────────────┘
 ```
 
 ```
@@ -66,14 +66,14 @@ The slug is combined with the game's `id` to form the directory name (e.g. `atic
 
 ### Game
 
-| Field      | Type    | PK  | FK  | Nullable | Unique | Description                                              |
-|------------|---------|-----|-----|----------|--------|----------------------------------------------------------|
-| id         | integer | yes |     |          |        | Surrogate primary key.                                   |
-| title      | text    |     |     |          |        | Human-readable display title (e.g. `"The Last Ninja"`).  |
-| sort_title | text    |     |     |          |        | Title used for sorting (e.g. `"Last Ninja, The"`).       |
-| year       | integer |     |     | yes      |        | Year of original publication.                            |
-| publisher  | text    |     |     | yes      |        | Name of the original publisher.                          |
-| notes      | text    |     |     | yes      |        | Free-text notes about the game.                          |
+| Field      | Type    | PK  | FK  | Nullable | Unique | Description                                             |
+|------------|---------|-----|-----|----------|--------|---------------------------------------------------------|
+| id         | integer | yes |     |          |        | Surrogate primary key.                                  |
+| title      | text    |     |     |          |        | Human-readable display title (e.g. `"The Last Ninja"`). |
+| sort_title | text    |     |     |          |        | Title used for sorting (e.g. `"Last Ninja, The"`).      |
+| year       | integer |     |     | yes      |        | Year of original publication.                           |
+| publisher  | text    |     |     | yes      |        | Name of the original publisher.                         |
+| notes      | text    |     |     | yes      |        | Free-text notes about the game.                         |
 
 ## 3. Example
 

@@ -51,7 +51,7 @@ Order: Fixed (General Settings, Controller Families, Controllers, Profiles, List
 Purpose: Navigate to administrative sub-screens.<br/>
 
 Focus wraps vertically. Returning from a sub-screen restores focus to the previously selected item.
-  
+
 | Item                | Behaviour                                            |
 |---------------------|------------------------------------------------------|
 | General Settings    | Navigate to General Settings screen                  |

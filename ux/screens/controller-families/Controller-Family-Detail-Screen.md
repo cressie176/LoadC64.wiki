@@ -118,9 +118,9 @@ If the family is referenced by one or more controller configurations, a warning 
 
 Confirming Yes deletes the family file and returns to the Controller Families list. The bottom bar displays a confirmation message.
 
-| Option | Behaviour                                                              |
-|--------|------------------------------------------------------------------------|
-| Yes    | Delete the family and return to Controller Families list               |
-| No     | Close the overlay and return to Controller Family Detail               |
+| Option | Behaviour                                                    |
+|--------|--------------------------------------------------------------|
+| Yes    | Delete the family and return to Controller Families list     |
+| No     | Close the overlay and return to Controller Family Detail     |
 
 CLAUDE: Should this have been buttons instead of a list?

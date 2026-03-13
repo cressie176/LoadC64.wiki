@@ -41,11 +41,11 @@ The top bar title follows the format `<Device Name> - <Family Name> - <ID>`.
 **Order:** Fixed (Family, Controls, Environment Variables)<br/>
 **Purpose:** Navigate to editable sections of the controller configuration<br/>
 
-| Item                  | Behaviour                                          |
-|-----------------------|----------------------------------------------------|
-| Family                | Opens the Family Picker overlay                    |
-| Controls              | Navigates to the Controls Overrides screen         |
-| Environment Variables | Navigates to the Environment Variables screen      |
+| Item                  | Behaviour                                         |
+|-----------------------|---------------------------------------------------|
+| Family                | Opens the Family Picker overlay                   |
+| Controls              | Navigates to the Controls Overrides screen        |
+| Environment Variables | Navigates to the Environment Variables screen     |
 
 When the device is disconnected, all list items are disabled. The bottom bar displays a message and only [Delete] remains available.
 

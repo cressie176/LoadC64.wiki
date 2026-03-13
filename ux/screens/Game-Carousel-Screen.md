@@ -81,22 +81,22 @@ The current list is selected from state, and defaults to All Games. The centred 
 
 The user can always proceed from the carousel to the Game Details Screen, even for unlaunchable games. Direct launch actions (Quickstart, Load ROM, Continue) may also be available from the carousel. If the requested launch option is unavailable, navigation is prevented and the reason displayed in the bottom bar.
 
-| Controller            | Keyboard           | Behaviour                                                                 |
-|-----------------------|--------------------|---------------------------------------------------------------------------|
+| Controller            | Keyboard           | Behaviour                                                                    |
+|-----------------------|--------------------|------------------------------------------------------------------------------|
 | Left thumbstick left  | Left arrow         | Move to previous game; speed proportional to axis value or key hold duration |
-| Left thumbstick right | Right arrow        | Move to next game; speed proportional to axis value or key hold duration  |
-| Right thumbstick up   |                    | Move to previous list; speed proportional to axis value                   |
-| Right thumbstick down |                    | Move to next list; speed proportional to axis value                       |
-| D-Pad Up              | Up arrow           | Jump to next section                                                      |
-| D-Pad Down            | Down arrow         | Jump to previous section                                                  |
-| Right Trigger         | Page Up            | Move to next list                                                         |
-| Left Trigger          | Page Down          | Move to previous list                                                     |
-|                       | 0–9                | Jump to first numeric title                                               |
-|                       | A–Z                | Jump to first title starting with that letter                             |
-|                       | Enter              | Open Game Details screen                                                  |
-|                       | (Alt/Option)+Enter | Launch Quickstart configuration                                           |
-|                       | Ctrl+Enter         | Launch default ROM                                                        |
-|                       | Shift+Enter        | Launch most recent autosave (Continue)                                    |
+| Left thumbstick right | Right arrow        | Move to next game; speed proportional to axis value or key hold duration     |
+| Right thumbstick up   |                    | Move to previous list; speed proportional to axis value                      |
+| Right thumbstick down |                    | Move to next list; speed proportional to axis value                          |
+| D-Pad Up              | Up arrow           | Jump to next section                                                         |
+| D-Pad Down            | Down arrow         | Jump to previous section                                                     |
+| Right Trigger         | Page Up            | Move to next list                                                            |
+| Left Trigger          | Page Down          | Move to previous list                                                        |
+|                       | 0–9                | Jump to first numeric title                                                  |
+|                       | A–Z                | Jump to first title starting with that letter                                |
+|                       | Enter              | Open Game Details screen                                                     |
+|                       | (Alt/Option)+Enter | Launch Quickstart configuration                                              |
+|                       | Ctrl+Enter         | Launch default ROM                                                           |
+|                       | Shift+Enter        | Launch most recent autosave (Continue)                                       |
 
 ## Launchable Games
 
@@ -182,17 +182,17 @@ Menu items are context-aware. Only valid items for the current context are rende
 
 When the selected game is **not** in the current list:
 
-| Item               | Behaviour                                                                 |
-|--------------------|---------------------------------------------------------------------------|
-| Add to this list   | Adds the game to the active list. Closes overlay. Shows bottom bar status. |
+| Item             | Behaviour                                                                  |
+|------------------|----------------------------------------------------------------------------|
+| Add to this list | Adds the game to the active list. Closes overlay. Shows bottom bar status. |
 
 When the selected game **is** in the current list:
 
-| Item                   | Behaviour                                                                         |
-|------------------------|-----------------------------------------------------------------------------------|
-| Remove from this list  | Removes the game from the active list. Closes overlay. Updates carousel. Shows bottom bar status. |
-| Move to another list…  | Transitions to the LIST PICKER sub-view.                                          |
-| Copy to another list…  | Transitions to the LIST PICKER sub-view.                                          |
+| Item                  | Behaviour                                                                                         |
+|-----------------------|---------------------------------------------------------------------------------------------------|
+| Remove from this list | Removes the game from the active list. Closes overlay. Updates carousel. Shows bottom bar status. |
+| Move to another list… | Transitions to the LIST PICKER sub-view.                                                          |
+| Copy to another list… | Transitions to the LIST PICKER sub-view.                                                          |
 
 Add and Remove are mutually exclusive. Move and Copy are only shown when the game is in the current list.
 
@@ -319,9 +319,9 @@ While the quit modal is open:
 - The modal is the only focus region; carousel input is suspended.
 - Back/Escape selects No (closes modal; returns to carousel).
 
-| Option | Behaviour                      |
-|--------|--------------------------------|
-| Yes    | Exit the application           |
+| Option | Behaviour                           |
+|--------|-------------------------------------|
+| Yes    | Exit the application                |
 | No     | Close the modal; return to carousel |
 
 ## State Model

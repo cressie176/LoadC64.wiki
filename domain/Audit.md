@@ -32,23 +32,23 @@ For each game, the audit checks:
 
 For each game, the audit checks for the presence of each media file and updates the corresponding `GameState` flag. Files that exist but have incorrect dimensions are logged as warnings — the flag is still set to `true` since the file exists and Load!64 will scale it.
 
-| File                      | GameState field               |
-|---------------------------|-------------------------------|
-| media/cover-thumbnail.png | cover_available               |
-| media/gameplay-screen.png | gameplay_screen_available     |
-| media/loading-screen.png  | loading_screen_available      |
-| media/title-screen.png    | title_screen_available        |
+| File                      | GameState field           |
+|---------------------------|---------------------------|
+| media/cover-thumbnail.png | cover_available           |
+| media/gameplay-screen.png | gameplay_screen_available |
+| media/loading-screen.png  | loading_screen_available  |
+| media/title-screen.png    | title_screen_available    |
 
 See [Media](Media) for expected dimensions.
 
 ## 6. GameState Summary
 
-| Field                     | `true` when                                             |
-|---------------------------|---------------------------------------------------------|
-| launch_available          | Game directory exists and all ROM files are present     |
-| quickstart_available      | `snapshots/quickstart.vsf` exists                      |
-| continue_available        | At least one `Autosave` row exists for the game         |
-| cover_available           | `media/cover-thumbnail.png` exists                     |
-| gameplay_screen_available | `media/gameplay-screen.png` exists                     |
-| loading_screen_available  | `media/loading-screen.png` exists                      |
-| title_screen_available    | `media/title-screen.png` exists                        |
+| Field                     | `true` when                                         |
+|---------------------------|-----------------------------------------------------|
+| launch_available          | Game directory exists and all ROM files are present |
+| quickstart_available      | `snapshots/quickstart.vsf` exists                   |
+| continue_available        | At least one `Autosave` row exists for the game     |
+| cover_available           | `media/cover-thumbnail.png` exists                  |
+| gameplay_screen_available | `media/gameplay-screen.png` exists                  |
+| loading_screen_available  | `media/loading-screen.png` exists                   |
+| title_screen_available    | `media/title-screen.png` exists                     |

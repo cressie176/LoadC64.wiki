@@ -10,14 +10,14 @@ Duration strings consist of one or more number-unit pairs where:
 
 ## 3. Examples
 
-| Duration String | Meaning                    |
-|-----------------|----------------------------|
-| `10s`           | 10 seconds                 |
-| `5m`            | 5 minutes                  |
-| `1h`            | 1 hour                     |
-| `2d`            | 2 days                     |
-| `1h30m`         | 1 hour and 30 minutes      |
-| `2m30s`         | 2 minutes and 30 seconds   |
+| Duration String | Meaning                  |
+|-----------------|--------------------------|
+| `10s`           | 10 seconds               |
+| `5m`            | 5 minutes                |
+| `1h`            | 1 hour                   |
+| `2d`            | 2 days                   |
+| `1h30m`         | 1 hour and 30 minutes    |
+| `2m30s`         | 2 minutes and 30 seconds |
 
 ## 4. Implementation
 

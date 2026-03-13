@@ -30,27 +30,27 @@ A game may be linked to at most one record per third-party source. The `third_pa
 
 ### ThirdParty
 
-| Field | Type    | PK  | FK  | Nullable | Unique | Description                                              |
-|-------|---------|-----|-----|----------|--------|----------------------------------------------------------|
-| id    | integer | yes |     |          |        | Surrogate primary key.                                   |
-| name  | text    |     |     |          | yes    | Name of the external source (e.g. `"GameBase64"`).       |
+| Field | Type    | PK  | FK  | Nullable | Unique | Description                                        |
+|-------|---------|-----|-----|----------|--------|----------------------------------------------------|
+| id    | integer | yes |     |          |        | Surrogate primary key.                             |
+| name  | text    |     |     |          | yes    | Name of the external source (e.g. `"GameBase64"`). |
 
 ### ThirdPartyGame
 
-| Field               | Type    | PK  | FK              | Nullable | Unique                 | Description                                         |
-|---------------------|---------|-----|-----------------|----------|------------------------|-----------------------------------------------------|
-| id                  | integer | yes |                 |          |                        | Surrogate primary key.                              |
-| game_id             | integer |     | Game.id         |          | 1                      | The Load!64 game this record links to.              |
-| third_party_id      | integer |     | ThirdParty.id   |          | 1                      | The external source.                                |
-| third_party_game_id | text    |     |                 |          | unique(third_party_id) | The identifier for the game in the external source. |
+| Field               | Type    | PK  | FK            | Nullable | Unique                 | Description                                         |
+|---------------------|---------|-----|---------------|----------|------------------------|-----------------------------------------------------|
+| id                  | integer | yes |               |          |                        | Surrogate primary key.                              |
+| game_id             | integer |     | Game.id       |          | 1                      | The Load!64 game this record links to.              |
+| third_party_id      | integer |     | ThirdParty.id |          | 1                      | The external source.                                |
+| third_party_game_id | text    |     |               |          | unique(third_party_id) | The identifier for the game in the external source. |
 
 ## 3. Example
 
 **third_party**
 
-| id | name        |
-|----|-------------|
-| 1  | GameBase64  |
+| id | name       |
+|----|------------|
+| 1  | GameBase64 |
 
 **third_party_game**
 

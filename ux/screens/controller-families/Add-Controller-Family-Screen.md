@@ -38,9 +38,9 @@ After a validation error:
 
 ### Validation Rules
 
-| Name | Type   | Required | Notes                   |
-|------|--------|----------|-------------------------|
-| Name | String | Yes      | Must be unique          |
+| Name | Type   | Required | Notes          |
+|------|--------|----------|----------------|
+| Name | String | Yes      | Must be unique |
 
 ### Behaviour
 

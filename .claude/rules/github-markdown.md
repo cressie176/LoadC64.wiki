@@ -9,15 +9,18 @@
 
 ## Tables
 
-- Align columns with padding so that `|`, content, and `-` separators line up vertically.
+- Align columns so that `|` characters line up vertically across all rows.
+- Pad cell content with spaces to reach the column width.
+- Separator rows use `-` only, no spaces: `|------------|---------|
+- Pad separator cells with `-` to reach the column width.
 
 Example:
 
 ```markdown
-| Name       | Type    | Description          |
-| ---------- | ------- | -------------------- |
-| id         | integer | Unique identifier    |
-| created_at | date    | Creation timestamp   |
+| Name       | Type    | Description        |
+|------------|---------|--------------------|
+| id         | integer | Unique identifier  |
+| created_at | date    | Creation timestamp |
 ```
 
 ## Code Blocks

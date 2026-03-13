@@ -38,11 +38,11 @@ View and manage the configuration for a profile.
 
 Each row shows the category name and a summary count of configured items. If a category has no configured items, the count is shown as `—`.
 
-| Item           | Behaviour                                           |
-|----------------|-----------------------------------------------------|
-| Autosaves      | Navigate to the Profile Autosaves screen            |
-| Controls       | Navigate to the Profile Controls screen             |
-| VICE Arguments | Navigate to the Profile VICE Arguments screen       |
+| Item           | Behaviour                                     |
+|----------------|-----------------------------------------------|
+| Autosaves      | Navigate to the Profile Autosaves screen      |
+| Controls       | Navigate to the Profile Controls screen       |
+| VICE Arguments | Navigate to the Profile VICE Arguments screen |
 
 ### BOTTOM BAR
 
@@ -78,9 +78,9 @@ Opens a text input overlay for editing the profile name.
 
 #### Validation Rules
 
-| Name | Type   | Required | Notes                                                                    |
-|------|--------|----------|--------------------------------------------------------------------------|
-| Name | String | Yes      | Must not be empty; derived slug must not duplicate an existing profile   |
+| Name | Type   | Required | Notes                                                                  |
+|------|--------|----------|------------------------------------------------------------------------|
+| Name | String | Yes      | Must not be empty; derived slug must not duplicate an existing profile |
 
 ### [Delete] CTA
 
@@ -103,7 +103,7 @@ If the profile is referenced by one or more games, a warning is shown:
 <Profile Name> is used by <n> game(s). Deleting it will remove their profile reference.
 ```
 
-| Option | Behaviour                                                              |
-|--------|------------------------------------------------------------------------|
-| Yes    | Delete the profile and return to the Profiles screen                   |
-| No     | Close the overlay and return to Profile Detail                         |
+| Option | Behaviour                                                    |
+|--------|--------------------------------------------------------------|
+| Yes    | Delete the profile and return to the Profiles screen         |
+| No     | Close the overlay and return to Profile Detail               |

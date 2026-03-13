@@ -19,7 +19,7 @@
                                   │ id: integer [pk]                                    │           │ id: integer [pk]                  │
                                   │ game_control_id: integer [fk, unique(1),  required] │           │ game_id: integer [fk]             │
                                   │ player_id: integer [fk, unique(1), required]        │           │ port: integer [unique per game]   │
-                                  └─────────────────────────────────────────────────────┘           └───────────────────────────────────┘          
+                                  └─────────────────────────────────────────────────────┘           └───────────────────────────────────┘
 ```
 
 A `PlayerControl` assigns a [game control](Game-Controls) to a player. A game control can be assigned to multiple players — for example, both Player 1 and Player 2 will each need a mapping for `"fire"`. Each player may have at most one assignment per game control (composite unique constraint on `game_control_id` and `player_id`).
@@ -32,19 +32,19 @@ A `Player` represents a joystick port slot for a game, identified by its port nu
 
 ### Player
 
-| Field   | Type    | PK  | FK      | Nullable | Unique          | Description                                      |
-|---------|---------|-----|---------|----------|-----------------|--------------------------------------------------|
-| id      | integer | yes |         |          |                 | Surrogate primary key.                           |
-| game_id | integer |     | Game.id |          |                 | The game this player slot belongs to.            |
-| port    | integer |     |         |          | unique(game_id) | Joystick port number. Unique within the game.    |
+| Field   | Type    | PK  | FK      | Nullable | Unique          | Description                                   |
+|---------|---------|-----|---------|----------|-----------------|-----------------------------------------------|
+| id      | integer | yes |         |          |                 | Surrogate primary key.                        |
+| game_id | integer |     | Game.id |          |                 | The game this player slot belongs to.         |
+| port    | integer |     |         |          | unique(game_id) | Joystick port number. Unique within the game. |
 
 ### PlayerControl
 
-| Field                 | Type    | PK  | FK                   | Nullable | Unique | Description                                                             |
-|-----------------------|---------|-----|----------------------|----------|--------|-------------------------------------------------------------------------|
-| id                    | integer | yes |                      |          |        | Surrogate primary key.                                                  |
-| game_control_id       | integer |     | GameControl.id       |          | 1      | The game control being assigned.                                        |
-| player_id             | integer |     | Player.id            |          | 1      | The player this control is assigned to.                                 |
+| Field           | Type    | PK  | FK             | Nullable | Unique | Description                              |
+|-----------------|---------|-----|----------------|----------|--------|------------------------------------------|
+| id              | integer | yes |                |          |        | Surrogate primary key.                   |
+| game_control_id | integer |     | GameControl.id |          | 1      | The game control being assigned.         |
+| player_id       | integer |     | Player.id      |          | 1      | The player this control is assigned to.  |
 
 ## 3. Example
 

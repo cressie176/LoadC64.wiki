@@ -73,8 +73,8 @@ Games with multiple disks should store all ROM files in the `roms/` directory. L
 
 **rom**
 
-| id | romset_id | label  | order | hash         | filename                |
-|----|-----------|--------|-------|--------------|-------------------------|
-| 1  | 1         | Disk 1 | 1     | 9f8e7d6c5b4a | atic-atac-disk1.d64     |
-| 2  | 1         | Disk 2 | 2     | 4a5b6c7d8e9f | atic-atac-disk2.d64     |
-| 3  | 2         |        | 1     | 1a2b3c4d5e6f | wizball.d64             |
+| id | romset_id | label  | order | hash         | filename            |
+|----|-----------|--------|-------|--------------|---------------------|
+| 1  | 1         | Disk 1 | 1     | 9f8e7d6c5b4a | atic-atac-disk1.d64 |
+| 2  | 1         | Disk 2 | 2     | 4a5b6c7d8e9f | atic-atac-disk2.d64 |
+| 3  | 2         |        | 1     | 1a2b3c4d5e6f | wizball.d64         |

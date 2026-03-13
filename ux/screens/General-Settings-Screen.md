@@ -43,11 +43,11 @@ The General Settings screen is reached from the Admin Hub. It provides access to
 **Order:** Fixed<br/>
 **Purpose:** Navigate to individual setting categories<br/>
 
-| Item              | Behaviour                                         |
-|-------------------|---------------------------------------------------|
-| Platform Binaries | Navigate to Platform Binaries sub-screen          |
-| Log Level         | Navigate to Log Level sub-screen                  |
-| Log File          | Navigate to Log File sub-screen                   |
+| Item              | Behaviour                                |
+|-------------------|------------------------------------------|
+| Platform Binaries | Navigate to Platform Binaries sub-screen |
+| Log Level         | Navigate to Log Level sub-screen         |
+| Log File          | Navigate to Log File sub-screen          |
 
 ### BOTTOM BAR
 
@@ -209,4 +209,3 @@ A text input for entering or editing the log file path.
 - Enter saves the value and returns to General Settings.
 - Escape cancels without saving and returns to General Settings.
 - An empty value clears the log file setting (logging to file disabled).
-

@@ -86,7 +86,7 @@ Multiple CTAs are space-separated, right-aligned.
 
 ### Bottom bar with content
 
-When the bottom bar carries a contextual cmessage, show it in the wireframe. 
+When the bottom bar carries a contextual cmessage, show it in the wireframe.
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -135,13 +135,13 @@ Every region section opens with a set of bold property tags using inline `<br/>`
 
 Use only the properties that apply. Common properties:
 
-| Property | Used for |
-|----------|----------|
-| `Type` | Lists, forms, and other structured regions |
-| `Focusable` | All regions — describes whether the user can focus it |
-| `Interactive` | All regions — describes whether the user can act on it |
-| `Order` | Lists — describes the sort order |
-| `Purpose` | All regions — one-line description of the region's role |
+| Property      | Used for                                                    |
+|---------------|-------------------------------------------------------------|
+| `Type`        | Lists, forms, and other structured regions                  |
+| `Focusable`   | All regions — describes whether the user can focus it       |
+| `Interactive` | All regions — describes whether the user can act on it      |
+| `Order`       | Lists — describes the sort order                            |
+| `Purpose`     | All regions — one-line description of the region's role     |
 
 ### TOP BAR
 
@@ -449,11 +449,11 @@ Always document validation rules in this table. Do not scatter validation constr
 
 Describe navigation outcomes in prose within `### Behaviour` or in a CTA section. Use consistent phrasing:
 
-| Pattern | Example |
+| Pattern               | Example                                            |
 |-----------------------|----------------------------------------------------|
 | Navigate forward      | `navigates to the Controller Family Detail screen` |
-| Return to parent      | `returns to the Controller Families list` |
-| Return to same screen | `returns to the Controller Family Detail screen` |
+| Return to parent      | `returns to the Controller Families list`          |
+| Return to same screen | `returns to the Controller Family Detail screen`   |
 | No navigation         | `closes the overlay and returns focus to the list` |
 
 Never document generic navigation controls such as Tab, Shift+Tab, Back, or Escape in screen documents, either in prose or in wireframe bottom bar content. These are universal conventions and do not belong in screen-level documentation. The only exception is when Escape has a specific non-obvious effect within a particular mode (e.g. exiting capture mode), in which case it should be documented as part of that mode's behaviour.
@@ -472,7 +472,7 @@ For entities where the slug alone is the filename (profiles, controller families
 
 Use `<angle brackets>` for values that are substituted at runtime. Use them consistently in wireframes, prose, and bottom bar message examples.
 
-| Convention | Example |
+| Convention      | Example                                          |
 |-----------------|--------------------------------------------------|
 | Dynamic title   | `<Family Name>`                                  |
 | Dynamic message | `<Family Name> deleted`                          |

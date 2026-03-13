@@ -35,28 +35,28 @@ x64sc -binarymonitor -binarymonitoraddress ip4://127.0.0.1:6502 \
 
 ### Response Structure
 
-| Offset | Size | Field           | Description                                 |
-|--------|------|-----------------|---------------------------------------------|
-| 0      | 1    | STX             | Start of response (0x02)                    |
-| 1      | 1    | API Version     | Currently 0x02                              |
-| 2-5    | 4    | Length          | Response body length (little endian)        |
-| 6      | 1    | Response Type   | Usually matches command ID                  |
-| 7      | 1    | Error Code      | 0x00 = success                              |
-| 8-11   | 4    | Request ID      | Matches request, or 0xffffffff for events   |
-| 12+    | var  | Body            | Response-specific data                      |
+| Offset | Size | Field         | Description                              |
+|--------|------|---------------|------------------------------------------|
+| 0      | 1    | STX           | Start of response (0x02)                 |
+| 1      | 1    | API Version   | Currently 0x02                           |
+| 2-5    | 4    | Length        | Response body length (little endian)     |
+| 6      | 1    | Response Type | Usually matches command ID               |
+| 7      | 1    | Error Code    | 0x00 = success                           |
+| 8-11   | 4    | Request ID    | Matches request, or 0xffffffff for events |
+| 12+    | var  | Body          | Response-specific data                   |
 
 ### Error Codes
 
-| Code   | Meaning                    |
-|--------|----------------------------|
-| 0x00   | Success                    |
-| 0x01   | Object doesn't exist       |
-| 0x02   | Invalid memspace           |
-| 0x80   | Incorrect command length   |
-| 0x81   | Invalid parameter value    |
-| 0x82   | API version not understood |
-| 0x83   | Command type not understood|
-| 0x8f   | General failure            |
+| Code | Meaning                    |
+|------|----------------------------|
+| 0x00 | Success                    |
+| 0x01 | Object doesn't exist       |
+| 0x02 | Invalid memspace           |
+| 0x80 | Incorrect command length   |
+| 0x81 | Invalid parameter value    |
+| 0x82 | API version not understood |
+| 0x83 | Command type not understood |
+| 0x8f | General failure            |
 
 All multi-byte values use **little endian** byte order.
 
@@ -85,12 +85,12 @@ Get version information.
 ML | MV[0..ML-1] | SL | SV[0..SL-1]
 ```
 
-| Field | Description                                        |
-|-------|----------------------------------------------------|
-| ML    | Main version length (typically 4)                  |
+| Field | Description                                              |
+|-------|----------------------------------------------------------|
+| ML    | Main version length (typically 4)                        |
 | MV    | Main version bytes (e.g., 0x03 0x05 0x00 0x00 = 3.5.0.0) |
-| SL    | SVN revision length                                |
-| SV    | SVN revision (little endian, 0 if not SVN build)   |
+| SL    | SVN revision length                                      |
+| SV    | SVN revision (little endian, 0 if not SVN build)         |
 
 **Minimum VICE version**: 3.6
 
@@ -132,12 +132,12 @@ Monitor TCP connection status:
 RC RC [ IS { RI | RV RV } ... ]
 ```
 
-| Field | Description                              |
-|-------|------------------------------------------|
-| RC    | Register count (2 bytes)                 |
-| IS    | Item size (1 byte, always 3)             |
-| RI    | Register ID (1 byte)                     |
-| RV    | Register value (2 bytes)                 |
+| Field | Description                      |
+|-------|----------------------------------|
+| RC    | Register count (2 bytes)         |
+| IS    | Item size (1 byte, always 3)     |
+| RI    | Register ID (1 byte)             |
+| RV    | Register value (2 bytes)         |
 
 **Effect**: Any binary monitor command causes the emulator to stop and enter monitor mode. Registers Get is a convenient no-side-effects command for this purpose. The emulator remains stopped until you send Exit (0xaa).
 
@@ -230,11 +230,11 @@ Example - Get JoyDevice1:
 RT | VL | RV[0..VL-1]
 ```
 
-| Field | Description                              |
-|-------|------------------------------------------|
-| RT    | Resource type (0x00=String, 0x01=Integer)|
-| VL    | Value length                             |
-| RV    | Resource value                           |
+| Field | Description                               |
+|-------|-------------------------------------------|
+| RT    | Resource type (0x00=String, 0x01=Integer) |
+| VL    | Value length                              |
+| RV    | Resource value                            |
 
 **Set Resource (0x52)**:
 
@@ -269,12 +269,12 @@ Example - Set JoyDevice1 to value 1:
 SR | SD | FL | FN[0..FL-1]
 ```
 
-| Field | Description                                          |
-|-------|------------------------------------------------------|
-| SR    | Save ROMs? (0x00=false, >=0x01=true)                 |
-| SD    | Save disks? (0x00=false, >=0x01=true)                |
-| FL    | Filename length (1 byte)                             |
-| FN    | Filename (ASCII, not null-terminated)                |
+| Field | Description                            |
+|-------|----------------------------------------|
+| SR    | Save ROMs? (0x00=false, >=0x01=true)   |
+| SD    | Save disks? (0x00=false, >=0x01=true)  |
+| FL    | Filename length (1 byte)               |
+| FN    | Filename (ASCII, not null-terminated)  |
 
 Example - Save `/path/to/snapshot.vsf` with ROMs and disks:
 ```
@@ -302,10 +302,10 @@ Example - Save `/path/to/snapshot.vsf` with ROMs and disks:
 FL | FN[0..FL-1]
 ```
 
-| Field | Description                                   |
-|-------|-----------------------------------------------|
-| FL    | Filename length (1 byte)                      |
-| FN    | Filename (ASCII, not null-terminated)         |
+| Field | Description                           |
+|-------|---------------------------------------|
+| FL    | Filename length (1 byte)              |
+| FN    | Filename (ASCII, not null-terminated) |
 
 Example - Load `/path/to/quickstart.vsf`:
 ```
@@ -317,9 +317,9 @@ Example - Load `/path/to/quickstart.vsf`:
 PC PC
 ```
 
-| Field | Description                      |
-|-------|----------------------------------|
-| PC    | Current program counter (2 bytes)|
+| Field | Description                       |
+|-------|-----------------------------------|
+| PC    | Current program counter (2 bytes) |
 
 **Effect**: Restores complete machine state, emulator paused in monitor mode. Use Exit (0xaa) to resume.
 
@@ -392,12 +392,12 @@ screenshot "/full/absolute/path/to/screenshot.png"\n
 
 VICE sends unsolicited responses with Request ID `0xffffffff`:
 
-| Response | Code | When                                    |
-|----------|------|-----------------------------------------|
-| Register Info | 0x31 | Emulator stops (entering monitor)  |
-| Stopped  | 0x62 | Checkpoint hit, step complete           |
-| Resumed  | 0x63 | After Exit command                      |
-| JAM      | 0x61 | CPU executes illegal instruction        |
+| Response      | Code | When                                   |
+|---------------|------|----------------------------------------|
+| Register Info | 0x31 | Emulator stops (entering monitor)      |
+| Stopped       | 0x62 | Checkpoint hit, step complete          |
+| Resumed       | 0x63 | After Exit command                     |
+| JAM           | 0x61 | CPU executes illegal instruction       |
 
 ### JAM Response (0x61)
 
@@ -424,13 +424,13 @@ VICE sends unsolicited responses with Request ID `0xffffffff`:
 
 ## Memory Spaces
 
-| ID   | Memspace       |
-|------|----------------|
-| 0x00 | Main memory    |
-| 0x01 | Drive 8        |
-| 0x02 | Drive 9        |
-| 0x03 | Drive 10       |
-| 0x04 | Drive 11       |
+| ID   | Memspace    |
+|------|-------------|
+| 0x00 | Main memory |
+| 0x01 | Drive 8     |
+| 0x02 | Drive 9     |
+| 0x03 | Drive 10    |
+| 0x04 | Drive 11    |
 
 ---
 

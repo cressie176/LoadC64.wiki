@@ -46,31 +46,31 @@ Used by both `KeyMapping.machine_key` and `GameControl.machine_key`. Values are 
 
 **Special keys**
 
-| Value       | Label        |
-|-------------|--------------|
-| space       | SPACE        |
-| return      | RETURN       |
-| run_stop    | RUN/STOP     |
-| restore     | RESTORE      |
-| ctrl        | CTRL         |
-| commodore   | C=           |
-| left_shift  | LEFT SHIFT   |
-| right_shift | RIGHT SHIFT  |
-| shift_lock  | SHIFT LOCK   |
-| del         | DEL          |
-| clr_home    | CLR/HOME     |
-| crsr_up     | CRSR UP      |
-| crsr_down   | CRSR DOWN    |
-| crsr_left   | CRSR LEFT    |
-| crsr_right  | CRSR RIGHT   |
-| f1          | F1           |
-| f2          | F2           |
-| f3          | F3           |
-| f4          | F4           |
-| f5          | F5           |
-| f6          | F6           |
-| f7          | F7           |
-| f8          | F8           |
+| Value       | Label       |
+|-------------|-------------|
+| space       | SPACE       |
+| return      | RETURN      |
+| run_stop    | RUN/STOP    |
+| restore     | RESTORE     |
+| ctrl        | CTRL        |
+| commodore   | C=          |
+| left_shift  | LEFT SHIFT  |
+| right_shift | RIGHT SHIFT |
+| shift_lock  | SHIFT LOCK  |
+| del         | DEL         |
+| clr_home    | CLR/HOME    |
+| crsr_up     | CRSR UP     |
+| crsr_down   | CRSR DOWN   |
+| crsr_left   | CRSR LEFT   |
+| crsr_right  | CRSR RIGHT  |
+| f1          | F1          |
+| f2          | F2          |
+| f3          | F3          |
+| f4          | F4          |
+| f5          | F5          |
+| f6          | F6          |
+| f7          | F7          |
+| f8          | F8          |
 
 **Alphanumeric keys**
 
@@ -80,24 +80,24 @@ Used by both `KeyMapping.machine_key` and `GameControl.machine_key`. Values are 
 
 Host keyboard keys used by `KeyMapping.host_key`. Values are the modern key names as listed in the [VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File#26-host-to-c64-mapping-summary).
 
-| Value        | Label         |
-|--------------|---------------|
-| space        | Space         |
-| enter        | Enter         |
-| escape       | Esc           |
-| tab          | Tab           |
-| backspace    | Backspace     |
-| home         | Home          |
-| page_up      | Page Up       |
-| arrow_up     | Up Arrow      |
-| arrow_down   | Down Arrow    |
-| arrow_left   | Left Arrow    |
-| arrow_right  | Right Arrow   |
-| left_shift   | Left Shift    |
-| right_shift  | Right Shift   |
-| left_ctrl    | Left Ctrl     |
-| caps_lock    | Caps Lock     |
-| F1–F8        | F1, F2, etc.  |
+| Value        | Label        |
+|--------------|--------------|
+| space        | Space        |
+| enter        | Enter        |
+| escape       | Esc          |
+| tab          | Tab          |
+| backspace    | Backspace    |
+| home         | Home         |
+| page_up      | Page Up      |
+| arrow_up     | Up Arrow     |
+| arrow_down   | Down Arrow   |
+| arrow_left   | Left Arrow   |
+| arrow_right  | Right Arrow  |
+| left_shift   | Left Shift   |
+| right_shift  | Right Shift  |
+| left_ctrl    | Left Ctrl    |
+| caps_lock    | Caps Lock    |
+| F1–F8        | F1, F2, etc. |
 
 Plus `a`–`z` and `0`–`9`.
 
@@ -107,13 +107,13 @@ Plus `a`–`z` and `0`–`9`.
 
 Exactly one of `profile_id` or `launch_configuration_id` must be set (check constraint).
 
-| Field                   | Type         | PK  | FK                     | Nullable | Unique                                       | Description                                                                    |
-|-------------------------|--------------|-----|------------------------|----------|----------------------------------------------|--------------------------------------------------------------------------------|
-| id                      | integer      | yes |                        |          |                                              | Surrogate primary key.                                                         |
-| profile_id              | integer      |     | Profile.id             | yes      |                                              | The profile this mapping belongs to. Null if owned by a launch configuration.  |
-| launch_configuration_id | integer      |     | LaunchConfiguration.id | yes      |                                              | The launch configuration this mapping belongs to. Null if owned by a profile.  |
-| host_key                | host_keys    |     |                        |          | unique(Profile), unique(LaunchConfiguration) | The host keyboard key to remap (e.g. `"escape"`).                              |
-| machine_key             | machine_keys |     |                        |          |                                              | The machine key to map to (e.g. `"run_stop"`).                                 |
+| Field                   | Type         | PK  | FK                     | Nullable | Unique                                       | Description                                                                   |
+|-------------------------|--------------|-----|------------------------|----------|----------------------------------------------|-------------------------------------------------------------------------------|
+| id                      | integer      | yes |                        |          |                                              | Surrogate primary key.                                                        |
+| profile_id              | integer      |     | Profile.id             | yes      |                                              | The profile this mapping belongs to. Null if owned by a launch configuration. |
+| launch_configuration_id | integer      |     | LaunchConfiguration.id | yes      |                                              | The launch configuration this mapping belongs to. Null if owned by a profile. |
+| host_key                | host_keys    |     |                        |          | unique(Profile), unique(LaunchConfiguration) | The host keyboard key to remap (e.g. `"escape"`).                             |
+| machine_key             | machine_keys |     |                        |          |                                              | The machine key to map to (e.g. `"run_stop"`).                                |
 
 ## 4. Example
 

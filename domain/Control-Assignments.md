@@ -21,28 +21,28 @@ General controls (e.g. `"pause"`, `"start_1_player"`) are assigned directly via 
 
 The `canonical_control_names` enum defines the set of valid values for controller button and axis identifiers used throughout Load!64.
 
-| Value             | Label              | Description                         |
-|-------------------|--------------------|-------------------------------------|
-| button_south      | Button South       | Face button south (e.g. A/Cross)    |
-| button_east       | Button East        | Face button east (e.g. B/Circle)    |
-| button_west       | Button West        | Face button west (e.g. X/Square)    |
-| button_north      | Button North       | Face button north (e.g. Y/Triangle) |
-| dpad_up           | D-Pad Up           | D-pad up                            |
-| dpad_down         | D-Pad Down         | D-pad down                          |
-| dpad_left         | D-Pad Left         | D-pad left                          |
-| dpad_right        | D-Pad Right        | D-pad right                         |
-| left_shoulder     | Left Shoulder      | Left shoulder button (L1)           |
-| right_shoulder    | Right Shoulder     | Right shoulder button (R1)          |
-| left_trigger      | Left Trigger       | Left trigger (L2)                   |
-| right_trigger     | Right Trigger      | Right trigger (R2)                  |
-| left_stick_x      | Left Stick X       | Left thumbstick horizontal axis     |
-| left_stick_y      | Left Stick Y       | Left thumbstick vertical axis       |
-| left_stick_press  | Left Stick Press   | Left thumbstick click (L3)          |
-| right_stick_x     | Right Stick X      | Right thumbstick horizontal axis    |
-| right_stick_y     | Right Stick Y      | Right thumbstick vertical axis      |
-| right_stick_press | Right Stick Press  | Right thumbstick click (R3)         |
-| start             | Start              | Start button                        |
-| back              | Back               | Back / Select button                |
+| Value             | Label             | Description                         |
+|-------------------|-------------------|-------------------------------------|
+| button_south      | Button South      | Face button south (e.g. A/Cross)    |
+| button_east       | Button East       | Face button east (e.g. B/Circle)    |
+| button_west       | Button West       | Face button west (e.g. X/Square)    |
+| button_north      | Button North      | Face button north (e.g. Y/Triangle) |
+| dpad_up           | D-Pad Up          | D-pad up                            |
+| dpad_down         | D-Pad Down        | D-pad down                          |
+| dpad_left         | D-Pad Left        | D-pad left                          |
+| dpad_right        | D-Pad Right       | D-pad right                         |
+| left_shoulder     | Left Shoulder     | Left shoulder button (L1)           |
+| right_shoulder    | Right Shoulder    | Right shoulder button (R1)          |
+| left_trigger      | Left Trigger      | Left trigger (L2)                   |
+| right_trigger     | Right Trigger     | Right trigger (R2)                  |
+| left_stick_x      | Left Stick X      | Left thumbstick horizontal axis     |
+| left_stick_y      | Left Stick Y      | Left thumbstick vertical axis       |
+| left_stick_press  | Left Stick Press  | Left thumbstick click (L3)          |
+| right_stick_x     | Right Stick X     | Right thumbstick horizontal axis    |
+| right_stick_y     | Right Stick Y     | Right thumbstick vertical axis      |
+| right_stick_press | Right Stick Press | Right thumbstick click (R3)         |
+| start             | Start             | Start button                        |
+| back              | Back              | Back / Select button                |
 
 ## 3. Default Assignments
 
