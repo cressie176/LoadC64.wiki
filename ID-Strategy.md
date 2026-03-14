@@ -79,28 +79,31 @@ The Load!64 catalogue associates each Load!64 Global ID with identifiers from th
 
 The rsid is a 64-character hex string — precise and stable, but unwieldy for day-to-day use. The Load!64 Local ID is a positive integer allocated on import, incrementing with each new game added to the library. It has no meaning outside the local machine.
 
-## 7. Relationships
+## 7. Folder Naming
 
-### 7.1. Entity Relationship Diagram
+Game folders are named by combining the slug (derived from `sort_title`) with the first 8 characters of the rsid, separated by `--`:
 
 ```
-┌───────────────────┐              ┌───────────────────────┐
-│     ROM File      │              │        ROMSet         │
-├───────────────────┤              ├───────────────────────┤
-│ PK  hash          │─────────────<│ PK  rsid              │
-└───────────────────┘              │                       │
-                                   └──────────┬────────────┘
-                                              │
-                                              │       ┌───────────────────────┐
-              ┌───────────────────────┐       │       │   Load!64 Catalogue   │
-              │  Local Library        │       │       ├───────────────────────┤
-              ├───────────────────────┤       │──────<│ PK  gid               │
-              │ PK  lid               │       │       │     moby_games_id     │
-              │ FK  rsid              │>──────┘       │     lemon_64_id       │
-              │     slug              │               │     gamebase_64_id    │
-              │     title             │               └───────────────────────┘
-              │     publisher         │
-              │     year              │
-              │     ...               │
-              └───────────────────────┘
+<slug>--<short-rsid>/
 ```
+
+For example:
+
+```
+last-ninja-the--a3f9c2d1/
+```
+
+The short rsid provides sufficient uniqueness for a personal library while remaining readable. It is content-derived, so it is stable across machines for the same ROM collection.
+
+The folder path (relative to the games directory) is stored in the database. Load!64 uses this stored path to locate game assets. The folder name itself has no special meaning to Load!64 after import — it is not parsed or validated at runtime.
+
+## 8. Folder Re-association
+
+If Load!64 cannot find a game's folder at the stored path — because the user renamed or moved it — it falls back to a ROM-based recovery:
+
+1. Scan the games directory for folders containing a `roms/` subdirectory.
+2. For each candidate folder, compute the rsid from its ROM files.
+3. Match the computed rsid against known rsids in the database.
+4. If a match is found, update the stored `folder_path` for that game.
+
+If the user renames a folder and also replaces or removes the ROM files, no match is possible and Load!64 treats the folder as a new game on next import.
