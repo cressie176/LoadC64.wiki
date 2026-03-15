@@ -103,7 +103,7 @@
       "content_tixels" : "2B27A062-629C-4A3D-B871-99E6A6723B2D",
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "frame_anchor_ref" : "2CC26B53-4E0B-4637-BA8A-F76ACFA474B2",
-      "frame_size" : "41,5",
+      "frame_size" : "44,5",
       "model_text" : "B84836E7-1625-466E-93DA-185FD212A76D",
       "name" : "AutosaveSchedule",
       "object_id" : "04E5A5CA-E99A-46F7-B9CD-824AEFE1F432",
@@ -979,7 +979,7 @@
       "type_id" : 11
     },
     {
-      "content_point" : "8,31",
+      "content_point" : "8,36",
       "dirset" : 0,
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "object_id" : "3079EF21-5DB2-4DC8-8B80-9DF4D9F1FA6E",
@@ -2462,7 +2462,7 @@
       "content_tixels" : "3E0DD35A-5354-43F8-8A34-0B59BFAC16E0",
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "frame_anchor_ref" : "6F507053-821E-4D26-ACB8-FCE4CDD136FE",
-      "frame_size" : "41,9",
+      "frame_size" : "44,10",
       "model_text" : "B1932300-6237-470A-A95C-897823E41BF5",
       "name" : "id: integer [pk]\nprofile_id: integer…",
       "object_id" : "73436851-4968-47BC-B868-5C69315D617A",
@@ -3795,7 +3795,7 @@
       "inset_top" : 1,
       "object_id" : "B1932300-6237-470A-A95C-897823E41BF5",
       "position" : 0,
-      "text" : "id: integer [pk]\nprofile_id: integer [fk]\nlaunch_configuration_id: integer [fk]\nfrequency: text [required]\nretention: integer [required] \n",
+      "text" : "id: integer [pk]\nprofile_id: integer [fk]\nlaunch_configuration_id: integer [fk]\nfrequency_value: number [required]\nfrequency_unit: units_of_time [required]\nretention: integer [required] \n",
       "type_id" : 27
     },
     {

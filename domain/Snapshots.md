@@ -16,41 +16,38 @@ VICE snapshot files (`.vsf` format) that save and restore game state, enabling f
 ## 2. Autosave Snapshots
 
 ```
-┌───────────────────────┐
-│                       │
-│  LaunchConfiguration  │
-│                       │
-└───────────────────────┘
-            │
-            │
-            │
-            ○
-           ╱│╲
-┌───────────────────────────────────────┐            ┌──────────────────────────────────────────┐
-│                                       │           ╱│                                          │
-│         AutosaveConfiguration         │──────────○─│                 Autosave                 │
-│                                       │           ╲│                                          │
-├───────────────────────────────────────┤            ├──────────────────────────────────────────┤
-│ id: integer [pk]                      │            │ id: integer [pk]                         │
-│ launch_configuration_id: integer [fk] │            │ autosave_configuration_id: integer [fk]  │
-│ autosave_schedule_id: integer [fk]    │            │ scheduled_at: timestamp [required]       │
-│ enabled: boolean                      │            │ path: text [required]                    │
-└───────────────────────────────────────┘            └──────────────────────────────────────────┘
-            ┼
-            ○
-            │
-            │
-            ┼
-┌───────────────────────────────┐         ┌───────────────────────────────────────┐
-│                               │        ╱│                                       │
-│            Profile            │───────○─│           AutosaveSchedule            │
-│                               │        ╲│                                       │
-└───────────────────────────────┘         ├───────────────────────────────────────┤
-                                          │ id: integer [pk]                      │
-                                          │ profile_id: integer [fk]              │
-                                          │ frequency: text [required]            │
-                                          │ retention: text [required]            │
-                                          └───────────────────────────────────────┘
+            ┌───────────────────────┐                                                                
+            │                       │                                                                
+            │  LaunchConfiguration  │┼─────────┐                                                     
+            │                       │          │                                                     
+            └───────────────────────┘          │
+                       ┼                       │           ┌───────────────────────────────────────┐ 
+                       ○                       │          ╱│                                       │ 
+                       │                       └─────────○─│         AutosaveConfiguration         │ 
+                       ○                                  ╲│                                       │
+                      ╱│╲                                  ├───────────────────────────────────────┤ 
+┌───────────────────────────────────────────┐              │ id: integer [pk]                      │
+│                                           │              │ launch_configuration_id: integer [fk] │
+│             AutosaveSchedule              │┼───────────○┼│ autosave_schedule_id: integer [fk]    │
+│                                           │              │ enabled: boolean                      │
+├───────────────────────────────────────────┤              └───────────────────────────────────────┘
+│ id: integer [pk]                          │                                  ┼                     
+│ profile_id: integer [fk]                  │                                  │                     
+│ launch_configuration_id: integer [fk]     │                                  ○                    
+│ frequency_value: integer [required]       │                                 ╱│╲ 
+│ retention: integer [required]             │              ┌──────────────────────────────────────────┐ 
+└───────────────────────────────────────────┘              │                 Autosave                 │    
+                     ╲│╱                                   │                                          │
+                      ○                                    ├──────────────────────────────────────────┤ 
+                      │                                    │ id: integer [pk]                         │
+                      │                                    │ autosave_configuration_id: integer [fk]  │
+                      ○                                    │ scheduled_at: timestamp [required]       │
+                      ┼                                    └──────────────────────────────────────────┘
+            ┌────────────────────┐
+            │                    │
+            │      Profile       │
+            │                    │
+            └────────────────────┘
 ```
 
 Load!64 can be configured to automatically create rolling autosave snapshots at regular intervals during gameplay. Autosave schedules are defined in [profiles](Profiles) or game-specific launch configurations, and are merged when both define schedules. Each `AutosaveConfiguration` links a launch configuration to a schedule and can be individually enabled or disabled.
