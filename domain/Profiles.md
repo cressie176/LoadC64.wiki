@@ -22,18 +22,18 @@
                              │                                 │        │ default: boolean [required]   │        ╲│                      │
                              │                                 │        │                               │         └──────────────────────┘
                              └─────────────────────────────────┘        └───────────────────────────────┘
-                                    ┼                    ┼
-                                    │                    │
-                                    │                    │
-                                ┌───┘                    └──┐
-                                │                           │
-                                ○                           ○
-                               ╱│╲                         ╱│╲
-                       ┌──────────────────┐      ┌───────────────────────┐
-                       │                  │      │                       │
-                       │    KeyMapping    │      │  EnvironmentVariable  │
-                       │                  │      │                       │
-                       └──────────────────┘      └───────────────────────┘
+                                                                              ┼                    ┼
+                                                                              │                    │
+                                                                              │                    │
+                                                                          ┌───┘                    └──┐
+                                                                          │                           │
+                                                                          ○                           ○
+                                                                         ╱│╲                         ╱│╲
+                                                                 ┌──────────────────┐      ┌───────────────────────┐
+                                                                 │                  │      │                       │
+                                                                 │    KeyMapping    │      │  EnvironmentVariable  │
+                                                                 │                  │      │                       │
+                                                                 └──────────────────┘      └───────────────────────┘
 ```
 
 Profiles define reusable configuration that can be applied to one or more games, avoiding duplication when many games share the same autosave schedules, control mappings, key mappings, environment variables, or VICE arguments.

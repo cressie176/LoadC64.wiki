@@ -1,45 +1,37 @@
 ## Primary Purpose
 
-Manage user-defined game lists.
-
-## Secondary Purpose
-
-- Create new lists
-- Rename existing lists
-- Delete lists that are no longer needed
-
-The Lists screen is reached from the Admin Hub. Lists are named collections of games used to organise the library. The "All Games" list is implicit and cannot be created, renamed, or deleted here. Game membership within lists (add, remove, move, copy) is handled by the Manage overlay on the Game Carousel screen.
+Create a new reusable launch configuration profile, or rename an existing one.
 
 ## Main Screen Design
+
+When adding a new profile:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Lists                                                                [Add]  │
+│  Add Profile                                                                 │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  LIST                                                                        │
-│  ┌───────────────────────────────────────────────────────────────────────┐   │
-│  │ > Favourites                  3 games                                 │   │
-│  │   Multiplayer                 12 games                                │   │
-│  │   Platform Games              8 games                                 │   │
-│  └───────────────────────────────────────────────────────────────────────┘   │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ _                                                                      │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-If no user-defined lists exist:
+When renaming an existing profile:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Lists                                                                [Add]  │
+│  Rename Profile                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  No lists configured.                                                        │
-│  Select Add to create one.                                                   │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ Multiplayer_                                                           │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -48,40 +40,41 @@ If no user-defined lists exist:
 
 ### TOP BAR
 
-**Focusable:** [Add] CTA only<br/>
-**Interactive:** [Add] CTA only<br/>
-**Purpose:** Identify the current screen and provide access to create a new list<br/>
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Identify whether a new profile is being created or an existing one renamed<br/>
 
-### [Add] CTA
+### NAME INPUT
 
-Navigates to the Add List screen.
-
-### LIST
-
-**Type:** Single-selection vertical list<br/>
+**Type:** Text input<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** Alphabetically by list name ("All Games" excluded)<br/>
-**Purpose:** Browse and select user-defined lists for management<br/>
-
-Each row shows:
-- List name
-- Game count (e.g. "3 games", "1 game", "0 games")
-
-Selecting an entry navigates to the List Detail screen.
+**Purpose:** Enter or edit the profile name<br/>
 
 ### BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display confirmation messages after deleting a list<br/>
+**Purpose:** Display validation errors<br/>
 
-After deleting a list:
+After a validation error:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <List Name> deleted                                                         │
+│  <Error message>                                                             │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+### Behaviour
+
+- When adding: input is empty on entry. Enter creates the profile and navigates to the Profile Detail screen.
+- When renaming: input is pre-populated with the current name. Enter saves the new name and returns to the Profiles screen.
+- Escape cancels and returns to the Profiles screen without making changes.
+- If validation fails, the error is shown in the bottom bar and the input remains open.
+
+### Validation Rules
+
+| Name         | Type   | Required | Notes                                                         |
+|--------------|--------|----------|---------------------------------------------------------------|
+| Profile Name | String | Yes      | Must not be empty and must not duplicate an existing profile name |

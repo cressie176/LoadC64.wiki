@@ -2889,7 +2889,7 @@
       "inset_top" : 1,
       "object_id" : "8608A83B-BA28-4CC7-A00C-0327C7D64CD0",
       "position" : 0,
-      "text" : "id: integer [pk]\ntitle: text [required]\nsort_title: text [required]\nyear: integer\npublisher: text\nnotes: text",
+      "text" : "id: integer [pk]\ntitle: text [required]\nsort_title: text [required]\nslug: text [unique, required]\nyear: integer\npublisher: text\nnotes: text",
       "type_id" : 27
     },
     {

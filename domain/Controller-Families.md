@@ -27,7 +27,7 @@ Controller family mappings serve as a **seed template** for devices in that fami
 
 At most one controller family may be marked as the default. When a family is the default, its configuration is automatically applied to all controllers.
 
-A controller family may also define environment variables to be set when launching VICE. This is rarely needed but exists to work around SDL and VICE bugs. For example, some controllers (such as the Logitech F310 in D-mode) are not detected by VICE on macOS because SDL's MFi Game Controller API fails to enumerate them. Setting `SDL_JOYSTICK_MFI=0` disables MFi support and allows the controller to be detected. See [VICE bug #2201](https://sourceforge.net/p/vice-emu/bugs/2201/) for details.
+A controller family may also define environment variables to be set when launching VICE.
 
 ## 2. Tables
 

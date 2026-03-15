@@ -35,7 +35,13 @@ A controller defines how a specific physical device maps raw OS input events to 
 | hardware_guid        | text    |     |                     |          | yes    | OS-level hardware GUID identifying the physical device.          |
 | name                 | text    |     |                     |          | yes    | Display name for the controller (e.g. `"Logitech Dual Action"`). |
 
-## 3. Override Merge Behaviour
+## 3. GUID and Identical Controllers
+
+The `hardware_guid` is derived from the device's vendor and product IDs. Two physical controllers of the same model will share the same GUID. Load!64 has no reliable way to distinguish between them across sessions — the OS device index changes each time controllers are connected or the application restarts.
+
+As a result, per-controller overrides are only meaningful when a given GUID uniquely identifies a single physical device. If two identical controllers are in use, their overrides are indistinguishable and Load!64 cannot guarantee which physical device receives which configuration. In practice, users with multiple identical controllers should configure the shared behaviour at the family level rather than the controller level.
+
+## 4. Override Merge Behaviour
 
 When a controller belongs to a family, its `ControllerControl` rows are merged with the family's by `name`:
 
@@ -46,7 +52,7 @@ When a controller belongs to a family, its `ControllerControl` rows are merged w
 
 The same merge behaviour applies to environment variables.
 
-## 4. Example
+## 5. Example
 
 **controller**
 

@@ -1,111 +1,140 @@
 ## Primary Purpose
 
-View and edit environment variable overrides for a specific controller device.
+Manage user-defined game lists.
+
+## Secondary Purpose
+
+- Navigate to a list to add or remove games
+- Rename or delete a list
+
+The Lists screen is reached from the Admin Hub. Lists are named collections of games used to organise the library. The "All Games" list is implicit and cannot be created, renamed, or deleted here.
 
 ## Main Screen Design
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Environment                                                          [Add]  │
+│  Lists                                            [Add]  [Rename]  [Delete]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
-│  ┌───────────────────────────────────────────────────────────────────────┐   │
-│  │ > SDL_JOYSTICK_DEVICE=/dev/input/js1                                  │   │
-│  └───────────────────────────────────────────────────────────────────────┘   │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ > Favourites                  3 games                                  │  │
+│  │   Multiplayer                 12 games                                 │  │
+│  │   Platform Games              8 games                                  │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When no overrides have been added:
+If no user-defined lists exist:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Environment                                                          [Add]  │
+│  Lists                                                                [Add]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  No overrides.                                                               │
+│  Select Add to create a list.                                                │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+When no lists exist, [Rename] and [Delete] are not shown as there is nothing to act on.
+
 ### TOP BAR
 
-**Focusable:** [Add] CTA only<br/>
-**Interactive:** [Add] CTA only<br/>
-**Purpose:** Display the section title and provide an action to add a new environment variable<br/>
+**Focusable:** [Add], [Rename], and [Delete] CTAs only<br/>
+**Interactive:** [Add], [Rename], and [Delete] CTAs only<br/>
+**Purpose:** Identify the current screen and provide access to create, rename, and delete lists<br/>
+
+[Rename] and [Delete] are not shown when no user-defined lists exist.
+
+### [Add] CTA
+
+Navigates to the [List Edit screen](List-Edit-Screen) with an empty input.
+
+### [Rename] CTA
+
+Navigates to the [List Edit screen](List-Edit-Screen) pre-populated with the current list name.
+
+### [Delete] CTA
+
+Opens the Delete confirmation for the currently focused list.
 
 ### LIST
 
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** Insertion order<br/>
-**Purpose:** View and edit individual environment variable overrides<br/>
+**Order:** Alphabetically by list name<br/>
+**Purpose:** Browse and select user-defined lists<br/>
 
-Each row displays a single environment variable string (e.g. `KEY=value`). Selecting an entry opens the Entry Editor overlay for that entry.
+Each row shows:
+- List name
+- Game count (e.g. "3 games", "1 game", "0 games")
+
+Selecting an entry navigates to the [List Detail screen](List-Detail-Screen).
 
 ### BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display instructions while the entry editor is active, and confirmation messages after saving or deleting an entry<br/>
+**Purpose:** Display confirmation messages after creating, renaming, or deleting a list<br/>
 
-No message is displayed in the bottom bar while the entry editor is active.
-
-After saving an entry:
+After creating a list:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Variable saved                                                              │
+│  <List Name> created                                                         │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-After deleting an entry:
+After renaming a list:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Variable deleted                                                            │
+│  <Old List Name> renamed to <New List Name>                                  │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### [Add] CTA
+After deleting a list:
 
-Opens the Entry Editor overlay with an empty input to create a new environment variable.
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <List Name> deleted                                                         │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
 
-### Entry Editor Overlay
+### Delete Confirmation
 
-Inline text input for adding or editing a single environment variable string.
+Opens when [Delete] is activated for the focused list.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  Environment                                                          [Add]  │
-├──────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  ┌───────────────────────────────────────────────────────────────────────┐   │
-│  │ SDL_JOYSTICK_MFI=0                                                    │   │
-│  └───────────────────────────────────────────────────────────────────────┘   │
-│                                                                              │
-│  [Delete]                                                                    │
-│                                                                              │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
+│                    ┌──────────────────────────────┐                          │
+│                    │ Delete <List Name>?          │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-#### Behaviour
+If the list contains games, a warning is shown:
 
-- Opens pre-populated with the current value when editing an existing entry, or empty when adding a new one.
-- Enter saves the entry to the controller configuration file and returns to the list.
-- Escape cancels without saving and returns to the list.
-- [Delete] is only shown when editing an existing entry. Deletes the entry and returns to the list.
-- The value must not be empty. If validation fails, the error is shown in the bottom bar and the input remains open.
+```
+<List Name> contains <n> game(s). Deleting it will not remove the games from your library.
+```
+
+| Option | Behaviour                                                                    |
+|--------|------------------------------------------------------------------------------|
+| Yes    | Delete the list and return focus to the nearest remaining list               |
+| No     | Close the overlay and return focus to the list                               |

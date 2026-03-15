@@ -18,7 +18,7 @@ This screen is not the fastest path to play. Direct launch shortcuts are availab
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – <Publisher> – <Year>                                [Manage] │
+│  <Game Title> – <Publisher> – <Year>                               [Manage]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                       PREVIEW                          │

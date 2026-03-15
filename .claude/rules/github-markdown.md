@@ -10,7 +10,9 @@
 ## Tables
 
 - Align columns so that `|` characters line up vertically across all rows.
-- Pad cell content with spaces to reach the column width.
+- Right pad the widest cell in each column with a single space. 
+- Right pad the other cell content with spaces to reach the column width.
+- Left pad content cells with exactly one space.
 - Separator rows use `-` only, no spaces: `|------------|---------|
 - Pad separator cells with `-` to reach the column width.
 
@@ -31,6 +33,7 @@ Example:
 ## Links
 
 - Use reference-style links for any URL that appears more than once.
+- GitHub Wiki's ignore sub-folders so a file in shared/some-screen.md should be linked to [Some screen](some-screen)
 
 ## Lists
 

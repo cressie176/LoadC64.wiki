@@ -1,66 +1,83 @@
 ## Primary Purpose
 
-Manage controller family templates used as a seed configuration for physical devices.
+Review and edit the configuration for a specific controller device.
 
 ## Main Screen Design
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Controller Families                                                  [Add]  │
+│  <Device Name> - <Family Name> - <Device GUID>                               │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
-│  ┌───────────────────────────────┐                                           │
-│  │ > Logitech                    │                                           │
-│  │   Microsoft Xbox              │                                           │
-│  │   Sony DualShock              │                                           │
-│  └───────────────────────────────┘                                           │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ > Family                                                               │  │
+│  │   Controls                                                             │  │
+│  │   Environment Variables                                                │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
+
+### TOP BAR
+
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Identify the device by name, assigned family, and GUID<br/>
+
+The top bar title follows the format `<Device Name> - <Family Name> - <Device GUID>`.
+
+- If no family is assigned, `(No Family)` is shown in place of `<Family Name>`.
+- The GUID is truncated with a trailing `…` if it is too long to fit. The truncation length should be decided closer to implementation time based on available space.
 
 ### LIST
 
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
-**Interactive:** Yes<br/>
-**Order:** Alphabetically by family name<br/>
-**Purpose:** Browse and select controller families for editing<br/>
+**Interactive:** Yes, when the device is connected; No when disconnected<br/>
+**Order:** Fixed (Family, Controls, Environment Variables)<br/>
+**Purpose:** Navigate to editable sections of the controller configuration<br/>
 
-Selecting a controller family navigates to the Controller Family Detail sub-screen for that family.
+| Item                  | Behaviour                                                                                 |
+|-----------------------|-------------------------------------------------------------------------------------------|
+| Family                | Navigates to the [Controller Family Selection screen](Controller-Family-Selection-Screen) |
+| Controls              | Navigates to the [Control List screen](Control-List-Screen)                               |
+| Environment Variables | Navigates to the [Environment Variable List screen](Environment-Variable-List-Screen)     |
+
+When the device is disconnected, all list items are disabled and only the bottom bar message is shown.
 
 ### BOTTOM BAR
 
-Focusable: No<br/>
-Interactive: No<br/>
-Purpose: Displaying confirmation messages after adding, renaming or deleting a controller family<br/>
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Display contextual messages<br/>
 
-After creating a family:
+When the device is disconnected:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <Family Name> created                                                       │
+│  Connect <Device Name> to reconfigure.                                       │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-After renaming a family:
+After assigning a family:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <Old Family Name> renamed to <New Family Name>                              │
+│  Family set to <Family Name>                                                 │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-After deleting a family:
+After removing a family assignment:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <Family Name> deleted                                                      │
+│  Family removed                                                              │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```

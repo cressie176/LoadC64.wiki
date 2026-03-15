@@ -1,111 +1,122 @@
 ## Primary Purpose
 
-View and manage the games and settings for a user-defined list.
+Manage controller family templates used as a seed configuration for physical devices.
+
+## Secondary Purpose
+
+- Navigate to a family to manage its control mappings
+- Rename or delete a family
+
+The Controller Families screen is reached from the Admin Hub.
 
 ## Main Screen Design
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <List Name>                                             [Rename]  [Delete]  │
+│  Controller Families                              [Add]  [Rename]  [Delete]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  GAMES LIST                                                                  │
-│  ┌───────────────────────────────────────────────────────────────────────┐   │
-│  │ > Atic Atac                                                           │   │
-│  │   Boulder Dash II                                                     │   │
-│  │   Wizball                                                             │   │
-│  └───────────────────────────────────────────────────────────────────────┘   │
+│  LIST                                                                        │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ > Logitech                                                             │  │
+│  │   Microsoft Xbox                                                       │  │
+│  │   Sony DualShock                                                       │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  3 games                                                                     │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-If the list is empty:
+If no families exist:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <List Name>                                             [Rename]  [Delete]  │
+│  Controller Families                                                  [Add]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  This list is empty. Use Manage on the Game Carousel to add games.           │
-│                                                                              │
+│  Select Add to create a controller family.                                   │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  0 games                                                                     │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+When no families exist, [Rename] and [Delete] are not shown.
+
 ### TOP BAR
 
-**Focusable:** [Rename] and [Delete] CTAs only<br/>
-**Interactive:** [Rename] and [Delete] CTAs only<br/>
-**Purpose:** Display the list name and provide rename and delete actions<br/>
+**Focusable:** [Add], [Rename], and [Delete] CTAs only<br/>
+**Interactive:** [Add], [Rename], and [Delete] CTAs only<br/>
+**Purpose:** Identify the current screen and provide access to create, rename, and delete families<br/>
 
-### GAMES LIST
+[Rename] and [Delete] are not shown when no families exist.
+
+### [Add] CTA
+
+Navigates to the [Controller Family Edit screen](Controller-Family-Edit-Screen) with an empty input.
+
+### [Rename] CTA
+
+Navigates to the [Controller Family Edit screen](Controller-Family-Edit-Screen) pre-populated with the current family name.
+
+### [Delete] CTA
+
+Opens the Delete confirmation for the currently focused family.
+
+### LIST
 
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
-**Interactive:** No<br/>
-**Order:** Insertion order (as stored in the list file)<br/>
-**Purpose:** Display the games in this list for review<br/>
+**Interactive:** Yes<br/>
+**Order:** Alphabetically by family name<br/>
+**Purpose:** Browse and select controller families for editing<br/>
 
-The list is read-only here; reordering and membership changes are performed via the Manage overlay on the Game Carousel screen.
+Selecting a family navigates to the [Controls screen](../shared/Control-List-Screen.md) for that family.
 
 ### BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Always display the game count for the current list<br/>
+**Purpose:** Display confirmation messages after creating, renaming, or deleting a controller family<br/>
 
-Always shows the game count:
+After creating a family:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <n> games                                                                   │
+│  <Family Name> created                                                       │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### [Rename] CTA
-
-Opens a text input overlay for editing the list name.
+After renaming a family:
 
 ```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  <List Name>                                             [Rename]  [Delete]  │
-├──────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  ┌───────────────────────────────────────────────────────────────────────┐   │
-│  │ Favourites_                                                           │   │
-│  └───────────────────────────────────────────────────────────────────────┘   │
-│                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
+│  <Old Family Name> renamed to <New Family Name>                              │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-#### Behaviour
+After deleting a family:
 
-- Opens pre-populated with the current list name.
-- Enter saves the new name, renames the list file, and returns to the List Detail screen.
-- Escape cancels without saving and returns to the List Detail screen.
-- The name must not be empty, must not be "All Games", and must not duplicate an existing list name.
-- If validation fails, the error is shown in the bottom bar and the input remains open.
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Family Name> deleted                                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
 
-### [Delete] CTA
+### Delete Confirmation
 
-Opens a confirmation overlay before deleting.
+Opens when [Delete] is activated for the focused family.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                    ┌──────────────────────────────┐                          │
-│                    │ Delete <List Name>?          │                          │
+│                    │ Delete <Family Name>?        │                          │
 │                    │                              │                          │
 │                    │   > Yes                      │                          │
 │                    │     No                       │                          │
@@ -113,13 +124,13 @@ Opens a confirmation overlay before deleting.
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-If the list contains games, a warning is shown:
+If the family is referenced by one or more controllers, a warning is shown:
 
 ```
-<List Name> contains <n> game(s). Deleting it will not remove the games from your library.
+<Family Name> is used by <n> controller(s). Deleting it will remove their family reference.
 ```
 
-| Option | Behaviour                                          |
-|--------|----------------------------------------------------|
-| Yes    | Delete the list and return to Lists screen         |
-| No     | Close the overlay and return to List Detail        |
+| Option | Behaviour                                                                    |
+|--------|------------------------------------------------------------------------------|
+| Yes    | Delete the family and return focus to the nearest remaining family           |
+| No     | Close the overlay and return focus to the list                               |

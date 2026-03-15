@@ -1,0 +1,80 @@
+## Primary Purpose
+
+Create a new controller family template, or rename an existing one.
+
+## Main Screen Design
+
+When adding a new family:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  Add Controller Family                                                       │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ _                                                                      │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+When renaming an existing family:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  Rename Controller Family                                                    │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ Logitech_                                                              │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+### TOP BAR
+
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Identify whether a new family is being created or an existing one renamed<br/>
+
+### NAME INPUT
+
+**Type:** Text input<br/>
+**Focusable:** Yes (primary focus region)<br/>
+**Interactive:** Yes<br/>
+**Purpose:** Enter or edit the family name<br/>
+
+### BOTTOM BAR
+
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Display validation errors<br/>
+
+After a validation error:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Error message>                                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Behaviour
+
+- When adding: input is empty on entry. Enter creates the family and navigates to the [Controls screen](../shared/Control-List-Screen.md) for the new family.
+- When renaming: input is pre-populated with the current name. Enter saves the new name, updates any controller references, and returns to the Controller Families List screen.
+- Escape cancels and returns to the previous screen without making changes.
+- If validation fails, the error is shown in the bottom bar and the input remains open.
+
+### Validation Rules
+
+| Name        | Type   | Required | Notes                                                              |
+|-------------|--------|----------|--------------------------------------------------------------------|
+| Family Name | String | Yes      | Must not be empty and must not duplicate an existing family name   |

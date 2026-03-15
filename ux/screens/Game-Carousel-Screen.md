@@ -14,7 +14,7 @@ The Game Carousel is controller friendly and keyboard efficient. Single characte
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <List Name>                                          [Manage]  [Admin]      │
+│  <List Name>                                              [Manage]  [Admin]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │                                   CAROUSEL                                   │
@@ -148,7 +148,7 @@ The [Manage] CTA opens a modal overlay for the selected game in the context of t
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <List Name>                                          [Manage]  [Admin]      │
+│  <List Name>                                              [Manage]  [Admin]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │                                   CAROUSEL                                   │
@@ -211,7 +211,7 @@ The LIST PICKER sub-view is used by the Move and Copy actions in the Manage over
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <List Name>                                          [Manage]  [Admin]      │
+│  <List Name>                                              [Manage]  [Admin]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │                              LIST PICKER                                     │
@@ -291,7 +291,7 @@ Back/Escape from the Game Carousel (when no overlay or sub-view is open) does no
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <List Name>                                          [Manage]  [Admin]      │
+│  <List Name>                                              [Manage]  [Admin]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │                                   CAROUSEL                                   │

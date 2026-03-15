@@ -1,45 +1,37 @@
 ## Primary Purpose
 
-Manage reusable launch configuration profiles.
-
-## Secondary Purpose
-
-- Create new profiles
-- Rename existing profiles
-- Delete profiles that are no longer needed
-
-The Profiles screen is reached from the Admin Hub. Profiles are reusable launch configurations (autosave schedules, control mappings, and VICE arguments) that can be applied to one or more games. The `default` profile, if present, is implicitly applied to all games before any other profiles.
+Create a new user-defined game list, or rename an existing one.
 
 ## Main Screen Design
+
+When adding a new list:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Profiles                                                             [Add]  │
+│  Add List                                                                    │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  LIST                                                                        │
-│  ┌───────────────────────────────────────────────────────────────────────┐   │
-│  │ > Default                                                             │   │
-│  │   Shmups                                                              │   │
-│  │   Two Players                                                         │   │
-│  └───────────────────────────────────────────────────────────────────────┘   │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ _                                                                      │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-If no profiles exist:
+When renaming an existing list:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Profiles                                                             [Add]  │
+│  Rename List                                                                 │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  No profiles configured.                                                     │
-│  Select Add to create one.                                                   │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ Favourites_                                                            │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -48,37 +40,41 @@ If no profiles exist:
 
 ### TOP BAR
 
-**Focusable:** [Add] CTA only<br/>
-**Interactive:** [Add] CTA only<br/>
-**Purpose:** Identify the current screen and provide access to create a new profile<br/>
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Identify whether a new list is being created or an existing one renamed<br/>
 
-### [Add] CTA
+### NAME INPUT
 
-Navigates to the Add Profile screen.
-
-### LIST
-
-**Type:** Single-selection vertical list<br/>
+**Type:** Text input<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** Alphabetically by profile name<br/>
-**Purpose:** Browse and select profiles for editing<br/>
-
-Each row shows the profile name (e.g. `Default`, `Two Players`, `Shmups`).
-
-Selecting an entry navigates to the Profile Detail screen.
+**Purpose:** Enter or edit the list name<br/>
 
 ### BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display confirmation messages after deleting a profile<br/>
+**Purpose:** Display validation errors<br/>
 
-After deleting a profile:
+After a validation error:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <Profile Name> deleted                                                      │
+│  <Error message>                                                             │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
+
+### Behaviour
+
+- When adding: input is empty on entry. Enter creates the list and navigates to the [List Detail screen](List-Detail-Screen).
+- When renaming: input is pre-populated with the current name. Enter saves the new name and returns to the [List List screen](List-List-Screen).
+- Escape cancels and returns to the [List List screen](List-List-Screen) without making changes.
+- If validation fails, the error is shown in the bottom bar and the input remains open.
+
+### Validation Rules
+
+| Name      | Type   | Required | Notes                                                                              |
+|-----------|--------|----------|------------------------------------------------------------------------------------|
+| List Name | String | Yes      | Must not be empty, must not be "All Games", must not duplicate an existing list name |
