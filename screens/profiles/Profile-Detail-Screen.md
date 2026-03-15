@@ -40,13 +40,13 @@ View and manage the configuration for a profile.
 
 Each row shows the category name and a summary count of configured items, using singular when the count is 1.
 
-| Item                  | Count label                                      | Behaviour                                              |
-|-----------------------|--------------------------------------------------|--------------------------------------------------------|
-| Autosaves             | `<n> schedule` / `<n> schedules`                 | Navigate to the Autosave Schedules screen              |
-| Controllers           | `<n> controller` / `<n> controllers`             | Navigate to the Profile Controllers screen             |
-| VICE Arguments        | `<n> argument` / `<n> arguments`                 | Navigate to the VICE Arguments screen                  |
-| Key Mappings          | `<n> mapping` / `<n> mappings`                   | Navigate to the Key Mappings screen                    |
-| Environment Variables | `<n> variable` / `<n> variables`                 | Navigate to the Environment Variables screen           |
+| Item                  | Count label                                      | Behaviour                                                                            |
+|-----------------------|--------------------------------------------------|--------------------------------------------------------------------------------------|
+| Autosaves             | `<n> schedule` / `<n> schedules`                 | Navigate to the [Autosave Schedule List screen](Autosave-Schedule-List-Screen)       |
+| Controllers           | `<n> controller` / `<n> controllers`             | Navigate to the [Controller Selection screen](Controller-Selection-Screen)           |
+| VICE Arguments        | `<n> argument` / `<n> arguments`                 | Navigate to the [Vice Argument List screen](Vice-Argument-List-Screen)               |
+| Key Mappings          | `<n> mapping` / `<n> mappings`                   | Navigate to the [Key Mapping List screen](Key-Mapping-List-Screen)                   |
+| Environment Variables | `<n> variable` / `<n> variables`                 | Navigate to the [Environment Variable List screen](Environment-Variable-List-Screen) |
 
 ### BOTTOM BAR
 
