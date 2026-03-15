@@ -7,7 +7,7 @@ Add or edit a control mapping for a controller family or a controller device.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner>                                                           [Delete]  │
+│  <Owner>                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROL EDITOR                                                              │
@@ -17,7 +17,7 @@ Add or edit a control mapping for a controller family or a controller device.
 │  │                   └────────────────────────────────────────────────┘   │  │
 │  │                                                                        │  │
 │  │                   ┌────────────────────────────────────────────────┐   │  │
-│  │   Canonical Name  │ button_south                                \/ │   │  │
+│  │   Canonical Name  │ Button South                                \/ │   │  │
 │  │                   └────────────────────────────────────────────────┘   │  │
 │  │                                                                        │  │
 │  │                   ┌───────────────────────────────────────┐            │  │
@@ -38,7 +38,7 @@ When capture mode is active:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner>                                                           [Delete]  │
+│  <Owner>                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROL EDITOR                                                              │
@@ -48,7 +48,7 @@ When capture mode is active:
 │  │                   └────────────────────────────────────────────────┘   │  │
 │  │                                                                        │  │
 │  │                   ┌────────────────────────────────────────────────┐   │  │
-│  │   Canonical Name  │ button_south                                \/ │   │  │
+│  │   Canonical Name  │ Button South                                \/ │   │  │
 │  │                   └────────────────────────────────────────────────┘   │  │
 │  │                                                                        │  │
 │  │                   ┌───────────────────────────────────────┐            │  │
@@ -66,13 +66,11 @@ When capture mode is active:
 
 ### TOP BAR
 
-**Focusable:** [Delete] CTA only<br/>
-**Interactive:** [Delete] CTA only<br/>
-**Purpose:** Identify the owner of this mapping and provide a delete action<br/>
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Identify the owner of this mapping<br/>
 
 `<Owner>` is the family name when editing a family mapping, or `<Device Name> Controls` when editing a controller mapping.
-
-[Delete] is only shown when editing an existing mapping (not when adding a new one).
 
 ### CONTROL EDITOR
 
@@ -87,16 +85,16 @@ Free-text label printed on the physical button (e.g. `A`). Pre-populated when ed
 
 #### Canonical Name
 
-Dropdown of all canonical control names. Behaviour differs by context:
+Dropdown of all canonical control names displayed in human-readable form (e.g. `Button South`, `D-Pad Up`). Behaviour differs by context:
 
-| Context             | Behaviour                                                                  |
-|---------------------|----------------------------------------------------------------------------|
-| Controller family   | Read-only. Set by the entry selected on the Controls screen                |
-| Controller          | Editable. User selects the canonical name to map this control to           |
+| Context           | Behaviour                                                                |
+|-------------------|--------------------------------------------------------------------------|
+| Controller family | Read-only. Set by the entry selected on the Control List screen          |
+| Controller        | Editable. User selects the canonical name to map this control to         |
 
 #### Event
 
-OS event identifier (e.g. `button_0`). Can be typed directly or populated via [Capture].
+SDL event identifier as reported at runtime (e.g. `button_0`). This is the string SDL assigns to each physical input — `button_0` means the first button reported by SDL for this device. Can be typed directly or populated via [Capture].
 
 ### [Capture] CTA
 
@@ -110,19 +108,8 @@ Enters capture mode. While active:
 
 ### [Save] / [Cancel]
 
-- [Save] saves the mapping and returns to the previous screen.
-- [Cancel] discards changes and returns to the previous screen.
-
-### [Delete] CTA
-
-Only shown when editing an existing mapping. Behaviour differs by context:
-
-| Context             | Behaviour                                                                            |
-|---------------------|--------------------------------------------------------------------------------------|
-| Controller family   | Removes the mapping for this canonical name, leaving it unmapped                    |
-| Controller          | Removes the controller-level mapping. If the control also exists in the assigned family, the family value is inherited; otherwise the control is removed entirely |
-
-Returns to the previous screen after deletion.
+- [Save] saves the mapping and returns to the [Control List screen](Control-List-Screen).
+- [Cancel] discards changes and returns to the [Control List screen](Control-List-Screen).
 
 ### BOTTOM BAR
 
@@ -141,7 +128,7 @@ After a validation error:
 
 ### Validation Rules
 
-| Name         | Type   | Required | Notes                                                                              |
-|--------------|--------|----------|------------------------------------------------------------------------------------|
-| Control Name | String | Yes      | Must be unique within the owner (family or controller)                             |
-| Event        | String | Yes      | Must map to at most one canonical name within the owner (family or controller)     |
+| Name         | Type   | Required | Notes                                                                          |
+|--------------|--------|----------|--------------------------------------------------------------------------------|
+| Control Name | String | Yes      | Must be unique within the owner (family or controller)                         |
+| Event        | String | Yes      | Must map to at most one canonical name within the owner (family or controller) |

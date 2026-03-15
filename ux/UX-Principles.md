@@ -52,6 +52,33 @@ Load!64 is designed for controller-first interaction.
 - Preview images and metadata should support decision-making without requiring interaction.
 
 
+## Inherited Items
+
+Several entities in Load!64 support inheritance, where a child owner's configuration is supplemented by values from a parent owner. The two cases are:
+
+- **Controller → Controller Family**: a controller device inherits control mappings and environment variables from its assigned family. The controller can define its own values that take precedence, but unmapped or unset items fall back to the family.
+- **Launch Configuration → Profiles**: a game's launch configuration inherits autosave schedules, controller mappings, VICE arguments, key mappings, and environment variables from one or more profiles applied in order.
+
+In list screens that display a mix of owned and inherited items (such as the Control List screen and Environment Variable List screen), inherited rows must be visually distinct from owned rows so the user can immediately tell which items belong to the current owner and which are coming from a parent.
+
+The exact visual treatment is an implementation decision, but must be consistent across all such screens. Suitable approaches include:
+
+- Rendering inherited rows in italics
+- Rendering inherited rows in a muted or secondary colour
+- Showing a distinct icon or prefix on inherited rows
+
+Whichever treatment is chosen, it must be applied uniformly so users learn the convention once and can rely on it everywhere.
+
+Inherited rows are read-only within the context of the current owner. Selecting an inherited row opens the editor pre-populated with the parent's values, allowing the user to create a local definition that overrides the inherited value. The bottom bar displays a hint when an inherited row is focused explaining this behaviour.
+
+## Text Truncation
+
+When a text value is too long to fit in its allocated column or region, it must be truncated to fit the available width with a trailing ellipsis (`…`). Truncation is applied at render time based on the actual available width and must never cause layout overflow or wrapping.
+
+This applies to all multi-column list rows throughout the application, including game titles, publisher names, variable names, variable values, control names, and profile names.
+
+Columns within a row share the available width. Where multiple columns are present, the allocation of width between columns should prioritise the most important information. The exact allocation is an implementation decision and may vary by screen.
+
 ## Navigation Consistency
 
 - Back/Escape always returns to the previous screen or closes the current sub-view.

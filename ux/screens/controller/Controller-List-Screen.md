@@ -6,7 +6,7 @@ View and manage controller configurations for connected and previously configure
 
 - Delete a controller configuration
 
-The Controllers screen is reached from the Admin Hub.
+The Controllers screen is reached from the Admin Hub. Each row represents a controller model identified by its hardware GUID, not an individual physical device. If two controllers of the same model are connected, they share one configuration row and the count reflects how many are connected.
 
 ## Main Screen Design
 
@@ -20,7 +20,7 @@ The Controllers screen is reached from the Admin Hub.
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │ > USB Gamepad                                        Not configured    │  │
 │  │   DualShock 4                                        Disconnected      │  │
-│  │   Logitech Dual Action                               Connected         │  │
+│  │   Logitech Dual Action (2)                           Connected         │  │
 │  │   Xbox Wireless Controller                           Connected         │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
@@ -74,7 +74,7 @@ The list combines two sources:
 The list updates automatically as controllers are connected or disconnected.
 
 Each row shows:
-- Device name
+- Device name, with a count in parentheses if more than one of that model is currently connected (e.g. `Logitech Dual Action (2)`)
 - Status: `Not configured`, `Connected`, or `Disconnected`
 
 Row behaviour by state:

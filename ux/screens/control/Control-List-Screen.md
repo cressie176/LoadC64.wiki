@@ -86,10 +86,10 @@ Selecting any row opens the [Control Edit screen](Control-Edit-Screen) pre-popul
 When an inherited row is focused (controller context only):
 
 ```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  Inherited from Family: <Family Name>. Select to create a local mapping.     │
-└──────────────────────────────────────────────────────────────────────────────┘
+├───────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                    │
+│  Inherited from Family: <Family Name>. Select to create a controller mapping. │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
 After saving a mapping:
