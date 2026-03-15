@@ -113,7 +113,7 @@ Disabled when the list is empty or no game is focused. When active, opens a conf
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                    ┌──────────────────────────────┐                          │
-│                    │ Remove <Game Title>?          │                          │
+│                    │ Remove <Game Title>?         │                          │
 │                    │                              │                          │
 │                    │   > Yes                      │                          │
 │                    │     No                       │                          │

@@ -90,7 +90,7 @@ Long names and values are truncated to fit the available column width.
 
 Selecting a row that is owned by the current owner navigates to the [Environment Variable Edit screen](Environment-Variable-Edit-Screen) pre-populated with its name and value.
 
-Selecting an inherited row navigates to the [Environment Variable Edit screen](Environment-Variable-Edit-Screen) pre-populated with the parent's values. Saving creates a new variable on the current owner, overriding the inherited value.
+Selecting an inherited row navigates to the [Environment Variable Edit screen](Environment-Variable-Edit-Screen) pre-populated with the parent's values. Saving creates a new variable on this owner, overriding the inherited value.
 
 ### BOTTOM BAR
 
@@ -103,7 +103,7 @@ When an inherited row is focused:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Inherited from <Type>: <Name>. Select to create a local override.           │
+│  Inherited from <Type>: <Name>. Select to override on this <owner type>.     │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

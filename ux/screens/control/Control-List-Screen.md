@@ -88,7 +88,7 @@ When an inherited row is focused (controller context only):
 ```
 ├───────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                    │
-│  Inherited from Family: <Family Name>. Select to create a controller mapping. │
+│  Inherited from Family: <Family Name>. Select to add to this controller.      │
 └───────────────────────────────────────────────────────────────────────────────┘
 ```
 

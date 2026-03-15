@@ -74,7 +74,7 @@ Opens the Delete confirmation for the currently focused family.
 **Order:** Alphabetically by family name<br/>
 **Purpose:** Browse and select controller families for editing<br/>
 
-Selecting a family navigates to the [Controls screen](../shared/Control-List-Screen.md) for that family.
+Selecting a family navigates to the [Control List screen](Control-List-Screen) for that family.
 
 ### BOTTOM BAR
 
