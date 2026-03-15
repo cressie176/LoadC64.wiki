@@ -19,9 +19,7 @@ The General Settings screen is reached from the Admin Hub. It provides access to
 │                                                                              │
 │  LIST                                                                        │
 │  ┌───────────────────────────────┐                                           │
-│  │ > Platform Binaries           │                                           │
-│  │   Log Level                   │                                           │
-│  │   Log File                    │                                           │
+│  │ > Machine Binaries            │                                           │
 │  └───────────────────────────────┘                                           │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
