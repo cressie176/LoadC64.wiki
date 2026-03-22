@@ -85,5 +85,4 @@ After removing a controller:
 
 ### Behaviour
 
-- Escape returns to the previous screen.
 - Changes take effect immediately on toggle; there is no pending state to confirm or cancel.

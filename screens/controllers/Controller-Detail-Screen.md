@@ -31,7 +31,7 @@ Review and edit the configuration for a specific controller device.
 The top bar title follows the format `<Device Name> - <Family Name> - <Device GUID>`.
 
 - If no family is assigned, `(No Family)` is shown in place of `<Family Name>`.
-- The GUID is truncated with a trailing `…` if it is too long to fit. The truncation length should be decided closer to implementation time based on available space.
+- The GUID is truncated with a trailing `…` if it is too long to fit, per the standard truncation behaviour defined in [UX Principles](UX-Principles).
 
 ### LIST
 
