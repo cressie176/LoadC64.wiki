@@ -86,8 +86,6 @@ Each row shows:
 - Variable value (e.g. `0`) — shown as `—` if empty
 - Source: `—` if defined on the current owner, or the owner type and name if inherited (e.g. `Family: Logitech`, `Profile: Default`, `Controller: Logitech Dual Action`)
 
-Long names and values are truncated to fit the available column width.
-
 Selecting a row that is owned by the current owner navigates to the [Environment Variable Edit screen](Environment-Variable-Edit-Screen) pre-populated with its name and value.
 
 Selecting an inherited row navigates to the [Environment Variable Edit screen](Environment-Variable-Edit-Screen) pre-populated with the parent's values. Saving creates a new variable on this owner, overriding the inherited value.
@@ -103,7 +101,7 @@ When an inherited row is focused:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Inherited from <Type>: <Name>. Select to override on this <owner type>.     │
+│  Inherited from <Type>: <Name>. Select to override this value.               │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

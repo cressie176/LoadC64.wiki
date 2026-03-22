@@ -14,13 +14,13 @@ When adding a new variable:
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                   ┌────────────────────────────────────────────────┐   │  │
-│  │   Name            │ _                                              │   │  │
-│  │                   └────────────────────────────────────────────────┘   │  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Name            │ _                                               │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
-│  │                   ┌────────────────────────────────────────────────┐   │  │
-│  │   Value           │ _                                              │   │  │
-│  │                   └────────────────────────────────────────────────┘   │  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Value           │ _                                               │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │   [Save]   [Cancel]                                                    │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
@@ -40,13 +40,13 @@ When editing an existing variable:
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                   ┌────────────────────────────────────────────────┐   │  │
-│  │   Name            │ SDL_JOYSTICK_MFI_                              │   │  │
-│  │                   └────────────────────────────────────────────────┘   │  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Name            │ SDL_JOYSTICK_MFI_                               │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
-│  │                   ┌────────────────────────────────────────────────┐   │  │
-│  │   Value           │ 0_                                             │   │  │
-│  │                   └────────────────────────────────────────────────┘   │  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Value           │ 0_                                              │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │   [Save]   [Cancel]                                                    │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
@@ -93,9 +93,8 @@ After a validation error:
 
 ### Behaviour
 
-- When adding: fields are empty on entry. [Save] creates the variable and returns to the [Environment Variable List screen](Environment-Variable-List-Screen).
-- When editing: fields are pre-populated with the current values. [Save] updates the variable and returns to the [Environment Variable List screen](Environment-Variable-List-Screen).
-- [Cancel] or Escape discards changes and returns to the [Environment Variable List screen](Environment-Variable-List-Screen).
+- When adding: fields are empty on entry.
+- When editing: fields are pre-populated with the current values.
 - If validation fails, the error is shown in the bottom bar and the form remains open.
 
 ### Validation Rules
