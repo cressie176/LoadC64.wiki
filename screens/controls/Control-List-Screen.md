@@ -4,6 +4,35 @@ View and manage the control mappings for a controller family or controller devic
 
 ## Main Screen Design
 
+When used for a controller family:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Owner> Controls                                                            │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  CONTROLS LIST                                                               │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ > A       Button South   button_1                                      │  │
+│  │   B       Button East    button_0                                      │  │
+│  │   X       Button West    button_2                                      │  │
+│  │   Y       Button North   button_3                                      │  │
+│  │   —       D-Pad Up       —                                             │  │
+│  │   —       D-Pad Down     —                                             │  │
+│  │   —       D-Pad Left     —                                             │  │
+│  │   —       D-Pad Right    —                                             │  │
+│  │   Start   Start          button_7                                      │  │
+│  │   Back    Back           button_8                                      │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+When used for a controller device with a family assigned:
+
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
@@ -29,7 +58,32 @@ View and manage the control mappings for a controller family or controller devic
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-[Delete] is only shown in the controller context. In the family context there is no top bar CTA.
+When used for a controller device with no family assigned:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Owner> Controls                                                  [Delete]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  CONTROLS LIST                                                               │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ > —       Button South   —          —                                  │  │
+│  │   —       Button East    —          —                                  │  │
+│  │   —       Button West    —          —                                  │  │
+│  │   —       Button North   —          —                                  │  │
+│  │   —       D-Pad Up       —          —                                  │  │
+│  │   —       D-Pad Down     —          —                                  │  │
+│  │   —       D-Pad Left     —          —                                  │  │
+│  │   —       D-Pad Right    —          —                                  │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+When a controller has no family assigned, [Delete] is shown but always disabled as there are no controller-level mappings to delete.
 
 ### TOP BAR
 
@@ -41,7 +95,7 @@ View and manage the control mappings for a controller family or controller devic
 
 ### [Delete] CTA
 
-Controller context only. Disabled when the focused row is inherited from a family. When active, opens a confirmation overlay before deleting the focused control mapping.
+Controller context only. Disabled when the focused row is inherited from a family, or when the controller has no family assigned. When active, opens a confirmation overlay before deleting the focused control mapping.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -86,10 +140,10 @@ Selecting any row opens the [Control Edit screen](Control-Edit-Screen) pre-popul
 When an inherited row is focused (controller context only):
 
 ```
-├───────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                    │
-│  Inherited from Family: <Family Name>. Select to add to this controller.      │
-└───────────────────────────────────────────────────────────────────────────────┘
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Inherited from Family: <Family Name>. Select to override this mapping.      │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 After saving a mapping:

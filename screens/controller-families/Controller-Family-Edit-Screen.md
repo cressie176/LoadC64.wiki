@@ -69,7 +69,7 @@ After a validation error:
 ### Behaviour
 
 - When adding: input is empty on entry. Enter creates the family and navigates to the [Control List screen](Control-List-Screen) for the new family.
-- When renaming: input is pre-populated with the current name. Enter saves the new name, updates any controller references, and returns to the Controller Families List screen.
+- When renaming: input is pre-populated with the current name. Enter saves the new name, updates any controller references, and returns to the [Controller Family List screen](Controller-Family-List-Screen).
 - Escape cancels and returns to the previous screen without making changes.
 - If validation fails, the error is shown in the bottom bar and the input remains open.
 
