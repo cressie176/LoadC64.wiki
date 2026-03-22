@@ -78,7 +78,7 @@ Disabled when the focused row is inherited from a parent owner. When active, ope
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** Alphabetically by argument name<br/>
+**Order:** Alphabetically by argument name ignoring the leading `-` or `+` prefix, then `-` before `+` for arguments with the same name<br/>
 **Purpose:** View and select VICE arguments for editing<br/>
 
 Multiple arguments with the same name are permitted and each appears as a separate row.
@@ -87,8 +87,6 @@ Each row shows:
 - Argument name (e.g. `-autostart-warp`, `+confirmonexit`)
 - Argument value (e.g. `8580`) — shown as `—` if no value
 - Source: `—` if defined on the current owner, or `Profile: <Name>` if inherited from a profile
-
-Long names and values are truncated to fit the available column width.
 
 Selecting a row owned by the current owner navigates to the [Vice Argument Edit screen](Vice-Argument-Edit-Screen) pre-populated with its name and value.
 
@@ -105,7 +103,7 @@ When an inherited row is focused:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Inherited from <Type>: <Name>. Select to add to this <owner type>.          │
+│  Inherited from <Type>: <Name>. Select to add a copy to this owner.          │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

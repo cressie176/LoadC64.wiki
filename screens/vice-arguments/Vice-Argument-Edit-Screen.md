@@ -14,13 +14,13 @@ When adding a new argument:
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                   ┌────────────────────────────────────────────────┐   │  │
-│  │   Name            │ _                                              │   │  │
-│  │                   └────────────────────────────────────────────────┘   │  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Name            │ _                                               │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
-│  │                   ┌────────────────────────────────────────────────┐   │  │
-│  │   Value           │ _                                              │   │  │
-│  │                   └────────────────────────────────────────────────┘   │  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Value           │ _                                               │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │   [Save]   [Cancel]                                                    │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
@@ -40,13 +40,13 @@ When editing an existing argument:
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                   ┌────────────────────────────────────────────────┐   │  │
-│  │   Name            │ -sidmodel_                                     │   │  │
-│  │                   └────────────────────────────────────────────────┘   │  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Name            │ -sidmodel_                                      │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
-│  │                   ┌────────────────────────────────────────────────┐   │  │
-│  │   Value           │ 8580_                                          │   │  │
-│  │                   └────────────────────────────────────────────────┘   │  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Value           │ 8580_                                           │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │   [Save]   [Cancel]                                                    │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
@@ -101,9 +101,8 @@ After a validation error:
 
 ### Behaviour
 
-- When adding: fields are empty on entry. [Save] creates the argument and returns to the [Vice Argument List screen](Vice-Argument-List-Screen).
-- When editing: fields are pre-populated with the current values. [Save] updates the argument and returns to the [Vice Argument List screen](Vice-Argument-List-Screen).
-- [Cancel] or Escape discards changes and returns to the [Vice Argument List screen](Vice-Argument-List-Screen).
+- When adding: fields are empty on entry.
+- When editing: fields are pre-populated with the current values.
 - If validation fails, the error is shown in the bottom bar and the form remains open.
 
 ### Validation Rules

@@ -14,13 +14,13 @@ When adding a new mapping:
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                   ┌────────────────────────────────────────────────┐   │  │
-│  │   Host Key        │ —                                           \/ │   │  │
-│  │                   └────────────────────────────────────────────────┘   │  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Host Key        │ —                                            \/ │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
-│  │                   ┌────────────────────────────────────────────────┐   │  │
-│  │   Machine Key     │ —                                           \/ │   │  │
-│  │                   └────────────────────────────────────────────────┘   │  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Machine Key     │ —                                            \/ │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │   [Save]   [Cancel]                                                    │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
@@ -40,13 +40,13 @@ When editing an existing mapping:
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                   ┌────────────────────────────────────────────────┐   │  │
-│  │   Host Key        │ Esc                                         \/ │   │  │
-│  │                   └────────────────────────────────────────────────┘   │  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Host Key        │ Esc                                          \/ │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
-│  │                   ┌────────────────────────────────────────────────┐   │  │
-│  │   Machine Key     │ RUN/STOP                                    \/ │   │  │
-│  │                   └────────────────────────────────────────────────┘   │  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Machine Key     │ RUN/STOP                                     \/ │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │   [Save]   [Cancel]                                                    │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
@@ -79,7 +79,7 @@ When adding a new mapping, host keys already mapped by the current owner are exc
 
 #### Machine Key
 
-Dropdown of all C64 machine keys displayed using their human-readable labels (e.g. `RUN/STOP`, `CRSR LEFT`, `C=`). This is the C64 key that VICE will register.
+Dropdown of all machine keys displayed using their human-readable labels (e.g. `RUN/STOP`, `CRSR LEFT`, `C=`). This is the machine key that VICE will register.
 
 ### [Save] / [Cancel]
 
@@ -103,9 +103,8 @@ After a validation error:
 
 ### Behaviour
 
-- When adding: both dropdowns are unset on entry. Host keys already mapped by the current owner are excluded. [Save] creates the mapping and returns to the [Key Mapping List screen](Key-Mapping-List-Screen).
-- When editing: both dropdowns are pre-populated. The current host key is not excluded from the Host Key dropdown. [Save] updates the mapping and returns to the [Key Mapping List screen](Key-Mapping-List-Screen).
-- [Cancel] or Escape discards changes and returns to the [Key Mapping List screen](Key-Mapping-List-Screen).
+- When adding: both dropdowns are unset. Host keys already mapped by the current owner are excluded from the Host Key dropdown.
+- When editing: both dropdowns are pre-populated. The current host key is not excluded from the Host Key dropdown.
 - If validation fails, the error is shown in the bottom bar and the form remains open.
 
 ### Validation Rules

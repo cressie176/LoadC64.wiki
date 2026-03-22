@@ -83,7 +83,7 @@ Disabled when the focused row is inherited from a parent owner. When active, ope
 
 Each row shows:
 - Host Key — the physical key pressed (e.g. `Esc`, `Left Arrow`)
-- Machine Key — the C64 key it maps to (e.g. `RUN/STOP`, `CRSR LEFT`)
+- Machine Key — the machine key it maps to (e.g. `RUN/STOP`, `CRSR LEFT`)
 - Source: `—` if defined on the current owner, or `Profile: <Name>` if inherited
 
 Selecting a row owned by the current owner navigates to the [Key Mapping Edit screen](Key-Mapping-Edit-Screen) pre-populated with its values.
@@ -101,7 +101,7 @@ When an inherited row is focused:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Inherited from <Type>: <Name>. Select to override on this <owner type>.     │
+│  Inherited from <Type>: <Name>. Select to override this mapping.             │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
