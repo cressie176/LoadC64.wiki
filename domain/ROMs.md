@@ -8,7 +8,7 @@
 └───────────────────────────────┘                 ├────────────────────────────────────┤                ├───────────────────────────────────────────┤
                                                   │ id: integer [pk]                   │                │ id: integer [pk]                          │
                                                   │ game_id: integer [fk]              │                │ romset_id: integer [fk]                   │
-                                                  │ signature: text [unique, required] │                │ label: text [unique(ROMSet)]              │
+                                                  │ signature: text [unique, required] │                │ label: text [unique(ROMSet), required]    │
                                                   └────────────────────────────────────┘                │ order: integer [unique(ROMSet), required] │
                                                                                                         │ hash: text [unique(ROMSet), required]     │
                                                                                                         │ filename: text [unique(ROMSet), required] │
@@ -57,7 +57,7 @@ Games with multiple disks should store all ROM files in the `roms/` directory. L
 |-----------|---------|-----|-----------|----------|----------------|--------------------------------------------------------------------------------------------------|
 | id        | integer | yes |           |          |                | Surrogate primary key.                                                                           |
 | romset_id | integer |     | ROMSet.id |          |                | The ROMSet this ROM belongs to.                                                                  |
-| label     | text    |     |           | yes      | unique(ROMSet) | Human-readable label for the ROM (e.g. `"Disk 1"`).                                              |
+| label     | text    |     |           |          | unique(ROMSet) | Human-readable label for the ROM (e.g. `"Disk 1"`).                                              |
 | order     | integer |     |           |          | unique(ROMSet) | Attach order within the ROMSet.                                                                  |
 | hash      | text    |     |           |          | unique(ROMSet) | Content hash of the ROM file.                                                                    |
 | filename  | text    |     |           |          | unique(ROMSet) | Filename of the ROM (e.g. `"wizball.d64"`). Resolved to `<game_dir>/roms/<filename>` at runtime. |

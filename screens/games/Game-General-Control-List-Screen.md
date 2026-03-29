@@ -1,0 +1,115 @@
+## Primary Purpose
+
+View and manage the general controls for a game.
+
+## Secondary Purpose
+
+General controls are machine key controls that apply regardless of player — typically meta-actions such as starting the game, pausing, or selecting options.
+
+## Main Screen Design
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Game Title> – General Controls                            [Add]  [Delete]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  CONTROLS LIST                                                               │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ > Start 1 Player    Start          F1                                  │  │
+│  │   Start 2 Players   —              F2                                  │  │
+│  │   Pause             —              P                                   │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+If no general controls have been defined:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Game Title> – General Controls                                      [Add]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  Select Add to add a general control.                                        │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+When no controls exist, [Delete] is not shown.
+
+### TOP BAR
+
+**Focusable:** [Add] and [Delete] CTAs only<br/>
+**Interactive:** [Add] and [Delete] CTAs only<br/>
+**Purpose:** Display the game name and provide actions to add and delete general controls<br/>
+
+### [Add] CTA
+
+Navigates to the [Game General Control Edit screen](Game-General-Control-Edit-Screen) with empty fields.
+
+### [Delete] CTA
+
+Opens a confirmation overlay before deleting the focused control entirely — removing its definition, all controller button assignments, and any associated host key mappings.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Delete <Control Name>?       │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Option | Behaviour                                                        |
+|--------|------------------------------------------------------------------|
+| Yes    | Delete the control and return focus to the list                  |
+| No     | Close the overlay and return focus to the list                   |
+
+To remove only the controller button or host key assignments while keeping the control definition, select the row and edit it via the [Game General Control Edit screen](Game-General-Control-Edit-Screen).
+
+### CONTROLS LIST
+
+**Type:** Single-selection vertical list<br/>
+**Focusable:** Yes (primary focus region)<br/>
+**Interactive:** Yes<br/>
+**Order:** In creation order (oldest first)<br/>
+**Purpose:** View and edit general controls for this game<br/>
+
+All general controls are always shown, whether assigned or not. Each row shows:
+- Control description (e.g. `Start 1 Player`, `Pause`)
+- Controller button labels — all assigned canonical buttons comma-separated; shown as `—` if none
+- Keyboard key label — the assigned machine key if any; shown as `—` if none
+
+Selecting a row opens the [Game General Control Edit screen](Game-General-Control-Edit-Screen) pre-populated with its current assignments.
+
+### BOTTOM BAR
+
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Display confirmation messages after saving or deleting a control<br/>
+
+After saving:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Control Name> saved                                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+After deleting:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Control Name> deleted                                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+```

@@ -1,316 +1,136 @@
 ## Primary Purpose
 
-Configure game settings to optimise the carousel experience.
+Launch a game with full context.
 
 ## Secondary Purpose
 
-- Setup save states for quick carousel launches
-- Manage screenshots for visual appeal across screens
-- Configure or review controller mappings
-- Expose asset or configuration issues
-- Display game metadata and play statistics
-- Launch games directly when needed
-
-This screen is not the fastest path to play. Direct launch shortcuts are available from the carousel for Quickstart, Load ROM, and Continue.
+- Provide access to save selection, management, and configuration
 
 ## Main Screen Design
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – <Publisher> – <Year>                               [Manage]  │
+│  <Game Title>                                            [Manage]  [Delete]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  LIST                                       PREVIEW                          │
-│  ┌───────────────────────────────┐          ┌──────────────────────────────┐ │
-│  │ > Quickstart                  │          │ Dynamic 4:3 preview          │ │
-│  │   Load ROM                    │          │                              │ │
-│  │   Autosaves (<n>)             │          │                              │ │
-│  │   Manual Saves (<m>)          │          │                              │ │
-│  │   View Controls               │          │                              │ │
-│  └───────────────────────────────┘          └──────────────────────────────┘ │
+│  DETAILS                                                                     │
+│  ┌────────────┐                                            ┌──────────────┐  │
+│  │            │  <Game Title>                              │              │  │
+│  │   Cover    │  <Publisher>                               │   Screens    │  │
+│  │            │  <Year>                                    │              │  │
+│  │            │                                            └──────────────┘  │
+│  └────────────┘                                                              │
+│  <Notes>                                                                     │
+│                                                                              │
+│                                                                              │
+│  LAUNCH                                                                      │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │  [Quickstart]  [Continue]  [Load ROM]  [Load Save]                     │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
+│  Sources: <Source>:<Source Id>, <Source>:<Source Id>                         │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
-
-Layout is structurally stable across states. Only the LIST region changes when navigating into save lists or controls.
 
 ### TOP BAR
 
-**Focusable:** Manage button only
-**Interactive:** Manage button only
-**Purpose:** Display game metadata and provide access to game management
+**Focusable:** [Manage] and [Delete] CTAs only<br/>
+**Interactive:** [Manage] and [Delete] CTAs only<br/>
+**Purpose:** Display the game title and provide access to deletion and management<br/>
 
-Displays:
-- Game title, publisher, and year
-- Manage button (routes to Game Management screen)
+### [Delete] CTA
 
-The header contains no focusable elements except the Manage action.
+Opens a confirmation overlay before deleting the game.
 
-### LIST
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Delete <Game Title>?         │                          │
+│                    │                              │                          │
+│                    │ This will permanently delete │                          │
+│                    │ the game directory and all   │                          │
+│                    │ its files from disk.         │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
 
-**Type:** Single-selection vertical list
-**Focusable:** Yes (primary focus region)
-**Interactive:** Yes
-**Constraints:** Only one item focused at a time; unavailable items remain visible but disabled
-**Order:** Fixed (Quickstart, Load ROM, Autosaves, Manual Saves, View Controls)
-**Purpose:** Select launch options and access game features
+| Option | Behaviour                                                                                                                                                |
+|--------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Yes    | Delete the game directory and all its files from disk, remove the game from the database, and return to the [Game Carousel screen](Game-Carousel-Screen) |
+| No     | Close the overlay and return to Game Details                                                                                                             |
 
-| Action             | Behaviour                        |
-|--------------------|----------------------------------|
-| Quickstart         | Launch immediately               |
-| Load ROM           | Launch immediately               |
-| Autosaves (<n>)    | Open Autosave picker sub-view    |
-| Manual Saves (<m>) | Open Manual Save picker sub-view |
-| View Controls      | Open Controls overlay            |
+### [Manage] CTA
 
-Unavailable options display "None available" as secondary text.
+Navigates to the [Game Management screen](Game-Management-Screen).
 
-### PREVIEW
+### DETAILS
 
-**Focusable:** No
-**Interactive:** No
-**Purpose:** Display visual preview of selected option
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Display game details<br/>
 
-The preview region is always 4:3 (800x600 native, scaled as required).
+Shows cover thumbnail, title, publisher, year, and notes. If no notes have been entered, the notes area is left empty.
 
-Preview is driven by the currently highlighted list item:
-- Quickstart → latest quickstart save screenshot (fallback to loading screen if none)
-- Load ROM → loading-screen image
-- Save entry → selected save screenshot
-- Corrupt save → neutral "Save unavailable" panel
-- View Controls → loading screen image or last preview
+The screenshots panel cycles automatically through available screenshots in this order: Loading Screen, Title Screen, Gameplay Screen. Only screenshots that are present are shown. If no screenshots are available, the panel is left empty. See [Media](Media) for expected dimensions per slot.
+
+### LAUNCH
+
+**Type:** Single-selection horizontal list<br/>
+**Focusable:** Yes (primary focus region)<br/>
+**Interactive:** Yes<br/>
+**Order:** Fixed (Quickstart, Continue, Load ROM, Load Save)<br/>
+**Purpose:** Launch the game from a chosen starting point<br/>
+
+All four actions are always shown. Unavailable actions are disabled.
+
+| Action     | Available when                   | Behaviour                                                               |
+|------------|----------------------------------|-------------------------------------------------------------------------|
+| Quickstart | Quickstart snapshot exists       | Launch VICE from the quickstart snapshot                                |
+| Continue   | At least one manual save exists  | Launch VICE from the most recent manual save                            |
+| Load ROM   | ROM files are present            | Launch VICE from the first ROM                                          |
+| Load Save  | At least one save exists         | Navigate to the [Save List screen](Save-List-Screen) to select any save |
 
 ### BOTTOM BAR
 
-**Focusable:** No
-**Interactive:** No
-**Purpose:** Display stats or error messages (mutually exclusive)
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Display linked third-party sources and contextual messages<br/>
 
-The bottom bar is the single source of truth for all warnings and errors.
-
-Priority order:
-1. If the highlighted item has an error → show that message
-2. Else if the game has a blocking issue → show that
-3. Else → show stats
-
-No inline error text appears in the list.
-
-Examples:
-- Normal: `Last played: 12 Feb 2026   Play count: 37   Total time: 14h 22m`
-- Error: `ROM file not found. Launch disabled. Use Manage to repair this game.`
-
-## Top Bar (Header)
-
-Displays:
-
-- Game title
-- Year and publisher for disambiguation
-- Manage action (routes to Game Management screen)
-
-The header contains no focusable elements except the Manage action.
-
-## Main Row - LIST Panel
-
-Primary interactive region.
-
-### Behaviour
-
-Confirm on:
-
-- **Quickstart**
-  Launch immediately.
-
-- **Load ROM**
-  Launch immediately.
-
-- **Autosaves**
-  Open Autosave picker sub-view.
-
-- **Manual Saves**
-  Open Manual Save picker sub-view.
-
-- **View Controls**
-  Open Controls overlay.
-
-If a category has no entries:
-
-- Item remains visible.
-- Item is disabled.
-- Secondary text displays "None available".
-
-If the ROM is missing:
-
-- Load ROM is disabled.
-- Inline warning is displayed in bottom bar.
-- Manage action routes to Game Management.
-
-## Main Row - PREVIEW Panel
-
-The preview region is always 4:3 (800x600 native, scaled as required).
-
-Preview is driven by the currently highlighted list item:
-
-- **Quickstart** → latest quickstart save screenshot (fallback to loading screen if none)
-- **Load ROM** → loading-screen image
-- **Save entry** → selected save screenshot
-- **Corrupt save** → neutral "Save unavailable" panel
-- **View Controls** → loading screen image or last preview
-
-Preview is never focusable.
-
-## Save Picker Sub-View
-
-Used for Autosaves and Manual Saves.
-
-This replaces the LIST panel region.
+By default, shows all third-party sources linked to this game:
 
 ```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ SAVE LIST (focus)                         PREVIEW                            │
-│  ┌───────────────────────────────┐          ┌──────────────────────────────┐ │
-│  │ > 2026-02-23 19:10  Autosave  │          │ Screenshot of highlighted    │ │
-│  │   2026-02-23 18:55  Autosave  │          │ save                         │ │
-│  │   Back to Main                │          │                              │ │
-│  └───────────────────────────────┘          └──────────────────────────────┘ │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Sources: <Source>:<Source Id>, <Source>:<Source Id>                         │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Type:** Single-selection vertical list<br/>
-**Focusable:** Yes (primary focus region)<br/>
-**Interactive:** Yes<br/>
-**Order:** Newest first<br/>
+If no sources are linked, the bottom bar is empty.
 
-Each entry displays:
-
-- Timestamp
-- Optional label
-- Source badge (e.g. Autosave 5m, Manual)
-- Thumbnail on the right if generated by Load!64
-- Placeholder image if no thumbnail exists
-
-### Behaviour
-
-- Confirm launches selected save state.
-- Back returns to Game Details screen with previous focus restored.
-- Incompatible or broken states remain visible but disabled, with reason shown in bottom bar.
-
-No deletion or editing actions are available here.
-
-## Controls Screen
-
-Selecting View Controls replaces the main row with a full-width controls sheet.
+When a disabled launch action is focused, the sources line is replaced with the reason:
 
 ```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ CONTROLS (focus region)                                                      │
-│                                                                              │
-│  Controls – Player 1                                                         │
-│                                                                              │
-│   Fire            -> A                                                       │
-│   Jump            -> B                                                       │
-│   Start           -> Start                                                   │
-│   Move Up         -> LS Up                                                   │
-│   Move Down       -> LS Down                                                 │
-│                                                                              │
-│ [Back]                                                                       │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Reason action is unavailable>                                              │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Displays:
-
-- Active profile set
-- Player 1 device name
-- Control mapping summary
-
-Navigation:
-
-- Back returns to main Game Details view.
-
-This panel must never block launching.
-
-## Bottom Bar
-
-The bottom bar is the single source of truth for all warnings and errors.
-
-Priority order:
-
-1. If the highlighted item has an error → show that message.
-2. Else if the game has a blocking issue → show that.
-3. Else → show stats.
-
-No inline error text appears in the list.
-
-### Example - Normal State
-
-When no issues are present:
+When ROM files are missing:
 
 ```
-Last played: 12 Feb 2026   Play count: 37   Total time: 14h 22m
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  ROM files not found. Use Manage to repair this game.                        │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Example - ROM Missing
+## Unlaunchable Games
 
-```
-ROM file not found. Launch disabled. Use Manage to repair this game.
-```
-
-### Example - Corrupt Save Highlighted
-
-```
-This save is corrupt or incomplete and cannot be launched.
-```
-
-### Example - Non-blocking Issue
-
-```
-Screenshot not available for this save.
-```
-
-Errors override stats.
-
-## Navigation Contract
-
-On entry:
-
-- Focus is placed on the first enabled Start Option.
-- Preview panel is not focused.
-
-No pointer interaction is supported. Only one focus region is active at any time.
-
-## Validation and Determinism
-
-Before rendering the screen:
-
-- Validate ROM presence.
-- Enumerate save states.
-- Resolve active profile set.
-- Resolve Player 1 device mapping.
-
-If launched via carousel shortcut:
-
-- The same validation must occur.
-- Blocking errors must prevent launch and route to this screen or Manage.
-
-## Displayed Metadata
-
-Recommended but optional:
-
-- Last played timestamp (see [UX Principles](UX-Principles.md#date-and-time-display) for display format).
-- Last launch method.
-- Play count.
-- Total time played.
-
-This provides continuity without adding interaction complexity.
-
-## Non-Goals
-
-This screen does not:
-
-- Edit controller mappings.
-- Edit global VICE arguments.
-- Delete save states.
-- Perform deep configuration.
-
-These actions belong in Manage or other dedicated screens.
+If the game has no ROM files, Quickstart, Continue, and Load ROM are disabled. The user can still select a save via Load Save if saves exist, and can manage the game via [Manage].

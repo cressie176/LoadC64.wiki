@@ -1,0 +1,149 @@
+## Primary Purpose
+
+Add or edit a general control for a game, including its machine input and host input assignments.
+
+## Secondary Purpose
+
+General controls are not tied to any specific player — typically meta-actions such as starting the game, pausing, or selecting options. Unlike player controls, there is no per-player differentiation; all players trigger a general control the same way.
+
+## Main Screen Design
+
+When adding a new control:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Game Title> – General Controls                                             │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  FORM                                                                        │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Description     │ _                                               │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
+│  │                                                                        │  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Machine Input   │ —                                            \/ │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
+│  │                                                                        │  │
+│  │                   ┌──────────────────────────────────┐                 │  │
+│  │   Host Input      │ —                                │ [Capture]  [X]  │  │
+│  │                   └──────────────────────────────────┘                 │  │
+│  │                                                                        │  │
+│  │   [Save]   [Cancel]                                                    │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+When editing an existing control:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Game Title> – General Controls                                             │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  FORM                                                                        │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Description     │ Start 1 Player_                                 │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
+│  │                                                                        │  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │   Machine Input   │ F1                                           \/ │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
+│  │                                                                        │  │
+│  │                   ┌──────────────────────────────────┐                 │  │
+│  │   Host Input      │ Start, F1                        │ [Capture]  [X]  │  │
+│  │                   └──────────────────────────────────┘                 │  │
+│  │                                                                        │  │
+│  │   [Save]   [Cancel]                                                    │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+### TOP BAR
+
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Identify the game these general controls belong to<br/>
+
+### FORM
+
+**Type:** Form<br/>
+**Focusable:** Yes (primary focus region)<br/>
+**Interactive:** Yes<br/>
+**Purpose:** Define the control description, machine input, and host input assignments<br/>
+
+Fields are pre-populated when editing an existing control, or empty when adding a new one.
+
+#### Description
+
+Free-text label describing what this control does (e.g. `Start 1 Player`, `Pause`). Shown to the user on the Game Controls screen.
+
+#### Machine Input
+
+Dropdown of all available inputs, listed in two groups:
+
+1. **Joystick actions** — `Up`, `Down`, `Left`, `Right`, `Fire`, `Space`. Only actions not already used by another general control for this game are shown.
+2. **Machine keys** — all machine keys in human-readable form (e.g. `F1`, `RUN/STOP`). Only keys not already used by another general control for this game are shown.
+
+#### Host Input
+
+Displays the currently assigned controller buttons and host keys as a comma-separated list (e.g. `Start, F1`). Shows `—` if none assigned.
+
+[Capture] enters capture mode. While active, Load!64 navigation is suspended and the next controller button pressed or key pressed is added to the list. If the input is already mapped to any other control in this game — across all general controls and all player controls — it is rejected and the bottom bar shows the conflict message. Capture mode exits automatically after each capture, or can be cancelled with Escape.
+
+[X] removes all host input assignments for this control.
+
+### [Save] / [Cancel]
+
+- [Save] saves the control definition, updates all `ControlAssignment` rows, and updates `KeyMapping` rows on the launch configuration; then returns to the [Game General Control List screen](Game-General-Control-List-Screen).
+- [Cancel] discards changes and returns to the [Game General Control List screen](Game-General-Control-List-Screen).
+
+### BOTTOM BAR
+
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Display capture mode instructions and conflict errors<br/>
+
+When capture mode is active:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Press a button or key to capture. Escape to cancel.                         │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+When a captured input is already mapped:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Input> is already mapped to <Control FQN>                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+Where `<Control FQN>` is:
+- `Player <n> – <Description>` for a player control (e.g. `Player 1 – Attack`)
+- `<Description>` for a general control (e.g. `Start 1 Player`)
+
+### Behaviour
+
+- When adding: all fields are empty on entry.
+- When editing: all fields are pre-populated.
+- If validation fails, the error is shown in the bottom bar and the form remains open.
+
+### Validation Rules
+
+| Name          | Type     | Required | Notes                                                                           |
+|---------------|----------|----------|---------------------------------------------------------------------------------|
+| Description   | String   | Yes      | Must not be empty.                                                              |
+| Machine Input | Dropdown | Yes      | Must be selected. Must not duplicate an existing general control for this game. |

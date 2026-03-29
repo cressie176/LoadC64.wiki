@@ -255,26 +255,27 @@ Form regions are named descriptively (e.g. `CONTROL EDITOR`). Document each fiel
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────┐
-│                   ┌────────────────────────────────────────────────┐       │
-│   Control Name    │ _                                              │       │
-│                   └────────────────────────────────────────────────┘       │
+│                  ┌──────────────────────────────────────────────────────┐  │
+│  Control Name    │ _                                                    │  │
+│                  └──────────────────────────────────────────────────────┘  │
 │                                                                            │
-│                   ┌────────────────────────────────────────────────┐       │
-│   Canonical Name  │ button_south                                \/ │       │
-│                   └────────────────────────────────────────────────┘       │
+│                  ┌──────────────────────────────────────────────────────┐  │
+│  Canonical Name  │ button_south                                      \/ │  │
+│                  └──────────────────────────────────────────────────────┘  │
 │                                                                            │
-│   [Save]   [Cancel]                                                        │
+│  [Save]   [Cancel]                                                         │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
 Field conventions in wireframes:
 
-| Convention   | Meaning                                                    |
-|--------------|------------------------------------------------------------|
-| `_`          | Empty text input, cursor visible                           |
-| `Value_`     | Pre-populated text input, cursor at end                    |
-| `Value   \/` | Dropdown (closed)                                          |
-| `Waiting...` | Placeholder shown during an active capture/listening state |
+| Convention          | Meaning                                                                                    |
+|---------------------|--------------------------------------------------------------------------------------------|
+| `_`                 | Empty text input, cursor visible                                                           |
+| `Value_`            | Pre-populated text input, cursor at end                                                    |
+| `Value   \/`        | Dropdown (closed)                                                                          |
+| `Waiting...`        | Placeholder shown during an active capture/listening state                                 |
+| `Value_  [Browse]`  | File picker — text editable directly or via OS file picker opened by [Browse]              |
 
 ---
 
@@ -366,20 +367,6 @@ When capture mode is active:
 ---
 
 ## Overlays
-
-Overlays are documented inline within the screen where the triggering CTA lives, not in separate files. Use a full-frame wireframe showing the overlay centred on the screen content.
-
-### Text input overlay
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                                                                              │
-│  ┌───────────────────────────────────────────────────────────────────────┐   │
-│  │ Logitech_                                                             │   │
-│  └───────────────────────────────────────────────────────────────────────┘   │
-│                                                                              │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
 
 ### Confirmation overlay
 

@@ -28,8 +28,6 @@
 
 **[Machines](Machines)**
 
-**[Platforms](Platforms)**
-
 **[ID Strategy](ID-Strategy)**
 
 **[ROMs](ROMs)**

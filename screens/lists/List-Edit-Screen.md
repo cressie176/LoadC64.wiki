@@ -4,6 +4,8 @@ Create a new user-defined game list, or rename an existing one.
 
 ## Main Screen Design
 
+CLAUDE: Add the concept of a Hot Key which will quickly add a game to a list from the carousel. You may need to update navigation/Game-List-Navigation.md too, although strictly this isn't navigation
+
 When adding a new list:
 
 ```

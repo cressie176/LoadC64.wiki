@@ -23,6 +23,7 @@ The Admin Hub is reached from the [Admin] CTA on the Start screen. This screen p
 │  │   Controllers                                                          │  │
 │  │   Profiles                                                             │  │
 │  │   Lists                                                                │  │
+│  │   Import Games                                                         │  │
 │  │   Audit                                                                │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
@@ -54,6 +55,7 @@ Focus wraps vertically. Returning from a sub-screen restores focus to the previo
 | Controllers         | Navigate to the [Controller List screen](Controller-List-Screen)                   |
 | Profiles            | Navigate to the [Profile List screen](Profile-List-Screen)                         |
 | Lists               | Navigate to the [List List screen](List-List-Screen)                               |
+| Import Games        | Navigate to the [Import Games screen](Import-Games-Screen)                         |
 | Audit               | Navigate to the Audit screen                                                       |
 
 ### BOTTOM BAR

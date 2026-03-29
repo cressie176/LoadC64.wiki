@@ -50,7 +50,7 @@ If no controllers have been configured:
 **Type:** Multi-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** Alphabetically by device name<br/>
+**Order:** Selected controllers first, then unselected. Alphabetically by device name with those groups<br/>
 **Purpose:** Assign or remove controllers for this owner<br/>
 
 All configured controllers are shown regardless of whether they are currently connected. Each row shows:

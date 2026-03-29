@@ -8,7 +8,7 @@ Manage reusable launch configuration profiles.
 - Rename or delete a profile
 - Set the default profile
 
-The Profiles screen is reached from the Admin Hub. Profiles are reusable launch configurations (autosave schedules, controller mappings, key mappings, environment variables, and VICE arguments) that can be applied to one or more games. At most one profile may be marked as the default. The default profile is automatically applied to any game whose launch configuration does not explicitly reference any profiles.
+The Profiles screen is reached from the Admin Hub. Profiles are reusable launch configurations (controller mappings, key mappings, environment variables, and VICE arguments) that can be applied to one or more games. At most one profile may be marked as the default. The default profile is automatically applied to any game whose launch configuration does not explicitly reference any profiles.
 
 ## Main Screen Design
 

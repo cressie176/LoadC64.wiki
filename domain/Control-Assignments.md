@@ -46,7 +46,7 @@ The `canonical_control_names` enum defines the set of valid values for controlle
 
 ## 3. Default Assignments
 
-Load!64 hardcodes the following default assignments. These are applied automatically and do not require explicit `ControlAssignment` rows.
+Load!64 hardcodes the following default assignments. These explicitly added with every new game.
 
 | Game control | Canonical name |
 |--------------|----------------|

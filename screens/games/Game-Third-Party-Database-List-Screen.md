@@ -1,21 +1,19 @@
 ## Primary Purpose
 
-View and manage autosave schedules for a profile or launch configuration.
+View, add, and remove third-party source associations for a game.
 
 ## Main Screen Design
 
-When used for a profile:
-
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Autosave Schedules                                 [Add]  [Delete]  │
+│  <Game Title> – Third-party Databases                                 [Add]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > Every 10 seconds   Keep 6                                            │  │
-│  │   Every 5 minutes    Keep 12                                           │  │
+│  │ > MobyGames: 1234                                                      │  │
+│  │   Gamebase64: 44354                                                    │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -23,19 +21,18 @@ When used for a profile:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When used for a launch configuration:
+When a row is focused, [Remove] appears alongside [Add]:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Autosave Schedules                       [Add]  [Toggle]  [Delete]  │
+│  <Game Title> – Third-party Databases                       [Add]  [Remove]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > [x] Every 10 seconds   Keep 6    —                                   │  │
-│  │   [x] Every 5 minutes    Keep 12   Profile: Default                    │  │
-│  │   [ ] Every 30 minutes   Keep 4    Profile: Default                    │  │
+│  │ > MobyGames: 1234                                                      │  │
+│  │   Gamebase64: 44354                                                    │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -43,51 +40,49 @@ When used for a launch configuration:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-If no schedules exist:
+If no third-party database entries have been linked:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Autosave Schedules                                           [Add]  │
+│  <Game Title> – Third-party Databases                                 [Add]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  Select Add to add an autosave schedule.                                     │
+│  No third-party database entries linked. Select Add to link this game to a  │
+│  third-party database.                                                       │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When no schedules exist, [Toggle] and [Delete] are not shown.
+If all supported sources are already associated, [Add] is not shown:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Game Title> – Third-party Databases                                        │
+├──────────────────────────────────────────────────────────────────────────────┤
+```
 
 ### TOP BAR
 
-**Focusable:** [Add], [Toggle], and [Delete] CTAs only (as applicable)<br/>
-**Interactive:** [Add], [Toggle], and [Delete] CTAs only (as applicable)<br/>
-**Purpose:** Display the owner name and provide actions to manage autosave schedules<br/>
-
-`<Owner>` is the name of the profile or launch configuration.
-
-[Toggle] and the enabled/disabled checkbox column are only shown in the launch configuration context. [Delete] is disabled when the focused row is inherited from a profile.
-
-When no schedules exist, only [Add] is shown.
+**Focusable:** [Add] and [Remove] CTAs only (when present)<br/>
+**Interactive:** [Add] and [Remove] CTAs only (when present)<br/>
+**Purpose:** Identify the game and provide access to adding and removing associations<br/>
 
 ### [Add] CTA
 
-Navigates to the [Autosave Schedule Edit screen](Autosave-Schedule-Edit-Screen) with empty fields.
+Navigates to the [Import Third Party ID screen](Import-Third-Party-ID-Screen). Only shown when at least one supported source is not yet associated with this game.
 
-### [Toggle] CTA
+### [Remove] CTA
 
-Launch configuration context only. Enables the focused schedule if it is currently disabled, or disables it if currently enabled. Applies to both owned and inherited schedules. Takes effect immediately with no confirmation step.
-
-### [Delete] CTA
-
-Disabled when the focused row is inherited from a profile. When active, opens a confirmation overlay before deleting the focused schedule.
+Only shown when a list row is focused. Opens a confirmation overlay before removing the association.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                    ┌──────────────────────────────┐                          │
-│                    │ Delete this schedule?        │                          │
+│                    │ Remove <Source>: <Id>?       │                          │
 │                    │                              │                          │
 │                    │   > Yes                      │                          │
 │                    │     No                       │                          │
@@ -95,76 +90,34 @@ Disabled when the focused row is inherited from a profile. When active, opens a 
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Option | Behaviour                                                              |
-|--------|------------------------------------------------------------------------|
-| Yes    | Delete the schedule and return focus to the list                       |
-| No     | Close the overlay and return focus to the list                         |
+| Option | Behaviour                                               |
+|--------|---------------------------------------------------------|
+| Yes    | Remove the association and return focus to the list     |
+| No     | Close the overlay and return focus to the list          |
 
 ### LIST
 
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** By frequency ascending (most frequent first)<br/>
-**Purpose:** View and manage autosave schedules<br/>
+**Order:** Alphabetically by source name<br/>
+**Purpose:** View current third-party associations and select one to re-import from<br/>
 
-Each row shows:
-- In the launch configuration context only: a checkbox indicating whether the schedule is enabled (`[x]` enabled, `[ ]` disabled)
-- Frequency in human-readable form (e.g. `Every 10 seconds`, `Every 5 minutes`)
-- Retention count (e.g. `Keep 6`)
-- In the launch configuration context only: Source — `—` if defined on the current launch configuration, or `Profile: <Name>` if inherited
+Each row shows the source name and ID (e.g. `MobyGames: 1234`).
 
-Selecting an owned row navigates to the [Autosave Schedule Edit screen](Autosave-Schedule-Edit-Screen) pre-populated with its values.
-
-Selecting an inherited row (launch configuration context only) does nothing — use [Toggle] to enable or disable it.
+Selecting a row navigates to the [Game Info screen](Game-Info-Screen) in import mode for that source, allowing a re-import without re-entering the source and ID.
 
 ### BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display contextual hints and confirmation messages<br/>
+**Purpose:** Display confirmation messages after removing an association<br/>
 
-When an inherited row is focused (launch configuration context only):
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  Inherited from Profile: <Name>. Use Toggle to enable or disable.            │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-After saving a schedule:
+After removing an association:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Schedule saved                                                              │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-After deleting a schedule:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  Schedule deleted                                                            │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-After enabling a schedule:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  Schedule enabled                                                            │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-After disabling a schedule:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  Schedule disabled                                                           │
+│  <Source>: <Id> removed                                                      │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```

@@ -63,7 +63,7 @@ Displays:
 | Swap joystick ports | Immediately swap Port 1 and Port 2 mappings             |
 | Swap disks          | Open Disk Picker sub-view (if multiple disks available) |
 | Take screenshot     | Open Screenshot Picker sub-view                         |
-| Take snapshot       | Create timestamped VICE snapshot file                   |
+| Take snapshot       | Open snapshot sub-view to name, take, and optionally schedule snapshots |
 | View controls       | Open Controls screen overlay                            |
 | Quit game           | Open confirmation dialogue                              |
 
@@ -160,13 +160,7 @@ Screenshot saved
 
 ### 5. Take Snapshot
 
-Creates a VICE snapshot file. Snapshots are automatically named using a timestamp, for example:
-
-```
-snapshot-2026-02-23-19-10-32.vsf
-```
-
-This avoids the need for an on screen keyboard and keeps the screen controller friendly. The timestamp must be in the user's local time.
+Opens the Snapshot sub-view.
 
 #### Bottom Bar Behaviour
 
@@ -174,11 +168,69 @@ This avoids the need for an on screen keyboard and keeps the screen controller f
 Take a snapshot
 ```
 
-On success:
+### Snapshot Sub-view
 
 ```
-Snapshot saved
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ SNAPSHOT                                                                     │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │                   ┌────────────────────────────────────────────────┐   │  │
+│  │   Name            │ knight_                                        │   │  │
+│  │                   └────────────────────────────────────────────────┘   │  │
+│  │                                                                        │  │
+│  │                   ┌────────────────────────────────────────────────┐   │  │
+│  │   Schedule        │ —                                           \/ │   │  │
+│  │                   └────────────────────────────────────────────────┘   │  │
+│  │                                                                        │  │
+│  │  [Take Now]   [Back]                                                   │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
+
+**Name** — User-defined prefix for the snapshot filename. The timestamp is appended automatically, e.g. `knight-2026-03-29-14-32-11.vsf`. The name field is pre-populated with the last used name for this game.
+
+**Schedule** — Optional. Sets a recurring interval at which snapshots are taken automatically using the same name prefix. Selecting a schedule starts it immediately after [Take Now] is pressed. See [Duration Formats](Duration-Formats) for supported interval values.
+
+| Option   | Behaviour                                          |
+|----------|----------------------------------------------------|
+| —        | No schedule — single snapshot only                 |
+| 1 min    | Take a snapshot every minute                       |
+| 5 mins   | Take a snapshot every 5 minutes                    |
+| 10 mins  | Take a snapshot every 10 minutes                   |
+| 30 mins  | Take a snapshot every 30 minutes                   |
+
+The schedule runs until the game session ends. There is no rolling limit — all snapshots are kept.
+
+**[Take Now]** — Takes a snapshot immediately using the current name and starts the schedule if one is set. Returns to the main Now Playing screen.
+
+**[Back]** — Returns to the main Now Playing screen without taking a snapshot.
+
+#### Bottom Bar Behaviour
+
+After taking a snapshot:
+
+```
+Snapshot saved: knight-2026-03-29-14-32-11.vsf
+```
+
+When a schedule is active, the actions list shows the schedule status in place of "Take snapshot":
+
+```
+│ > Resume Game                     │
+│   Swap joystick ports             │
+│   Swap disks                      │
+│   Snapshot: every 5 mins          │
+│   Take screenshot                 │
+│   View controls                   │
+│   Quit game                       │
+```
+
+Selecting "Snapshot: every 5 mins" reopens the Snapshot sub-view, allowing the name or schedule to be changed or the schedule to be cancelled by selecting —.
 
 ### 6. View Controls
 

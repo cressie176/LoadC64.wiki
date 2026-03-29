@@ -49,7 +49,7 @@ The Game Carousel is controller friendly and keyboard efficient. The active list
 
 The carousel renders the active list selected on the [Start screen](Start-Screen). The centred game is the current selection and is rendered slightly larger for emphasis.
 
-The user can always proceed from the carousel to the Game Details screen, even for unlaunchable games. Direct launch actions (Quickstart, Load ROM, Autosaves) may also be available from the carousel. If the requested launch option is unavailable, navigation is prevented and the reason displayed in the bottom bar.
+The user can always proceed from the carousel to the Game Details screen, even for unlaunchable games. Direct launch actions (Quickstart, Load ROM, Continue) may also be available from the carousel. If the requested launch option is unavailable, navigation is prevented and the reason displayed in the bottom bar.
 
 For game navigation see [Game List Navigation](Game-List-Navigation).
 
@@ -60,7 +60,7 @@ Launch controls:
 | Button South | Enter              | Open Game Details screen               |
 | Button East  | (Alt/Option)+Enter | Launch Quickstart                      |
 | Button West  | Ctrl+Enter         | Launch default ROM                     |
-| Button North | Shift+Enter        | Launch most recent autosave            |
+| Button North | Shift+Enter        | Continue (most recent manual save)     |
 
 ### BOTTOM BAR
 
@@ -81,7 +81,7 @@ Launchable games show the available direct launch actions in the bottom bar.
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Modified Enter combinations execute direct launch actions from the carousel. If the requested launch option is unavailable (missing ROM, no autosave, no quickstart snapshot), do not navigate — display a clear message in the bottom bar.
+Modified Enter combinations execute direct launch actions from the carousel. If the requested launch option is unavailable (missing ROM, no save, no quickstart snapshot), do not navigate — display a clear message in the bottom bar.
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤

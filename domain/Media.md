@@ -15,9 +15,9 @@ games/
 | File                | Required | Height (px) | Width (px) | Notes                                                          |
 |---------------------|----------|-------------|------------|----------------------------------------------------------------|
 | cover-thumbnail.png | no       | 360         | 270        | Portrait thumbnail used in carousel and library views.         |
-| gameplay-screen.png | no       | 800         | 1280       | In-game screenshot displayed in the game details view.         |
 | loading-screen.png  | no       | 800         | 1280       | Screenshot of the original C64 loading screen.                 |
 | title-screen.png    | no       | 800         | 1280       | Screenshot of the title screen shown in the game details view. |
+| gameplay-screen.png | no       | 800         | 1280       | In-game screenshot displayed in the game details view.         |
 
 ## 3. Image Scaling
 
