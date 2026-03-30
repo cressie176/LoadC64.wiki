@@ -19,7 +19,8 @@ This is the entry screen for Load!64. It is the first screen shown on launch and
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > All Games               142 games                                    │  │
+│  │ > Untested Games          5 games                                      │  │
+│  │   All Games               142 games                                    │  │
 │  │   Favourites              12 games                                     │  │
 │  │   Multiplayer             8 games                                      │  │
 │  │   Platform Games          23 games                                     │  │
@@ -65,7 +66,7 @@ Opens the Exit confirmation overlay.
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** All Games first, then remaining lists alphabetically<br/>
+**Order:** Untested Games first, then All Games, then user-defined lists alphabetically<br/>
 **Purpose:** Select a list to browse on the Game Carousel<br/>
 
 Each row shows:

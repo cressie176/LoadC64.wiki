@@ -40,6 +40,8 @@ games/
 
 A game represents a single C64 title in the library. Each game has exactly one [ROMSet](ROMs), one [LaunchConfiguration](Launch-Configuration), and belongs to zero or more [Lists](Lists). Games may also be associated with a [ThirdPartyGame](Third-Party-Games) record linking to external metadata sources.
 
+Every game is added to the `"Untested Games"` list on import. The user removes it from that list once they have verified the game works correctly.
+
 ROM files, media, and snapshots are stored on disk under the game's directory. The directory name is the game's slug (e.g. `last-ninja-the--b4e8f1c2`). See [ID Strategy](../ID-Strategy) for details on folder naming and re-association.
 
 ## 2. Slugs

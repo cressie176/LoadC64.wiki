@@ -1,13 +1,13 @@
 ## Primary Purpose
 
-Manage user-defined game lists.
+Manage game lists.
 
 ## Secondary Purpose
 
 - Navigate to a list to add or remove games
-- Rename or delete a list
+- Rename or delete a user-defined list
 
-The Lists screen is reached from the Admin Hub. Lists are named collections of games used to organise the library. The "All Games" list is implicit and cannot be created, renamed, or deleted here.
+The Lists screen is reached from the Admin Hub. Lists are named collections of games used to organise the library. `"Untested Games"` is a reserved list that appears at the top and can be navigated into to add or remove games, but cannot be renamed or deleted. The `"All Games"` list is not shown here as games cannot be meaningfully added to or removed from it.
 
 ## Main Screen Design
 
@@ -19,7 +19,8 @@ The Lists screen is reached from the Admin Hub. Lists are named collections of g
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > Favourites                  3 games                                  │  │
+│  │ > Untested Games              5 games                                  │  │
+│  │   Favourites                  3 games                                  │  │
 │  │   Multiplayer                 12 games                                 │  │
 │  │   Platform Games              8 games                                  │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
@@ -37,14 +38,17 @@ If no user-defined lists exist:
 │  Lists                                                                [Add]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  Select Add to create a list.                                                │
+│  LIST                                                                        │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ > Untested Games              5 games                                  │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When no lists exist, [Rename] and [Delete] are not shown as there is nothing to act on.
+When no user-defined lists exist, [Rename] and [Delete] are not shown. When "Untested Games" is focused, [Rename] and [Delete] are also not shown as it is a reserved list.
 
 ### TOP BAR
 
@@ -60,19 +64,19 @@ Navigates to the [List Edit screen](List-Edit-Screen) with an empty input.
 
 ### [Rename] CTA
 
-Navigates to the [List Edit screen](List-Edit-Screen) pre-populated with the current list name.
+Navigates to the [List Edit screen](List-Edit-Screen) pre-populated with the current list name. Not shown when `"Untested Games"` is focused.
 
 ### [Delete] CTA
 
-Opens the Delete confirmation for the currently focused list.
+Opens the Delete confirmation for the currently focused list. Not shown when `"Untested Games"` is focused.
 
 ### LIST
 
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** Alphabetically by list name<br/>
-**Purpose:** Browse and select user-defined lists<br/>
+**Order:** Untested Games first, then user-defined lists alphabetically by name<br/>
+**Purpose:** Browse and select lists<br/>
 
 Each row shows:
 - List name

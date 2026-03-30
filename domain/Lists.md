@@ -13,16 +13,16 @@
 
 Lists are user-defined named collections of games, used to organise and filter the library. A game may belong to zero or more lists, and a list may contain zero or more games. Games within a list are sorted alphabetically by the game's `sort_title`.
 
-In addition to user-defined lists, Load!64 provides a built-in `"All Games"` list which is computed dynamically and contains every game in the library. This name is reserved and cannot be used for a user-defined list.
+In addition to user-defined lists, Load!64 provides a built-in `"All Games"` list which is computed dynamically and contains every game in the library. Load!64 also maintains an `"Untested Games"` list: every imported game is automatically added to it, and the user removes games from it manually once satisfied they work correctly. Both names are reserved and cannot be used for user-defined lists.
 
 ## 2. Tables
 
 ### GameList
 
-| Field | Type    | PK  | FK  | Nullable | Unique | Description                                                                   |
-|-------|---------|-----|-----|----------|--------|-------------------------------------------------------------------------------|
-| id    | integer | yes |     |          |        | Surrogate primary key.                                                        |
-| name  | text    |     |     |          | yes    | Human-readable display name (e.g. `"Favourites"`). Must not be `"All Games"`. |
+| Field | Type    | PK  | FK  | Nullable | Unique | Description                                                                                         |
+|-------|---------|-----|-----|----------|--------|-----------------------------------------------------------------------------------------------------|
+| id    | integer | yes |     |          |        | Surrogate primary key.                                                                              |
+| name  | text    |     |     |          | yes    | Human-readable display name (e.g. `"Favourites"`). Must not be `"All Games"` or `"Untested Games"`. |
 
 ### GameListEntry
 

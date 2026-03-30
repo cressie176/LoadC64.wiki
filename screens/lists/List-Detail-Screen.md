@@ -1,11 +1,13 @@
 ## Primary Purpose
 
-View and manage the games in a user-defined list.
+View and manage the games in a list.
 
 ## Secondary Purpose
 
 - Add games to the list
 - Remove games from the list
+
+This screen is used for both user-defined lists and reserved lists (`"Untested Games"`, `"All Games"`). Reserved lists cannot be renamed or deleted, but games can be added and removed in the same way as user-defined lists.
 
 ## Main Screen Design
 
