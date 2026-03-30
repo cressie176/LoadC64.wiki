@@ -22,6 +22,11 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 │  │  │ The Last Ninja_         │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
+│  │  Sort Title                                                            │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ Last Ninja, The (1987)_ │  [Generate]                               │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
 │  │  Publisher                                                             │  │
 │  │  ┌─────────────────────────┐                                           │  │
 │  │  │ System 3_               │                                           │  │
@@ -64,6 +69,11 @@ Used when reached from the import flow. Only fields where the imported value dif
 │  │  │ The Last Ninja_         │  [<]  │ Last Ninja, The         │         │  │
 │  │  └─────────────────────────┘       └─────────────────────────┘         │  │
 │  │                                                                        │  │
+│  │  Sort Title                                                            │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ Last Ninja, The (1987)_ │  [Generate]                               │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
 │  │  Publisher                                                             │  │
 │  │  ┌─────────────────────────┐                                           │  │
 │  │  │ System 3_               │                                           │  │
@@ -72,6 +82,11 @@ Used when reached from the import flow. Only fields where the imported value dif
 │  │  Year                                                                  │  │
 │  │  ┌─────────────────────────┐                                           │  │
 │  │  │ 1987_                   │                                           │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
+│  │  Sort Title                                                            │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ Last Ninja, The (1987)_ │  [Generate]                               │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
 │  │  Notes                                                                 │  │
@@ -104,14 +119,19 @@ Used when reached from the import flow. Only fields where the imported value dif
 **Interactive:** Yes<br/>
 **Purpose:** Edit game info fields, and in import mode review and apply imported values field by field<br/>
 
-| Field     | Type             | Required | Notes              |
-|-----------|------------------|----------|--------------------|
-| Title     | Text input       | Yes      | Must not be empty. |
-| Publisher | Text input       | No       |                    |
-| Year      | Text input       | No       |                    |
-| Notes     | Multi-line input | No       |                    |
+| Field      | Type             | Required | Notes                                                             |
+|------------|------------------|----------|-------------------------------------------------------------------|
+| Title      | Text input       | Yes      | Must not be empty.                                                |
+| Publisher  | Text input       | No       |                                                                   |
+| Year       | Text input       | No       |                                                                   |
+| Sort Title | Text input       | Yes      | Must not be empty. Editable or generatable via the [Generate] CTA |
+| Notes      | Multi-line input | No       |                                                                   |
 
-In import mode, fields where the imported value differs from the current stored value show a read-only imported input to the right and a `[<]` button between them. Fields that already match show only the current input.
+In import mode, fields where the imported value differs from the current stored value show a read-only imported input to the right and a `[<]` button between them. Fields that already match show only the current input. Sort Title is never supplied by third-party sources and is excluded from this mechanism.
+
+### [Generate] button
+
+Appears alongside the Sort Title input in both modes. Pressing it re-derives Sort Title from the current values of the Title and Year inputs using the same derivation rules applied at import. Any manually entered value is overwritten. Focus moves to the Sort Title input after generating, allowing immediate editing.
 
 ### [<] button
 

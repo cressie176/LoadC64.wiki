@@ -90,7 +90,7 @@ Game folders are named by combining the slug (derived from `sort_title`) with th
 For example:
 
 ```
-last-ninja-the--a3f9c2d1/
+last-ninja-the-1987--a3f9c2d1/
 ```
 
 The short rsid provides sufficient uniqueness for a personal library while remaining readable. It is content-derived, so it is stable across machines for the same ROM collection.
