@@ -55,12 +55,12 @@ For game navigation see [Game List Navigation](Game-List-Navigation).
 
 Launch controls:
 
-| Controller   | Keyboard           | Behaviour                              |
-|--------------|--------------------|----------------------------------------|
-| Button South | Enter              | Open Game Details screen               |
-| Button East  | (Alt/Option)+Enter | Launch Quickstart                      |
-| Button West  | Ctrl+Enter         | Launch default ROM                     |
-| Button North | Shift+Enter        | Continue (most recent manual save)     |
+| Controller   | Keyboard           | Behaviour                                      |
+|--------------|--------------------|------------------------------------------------|
+| Button South | Enter              | Open Game Details screen                       |
+| Button East  | (Alt/Option)+Enter | Launch Quickstart                              |
+| Button West  | Ctrl+Enter         | Launch default ROM                             |
+| Button North | Shift+Enter        | Continue (most recent non-quickstart snapshot) |
 
 ### BOTTOM BAR
 

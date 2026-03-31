@@ -56,7 +56,7 @@ Manage game configuration and assets.
 | Title Screen          | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Title Screen                   |
 | Gameplay Screen       | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Gameplay Screen                |
 | Third-party Databases | Navigate to the [Game Third-party Database List screen](Game-Third-Party-Database-List-Screen) |
-| Saves                 | Navigate to the [Save List screen](Save-List-Screen) in manage mode                            |
+| Saves                 | Navigate to the [Snapshot List screen](Snapshot-List-Screen) in manage mode                    |
 | Controls              | Navigate to the [Game Control List screen](Game-Control-List-Screen)                           |
 | Controllers           | Navigate to the [Controller Selection screen](Controller-Selection-Screen)                     |
 | Profiles              | Navigate to the [Game Profiles Selection screen](Game-Profiles-Selection-Screen)               |

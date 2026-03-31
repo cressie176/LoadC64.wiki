@@ -1,6 +1,6 @@
 ## Primary Purpose
 
-Select a save state to launch a game from, or manage saves for a game.
+Select a snapshot to launch a game from, or manage snapshots for a game.
 
 ## Main Screen Design
 
@@ -11,10 +11,10 @@ Used when reached from the [Game Details screen](Game-Details-Screen).
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Saves                                                        │
+│  <Game Title> – Snapshots                                                    │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  NAMES                       SAVES                                           │
+│  NAMES                       SNAPSHOTS                                       │
 │  ┌──────────────────────┐    ┌───────────────────────────────────────────┐   │
 │  │   quickstart         │    │ > ┌────────────┐  29 Mar 2026 14:32       │   │
 │  │ > knight             │    │   │            │                          │   │
@@ -38,10 +38,10 @@ Used when reached from the [Game Management screen](Game-Management-Screen).
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Saves                                     [Prune]  [Delete]  │
+│  <Game Title> – Snapshots                                 [Prune]  [Delete]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  NAMES                       SAVES                                           │
+│  NAMES                       SNAPSHOTS                                       │
 │  ┌──────────────────────┐    ┌───────────────────────────────────────────┐   │
 │  │   quickstart         │    │ > ┌────────────┐  29 Mar 2026 14:32       │   │
 │  │ > knight             │    │   │            │                          │   │
@@ -62,9 +62,9 @@ Used when reached from the [Game Management screen](Game-Management-Screen).
 
 **Focusable:** [Prune] and [Delete] CTAs only (manage mode)<br/>
 **Interactive:** [Prune] and [Delete] CTAs only (manage mode)<br/>
-**Purpose:** Identify the game and, in manage mode, provide save management actions<br/>
+**Purpose:** Identify the game and, in manage mode, provide snapshot management actions<br/>
 
-In manage mode, [Delete] is shown whenever a save row in SAVES is focused. [Prune] is shown whenever a name row in NAMES is focused, except for `quickstart`.
+In manage mode, [Delete] is shown whenever a snapshot row in SNAPSHOTS is focused. [Prune] is shown whenever a name row in NAMES is focused, except for `quickstart`.
 
 ### NAMES
 
@@ -72,17 +72,17 @@ In manage mode, [Delete] is shown whenever a save row in SAVES is focused. [Prun
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
 **Order:** Quickstart pinned first; remaining names alphabetically<br/>
-**Purpose:** Select a save name group to view its saves<br/>
+**Purpose:** Select a snapshot name group to view its snapshots<br/>
 
-Each row shows a save name prefix (e.g. `knight`) or `quickstart`. Selecting a row populates SAVES with the saves for that name. The first name is selected by default on entry.
+Each row shows a snapshot name prefix (e.g. `knight`) or `quickstart`. Selecting a row populates SNAPSHOTS with the snapshots for that name. The first name is selected by default on entry.
 
-### SAVES
+### SNAPSHOTS
 
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes<br/>
 **Interactive:** Yes<br/>
 **Order:** Newest first<br/>
-**Purpose:** Select a specific save to launch from or manage<br/>
+**Purpose:** Select a specific snapshot to launch from or manage<br/>
 
 Each row shows:
 - A screenshot thumbnail, or an empty placeholder if none was captured
@@ -94,12 +94,12 @@ In manage mode, selecting a row focuses it and makes [Delete] available in the t
 
 ### [Delete] CTA
 
-Manage mode only. Shown when a save row in SAVES is focused. Opens a confirmation overlay before deleting the focused save.
+Manage mode only. Shown when a snapshot row in SNAPSHOTS is focused. Opens a confirmation overlay before deleting the focused snapshot.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                    ┌──────────────────────────────┐                          │
-│                    │ Delete this save?            │                          │
+│                    │ Delete this snapshot?        │                          │
 │                    │                              │                          │
 │                    │ <name>                       │                          │
 │                    │ <timestamp>                  │                          │
@@ -110,23 +110,23 @@ Manage mode only. Shown when a save row in SAVES is focused. Opens a confirmatio
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Option | Behaviour                                                      |
-|--------|----------------------------------------------------------------|
-| Yes    | Delete the save and its screenshot; return focus to SAVES      |
-| No     | Close the overlay and return focus to SAVES                    |
+| Option | Behaviour                                                             |
+|--------|-----------------------------------------------------------------------|
+| Yes    | Delete the snapshot and its screenshot; return focus to SNAPSHOTS    |
+| No     | Close the overlay and return focus to SNAPSHOTS                       |
 
 ### [Prune] CTA
 
-Manage mode only. Shown when a name row in NAMES is focused, except for `quickstart`. Opens a confirmation overlay before pruning all but the most recent save in the focused name group.
+Manage mode only. Shown when a name row in NAMES is focused, except for `quickstart`. Opens a confirmation overlay before pruning all but the most recent snapshot in the focused name group.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                    ┌──────────────────────────────┐                          │
 │                    │ Prune "<name>"?              │                          │
 │                    │                              │                          │
-│                    │ Keeps the most recent save.  │                          │
-│                    │ Deletes all older saves with │                          │
-│                    │ this name.                   │                          │
+│                    │ Keeps the most recent        │                          │
+│                    │ snapshot. Deletes all older  │                          │
+│                    │ snapshots with this name.    │                          │
 │                    │                              │                          │
 │                    │   > Yes                      │                          │
 │                    │     No                       │                          │
@@ -134,10 +134,10 @@ Manage mode only. Shown when a name row in NAMES is focused, except for `quickst
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Option | Behaviour                                                                       |
-|--------|---------------------------------------------------------------------------------|
-| Yes    | Delete all but the most recent save in this name group; return focus to NAMES   |
-| No     | Close the overlay and return focus to NAMES                                     |
+| Option | Behaviour                                                                              |
+|--------|----------------------------------------------------------------------------------------|
+| Yes    | Delete all but the most recent snapshot in this name group; return focus to NAMES      |
+| No     | Close the overlay and return focus to NAMES                                            |
 
 ### BOTTOM BAR
 
@@ -145,12 +145,12 @@ Manage mode only. Shown when a name row in NAMES is focused, except for `quickst
 **Interactive:** No<br/>
 **Purpose:** Display confirmation messages after deleting or pruning<br/>
 
-After deleting a save:
+After deleting a snapshot:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Save deleted                                                                │
+│  Snapshot deleted                                                            │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -159,6 +159,6 @@ After pruning:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  "<name>" pruned — <n> save(s) deleted                                       │
+│  "<name>" pruned — <n> snapshot(s) deleted                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```

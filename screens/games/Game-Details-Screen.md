@@ -4,7 +4,7 @@ Launch a game with full context.
 
 ## Secondary Purpose
 
-- Provide access to save selection, management, and configuration
+- Provide access to snapshot selection, management, and configuration
 
 ## Main Screen Design
 
@@ -26,7 +26,7 @@ Launch a game with full context.
 │                                                                              │
 │  LAUNCH                                                                      │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │  [Quickstart]  [Continue]  [Load ROM]  [Load Save]                     │  │
+│  │  [Quickstart]  [Continue]  [Load ROM]  [Load Snapshot]                 │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -84,17 +84,17 @@ The screenshots panel cycles automatically through available screenshots in this
 **Type:** Single-selection horizontal list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** Fixed (Quickstart, Continue, Load ROM, Load Save)<br/>
+**Order:** Fixed (Quickstart, Continue, Load ROM, Load Snapshot)<br/>
 **Purpose:** Launch the game from a chosen starting point<br/>
 
 All four actions are always shown. Unavailable actions are disabled.
 
-| Action     | Available when                   | Behaviour                                                               |
-|------------|----------------------------------|-------------------------------------------------------------------------|
-| Quickstart | Quickstart snapshot exists       | Launch VICE from the quickstart snapshot                                |
-| Continue   | At least one manual save exists  | Launch VICE from the most recent manual save                            |
-| Load ROM   | ROM files are present            | Launch VICE from the first ROM                                          |
-| Load Save  | At least one save exists         | Navigate to the [Save List screen](Save-List-Screen) to select any save |
+| Action          | Available when                        | Behaviour                                                                             |
+|-----------------|---------------------------------------|---------------------------------------------------------------------------------------|
+| Quickstart      | Quickstart snapshot exists            | Launch VICE from the quickstart snapshot                                              |
+| Continue        | At least one eligable snapshot exists | Launch VICE from the most recent non-quickstart snapshot                              |
+| Load ROM        | ROM files are present                 | Launch VICE from the first ROM                                                        |
+| Load Snapshot   | At least one snapshot exists          | Navigate to the [Snapshot List screen](Snapshot-List-Screen) to select any snapshot   |
 
 ### BOTTOM BAR
 
@@ -133,4 +133,4 @@ When ROM files are missing:
 
 ## Unlaunchable Games
 
-If the game has no ROM files, Quickstart, Continue, and Load ROM are disabled. The user can still select a save via Load Save if saves exist, and can manage the game via [Manage].
+If the game has no ROM files, Quickstart, Continue, and Load ROM are disabled. The user can still select a snapshot via Load Snapshot if snapshots exist, and can manage the game via [Manage].
