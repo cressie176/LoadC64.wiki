@@ -1,13 +1,13 @@
 ## Primary Purpose
 
-Specify a third-party source and ID to fetch metadata and media for a game.
+Specify an external source and ID to fetch metadata and media for a game.
 
 ## Main Screen Design
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – Third Party ID                                                     │
+│  Import – External ID                                                        │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -46,7 +46,7 @@ Validates the form and fetches metadata and media from the specified source. On 
 
 #### Source
 
-Dropdown of supported third-party sources not already associated with this game:
+Dropdown of supported external sources not already associated with this game:
 
 | Value      | Label      |
 |------------|------------|

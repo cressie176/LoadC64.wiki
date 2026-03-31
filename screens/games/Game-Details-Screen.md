@@ -100,9 +100,9 @@ All four actions are always shown. Unavailable actions are disabled.
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display linked third-party sources and contextual messages<br/>
+**Purpose:** Display linked external IDs and contextual messages<br/>
 
-By default, shows all third-party sources linked to this game:
+By default, shows all external IDs linked to this game:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤

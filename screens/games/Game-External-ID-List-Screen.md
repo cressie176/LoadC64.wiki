@@ -1,13 +1,12 @@
 ## Primary Purpose
 
-View, add, and remove third-party source associations for a game.
+View, add, and remove external ID associations for a game.
 
 ## Main Screen Design
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  <Game Title> – Third-party Databases                                 [Add]  │
+│  <Game Title> – External IDs                                          [Add]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -25,8 +24,7 @@ When a row is focused, [Remove] appears alongside [Add]:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  <Game Title> – Third-party Databases                       [Add]  [Remove]  │
+│  <Game Title> – External IDs                                [Add]  [Remove]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -40,16 +38,14 @@ When a row is focused, [Remove] appears alongside [Add]:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-If no third-party database entries have been linked:
+If no external IDs have been linked:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  <Game Title> – Third-party Databases                                 [Add]  │
+│  <Game Title> – External IDs                                          [Add]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  No third-party database entries linked. Select Add to link this game to a  │
-│  third-party database.                                                       │
+│  No external IDs linked. Select Add to link this game to an external source. │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -60,8 +56,7 @@ If all supported sources are already associated, [Add] is not shown:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  <Game Title> – Third-party Databases                                        │
+│  <Game Title> – External IDs                                                 │
 ├──────────────────────────────────────────────────────────────────────────────┤
 ```
 
@@ -69,11 +64,11 @@ If all supported sources are already associated, [Add] is not shown:
 
 **Focusable:** [Add] and [Remove] CTAs only (when present)<br/>
 **Interactive:** [Add] and [Remove] CTAs only (when present)<br/>
-**Purpose:** Identify the game and provide access to adding and removing associations<br/>
+**Purpose:** Identify the game and provide access to adding and removing external IDs<br/>
 
 ### [Add] CTA
 
-Navigates to the [Import Third Party ID screen](Import-Third-Party-ID-Screen). Only shown when at least one supported source is not yet associated with this game.
+Navigates to the [Import External ID screen](Import-External-ID-Screen). Only shown when at least one supported source is not yet associated with this game.
 
 ### [Remove] CTA
 
@@ -101,7 +96,7 @@ Only shown when a list row is focused. Opens a confirmation overlay before remov
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
 **Order:** Alphabetically by source name<br/>
-**Purpose:** View current third-party associations and select one to re-import from<br/>
+**Purpose:** View current external IDs and select one to re-import from<br/>
 
 Each row shows the source name and ID (e.g. `MobyGames: 1234`).
 
@@ -111,9 +106,9 @@ Selecting a row navigates to the [Game Info screen](Game-Info-Screen) in import 
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display confirmation messages after removing an association<br/>
+**Purpose:** Display confirmation messages after removing an external ID<br/>
 
-After removing an association:
+After removing an external ID:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤

@@ -53,7 +53,7 @@ This separation makes controller mappings predictable, portable, and maintainabl
 
 ### External Data
 
-- **[Third-Party Games](Third-Party-Games)** - Links to external metadata sources such as GameBase64
+- **[Third-Party Games](Third-Party-Games)** - External IDs linking games to sources such as GameBase64
 - **[Session](Session)** - Runtime game state and configuration
 - **[State](State)** - Persistent application state across launches
 

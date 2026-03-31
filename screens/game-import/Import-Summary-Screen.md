@@ -42,7 +42,7 @@ Review all choices made during the import flow before confirming or augmenting w
 
 ### [Add Source] CTA
 
-Returns to the [Import Third Party ID screen](Import-Third-Party-ID-Screen) to fetch from an additional source. Choices already made in this session are preserved and displayed alongside new options in subsequent steps. Multiple sources are listed in the Sources row.
+Returns to the [Import External ID screen](Import-External-ID-Screen) to fetch from an additional source. Choices already made in this session are preserved and displayed alongside new options in subsequent steps. Multiple sources are listed in the Sources row.
 
 ### [Confirm] CTA
 
@@ -55,7 +55,7 @@ Applies all choices — saves the info fields and media slots to the game record
 **Purpose:** Display all choices made during the import flow<br/>
 
 Shows:
-- **Sources** — all third-party sources used in this session, with their IDs
+- **Sources** — all external sources used in this session, with their IDs
 - **Cover thumbnail** alongside **Title, Publisher, Year, Notes** — the values that will be saved
 - **Screenshots** — Loading Screen, Title Screen, Gameplay Screen displayed as thumbnails in a row. Empty slots show a placeholder. See [Media](Media) for expected dimensions per slot.
 

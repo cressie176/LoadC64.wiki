@@ -1,6 +1,6 @@
 ## Primary Purpose
 
-Edit game info fields, and optionally review and apply values imported from a third-party source.
+Edit game info fields, and optionally review and apply values imported from an external source.
 
 ## Main Screen Design
 
@@ -127,7 +127,7 @@ Used when reached from the import flow. Only fields where the imported value dif
 | Sort Title | Text input       | Yes      | Must not be empty. Editable or generatable via the [Generate] CTA |
 | Notes      | Multi-line input | No       |                                                                   |
 
-In import mode, fields where the imported value differs from the current stored value show a read-only imported input to the right and a `[<]` button between them. Fields that already match show only the current input. Sort Title is never supplied by third-party sources and is excluded from this mechanism.
+In import mode, fields where the imported value differs from the current stored value show a read-only imported input to the right and a `[<]` button between them. Fields that already match show only the current input. Sort Title is never supplied by external sources and is excluded from this mechanism.
 
 ### [Generate] button
 
@@ -168,7 +168,7 @@ After a validation error:
 
 ### Confidence Tracking
 
-Import mode only. When [Save] is pressed, Load!64 records the outcome for each field against the third-party source:
+Import mode only. When [Save] is pressed, Load!64 records the outcome for each field against the external source:
 
 - Field value matches imported value → acceptance recorded
 - Field value differs from imported value (user typed their own or pressed [Reset]) → rejection recorded

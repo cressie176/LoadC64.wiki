@@ -1,6 +1,6 @@
 ## Overview
 
-Game import analyses one or more ROM files or directories and guides the user through creating game records, associating ROMs, and optionally fetching metadata and media from third-party sources.
+Game import analyses one or more ROM files or directories and guides the user through creating game records, associating ROMs, and optionally fetching metadata and media from external sources.
 
 Import is reached from the Admin Hub via Import Games.
 

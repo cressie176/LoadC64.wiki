@@ -77,7 +77,7 @@ The leftmost panel shows the image currently assigned to this slot at the same s
 
 ### CANDIDATES
 
-A 3×2 grid of thumbnail images to the right of the divider. Each thumbnail represents a candidate image — either fetched from the third-party source in import mode, or added via [Add]. Thumbnails are displayed at the aspect ratio for this slot — see [Media](Media).
+A 3×2 grid of thumbnail images to the right of the divider. Each thumbnail represents a candidate image — either fetched from the external source in import mode, or added via [Add]. Thumbnails are displayed at the aspect ratio for this slot — see [Media](Media).
 
 The last cell of the grid contains the [Add] action rather than an image. If there are fewer than five candidate images, the remaining cells before [Add] are empty.
 
@@ -85,7 +85,7 @@ Focusing a thumbnail highlights it. The focused thumbnail does not automatically
 
 Regardless of the source image dimensions, Load!64 will resize the selected image to fit the expected dimensions for this slot on save. See [Media](Media) for expected dimensions per slot.
 
-Selecting an `Unknown` (uncategorised) image from the third-party source and saving records the user's assignment of that image to this slot. This data is submitted to the Load!64 online service to improve future automatic categorisation.
+Selecting an `Unknown` (uncategorised) image from the external source and saving records the user's assignment of that image to this slot. This data is submitted to the Load!64 online service to improve future automatic categorisation.
 
 ### [Add]
 
