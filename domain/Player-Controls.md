@@ -26,17 +26,17 @@ A `PlayerControl` assigns a [game control](Game-Controls) to a player. A game co
 
 Each `PlayerControl` may have zero or more `ControlAssignment` rows specifying the physical buttons for that player — for example, Player 1 maps `"fire"` to `button_south` while Player 2 maps it to `button_east`.
 
-A `Player` represents a joystick port slot for a game, identified by its port number. Port numbers are unique per game.
+A `Player` represents a player slot for a game. Joystick players have a port number identifying which joystick port they use; keyboard or other input players have no port. Port numbers are unique per game where set.
 
 ## 2. Tables
 
 ### Player
 
-| Field   | Type    | PK  | FK      | Nullable | Unique          | Description                                   |
-|---------|---------|-----|---------|----------|-----------------|-----------------------------------------------|
-| id      | integer | yes |         |          |                 | Surrogate primary key.                        |
-| game_id | integer |     | Game.id |          |                 | The game this player slot belongs to.         |
-| port    | integer |     |         |          | unique(game_id) | Joystick port number. Unique within the game. |
+| Field   | Type    | PK  | FK      | Nullable | Unique          | Description                                                                              |
+|---------|---------|-----|---------|----------|-----------------|------------------------------------------------------------------------------------------|
+| id      | integer | yes |         |          |                 | Surrogate primary key.                                                                   |
+| game_id | integer |     | Game.id |          |                 | The game this player slot belongs to.                                                    |
+| port    | integer |     |         | yes      | unique(game_id) | Port number. Null for keyboard or other input players. Unique within the game where set. |
 
 ### PlayerControl
 

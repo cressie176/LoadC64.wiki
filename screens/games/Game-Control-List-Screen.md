@@ -62,7 +62,7 @@ Only active when the last player row is focused. Opens a confirmation overlay be
 **Order:** General Controls first, then Player 1, Player 2, etc.<br/>
 **Purpose:** Navigate to controls for each player or the general controls<br/>
 
-General Controls and Player 1 are always present.
+General Controls is always present. Player rows depend on the game's import defaults — a demo or keyboard-only game may have no players initially, though players can be added manually at any time.
 
 | Row              | Behaviour                                                                            |
 |------------------|--------------------------------------------------------------------------------------|
