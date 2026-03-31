@@ -6,14 +6,14 @@ Get players into their chosen game with minimal friction.
 
 - Navigate to Game Details for more information and options
 
-The Game Carousel is controller friendly and keyboard efficient. The active list is selected on the prior [Start screen](Start-Screen).
+The Game Carousel is controller friendly and keyboard efficient. It is the entry screen for Load!64 and opens on the last viewed list, defaulting to All Games on first launch.
 
 ## Main Screen Design
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <List Name>                                                                 │
+│  <List Name>                                               [Lists]  [Admin]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │                                   CAROUSEL                                   │
@@ -34,9 +34,17 @@ The Game Carousel is controller friendly and keyboard efficient. The active list
 
 ### TOP BAR
 
-**Focusable:** No<br/>
-**Interactive:** No<br/>
-**Purpose:** Display the active list name<br/>
+**Focusable:** [Lists] and [Admin] CTAs only<br/>
+**Interactive:** [Lists] and [Admin] CTAs only<br/>
+**Purpose:** Display the active list name and provide access to list selection and administration<br/>
+
+### [Lists] CTA
+
+Navigates to the [List List screen](List-List-Screen) to select a different list. On return, the carousel displays the selected list.
+
+### [Admin] CTA
+
+Navigates to the [Admin Hub screen](Admin-Hub-Screen).
 
 ### CAROUSEL
 
@@ -47,7 +55,7 @@ The Game Carousel is controller friendly and keyboard efficient. The active list
 **Order:** Alphabetically by sort title within sections (0-9 → A → B → … → Z → wrap)<br/>
 **Purpose:** Browse and select games<br/>
 
-The carousel renders the active list selected on the [Start screen](Start-Screen). The centred game is the current selection and is rendered slightly larger for emphasis.
+The carousel renders the active list. The centred game is the current selection and is rendered slightly larger for emphasis.
 
 The user can always proceed from the carousel to the Game Details screen, even for unlaunchable games. Direct launch actions (Quickstart, Load ROM, Continue) may also be available from the carousel. If the requested launch option is unavailable, navigation is prevented and the reason displayed in the bottom bar.
 
@@ -108,3 +116,9 @@ Visual treatment:
 ```
 
 Enter still opens Game Details for unlaunchable games. Direct launch actions are blocked.
+
+## Behaviour
+
+- The carousel opens on the last viewed list. On first launch it defaults to All Games.
+- The last known position within each list is restored when returning to that list.
+- Escape does nothing. This screen has no parent.
