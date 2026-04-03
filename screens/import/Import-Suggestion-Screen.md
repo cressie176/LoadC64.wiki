@@ -1,0 +1,103 @@
+## Primary Purpose
+
+Confirm whether to import the current game or skip it.
+
+This is the first per-game step in the import flow. What is shown depends on whether the ROMSet was recognised by the Load!64 online service.
+
+## Main Screen Design
+
+### Recognised game
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  Import – Suggestion                                       [Skip]  [Import]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  SUMMARY                                                                     │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │  Title      The Last Ninja                                             │  │
+│  │  Publisher  System 3                                                   │  │
+│  │  Year       1987                                                       │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+│  ROMS                                                                        │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │  last-ninja-1.d64                                                      │  │
+│  │  last-ninja-2.d64                                                      │  │
+│  │  last-ninja-3.d64                                                      │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Unrecognised game
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  Import – Suggestion                                       [Skip]  [Import]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  ROMS                                                                        │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │  turrican2.d64                                                         │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Not in catalogue — you can add details on the next screens.                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+## TOP BAR
+
+**Focusable:** [Skip] and [Import] CTAs only<br/>
+**Interactive:** [Skip] and [Import] CTAs only<br/>
+**Purpose:** Identify the current step and provide the import and skip actions<br/>
+
+### [Skip] CTA
+
+Does not import this game. Advances to the next suggestion in the queue. No record is created.
+
+### [Import] CTA
+
+Confirms intent to import this game. Navigates to the [Import External ID screen](Import-External-ID-Screen).
+
+## SUMMARY
+
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Show what is known about the game so the user can make an informed decision<br/>
+
+Shown for recognised games only. Displays Title, Publisher, and Year from the catalogue. Not shown for unrecognised games — the ROMS list is the only available information.
+
+## ROMS
+
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Show the ROM files that will be imported, in the order they will be assigned<br/>
+
+Lists each ROM filename in import order. For multi-disk or multi-tape games, the order determines disk/tape numbering. Shown for both recognised and unrecognised games.
+
+## BOTTOM BAR
+
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Surface the unrecognised notice where applicable<br/>
+
+For unrecognised games:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Not in catalogue — you can add details on the next screens.                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+## Behaviour
+
+- Escape returns to the [Import Analysis screen](Import-Analysis-Screen).
+- When all games in the queue have been imported or skipped, returns to the [Import Games screen](Import-Games-Screen).

@@ -1,6 +1,6 @@
 ## Primary Purpose
 
-Review all choices made during the import flow before confirming or augmenting with an additional source.
+Review all choices made during the import flow before confirming or fetching from an additional source.
 
 ## Main Screen Design
 
@@ -13,12 +13,12 @@ Review all choices made during the import flow before confirming or augmenting w
 │  SUMMARY                                                                     │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │  ┌────────────┐                                                        │  │
-│  │  │            │  Title      The Last Ninja                             │  │
-│  │  │            │  Publisher  System 3                                   │  │
-│  │  │   Cover    │  Year       1987                                       │  │
-│  │  │            │  Notes      —                                          │  │
-│  │  │            │                                                        │  │
-│  │  └────────────┘                                                        │  │
+│  │  │            │  Title              The Last Ninja                     │  │
+│  │  │            │  Publisher          System 3                           │  │
+│  │  │   Cover    │  Year               1987                               │  │
+│  │  │            │  Colour Encoding    PAL                                │  │
+│  │  │            │  True Drive         No                                 │  │
+│  │  └────────────┘  Notes              —                                  │  │
 │  │                                                                        │  │
 │  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐                  │  │
 │  │  │              │  │              │  │              │                  │  │
@@ -30,11 +30,11 @@ Review all choices made during the import flow before confirming or augmenting w
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│   Sources: MobyGames:1234, Gamebase64:44354                                  │
+│  Sources: GameBase64:243, MobyGames:1234                                     │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### TOP BAR
+## TOP BAR
 
 **Focusable:** [Add Source] and [Confirm] CTAs only<br/>
 **Interactive:** [Add Source] and [Confirm] CTAs only<br/>
@@ -42,29 +42,37 @@ Review all choices made during the import flow before confirming or augmenting w
 
 ### [Add Source] CTA
 
-Returns to the [Import External ID screen](Import-External-ID-Screen) to fetch from an additional source. Choices already made in this session are preserved and displayed alongside new options in subsequent steps. Multiple sources are listed in the Sources row.
+Returns to the [Import External ID screen](Import-External-ID-Screen) to fetch from an additional source. On return, any newly fetched values are available for review on the [Game Info screen](Game-Info-Screen) and [Import Media screen](Import-Media-Screen) before reaching this screen again.
 
 ### [Confirm] CTA
 
-Applies all choices — saves the info fields and media slots to the game record — and returns to the [Game Management screen](Game-Management-Screen). Confidence tracking data is submitted to the Load!64 online service.
+Applies all choices — saves the game record with current info fields, media, controls, and external ID links — and advances to the next suggestion in the import queue. Confidence tracking data is submitted to the Load!64 online service.
 
-### SUMMARY
+## SUMMARY
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
 **Purpose:** Display all choices made during the import flow<br/>
 
 Shows:
-- **Sources** — all external sources used in this session, with their IDs
-- **Cover thumbnail** alongside **Title, Publisher, Year, Notes** — the values that will be saved
+- **Cover thumbnail** alongside **Title, Publisher, Year, Colour Encoding, True Drive Emulation, Notes** — the values that will be saved
 - **Screenshots** — Loading Screen, Title Screen, Gameplay Screen displayed as thumbnails in a row. Empty slots show a placeholder. See [Media](Media) for expected dimensions per slot.
 
-### BOTTOM BAR
+## BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Structural consistency with other screens. No messages are shown on this screen.<br/>
+**Purpose:** Show the external sources linked during this import session<br/>
 
-### Behaviour
+Lists all external sources linked during this session with their IDs. Not shown if no sources were linked.
 
-- Escape discards all choices made in this session and returns to the [Game Info screen](Game-Info-Screen) without saving anything.
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Sources: <Source>:<ID>, <Source>:<ID>                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+## Behaviour
+
+- Escape returns to the [Import Controls screen](Import-Controls-Screen) without discarding any choices.

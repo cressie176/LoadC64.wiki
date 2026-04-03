@@ -22,11 +22,6 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 │  │  │ The Last Ninja_         │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
-│  │  Sort Title                                                            │  │
-│  │  ┌─────────────────────────┐                                           │  │
-│  │  │ Last Ninja, The (1987)_ │  [Generate]                               │  │
-│  │  └─────────────────────────┘                                           │  │
-│  │                                                                        │  │
 │  │  Publisher                                                             │  │
 │  │  ┌─────────────────────────┐                                           │  │
 │  │  │ System 3_               │                                           │  │
@@ -35,6 +30,16 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 │  │  Year                                                                  │  │
 │  │  ┌─────────────────────────┐                                           │  │
 │  │  │ 1987_                   │                                           │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
+│  │  Colour Encoding                                                       │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ PAL                  \/ │                                           │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
+│  │  True Drive Emulation                                                  │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ No                   \/ │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
 │  │  Notes                                                                 │  │
@@ -53,12 +58,12 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 
 ### Import mode
 
-Used when reached from the import flow. Only fields where the imported value differs from the current stored value show the imported input and `[<]` button.
+Used when reached from the import flow. Only fields where the imported value differs from the current value show the imported input and `[<]` button. Colour Encoding and True Drive Emulation are always shown but are not supplied by external sources — they are editable dropdowns in both modes.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – Game Info - <Source>:<Source Id>                                   │
+│  Import – Game Info                                                          │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -79,9 +84,14 @@ Used when reached from the import flow. Only fields where the imported value dif
 │  │  │ 1987_                   │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
-│  │  Sort Title                                                            │  │
+│  │  Colour Encoding                                                       │  │
 │  │  ┌─────────────────────────┐                                           │  │
-│  │  │ Last Ninja, The (1987)_ │  [Generate]                               │  │
+│  │  │ PAL                  \/ │                                           │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
+│  │  True Drive Emulation                                                  │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ No                   \/ │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
 │  │  Notes                                                                 │  │
@@ -98,35 +108,47 @@ Used when reached from the import flow. Only fields where the imported value dif
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### TOP BAR
+## TOP BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Identify the screen and, in import mode, the source being imported from<br/>
+**Purpose:** Identify the screen and the current mode<br/>
 
 - Simple edit mode: `<Game Title> – Game Info`
-- Import mode: `Import – Game Info - <Source>:<Source Id>`
+- Import mode: `Import – Game Info`
 
-### FORM
+## FORM
 
 **Type:** Form<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
 **Purpose:** Edit game info fields, and in import mode review and apply imported values field by field<br/>
 
-| Field      | Type             | Required | Notes                                                             |
-|------------|------------------|----------|-------------------------------------------------------------------|
-| Title      | Text input       | Yes      | Must not be empty.                                                |
-| Publisher  | Text input       | No       |                                                                   |
-| Year       | Text input       | No       |                                                                   |
-| Sort Title | Text input       | Yes      | Must not be empty. Editable or generatable via the [Generate] CTA |
-| Notes      | Multi-line input | No       |                                                                   |
+| Field                 | Type             | Required | Notes                                                |
+|-----------------------|------------------|----------|------------------------------------------------------|
+| Title                 | Text input       | Yes      | Must not be empty.                                   |
+| Publisher             | Text input       | No       |                                                      |
+| Year                  | Text input       | No       |                                                      |
+| Colour Encoding       | Dropdown         | Yes      | PAL, NTSC, or Unknown. Defaults to Unknown.          |
+| True Drive Emulation  | Dropdown         | Yes      | Yes or No. Defaults to No.                           |
+| Notes                 | Multi-line input | No       |                                                      |
 
-In import mode, fields where the imported value differs from the current stored value show a read-only imported input to the right and a `[<]` button between them. Fields that already match show only the current input. Sort Title is never supplied by external sources and is excluded from this mechanism.
+In import mode, fields where the imported value differs from the current value show a read-only imported input to the right and a `[<]` button between them. Fields that already match show only the current input. Colour Encoding and True Drive Emulation are not supplied by external sources and are never shown in the two-column import layout.
 
-### [Generate] button
+### Colour Encoding values
 
-Appears alongside the Sort Title input in both modes. Pressing it re-derives Sort Title from the current values of the Title and Year inputs using the same derivation rules applied at import. Any manually entered value is overwritten. Focus moves to the Sort Title input after generating, allowing immediate editing.
+| Option  | Stored value |
+|---------|--------------|
+| PAL     | `pal`        |
+| NTSC    | `ntsc`       |
+| Unknown | `unknown`    |
+
+### True Drive Emulation values
+
+| Option | Stored value |
+|--------|--------------|
+| Yes    | `true`       |
+| No     | `false`      |
 
 ### [<] button
 
@@ -143,10 +165,10 @@ In simple edit mode:
 
 In import mode:
 
-- [Save] saves the current field values to the game record, records acceptance or rejection of each imported value for confidence tracking, and navigates to the [Game Media Edit screen](Game-Media-Edit-Screen) for the Loading Screen slot.
-- [Reset] restores all inputs to the values they held when this screen was first opened. Does not affect the imported values.
+- [Save] saves the current field values to the game record, records acceptance or rejection of each imported value for confidence tracking, and navigates to the [Import Media screen](Import-Media-Screen).
+- [Reset] restores all inputs to the values they held when this screen was first entered in this import session. Does not affect the imported values.
 
-### BOTTOM BAR
+## BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
@@ -161,7 +183,11 @@ After a validation error:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Confidence Tracking
+## Behaviour
+
+- In import mode, Escape returns to the [Import External ID screen](Import-External-ID-Screen) without saving.
+
+## Confidence Tracking
 
 Import mode only. When [Save] is pressed, Load!64 records the outcome for each field against the external source:
 
@@ -170,7 +196,7 @@ Import mode only. When [Save] is pressed, Load!64 records the outcome for each f
 
 This data is submitted to the Load!64 online service to improve confidence scores for the source. See [Game Import](Game-Import) for details.
 
-### Validation Rules
+## Validation Rules
 
 | Name  | Type   | Required | Notes              |
 |-------|--------|----------|--------------------|
