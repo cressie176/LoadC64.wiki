@@ -45,7 +45,7 @@ Each row shows:
 
 Long titles and publisher names are truncated to fit the available column width.
 
-The list supports alphabetical jump navigation. See [Game List Navigation](Game-List-Navigation).
+The list supports alphabetical jump navigation. See [Game List Navigation](User-Experience#game-list-navigation).
 
 Selecting a game adds it to the compilation and returns to the [Compilation Details screen](Compilation-Details-Screen).
 

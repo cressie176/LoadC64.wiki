@@ -59,7 +59,7 @@ The carousel renders the active compilation. The centred game is the current sel
 
 The user can always proceed from the carousel to the Game Details screen, even for unlaunchable games. Direct launch actions (Quickstart, Load ROM, Continue) may also be available from the carousel. If the requested launch option is unavailable, navigation is prevented and the reason displayed in the bottom bar.
 
-For game navigation see [Game List Navigation](Game-List-Navigation).
+For game navigation see [Game List Navigation](User-Experience#game-list-navigation).
 
 Launch controls:
 
@@ -76,7 +76,7 @@ Launch controls:
 **Interactive:** No<br/>
 **Purpose:** Display metadata for the selected game, available launch options, or the reason a game is unlaunchable<br/>
 
-The bottom bar shows the game's title, publisher, and year, followed by available launch options or a blocking reason. Long values are truncated per the standard truncation behaviour defined in [UX Principles](UX-Principles).
+The bottom bar shows the game's title, publisher, and year, followed by available launch options or a blocking reason. Long values are truncated per the standard truncation behaviour defined in [User Experience](User-Experience#text-truncation).
 
 ## Launchable Games
 

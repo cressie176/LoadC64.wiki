@@ -1,25 +1,224 @@
-## User Experience
+## Overview
 
-Load!64 is designed for controller-first interaction on media PCs where keyboard access may be inconvenient. The interface prioritises simplicity, clarity, and predictable navigation.
+This document defines general user experience principles and standards that apply across all Load!64 screens and interfaces.
 
-### Principles
+## Documentation Notation
 
-- **[UX Principles](ux-principles)** - General user experience principles and standards that apply across all Load!64 screens
+Throughout this documentation, the following notation conventions are used:
 
-### Screen Designs
+- **CAPITALS** - Screen names, regions, and UI annotations (e.g., CAROUSEL SCREEN, GAMES LIST)
+- **&lt;angle brackets&gt;** - Placeholder text to be replaced with actual values (e.g., <Compilation Name>, <timestamp>)
+- **regular text** - Literal text that appears in the UI (e.g., Add to Favourites)
+- **[Call To Action]** - A call to action. The literal text used may differ.
 
-- **[Game Carousel Screen](ux-screens-game-carousel-screen)** - Primary library browsing screen with fast browsing, direct launch, and list management
-- **[Game Details Screen](ux-screens-game-details-screen)** - View game information and choose how to start a selected game (ROM, Quickstart, saves, or view controls)
-- **[Now Playing Screen](ux-screens-now-playing-screen)** - In-session overlay for managing the running game (swap disks/ports, screenshots, snapshots)
+Examples:
+- `GAME DETAILS SCREEN` - Refers to the screen itself
+- `<Compilation Name>` - Dynamic compilation name, e.g. "All Games", "Favourites", "Platform Games"
+- `[Manage]` - A call to action component, e.g. a button. The CTA label may be different to the CTA name, or even an icon.
+- `Add to Favourites` - Exact text shown in a menu item
 
-### Design Philosophy
 
-Load!64 aims for simplicity over feature density. Unlike launchers such as LaunchBox or RetroArch, Load!64 focuses on:
+## Date and Time Display
 
-- **Single focus region** - Only one interactive area per screen at any time
-- **Controller-first** - No mouse cursor, all actions accessible via controller
-- **Clear error messaging** - Actionable feedback in consistent locations
-- **Structural stability** - Layouts remain predictable across states
-- **Minimal complexity** - Features are added only when clearly necessary
+All timestamps must be displayed in the user's local timezone as determined by the operating system.
 
-The UI framework is built on Rust's iced library, which provides a solid foundation while maintaining performance and reliability.
+- Dates should use a concise format appropriate for the locale (e.g., "12 Feb 2026" or "Feb 12, 2026").
+- Times should include hours and minutes in 24-hour or 12-hour format based on system locale preferences.
+- ISO 8601 UTC timestamps are stored internally but never shown to the user.
+
+
+## Controller-First Design
+
+Load!64 is designed for controller-first interaction.
+
+- No mouse cursor is displayed in the main UI.
+- All navigation and actions must be accessible via controller.
+- Focus states must be clear and unambiguous.
+- Only one focus region is active at any time per screen.
+
+
+## Error and Status Messaging
+
+- Error messages should be clear, actionable, and displayed in a consistent location.
+- Blocking errors take priority over non-blocking warnings.
+- Status information should be informative but never cluttering.
+- Errors should suggest remediation paths where possible (e.g., "Use Manage to repair this game").
+
+
+## Visual Hierarchy
+
+- Primary actions should be immediately obvious.
+- Secondary information should be available without cluttering the main interface.
+- Preview images and metadata should support decision-making without requiring interaction.
+
+
+## Inherited Items
+
+Several entities in Load!64 support inheritance, where a child owner's configuration is supplemented by values from a parent owner. The two cases are:
+
+- **Controller → Controller Family**: a controller device inherits control mappings and environment variables from its assigned family. The controller can define its own values that take precedence, but unmapped or unset items fall back to the family.
+- **Launch Configuration → Profiles**: a game's launch configuration inherits autosave schedules, controller mappings, VICE arguments, key mappings, and environment variables from one or more profiles applied in order.
+
+In list screens that display a mix of owned and inherited items (such as the Control List screen and Environment Variable List screen), inherited rows must be visually distinct from owned rows so the user can immediately tell which items belong to the current owner and which are coming from a parent.
+
+The exact visual treatment is an implementation decision, but must be consistent across all such screens. Suitable approaches include:
+
+- Rendering inherited rows in italics
+- Rendering inherited rows in a muted or secondary colour
+- Showing a distinct icon or prefix on inherited rows
+
+Whichever treatment is chosen, it must be applied uniformly so users learn the convention once and can rely on it everywhere.
+
+Inherited rows are read-only within the context of the current owner. Selecting an inherited row opens the editor pre-populated with the parent's values, allowing the user to create a local definition that overrides the inherited value. The bottom bar displays a hint when an inherited row is focused explaining this behaviour.
+
+## Text Truncation
+
+When a text value is too long to fit in its allocated column or region, it must be truncated to fit the available width with a trailing ellipsis (`…`). Truncation is applied at render time based on the actual available width and must never cause layout overflow or wrapping.
+
+This applies to all multi-column list rows throughout the application, including game titles, publisher names, variable names, variable values, control names, and profile names.
+
+Columns within a row share the available width. Where multiple columns are present, the allocation of width between columns should prioritise the most important information. The exact allocation is an implementation decision and may vary by screen.
+
+## Navigation Consistency
+
+- Back/Escape always returns to the previous screen or closes the current sub-view.
+- Confirmation actions use A/Select consistently.
+- Directional navigation (Up/Down/Left/Right) should behave predictably within each screen context.
+
+
+## General Navigation
+
+Load!64 has a consistent navigation model across all screens. The rules below apply everywhere unless a screen explicitly documents an exception.
+
+### Lists
+
+| Controller | Keyboard | Behaviour              |
+|------------|----------|------------------------|
+| D-Pad Up   | Up       | Move to previous item  |
+| D-Pad Down | Down     | Move to next item      |
+| A / Select | Enter    | Activate focused item  |
+
+Lists are navigated exclusively with directional keys. Tab must never cycle through list items.
+
+### Back / Escape
+
+| Controller | Keyboard | Behaviour                                                       |
+|------------|----------|-----------------------------------------------------------------|
+| Back       | Escape   | Return to previous screen, or close current overlay or sub-view |
+
+Escape (keyboard) and Back (controller) behave identically. The navigation hierarchy forms a predictable stack — forward navigation moves down the tree, backward navigation moves up:
+
+```
+CAROUSEL SCREEN
+  │
+  ├─ (Enter / SELECT GAME) ────────────────> GAME DETAILS SCREEN
+  │                                                │
+  │                                                ├─ (Manage ACTION) ───> MANAGE GAME SCREEN
+  │                                                │                             │
+  │                                                │  <───── (Escape / Back) ────┘
+  │  <─────────────────────── (Escape / Back) ─────┘
+  │
+  ├─ ([Manage] CTA) ───────────────────────> MANAGE OVERLAY (modal)
+  │  <──────────────────────── (Escape / Back or action complete) ──────────────┘
+  │         │
+  │         └─ (Move / Copy) ──────────────> LIST PICKER SUB-VIEW
+  │            <──────────────────────────── (Escape / Back or confirm) ────────┘
+  │
+  ├─ ([Admin] CTA) ────────────────────────> ADMIN HUB SCREEN
+  │  <──────────────────────── (Escape / Back) ────────────────────────────────┘
+  │
+  └─ (Escape / Back) ──────────────────────> QUIT CONFIRMATION (modal)
+     <──────────────────────── (No / Escape / Back) ──────────────────────────┘
+           │
+           └─ (Yes) ────────────────────────> EXIT APPLICATION
+```
+
+Rules:
+
+- Escape/Back never skips screens in the navigation stack
+- Overlays always close before navigating to the previous screen
+- Exit confirmation appears only from the root screen (Carousel)
+- Sub-views return to their parent view with focus restored
+
+### Tab
+
+Tab moves between focus regions and top-bar CTAs. It never cycles through individual list items.
+
+| Keyboard  | Behaviour                                      |
+|-----------|------------------------------------------------|
+| Tab       | Move focus forward to next region or CTA       |
+| Shift+Tab | Move focus backward to previous region or CTA |
+
+**Entry focus:** On entering a screen, focus always lands on the primary content region (the main list, form, or carousel), not on the top-bar CTAs.
+
+**Tab order:** Primary content region first, then top-bar CTAs left to right. Shift+Tab reverses this. Focus wraps — tabbing past the last CTA returns to the primary content region.
+
+### Text Inputs
+
+When a text input is active:
+
+| Controller | Keyboard | Behaviour         |
+|------------|----------|-------------------|
+| A / Select | Enter    | Save and return   |
+| Back       | Escape   | Cancel and return |
+
+The bottom bar always shows: `Enter to save. Escape to cancel.`
+
+### Keyboard Navigation
+
+Load!64 supports keyboard input as a full alternative to controller navigation. Single character keys (0–9, A–Z) are reserved for alphabetical jump on the Game Carousel and must not be used for navigation on other screens.
+
+### Game List Navigation
+
+Game list navigation defines how the user moves through games on the Game Carousel and compilation screens (Compilation Details, Compilation Membership). The two contexts share most navigation behaviours but differ in layout — the carousel scrolls horizontally, compilation screens scroll vertically.
+
+#### Carousel (horizontal)
+
+| Controller            | Keyboard    | Behaviour                                                    |
+|-----------------------|-------------|--------------------------------------------------------------|
+| D-Pad Left            | Left Arrow  | Move to previous game                                        |
+| D-Pad Right           | Right Arrow | Move to next game                                            |
+| Left Thumbstick Left  | —           | Move to previous game; speed proportional to axis deflection |
+| Left Thumbstick Right | —           | Move to next game; speed proportional to axis deflection     |
+
+#### Compilation screens (vertical)
+
+| Controller  | Keyboard   | Behaviour             |
+|-------------|------------|-----------------------|
+| D-Pad Up    | Up Arrow   | Move to previous game |
+| D-Pad Down  | Down Arrow | Move to next game     |
+
+#### Section Navigation
+
+Games are grouped into sections by the first character of their sort title: `0–9`, then `A` through `Z`.
+
+| Controller     | Keyboard  | Behaviour                                                  |
+|----------------|-----------|------------------------------------------------------------|
+| Left Shoulder  | Page Up   | Jump to first game in the previous section                 |
+| Right Shoulder | Page Down | Jump to first game in the next section                     |
+
+Single character keys jump directly to a section:
+
+| Keyboard | Behaviour                                                   |
+|----------|-------------------------------------------------------------|
+| A–Z      | Jump to first game whose sort title starts with that letter |
+| 0–9      | Jump to first game whose sort title starts with that digit  |
+
+#### Thumbstick Speed Scaling
+
+Left thumbstick navigation scales with axis deflection:
+
+- Small deflection — slow, one game at a time
+- Full deflection — fast continuous scroll
+
+This allows both precise single-step movement and rapid traversal of large libraries without requiring multiple button presses.
+
+#### Context Summary
+
+| Feature            | Carousel | Compilation |
+|--------------------|----------|-------------|
+| D-Pad Left / Right | Game     | —           |
+| D-Pad Up / Down    | Section  | Game        |
+| Left Thumbstick    | Game     | —           |
+| Shoulder / Page    | Section  | Section     |
+| A–Z / 0–9 jump     | ✓        | ✓           |
