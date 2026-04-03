@@ -1,6 +1,6 @@
 ## Overview
 
-Game list navigation defines how the user moves through games on the Game Carousel and game lists (List Detail, List Membership). The two contexts share most navigation behaviours but differ in layout — the carousel scrolls horizontally, lists scroll vertically.
+Game list navigation defines how the user moves through games on the Game Carousel and compilation screens (Compilation Details, Compilation Membership). The two contexts share most navigation behaviours but differ in layout — the carousel scrolls horizontally, compilation screens scroll vertically.
 
 ## Game Navigation
 
@@ -13,7 +13,7 @@ Game list navigation defines how the user moves through games on the Game Carous
 | Left Thumbstick Left  | —           | Move to previous game; speed proportional to axis deflection |
 | Left Thumbstick Right | —           | Move to next game; speed proportional to axis deflection     |
 
-### Lists (vertical)
+### Compilation screens (vertical)
 
 | Controller  | Keyboard   | Behaviour             |
 |-------------|------------|-----------------------|
@@ -47,10 +47,10 @@ This allows both precise single-step movement and rapid traversal of large libra
 
 ## Context Summary
 
-| Feature            | Carousel | List    |
-|--------------------|----------|---------|
-| D-Pad Left / Right | Game     | —       |
-| D-Pad Up / Down    | Section  | Game    |
-| Left Thumbstick    | Game     | —       |
-| Shoulder / Page    | Section  | Section |
-| A–Z / 0–9 jump     | ✓        | ✓       |
+| Feature            | Carousel | Compilation |
+|--------------------|----------|-------------|
+| D-Pad Left / Right | Game     | —           |
+| D-Pad Up / Down    | Section  | Game        |
+| Left Thumbstick    | Game     | —           |
+| Shoulder / Page    | Section  | Section     |
+| A–Z / 0–9 jump     | ✓        | ✓           |

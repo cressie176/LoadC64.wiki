@@ -1,14 +1,14 @@
 ## Primary Purpose
 
-Manage game lists.
+Manage game compilations.
 
 ## Secondary Purpose
 
-- Navigate to a list to add or remove games
-- Rename or delete a user-defined list
-- Select a list to browse on the Game Carousel
+- Navigate to a compilation to add or remove games
+- Rename or delete a user-defined compilation
+- Select a compilation to browse on the Game Carousel
 
-The Lists screen is reached from the Admin Hub (admin mode) or from the [Lists] CTA on the Game Carousel (browse mode). Lists are named collections of games used to organise the library. `"Untested Games"` is a reserved list that appears at the top and can be navigated into to add or remove games, but cannot be renamed or deleted.
+The Compilations screen is reached from the Admin Hub (admin mode) or from the [Compilations] CTA on the Game Carousel (browse mode). Compilations are named collections of games used to organise the library. `"Untested Games"` is a reserved compilation that appears at the top and can be navigated into to add or remove games, but cannot be renamed or deleted.
 
 ## Main Screen Design
 
@@ -19,7 +19,7 @@ Reached from the Admin Hub. `"All Games"` is not shown as games cannot be meanin
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Lists                                            [Add]  [Rename]  [Delete]  │
+│  Compilations                                     [Add]  [Rename]  [Delete]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -35,12 +35,12 @@ Reached from the Admin Hub. `"All Games"` is not shown as games cannot be meanin
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-If no user-defined lists exist in admin mode:
+If no user-defined compilations exist in admin mode:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Lists                                                                [Add]  │
+│  Compilations                                                         [Add]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -55,12 +55,12 @@ If no user-defined lists exist in admin mode:
 
 ### Browse mode
 
-Reached from the [Lists] CTA on the Game Carousel. No management CTAs are shown. `"All Games"` is included as it is a valid list to browse.
+Reached from the [Compilations] CTA on the Game Carousel. No management CTAs are shown. `"All Games"` is included as it is a valid compilation to browse.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Lists                                                                       │
+│  Compilations                                                                │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -81,80 +81,80 @@ Reached from the [Lists] CTA on the Game Carousel. No management CTAs are shown.
 
 **Focusable:** [Add], [Rename], and [Delete] CTAs only (admin mode); No (browse mode)<br/>
 **Interactive:** [Add], [Rename], and [Delete] CTAs only (admin mode); No (browse mode)<br/>
-**Purpose:** Identify the current screen and, in admin mode, provide access to create, rename, and delete lists<br/>
+**Purpose:** Identify the current screen and, in admin mode, provide access to create, rename, and delete compilations<br/>
 
-[Rename] and [Delete] are not shown in admin mode when no user-defined lists exist, or when `"Untested Games"` is focused.
+[Rename] and [Delete] are not shown in admin mode when no user-defined compilations exist, or when `"Untested Games"` is focused.
 
 ### [Add] CTA
 
-Admin mode only. Navigates to the [List Edit screen](List-Edit-Screen) with an empty input.
+Admin mode only. Navigates to the [Compilation Edit screen](Compilation-Edit-Screen) with an empty input.
 
 ### [Rename] CTA
 
-Admin mode only. Navigates to the [List Edit screen](List-Edit-Screen) pre-populated with the current list name. Not shown when `"Untested Games"` is focused.
+Admin mode only. Navigates to the [Compilation Edit screen](Compilation-Edit-Screen) pre-populated with the current compilation name. Not shown when `"Untested Games"` is focused.
 
 ### [Delete] CTA
 
-Admin mode only. Opens the Delete confirmation for the currently focused list. Not shown when `"Untested Games"` is focused.
+Admin mode only. Opens the Delete confirmation for the currently focused compilation. Not shown when `"Untested Games"` is focused.
 
 ## LIST
 
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** All Games first (browse mode only), then Untested Games, then user-defined lists alphabetically by name<br/>
-**Purpose:** Browse and select lists<br/>
+**Order:** All Games first (browse mode only), then Untested Games, then user-defined compilations alphabetically by name<br/>
+**Purpose:** Browse and select compilations<br/>
 
 Each row shows:
-- List name
+- Compilation name
 - Game count (e.g. "3 games", "1 game", "0 games")
 
-| Mode       | Selecting an entry                                                                     |
-|------------|----------------------------------------------------------------------------------------|
-| Admin mode | Navigate to the [List Detail screen](List-Detail-Screen)                               |
-| Browse mode | Return to the [Game Carousel screen](Game-Carousel-Screen) with the selected list active |
+| Mode        | Selecting an entry                                                                                  |
+|-------------|-----------------------------------------------------------------------------------------------------|
+| Admin mode  | Navigate to the [Compilation Detail screen](Compilation-Detail-Screen)                              |
+| Browse mode | Return to the [Game Carousel screen](Game-Carousel-Screen) with the selected compilation active     |
 
 ## BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display confirmation messages after creating, renaming, or deleting a list (admin mode only)<br/>
+**Purpose:** Display confirmation messages after creating, renaming, or deleting a compilation (admin mode only)<br/>
 
-After creating a list:
+After creating a compilation:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <List Name> created                                                         │
+│  <Compilation Name> created                                                  │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-After renaming a list:
+After renaming a compilation:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <Old List Name> renamed to <New List Name>                                  │
+│  <Old Compilation Name> renamed to <New Compilation Name>                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-After deleting a list:
+After deleting a compilation:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <List Name> deleted                                                         │
+│  <Compilation Name> deleted                                                  │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ## Delete Confirmation
 
-Admin mode only. Opens when [Delete] is activated for the focused list.
+Admin mode only. Opens when [Delete] is activated for the focused compilation.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                    ┌──────────────────────────────┐                          │
-│                    │ Delete <List Name>?          │                          │
+│                    │ Delete <Compilation Name>?   │                          │
 │                    │                              │                          │
 │                    │   > Yes                      │                          │
 │                    │     No                       │                          │
@@ -162,13 +162,13 @@ Admin mode only. Opens when [Delete] is activated for the focused list.
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-If the list contains games, a warning is shown:
+If the compilation contains games, a warning is shown:
 
 ```
-<List Name> contains <n> game(s). Deleting it will not remove the games from your library.
+<Compilation Name> contains <n> game(s). Deleting it will not remove the games from your library.
 ```
 
-| Option | Behaviour                                                                    |
-|--------|------------------------------------------------------------------------------|
-| Yes    | Delete the list and return focus to the nearest remaining list               |
-| No     | Close the overlay and return focus to the list                               |
+| Option | Behaviour                                                                              |
+|--------|----------------------------------------------------------------------------------------|
+| Yes    | Delete the compilation and return focus to the nearest remaining compilation           |
+| No     | Close the overlay and return focus to the compilation                                  |

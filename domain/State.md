@@ -6,12 +6,12 @@ Captures data that persists across sessions. Divided into application-level UI s
 
 ### UserInterfaceState
 
-| Field               | Type    | PK  | FK  | Nullable | Unique | Description                                                      |
-|---------------------|---------|-----|-----|----------|--------|------------------------------------------------------------------|
-| last_game_id        | integer |     |     | yes      |        | The last game the user had selected. Restored on startup.        |
-| last_list_id        | integer |     |     | yes      |        | The last list the user was browsing. Restored on startup.        |
-| last_window_width   | integer |     |     | yes      |        | Last window width in pixels. Used to restore window dimensions.  |
-| last_window_height  | integer |     |     | yes      |        | Last window height in pixels. Used to restore window dimensions. |
+| Field               | Type    | PK  | FK  | Nullable | Unique | Description                                                           |
+|---------------------|---------|-----|-----|----------|--------|-----------------------------------------------------------------------|
+| last_game_id        | integer |     |     | yes      |        | The last game the user had selected. Restored on startup.             |
+| last_compilation_id | integer |     |     | yes      |        | The last compilation the user was browsing. Restored on startup.      |
+| last_window_width   | integer |     |     | yes      |        | Last window width in pixels. Used to restore window dimensions.       |
+| last_window_height  | integer |     |     | yes      |        | Last window height in pixels. Used to restore window dimensions.      |
 
 ### GameState
 
@@ -32,7 +32,7 @@ Per-game state updated by the [audit](Audit) process and during gameplay. Can be
 
 **user_interface_state**
 
-| last_game_id | last_list_id | last_window_width | last_window_height |
+| last_game_id | last_compilation_id | last_window_width | last_window_height |
 |--------------|--------------|-------------------|--------------------|
 | 1            | 2            | 1280              | 800                |
 

@@ -1,20 +1,20 @@
 ## Primary Purpose
 
-View and manage the games in a list.
+View and manage the games in a compilation.
 
 ## Secondary Purpose
 
-- Add games to the list
-- Remove games from the list
+- Add games to the compilation
+- Remove games from the compilation
 
-This screen is used for both user-defined lists and reserved lists (`"Untested Games"`, `"All Games"`). Reserved lists cannot be renamed or deleted, but games can be added and removed in the same way as user-defined lists.
+This screen is used for both user-defined compilations and reserved compilations (`"Untested Games"`, `"All Games"`). Reserved compilations cannot be renamed or deleted, but games can be added and removed in the same way as user-defined compilations.
 
 ## Main Screen Design
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <List Name>                                      [Add Game]  [Remove Game]  │
+│  <Compilation Name>                               [Add Game]  [Remove Game]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  GAMES LIST                                                                  │
@@ -30,15 +30,15 @@ This screen is used for both user-defined lists and reserved lists (`"Untested G
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-If the list is empty:
+If the compilation is empty:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <List Name>                                      [Add Game]  [Remove Game]  │
+│  <Compilation Name>                               [Add Game]  [Remove Game]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  Select Add Game to add games to this list.                                  │
+│  Select Add Game to add games to this compilation.                           │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -50,9 +50,9 @@ If the list is empty:
 
 **Focusable:** [Add Game] and [Remove Game] CTAs only<br/>
 **Interactive:** [Add Game] and [Remove Game] CTAs only<br/>
-**Purpose:** Display the list name and provide add and remove actions<br/>
+**Purpose:** Display the compilation name and provide add and remove actions<br/>
 
-[Remove Game] is disabled when the list is empty or when no game is focused in the GAMES LIST.
+[Remove Game] is disabled when the compilation is empty or when no game is focused in the GAMES LIST.
 
 ### GAMES LIST
 
@@ -60,7 +60,7 @@ If the list is empty:
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** No<br/>
 **Order:** Alphabetically by sort title<br/>
-**Purpose:** Display the games in this list<br/>
+**Purpose:** Display the games in this compilation<br/>
 
 Each row shows:
 - Game title
@@ -106,11 +106,11 @@ After removing a game:
 
 ### [Add Game] CTA
 
-Navigates to the [List Membership screen](List-Membership-Screen).
+Navigates to the [Compilation Membership screen](Compilation-Membership-Screen).
 
 ### [Remove Game] CTA
 
-Disabled when the list is empty or no game is focused. When active, opens a confirmation overlay before removing the focused game from the list.
+Disabled when the compilation is empty or no game is focused. When active, opens a confirmation overlay before removing the focused game from the compilation.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -123,9 +123,9 @@ Disabled when the list is empty or no game is focused. When active, opens a conf
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Option | Behaviour                                                                    |
-|--------|------------------------------------------------------------------------------|
-| Yes    | Remove the game from the list and return to the [List Detail screen](List-Detail-Screen) |
-| No     | Close the overlay and return to the [List Detail screen](List-Detail-Screen)  |
+| Option | Behaviour                                                                                                          |
+|--------|--------------------------------------------------------------------------------------------------------------------|
+| Yes    | Remove the game from the compilation and return to the [Compilation Details screen](Compilation-Details-Screen)   |
+| No     | Close the overlay and return to the [Compilation Details screen](Compilation-Details-Screen)                      |
 
 Removing a game does not delete it from the library.

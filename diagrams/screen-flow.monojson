@@ -11,15 +11,106 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "0182A6AF-756F-497F-9D9B-03E6822E8A2E",
+      "type_id" : 18
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "02305340-6689-47FE-85AF-ECB3ACC6CC18",
       "text" : "Controller Families",
       "type_id" : 27
+    },
+    {
+      "content_tixmap_ref" : "5F700227-773F-4A3A-AA62-17DB555D1E60",
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "name" : "Line 2",
+      "object_id" : "06534288-86A1-42B1-B1FA-449296BDD928",
+      "origin" : "155,45",
+      "position_refs" : [
+        "B9B5DC26-6369-4463-B3EF-A16069333CFC",
+        "20F47A3D-32AB-4159-808A-C117A0382F8D",
+        "805D43D3-D7E7-4C10-A339-D36606B59D40"
+      ],
+      "segment_end_refs" : [
+        "B9B5DC26-6369-4463-B3EF-A16069333CFC",
+        "20F47A3D-32AB-4159-808A-C117A0382F8D"
+      ],
+      "segment_refs" : [
+        "22E46C8D-89EB-4A6D-A014-2E0B1DAA75C1"
+      ],
+      "type_id" : 5
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "07AA1D10-3010-4BEF-AEA5-EEE86701F510",
+      "rect_position" : 16,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "0883CCA3-657A-402A-B5C3-5F138084C5C3",
+      "type_id" : 18
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "08A5216F-D220-4DC1-A49B-8EAC3B1991DD",
       "rect_position" : 19,
       "type_id" : 12
+    },
+    {
+      "border_tixels" : "0182A6AF-756F-497F-9D9B-03E6822E8A2E",
+      "content_tixels" : "E8C720A8-E77B-4F58-880B-CF7D2ACA6981",
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "frame_anchor_ref" : "64188049-2E01-4794-8815-CBA50EDD5774",
+      "frame_size" : "23,7",
+      "model_text" : "4708E05C-6F98-4E6E-A823-034942A608E7",
+      "name" : "Edit Compilation",
+      "object_id" : "08CD14D1-4708-4E26-A702-6E7A63F56987",
+      "origin" : "105,62",
+      "position_refs" : [
+        "64188049-2E01-4794-8815-CBA50EDD5774",
+        "1B856EB8-38D0-49F7-821D-67AF0C3763A3",
+        "C9621AFC-BEDB-46D2-A664-EC5B1E6F66DE",
+        "7C79B8D1-6B21-4F60-A9B5-B9EA7776397B",
+        "EB54974E-328F-40B3-88E4-313329C9D597"
+      ],
+      "type_id" : 20
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "0B3E818B-E652-4328-A9BE-F142B227F294",
+      "point" : "104,11",
+      "type_id" : 11
+    },
+    {
+      "content_tixmap_ref" : "78A0920D-1CEB-4AE2-AFE8-7EF3B51E504E",
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "name" : "Line 3",
+      "object_id" : "0B88E96B-2C7F-4997-91AD-C245A6F2D3EA",
+      "origin" : "66,26",
+      "position_refs" : [
+        "D7E2621E-089D-4225-82B8-B9C9470F2EB1",
+        "34998EC2-E636-434F-B22F-A6D359E5B302"
+      ],
+      "segment_end_refs" : [
+        "D7E2621E-089D-4225-82B8-B9C9470F2EB1",
+        "34998EC2-E636-434F-B22F-A6D359E5B302"
+      ],
+      "segment_refs" : [
+        "2C44D607-F907-4686-98B3-3E49EF6A4BCB"
+      ],
+      "type_id" : 5
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "0BE185ED-A890-42D9-B2AB-29574668241C",
+      "rect_position" : 12,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "0D85C15A-8735-41A7-ACE5-C6B0B64D2DAD",
+      "type_id" : 18
     },
     {
       "border_tixels" : "CE15CAF5-EE8E-4E70-BFA1-D749B3BF8AD9",
@@ -30,7 +121,7 @@
       "model_text" : "839F455B-672E-412C-8A12-1C9A835F77D4",
       "name" : "General Settings",
       "object_id" : "0E209500-B70E-4CBE-B9AC-D9BF00AF0389",
-      "origin" : "-17,21",
+      "origin" : "-24,-2",
       "position_refs" : [
         "7B649344-CF69-4582-BE69-57C7E7ADE291",
         "CC1AD190-4671-4D09-99FC-44A95DE7CE95",
@@ -47,6 +138,13 @@
       "line_pt_rel" : 0.56521739130434778,
       "object_id" : "114694BA-D8AD-42C6-A9F9-0A54ED11E19A",
       "type_id" : 24
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "head_type" : 1,
+      "object_id" : "114B24A2-A4E2-436D-BC82-2DF05D79A128",
+      "position_ref" : "6C433E98-1DD2-4009-8AEF-00A670ADF1A9",
+      "type_id" : 10
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -67,6 +165,18 @@
       "line_pt_rel" : 0.63888888888888884,
       "object_id" : "14329AD9-7F5B-4EFB-AB4A-865E0636922E",
       "type_id" : 24
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "14D67163-567D-4011-AD5D-9643464B8BF5",
+      "rect_position" : 19,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "15DB6A51-72AF-443E-9A2A-1E5E8E2827BC",
+      "rect_position" : 16,
+      "type_id" : 12
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -94,7 +204,19 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "1A9D3419-80DB-4DF1-BDF8-E2096C3C3AB0",
+      "position_ref" : "598A5AF1-3B81-4881-881B-EF360F44AEA2",
+      "type_id" : 10
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "1B10BE0F-432B-4791-86E0-C17C2A1604FF",
+      "rect_position" : 12,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "1B856EB8-38D0-49F7-821D-67AF0C3763A3",
       "rect_position" : 12,
       "type_id" : 12
     },
@@ -103,6 +225,38 @@
       "object_id" : "1EEA1C37-AA0B-4088-8B0D-BBDAB85178F7",
       "point" : "27,8",
       "type_id" : 11
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "head_type" : 1,
+      "object_id" : "20F47A3D-32AB-4159-808A-C117A0382F8D",
+      "position_ref" : "C46D74B6-DFC1-4C46-8AF0-ACAB0512E486",
+      "type_id" : 10
+    },
+    {
+      "background_enabled" : false,
+      "border_tixels" : "F6E3F49D-1A39-4FE4-8B43-F12C8EC133E1",
+      "content_offset" : "2,0",
+      "content_tixels" : "FDBB5A1D-6530-47DE-B7BB-1F224EACAD1A",
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "frame_anchor_ref" : "4F545109-9B3D-46FF-800B-2F7F7A1A65CD",
+      "frame_corner" : 5,
+      "frame_size" : "10,3",
+      "model_text" : "9DD48270-7904-4DB2-93CA-3597BB996D1A",
+      "name" : "[Manage]",
+      "object_id" : "21017B69-78E6-4940-845D-A8C04355FC4A",
+      "origin" : "117,62",
+      "position_refs" : [
+        "4F545109-9B3D-46FF-800B-2F7F7A1A65CD"
+      ],
+      "rectangular_border_enabled" : false,
+      "type_id" : 20
+    },
+    {
+      "direction" : 1,
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "22E46C8D-89EB-4A6D-A014-2E0B1DAA75C1",
+      "type_id" : 9
     },
     {
       "border_tixels" : "4039C8D1-3AC1-47F8-9930-ACFE3EDEE904",
@@ -125,15 +279,39 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "24FACF0E-206C-4828-AC99-D6BF5D30A195",
+      "type_id" : 18
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "250C3F46-7FF5-4C0D-8AE7-0A6BFE3605B0",
       "rect_position" : 15,
       "type_id" : 12
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "255EE4CB-617C-45A5-AF28-2DD89C070449",
+      "text" : "Compilation Detail",
+      "type_id" : 27
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "name" : "Canvas 1",
       "object_id" : "27B32056-ED5D-4F2E-B3F1-B379178B06B8",
       "subshape_refs" : [
+        "21017B69-78E6-4940-845D-A8C04355FC4A",
+        "B71735F6-8333-4D3A-BD53-6DF0FAE49922",
+        "DF041205-2D12-41B8-BDF7-8AC339260AB9",
+        "300E40FF-3F55-4941-8D02-77B63A6145D7",
+        "0B88E96B-2C7F-4997-91AD-C245A6F2D3EA",
+        "401B02AE-E152-44F6-934D-52EDC9EE07D2",
+        "FC4A1150-6499-4784-BD30-6EADBCFF177D",
+        "06534288-86A1-42B1-B1FA-449296BDD928",
+        "DB8CD9E4-823D-4048-9365-F866ED8D78DD",
+        "9048456E-82AF-4C3A-ADD5-4E37D236611D",
+        "08CD14D1-4708-4E26-A702-6E7A63F56987",
+        "87D534E6-52B9-4725-8053-02B70E549470",
+        "AD34476B-1009-424F-96FF-1080C76E7F53",
         "4777F713-9AFC-430B-960C-2B0DC00DDFFF",
         "0E209500-B70E-4CBE-B9AC-D9BF00AF0389",
         "9EDDE28F-2B64-47E5-9D21-60E935B9C725",
@@ -158,6 +336,12 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "27C4A5CD-ADD3-4873-8664-79D56D59F4CE",
+      "text" : "Compilation Add Game",
+      "type_id" : 27
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "29153C62-3279-4D20-AA61-52CB3D431838",
       "type_id" : 18
     },
@@ -168,15 +352,57 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "2C04859A-4E6E-43F3-93FD-AC40CFAB0B15",
+      "type_id" : 18
+    },
+    {
+      "direction" : 1,
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "2C44D607-F907-4686-98B3-3E49EF6A4BCB",
+      "type_id" : 9
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "2CDA40F4-904C-43E0-8A55-0A6D1FEC80B5",
       "rect_position" : 16,
       "type_id" : 12
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "2DF95E04-CF8E-4824-83F6-943C8317B534",
+      "point" : "27,8",
+      "type_id" : 11
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "2EA37D82-D214-44E6-9CB5-64233D7D6B98",
       "point" : "27,8",
       "type_id" : 11
+    },
+    {
+      "border_tixels" : "4AB8BAB4-A1F4-4DA6-B76F-9B3AA0B1F185",
+      "content_tixels" : "63FD3FE2-057C-4B84-9F85-4FF6E0F3FCEF",
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "frame_anchor_ref" : "B6C98DD6-A8C3-4674-9BB2-6B533D0EBD07",
+      "frame_size" : "23,7",
+      "model_text" : "731B2A4A-4515-4A58-A8FA-950F896C4FF7",
+      "name" : "Game Media Edit",
+      "object_id" : "300E40FF-3F55-4941-8D02-77B63A6145D7",
+      "origin" : "191,73",
+      "position_refs" : [
+        "B6C98DD6-A8C3-4674-9BB2-6B533D0EBD07",
+        "3016EB04-5ED5-4A47-BE05-1738EA312160",
+        "9FF70724-44B4-494F-A449-FBCA59269A9A",
+        "07AA1D10-3010-4BEF-AEA5-EEE86701F510",
+        "ADB86694-ACB1-4600-9BFB-5FADFFE78535"
+      ],
+      "type_id" : 20
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "3016EB04-5ED5-4A47-BE05-1738EA312160",
+      "rect_position" : 12,
+      "type_id" : 12
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -211,6 +437,13 @@
       "type_id" : 10
     },
     {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "head_type" : 1,
+      "object_id" : "34998EC2-E636-434F-B22F-A6D359E5B302",
+      "position_ref" : "1B10BE0F-432B-4791-86E0-C17C2A1604FF",
+      "type_id" : 10
+    },
+    {
       "border_tixels" : "FEE1B7B9-5850-45FE-BE89-CA7332C73721",
       "content_tixels" : "3A08756D-4AD7-42B0-A803-EEE986D82E4D",
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -219,7 +452,7 @@
       "model_text" : "CE10F8F6-EC22-4905-8C01-34B863CDD578",
       "name" : "Game Carousel",
       "object_id" : "3530F443-EF72-497C-A3FC-A5580EB2848F",
-      "origin" : "66,11",
+      "origin" : "126,30",
       "position_refs" : [
         "4E58CFE1-7AA4-40EF-ACBA-7423D85917A3",
         "5A02DF2A-161A-48E1-B0E9-43837EDAF3BE",
@@ -247,9 +480,48 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "3A65C87B-5815-48E0-9A84-67011589D1F0",
+      "text" : "Compilation List",
+      "type_id" : 27
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "3A9F90EB-9E4C-4516-AD7F-940F3AA39FD5",
       "rect_position" : 19,
       "type_id" : 12
+    },
+    {
+      "dirset" : 0,
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "line_pt_idx" : -1,
+      "line_pt_rel" : 0.63888888888888884,
+      "object_id" : "3CF37338-5E47-4DA9-8BDF-90D74B043FC9",
+      "type_id" : 24
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "3D251C33-5F3D-457C-A490-80E4AD00537E",
+      "type_id" : 18
+    },
+    {
+      "content_tixmap_ref" : "C3126D77-0E52-417F-86AC-AFCC57624D26",
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "name" : "Line 2",
+      "object_id" : "401B02AE-E152-44F6-934D-52EDC9EE07D2",
+      "origin" : "227,56",
+      "position_refs" : [
+        "953C6AA3-1FB9-483F-8472-AAD71C9D04F3",
+        "114B24A2-A4E2-436D-BC82-2DF05D79A128",
+        "C9DACF66-2D8C-4940-B546-90DF1923F00F"
+      ],
+      "segment_end_refs" : [
+        "953C6AA3-1FB9-483F-8472-AAD71C9D04F3",
+        "114B24A2-A4E2-436D-BC82-2DF05D79A128"
+      ],
+      "segment_refs" : [
+        "6F62CB3B-F2EC-4938-8B9A-2C0194F4295E"
+      ],
+      "type_id" : 5
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -265,15 +537,16 @@
     {
       "background_enabled" : false,
       "border_tixels" : "F8C1CF20-7CFC-40BA-9046-38A0EC3F35EA",
+      "content_offset" : "-6,0",
       "content_tixels" : "F9B65C63-4265-433E-BE60-973E8CD05A9C",
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "frame_anchor_ref" : "F29CC4A8-FF71-4A8D-A1F4-1DD31A892D2D",
       "frame_corner" : 5,
-      "frame_size" : "37,3",
+      "frame_size" : "49,3",
       "model_text" : "83545924-4819-4A24-902F-0F9DA6E74C4F",
-      "name" : "[quicklaunch, launch ROM]",
+      "name" : "[Quickstart, Continue, Load ROM]",
       "object_id" : "44FD3245-A632-4DA4-BEC0-208205EB5153",
-      "origin" : "59,21",
+      "origin" : "125,40",
       "position_refs" : [
         "F29CC4A8-FF71-4A8D-A1F4-1DD31A892D2D"
       ],
@@ -287,6 +560,12 @@
       "type_id" : 12
     },
     {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "4708E05C-6F98-4E6E-A823-034942A608E7",
+      "text" : "Edit Compilation",
+      "type_id" : 27
+    },
+    {
       "border_tixels" : "529A2056-4714-4A23-97F6-DA9EC9F285AD",
       "content_tixels" : "D74B9082-1A3C-4367-8130-193271D89E90",
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -295,7 +574,7 @@
       "model_text" : "02305340-6689-47FE-85AF-ECB3ACC6CC18",
       "name" : "Controller Families",
       "object_id" : "4777F713-9AFC-430B-960C-2B0DC00DDFFF",
-      "origin" : "12,21",
+      "origin" : "4,-3",
       "position_refs" : [
         "2EA37D82-D214-44E6-9CB5-64233D7D6B98",
         "A617EB03-A203-4E1C-B0E2-BB13DEACCAF6",
@@ -313,19 +592,55 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "49B02C71-4482-465A-A149-F49843406FB1",
+      "rect_position" : 15,
+      "type_id" : 12
+    },
+    {
+      "direction" : 1,
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "4A19C624-5EB7-4199-9081-45A930A3ED18",
+      "type_id" : 9
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "4A829B58-5BFB-4D7A-AD3D-78B922736D38",
       "type_id" : 18
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "4AB8BAB4-A1F4-4DA6-B76F-9B3AA0B1F185",
+      "type_id" : 18
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "4B033606-0ADB-4B5A-99DB-6221881C267A",
-      "text" : "Game Controls",
+      "text" : "Game Management",
       "type_id" : 27
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "head_type" : 1,
+      "object_id" : "4B2BF196-78DB-4792-8DF8-5DF718F1C59F",
+      "position_ref" : "0BE185ED-A890-42D9-B2AB-29574668241C",
+      "type_id" : 10
+    },
+    {
+      "direction" : 1,
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "4B519152-081D-476E-9D11-80D90F4196E3",
+      "type_id" : 9
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "4B58C286-CF25-4F5B-919D-B64D00F25EF6",
       "rect_position" : 19,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "4B8A2067-BC27-4546-B626-7259F0C20ABF",
+      "rect_position" : 15,
       "type_id" : 12
     },
     {
@@ -339,7 +654,7 @@
       "model_text" : "0083D2B7-CCF7-4AB3-A494-CA766D2D9D41",
       "name" : "[select]",
       "object_id" : "4B9823F9-9329-405F-A356-DD46E676FED1",
-      "origin" : "28,10",
+      "origin" : "88,29",
       "position_refs" : [
         "41D21089-8B4B-4859-8082-3C2B85A5D43E"
       ],
@@ -349,16 +664,16 @@
     {
       "background_enabled" : false,
       "border_tixels" : "B825A41E-C072-49DA-AA96-8DF3D4AAE005",
-      "content_offset" : "1,0",
+      "content_offset" : "-4,0",
       "content_tixels" : "7F94AA63-C93E-4272-B9ED-B86A1450CCDC",
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "frame_anchor_ref" : "D2333888-5A0F-450A-B8C9-8FEEFD6CBEEE",
       "frame_corner" : 5,
-      "frame_size" : "15,3",
+      "frame_size" : "25,3",
       "model_text" : "9D8BC620-7589-4F3C-A6AC-82D9E0379E21",
-      "name" : "[select save]",
+      "name" : "[select snapshot]",
       "object_id" : "4D827327-5BD1-4FD5-A8DE-93CD2DAA7807",
-      "origin" : "104,33",
+      "origin" : "164,52",
       "position_refs" : [
         "D2333888-5A0F-450A-B8C9-8FEEFD6CBEEE"
       ],
@@ -369,6 +684,12 @@
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "4E58CFE1-7AA4-40EF-ACBA-7423D85917A3",
       "point" : "27,8",
+      "type_id" : 11
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "4F545109-9B3D-46FF-800B-2F7F7A1A65CD",
+      "point" : "104,11",
       "type_id" : 11
     },
     {
@@ -423,15 +744,64 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "598A5AF1-3B81-4881-881B-EF360F44AEA2",
+      "rect_position" : 19,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "5A02DF2A-161A-48E1-B0E9-43837EDAF3BE",
       "rect_position" : 12,
       "type_id" : 12
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "5B3183FB-A8E2-4023-B383-B9410AD8D8F8",
+      "point" : "27,8",
+      "type_id" : 11
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "5D0064FC-C08D-498D-9AEB-95847C175784",
       "rect_position" : 15,
       "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "5F700227-773F-4A3A-AA62-17DB555D1E60",
+      "type_id" : 18
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "60452D7C-8F4A-4572-8D2C-5860405A36B0",
+      "text" : "Game Media Edit",
+      "type_id" : 27
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "619B345C-00ED-48AD-987D-29FB8D44C9F0",
+      "type_id" : 18
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "63FD3FE2-057C-4B84-9F85-4FF6E0F3FCEF",
+      "type_id" : 18
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "64188049-2E01-4794-8815-CBA50EDD5774",
+      "point" : "27,8",
+      "type_id" : 11
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "68274F99-17A9-445A-BD38-0BFB68190D12",
+      "type_id" : 18
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "6883FB7F-5F00-472B-B3FD-B48332F065DC",
+      "type_id" : 18
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -449,6 +819,18 @@
       "direction" : 1,
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "6B69B2C0-C83B-4239-8706-05F302232EFB",
+      "type_id" : 9
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "6C433E98-1DD2-4009-8AEF-00A670ADF1A9",
+      "rect_position" : 12,
+      "type_id" : 12
+    },
+    {
+      "direction" : 1,
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "6F62CB3B-F2EC-4938-8B9A-2C0194F4295E",
       "type_id" : 9
     },
     {
@@ -475,11 +857,17 @@
       "type_id" : 12
     },
     {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "731B2A4A-4515-4A58-A8FA-950F896C4FF7",
+      "text" : "Game Media Edit",
+      "type_id" : 27
+    },
+    {
       "content_tixmap_ref" : "C13BF922-2AD2-4BE1-8FD5-0587434EEF8C",
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "name" : "Line 3",
       "object_id" : "76625563-606A-4E30-B0AC-3C87AE947AAA",
-      "origin" : "35,11",
+      "origin" : "95,30",
       "position_refs" : [
         "95102245-9F10-434A-B2B4-3BD647A8A2E4",
         "89EBD600-C36C-4E49-9F1F-F9C9E1077589"
@@ -492,6 +880,11 @@
         "826EED89-0E8C-45DC-8DD6-06E8C5B09969"
       ],
       "type_id" : 5
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "78A0920D-1CEB-4AE2-AFE8-7EF3B51E504E",
+      "type_id" : 18
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -526,8 +919,22 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "7C79B8D1-6B21-4F60-A9B5-B9EA7776397B",
+      "rect_position" : 16,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "7F94AA63-C93E-4272-B9ED-B86A1450CCDC",
       "type_id" : 18
+    },
+    {
+      "dirset" : 0,
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "line_pt_idx" : -1,
+      "line_pt_rel" : 0.63888888888888884,
+      "object_id" : "805D43D3-D7E7-4C10-A339-D36606B59D40",
+      "type_id" : 24
     },
     {
       "direction" : 1,
@@ -538,7 +945,7 @@
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "83545924-4819-4A24-902F-0F9DA6E74C4F",
-      "text" : "[quicklaunch, launch ROM]",
+      "text" : "[Quickstart, Continue, Load ROM]",
       "type_id" : 27
     },
     {
@@ -556,13 +963,14 @@
       "model_text" : "9C6CC5B6-88CD-442D-8829-CADDD161DF31",
       "name" : "Game Details",
       "object_id" : "84E2B553-1261-4C7E-A9F5-90E8F2CFEBB0",
-      "origin" : "101,22",
+      "origin" : "161,41",
       "position_refs" : [
         "D054D540-F871-4F28-BD03-268D0D6B6E0C",
         "6A1AE35A-0443-4002-BB03-800EB8C81EFE",
         "5D0064FC-C08D-498D-9AEB-95847C175784",
         "2CDA40F4-904C-43E0-8A55-0A6D1FEC80B5",
-        "4B58C286-CF25-4F5B-919D-B64D00F25EF6"
+        "4B58C286-CF25-4F5B-919D-B64D00F25EF6",
+        "F50ED381-8343-447C-A3AC-1C8D002501D8"
       ],
       "type_id" : 20
     },
@@ -577,6 +985,26 @@
       "object_id" : "87C92A5E-29F5-430F-9768-4F9B0F5117F2",
       "rect_position" : 12,
       "type_id" : 12
+    },
+    {
+      "content_tixmap_ref" : "2C04859A-4E6E-43F3-93FD-AC40CFAB0B15",
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "name" : "Line 2",
+      "object_id" : "87D534E6-52B9-4725-8053-02B70E549470",
+      "origin" : "114,34",
+      "position_refs" : [
+        "B7A3DE30-CF18-4D6F-8AA0-04D8B9CFA731",
+        "4B2BF196-78DB-4792-8DF8-5DF718F1C59F",
+        "98E5F52D-0F76-4F74-9693-65CB8A8D8006"
+      ],
+      "segment_end_refs" : [
+        "B7A3DE30-CF18-4D6F-8AA0-04D8B9CFA731",
+        "4B2BF196-78DB-4792-8DF8-5DF718F1C59F"
+      ],
+      "segment_refs" : [
+        "4A19C624-5EB7-4199-9081-45A930A3ED18"
+      ],
+      "type_id" : 5
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -618,6 +1046,38 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "8E311FED-32A3-41E5-93D1-DB0542ADBF22",
+      "rect_position" : 15,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "8E915DD6-16EA-4591-8649-296B31889DDA",
+      "rect_position" : 12,
+      "type_id" : 12
+    },
+    {
+      "content_tixmap_ref" : "E44D1D5C-5CE4-427C-BC35-0BDEF160AF93",
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "name" : "Line 2",
+      "object_id" : "9048456E-82AF-4C3A-ADD5-4E37D236611D",
+      "origin" : "104,59",
+      "position_refs" : [
+        "1A9D3419-80DB-4DF1-BDF8-E2096C3C3AB0",
+        "D241715A-7310-460C-94AE-701C75A2D2EF",
+        "3CF37338-5E47-4DA9-8BDF-90D74B043FC9"
+      ],
+      "segment_end_refs" : [
+        "1A9D3419-80DB-4DF1-BDF8-E2096C3C3AB0",
+        "D241715A-7310-460C-94AE-701C75A2D2EF"
+      ],
+      "segment_refs" : [
+        "4B519152-081D-476E-9D11-80D90F4196E3"
+      ],
+      "type_id" : 5
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "90E50E45-01F2-48C6-AA4B-07D00316238A",
       "type_id" : 18
     },
@@ -645,9 +1105,23 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "953C6AA3-1FB9-483F-8472-AAD71C9D04F3",
+      "position_ref" : "14D67163-567D-4011-AD5D-9643464B8BF5",
+      "type_id" : 10
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "975081BA-6855-4D21-BA8C-AC460BF5C2DF",
       "rect_position" : 16,
       "type_id" : 12
+    },
+    {
+      "dirset" : 0,
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "line_pt_idx" : -1,
+      "line_pt_rel" : 0.63888888888888884,
+      "object_id" : "98E5F52D-0F76-4F74-9693-65CB8A8D8006",
+      "type_id" : 24
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -660,7 +1134,7 @@
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "name" : "Line 1",
       "object_id" : "9CA24C16-BF37-488E-A3B7-01045D11D8D8",
-      "origin" : "72,25",
+      "origin" : "112,45",
       "position_refs" : [
         "F8C76180-4EE0-4350-A709-7354146C5442",
         "78DB9761-F455-43A2-BBDB-7C4FB3B624AA",
@@ -678,7 +1152,13 @@
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "9D8BC620-7589-4F3C-A6AC-82D9E0379E21",
-      "text" : "[select save]",
+      "text" : "[select snapshot]",
+      "type_id" : 27
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "9DD48270-7904-4DB2-93CA-3597BB996D1A",
+      "text" : "[Manage]",
       "type_id" : 27
     },
     {
@@ -690,9 +1170,9 @@
       "frame_corner" : 5,
       "frame_size" : "37,3",
       "model_text" : "A8437DBF-6925-4827-9D7E-88DFBB343094",
-      "name" : "[view autosaves, view manual saves]",
+      "name" : "[Load Snapshot]",
       "object_id" : "9EDDE28F-2B64-47E5-9D21-60E935B9C725",
-      "origin" : "52,33",
+      "origin" : "112,52",
       "position_refs" : [
         "8D6E9260-9D94-4AA0-81A9-5EB1CFA4FC17"
       ],
@@ -700,11 +1180,23 @@
       "type_id" : 20
     },
     {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "9FF70724-44B4-494F-A449-FBCA59269A9A",
+      "rect_position" : 15,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "A02A1CE4-FE7B-4119-BAAE-6E702A451773",
+      "text" : "[Manage]",
+      "type_id" : 27
+    },
+    {
       "content_tixmap_ref" : "AA0EC519-064B-49A4-B94F-868AC7CBD55F",
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "name" : "Line 3",
       "object_id" : "A05B5CE8-CB04-4630-B84A-1ACE1CF838B7",
-      "origin" : "69,20",
+      "origin" : "129,39",
       "position_refs" : [
         "34053D56-0009-4A15-95D8-236116A775D4",
         "7BBDC1BE-0282-4F34-A7AD-4EF3D1027DB8"
@@ -727,7 +1219,7 @@
       "model_text" : "AA7A59A4-396E-45FE-966F-397163D19E39",
       "name" : "Now Playing",
       "object_id" : "A33C494B-C2B9-4364-AAF1-C44DF9357764",
-      "origin" : "179,11",
+      "origin" : "239,30",
       "position_refs" : [
         "1EEA1C37-AA0B-4088-8B0D-BBDAB85178F7",
         "87C92A5E-29F5-430F-9768-4F9B0F5117F2",
@@ -767,7 +1259,7 @@
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "A8437DBF-6925-4827-9D7E-88DFBB343094",
-      "text" : "[view autosaves, view manual saves]",
+      "text" : "[Load Snapshot]",
       "type_id" : 27
     },
     {
@@ -786,7 +1278,7 @@
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "name" : "Line 1",
       "object_id" : "AA9C102B-F570-41E2-984D-DDA48D3A26E2",
-      "origin" : "35,11",
+      "origin" : "95,30",
       "position_refs" : [
         "3420D63F-79D5-487B-BD03-94A0A278DA66",
         "17EF96D0-1728-4641-A2C5-451DDF62AB37",
@@ -802,9 +1294,88 @@
       "type_id" : 5
     },
     {
+      "border_tixels" : "619B345C-00ED-48AD-987D-29FB8D44C9F0",
+      "content_tixels" : "CC21BA7D-4C80-4495-BC4A-3F1D466412A2",
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "frame_anchor_ref" : "5B3183FB-A8E2-4023-B383-B9410AD8D8F8",
+      "frame_size" : "23,7",
+      "model_text" : "3A65C87B-5815-48E0-9A84-67011589D1F0",
+      "name" : "Compilation List",
+      "object_id" : "AD34476B-1009-424F-96FF-1080C76E7F53",
+      "origin" : "105,50",
+      "position_refs" : [
+        "5B3183FB-A8E2-4023-B383-B9410AD8D8F8",
+        "0BE185ED-A890-42D9-B2AB-29574668241C",
+        "8E311FED-32A3-41E5-93D1-DB0542ADBF22",
+        "C938345A-558F-4846-8839-4C5F01AEE5AB",
+        "598A5AF1-3B81-4881-881B-EF360F44AEA2"
+      ],
+      "type_id" : 20
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "ADB86694-ACB1-4600-9BFB-5FADFFE78535",
+      "rect_position" : 19,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "AEB726E6-8A4B-465E-B7FE-54E105E0442C",
+      "type_id" : 18
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "B491ADB1-8606-463F-9757-70221760CF18",
+      "rect_position" : 19,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "B5CBCE37-A385-4B14-8637-3A7E92FBF66A",
+      "rect_position" : 19,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "B6C98DD6-A8C3-4674-9BB2-6B533D0EBD07",
+      "point" : "27,8",
+      "type_id" : 11
+    },
+    {
+      "background_enabled" : false,
+      "border_tixels" : "6883FB7F-5F00-472B-B3FD-B48332F065DC",
+      "content_offset" : "2,0",
+      "content_tixels" : "68274F99-17A9-445A-BD38-0BFB68190D12",
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "frame_anchor_ref" : "0B3E818B-E652-4328-A9BE-F142B227F294",
+      "frame_corner" : 5,
+      "frame_size" : "10,3",
+      "model_text" : "A02A1CE4-FE7B-4119-BAAE-6E702A451773",
+      "name" : "[Manage]",
+      "object_id" : "B71735F6-8333-4D3A-BD53-6DF0FAE49922",
+      "origin" : "95,56",
+      "position_refs" : [
+        "0B3E818B-E652-4328-A9BE-F142B227F294"
+      ],
+      "rectangular_border_enabled" : false,
+      "type_id" : 20
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "B7A3DE30-CF18-4D6F-8AA0-04D8B9CFA731",
+      "position_ref" : "70B658AC-01BA-410B-85AA-3309B549E4C6",
+      "type_id" : 10
+    },
+    {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "B825A41E-C072-49DA-AA96-8DF3D4AAE005",
       "type_id" : 18
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "B9B5DC26-6369-4463-B3EF-A16069333CFC",
+      "position_ref" : "8E311FED-32A3-41E5-93D1-DB0542ADBF22",
+      "type_id" : 10
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -820,7 +1391,7 @@
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "BC520DE6-060A-4F57-9E5A-51D89DF32CEA",
-      "text" : "[quicklaunch, continue, launch ROM]",
+      "text" : "[Quickstart, Continue, Load ROM]",
       "type_id" : 27
     },
     {
@@ -830,9 +1401,9 @@
       "frame_anchor_ref" : "519E4EE2-E3E8-4721-B9BF-D61759591E3F",
       "frame_size" : "23,7",
       "model_text" : "4B033606-0ADB-4B5A-99DB-6221881C267A",
-      "name" : "Game Controls",
+      "name" : "Game Management",
       "object_id" : "BE6A1DDA-C53F-4395-B824-44A570FB5949",
-      "origin" : "102,41",
+      "origin" : "155,63",
       "position_refs" : [
         "519E4EE2-E3E8-4721-B9BF-D61759591E3F",
         "1B10BE0F-432B-4791-86E0-C17C2A1604FF",
@@ -854,7 +1425,7 @@
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "name" : "Line 2",
       "object_id" : "BEA67572-03A1-4A8D-B745-D742059FB675",
-      "origin" : "35,11",
+      "origin" : "95,30",
       "position_refs" : [
         "114FAC9F-4D83-4703-89AD-84E00503F90C",
         "BE9B1EC8-2F16-4599-A39C-D084805C0300",
@@ -888,6 +1459,16 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "C25C4E24-A1F1-48D3-8600-1B9C6E1C5DDD",
+      "type_id" : 18
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "C3126D77-0E52-417F-86AC-AFCC57624D26",
+      "type_id" : 18
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "C38A65DA-5CB9-44EC-B71A-FF36C1C072A2",
       "type_id" : 18
     },
@@ -898,9 +1479,35 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "C46D74B6-DFC1-4C46-8AF0-ACAB0512E486",
+      "rect_position" : 12,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "C86FDFF6-465A-4FEE-893F-E7DB8C40B30E",
       "rect_position" : 15,
       "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "C938345A-558F-4846-8839-4C5F01AEE5AB",
+      "rect_position" : 16,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "C9621AFC-BEDB-46D2-A664-EC5B1E6F66DE",
+      "rect_position" : 15,
+      "type_id" : 12
+    },
+    {
+      "dirset" : 0,
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "line_pt_idx" : -1,
+      "line_pt_rel" : 0.63888888888888884,
+      "object_id" : "C9DACF66-2D8C-4940-B546-90DF1923F00F",
+      "type_id" : 24
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -915,6 +1522,11 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "CC21BA7D-4C80-4495-BC4A-3F1D466412A2",
+      "type_id" : 18
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "CE10F8F6-EC22-4905-8C01-34B863CDD578",
       "text" : "Game Carousel",
       "type_id" : 27
@@ -923,6 +1535,12 @@
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "CE15CAF5-EE8E-4E70-BFA1-D749B3BF8AD9",
       "type_id" : 18
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "CE9519A5-FFFF-4A01-814D-3FAA3C7971C7",
+      "rect_position" : 15,
+      "type_id" : 12
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -939,9 +1557,9 @@
       "frame_corner" : 5,
       "frame_size" : "37,3",
       "model_text" : "BC520DE6-060A-4F57-9E5A-51D89DF32CEA",
-      "name" : "[quicklaunch, continue, launch ROM]",
+      "name" : "[Quickstart, Continue, Load ROM]",
       "object_id" : "D0B6EC74-85F6-4365-B3A3-14E2B4767255",
-      "origin" : "32,10",
+      "origin" : "92,29",
       "position_refs" : [
         "BBE524F8-B7AB-4780-A64A-76821FEB1378"
       ],
@@ -950,15 +1568,34 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "D1ECF8F9-573E-4B4E-8EDF-7FE436C04480",
+      "rect_position" : 16,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "D2333888-5A0F-450A-B8C9-8FEEFD6CBEEE",
-      "point" : "105,11",
+      "point" : "110,11",
       "type_id" : 11
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "head_type" : 1,
+      "object_id" : "D241715A-7310-460C-94AE-701C75A2D2EF",
+      "position_ref" : "1B856EB8-38D0-49F7-821D-67AF0C3763A3",
+      "type_id" : 10
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "D308B632-21F7-4232-8EC3-6C81644D7E8A",
-      "text" : "Save List",
+      "text" : "Snapshot List",
       "type_id" : 27
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "D545E811-0745-407E-BAAB-67CCF241056B",
+      "point" : "27,8",
+      "type_id" : 11
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -980,14 +1617,63 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "D7E2621E-089D-4225-82B8-B9C9470F2EB1",
+      "position_ref" : "F50ED381-8343-447C-A3AC-1C8D002501D8",
+      "type_id" : 10
+    },
+    {
+      "border_tixels" : "0D85C15A-8735-41A7-ACE5-C6B0B64D2DAD",
+      "content_tixels" : "AEB726E6-8A4B-465E-B7FE-54E105E0442C",
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "frame_anchor_ref" : "EB620990-166D-4F8B-BF18-9ADEF58173F2",
+      "frame_size" : "23,7",
+      "model_text" : "255EE4CB-617C-45A5-AF28-2DD89C070449",
+      "name" : "Compilation Detail",
+      "object_id" : "DB8CD9E4-823D-4048-9365-F866ED8D78DD",
+      "origin" : "75,62",
+      "position_refs" : [
+        "EB620990-166D-4F8B-BF18-9ADEF58173F2",
+        "C46D74B6-DFC1-4C46-8AF0-ACAB0512E486",
+        "49B02C71-4482-465A-A149-F49843406FB1",
+        "15DB6A51-72AF-443E-9A2A-1E5E8E2827BC",
+        "14D67163-567D-4011-AD5D-9643464B8BF5"
+      ],
+      "type_id" : 20
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "DCA63C56-C5BB-443D-B893-64622FB4C680",
       "type_id" : 18
+    },
+    {
+      "border_tixels" : "0883CCA3-657A-402A-B5C3-5F138084C5C3",
+      "content_tixels" : "C25C4E24-A1F1-48D3-8600-1B9C6E1C5DDD",
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "frame_anchor_ref" : "D545E811-0745-407E-BAAB-67CCF241056B",
+      "frame_size" : "23,7",
+      "model_text" : "60452D7C-8F4A-4572-8D2C-5860405A36B0",
+      "name" : "Game Media Edit",
+      "object_id" : "DF041205-2D12-41B8-BDF7-8AC339260AB9",
+      "origin" : "163,80",
+      "position_refs" : [
+        "D545E811-0745-407E-BAAB-67CCF241056B",
+        "8E915DD6-16EA-4591-8649-296B31889DDA",
+        "4B8A2067-BC27-4546-B626-7259F0C20ABF",
+        "D1ECF8F9-573E-4B4E-8EDF-7FE436C04480",
+        "B491ADB1-8606-463F-9757-70221760CF18"
+      ],
+      "type_id" : 20
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "E3E035F6-B0E5-4DE0-A2CC-77A5A177C400",
       "point" : "27,8",
       "type_id" : 11
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "E44D1D5C-5CE4-427C-BC35-0BDEF160AF93",
+      "type_id" : 18
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -1003,6 +1689,11 @@
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "E8C720A8-E77B-4F58-880B-CF7D2ACA6981",
+      "type_id" : 18
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "EA768F0B-0E56-4B80-9A51-88218F22E1F7",
       "rect_position" : 19,
       "type_id" : 12
@@ -1012,6 +1703,18 @@
       "object_id" : "EAA775F6-6453-4A2C-8C9B-57CAA710D0CF",
       "rect_position" : 16,
       "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "EB54974E-328F-40B3-88E4-313329C9D597",
+      "rect_position" : 19,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "EB620990-166D-4F8B-BF18-9ADEF58173F2",
+      "point" : "27,8",
+      "type_id" : 11
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
@@ -1027,14 +1730,33 @@
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "F29CC4A8-FF71-4A8D-A1F4-1DD31A892D2D",
-      "point" : "106,11",
+      "point" : "112,11",
       "type_id" : 11
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "F452AC9C-D567-43DC-B131-C3EDE9EB74BF",
+      "rect_position" : 16,
+      "type_id" : 12
+    },
+    {
+      "content_point" : "9,5",
+      "dirset" : 0,
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "F50ED381-8343-447C-A3AC-1C8D002501D8",
+      "on_border" : true,
+      "type_id" : 17
     },
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "F6B5CABE-91FF-4A7F-ABCC-C485203B700B",
       "rect_position" : 16,
       "type_id" : 12
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "F6E3F49D-1A39-4FE4-8B43-F12C8EC133E1",
+      "type_id" : 18
     },
     {
       "direction" : 1,
@@ -1049,9 +1771,9 @@
       "frame_anchor_ref" : "E3E035F6-B0E5-4DE0-A2CC-77A5A177C400",
       "frame_size" : "23,7",
       "model_text" : "D308B632-21F7-4232-8EC3-6C81644D7E8A",
-      "name" : "Save List",
+      "name" : "Snapshot List",
       "object_id" : "F832A92A-4172-4D89-8243-8C26EBCA0A34",
-      "origin" : "151,32",
+      "origin" : "211,51",
       "position_refs" : [
         "E3E035F6-B0E5-4DE0-A2CC-77A5A177C400",
         "726CE935-CF20-4F13-922D-22A2C88EB83C",
@@ -1075,6 +1797,30 @@
     {
       "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
       "object_id" : "F9B65C63-4265-433E-BE60-973E8CD05A9C",
+      "type_id" : 18
+    },
+    {
+      "border_tixels" : "3D251C33-5F3D-457C-A490-80E4AD00537E",
+      "content_tixels" : "24FACF0E-206C-4828-AC99-D6BF5D30A195",
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "frame_anchor_ref" : "2DF95E04-CF8E-4824-83F6-943C8317B534",
+      "frame_size" : "23,7",
+      "model_text" : "27C4A5CD-ADD3-4873-8664-79D56D59F4CE",
+      "name" : "Compilation Add Game",
+      "object_id" : "FC4A1150-6499-4784-BD30-6EADBCFF177D",
+      "origin" : "75,75",
+      "position_refs" : [
+        "2DF95E04-CF8E-4824-83F6-943C8317B534",
+        "6C433E98-1DD2-4009-8AEF-00A670ADF1A9",
+        "CE9519A5-FFFF-4A01-814D-3FAA3C7971C7",
+        "F452AC9C-D567-43DC-B131-C3EDE9EB74BF",
+        "B5CBCE37-A385-4B14-8637-3A7E92FBF66A"
+      ],
+      "type_id" : 20
+    },
+    {
+      "doc_ref" : "577CD060-6EBD-47B5-8DFE-04D8AF1C5CBF",
+      "object_id" : "FDBB5A1D-6530-47DE-B7BB-1F224EACAD1A",
       "type_id" : 18
     },
     {

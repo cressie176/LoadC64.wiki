@@ -15,7 +15,7 @@
 
 **[Controller Controls](Controller-Controls)**
 
-**[Lists](Lists)**
+**[Compilations](Compilations)**
 
 **[Profiles](Profiles)**
 

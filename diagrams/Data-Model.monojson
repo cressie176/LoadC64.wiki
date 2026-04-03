@@ -2577,7 +2577,7 @@
       "inset_top" : 1,
       "object_id" : "8608A83B-BA28-4CC7-A00C-0327C7D64CD0",
       "position" : 0,
-      "text" : "id: integer [pk]\ntitle: text [required]\nsort_title: text [required]\nslug: text [unique, required]\nyear: integer\npublisher: text\nmultiplayer_mode: multiplayer_modes [required]\nnotes: text\ncolour_encoding: colour_encodings [required]\ntrue_drive_emulation: boolean [required]",
+      "text" : "id: integer [pk]\ntitle: text [required]\nsort_title: text [required]\nslug: text [unique, required]\nyear: integer\npublisher: text\nnotes: text\ncolour_encoding: colour_encodings [required]\ntrue_drive_emulation: boolean [required]",
       "type_id" : 27
     },
     {
@@ -4111,7 +4111,7 @@
       "frame_anchor_ref" : "E3C343BD-9E3E-4F47-A67F-3262069D62E1",
       "frame_size" : "33,5",
       "model_text" : "EE4F3F2F-D083-4ABF-87F6-445EB0CF373B",
-      "name" : "GameList",
+      "name" : "GameCompilation",
       "object_id" : "DEF0B4D0-2AB6-431C-B0CD-4A62631E1356",
       "origin" : "258,12",
       "position_refs" : [
@@ -4365,7 +4365,7 @@
     {
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "object_id" : "EE4F3F2F-D083-4ABF-87F6-445EB0CF373B",
-      "text" : "GameList",
+      "text" : "GameCompilation",
       "type_id" : 27
     },
     {

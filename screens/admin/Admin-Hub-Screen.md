@@ -22,7 +22,7 @@ The Admin Hub is reached from the [Admin] CTA on the Game Carousel. This screen 
 │  │   Controller Families                                                  │  │
 │  │   Controllers                                                          │  │
 │  │   Profiles                                                             │  │
-│  │   Lists                                                                │  │
+│  │   Compilations                                                         │  │
 │  │   Import Games                                                         │  │
 │  │   Audit                                                                │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
@@ -74,7 +74,7 @@ Focus wraps vertically. Returning from a sub-screen restores focus to the previo
 | Controller Families | Navigate to the [Controller Family List screen](Controller-Family-List-Screen)     |
 | Controllers         | Navigate to the [Controller List screen](Controller-List-Screen)                   |
 | Profiles            | Navigate to the [Profile List screen](Profile-List-Screen)                         |
-| Lists               | Navigate to the [List List screen](List-List-Screen)                               |
+| Compilations        | Navigate to the [Compilation List screen](Compilation-List-Screen)                 |
 | Import Games        | Navigate to the [Import Games screen](Import-Games-Screen)                         |
 | Audit               | Navigate to the [Audit screen](Audit-Screen)                                       |
 

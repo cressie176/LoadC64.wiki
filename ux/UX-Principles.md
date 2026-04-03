@@ -6,14 +6,14 @@ This document defines general user experience principles and standards that appl
 
 Throughout this documentation, the following notation conventions are used:
 
-- **CAPITALS** - Screen names, regions, and UI annotations (e.g., CAROUSEL SCREEN, SAVE LIST)
-- **&lt;angle brackets&gt;** - Placeholder text to be replaced with actual values (e.g., <List Name>, <timestamp>)
+- **CAPITALS** - Screen names, regions, and UI annotations (e.g., CAROUSEL SCREEN, GAMES LIST)
+- **&lt;angle brackets&gt;** - Placeholder text to be replaced with actual values (e.g., <Compilation Name>, <timestamp>)
 - **regular text** - Literal text that appears in the UI (e.g., Add to Favourites)
 - **[Call To Action]** - A call to action. The literal text used may differ.
 
 Examples:
 - `GAME DETAILS SCREEN` - Refers to the screen itself
-- `<List Name>` - Dynamic list name, e.g. "All Games", "Favourites", "Platform Games"
+- `<Compilation Name>` - Dynamic compilation name, e.g. "All Games", "Favourites", "Platform Games"
  - `[Manage]` - A call to action component, e.g. a button. The CTA label may be different to the CTA name, or even an icon.
 - `Add to Favourites` - Exact text shown in a menu item
 

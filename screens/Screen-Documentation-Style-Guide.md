@@ -449,7 +449,7 @@ Never document generic navigation controls such as Tab, Shift+Tab, Back, or Esca
 
 ## Names and Slugs
 
-Users always interact with human-readable names, never slugs. The slug is derived automatically from the name and is never shown as an editable field. Screen documents must use "Name" (or a domain-specific equivalent such as "Family Name" or "List Name") for user-facing labels and template variables.
+Users always interact with human-readable names, never slugs. The slug is derived automatically from the name and is never shown as an editable field. Screen documents must use "Name" (or a domain-specific equivalent such as "Family Name" or "Compilation Name") for user-facing labels and template variables.
 
 For entities where the slug alone is the filename (profiles, controller families), the derived slug must be unique within their directory. Validation should detect collisions and report them in terms of the name the user entered, not the derived slug. For games and controllers, the slug is combined with a unique ID (e.g. `atic-atac--54321`), so the name does not need to be unique.
 

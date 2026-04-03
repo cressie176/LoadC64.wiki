@@ -69,11 +69,6 @@ Used when reached from the import flow. Only fields where the imported value dif
 │  │  │ The Last Ninja_         │  [<]  │ Last Ninja, The         │         │  │
 │  │  └─────────────────────────┘       └─────────────────────────┘         │  │
 │  │                                                                        │  │
-│  │  Sort Title                                                            │  │
-│  │  ┌─────────────────────────┐                                           │  │
-│  │  │ Last Ninja, The (1987)_ │  [Generate]                               │  │
-│  │  └─────────────────────────┘                                           │  │
-│  │                                                                        │  │
 │  │  Publisher                                                             │  │
 │  │  ┌─────────────────────────┐                                           │  │
 │  │  │ System 3_               │                                           │  │

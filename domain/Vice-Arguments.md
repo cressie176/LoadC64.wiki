@@ -54,11 +54,12 @@ Exactly one of `profile_id` or `launch_configuration_id` must be set (check cons
 
 ## 3. Merging
 
-VICE arguments are merged from all applicable sources with the following priority (highest first):
+VICE arguments are assembled from all applicable sources with the following priority (highest first):
 
-1. The game's launch configuration
-2. Referenced profiles (in order, which may include the default profile if explicitly referenced)
-3. The default profile (only if the launch configuration has no explicit profiles)
+1. **Computed arguments** — generated at launch time from game properties (`colour_encoding`, `true_drive_emulation`). Always take precedence and cannot be overridden. See [Games](Games) for the full mapping.
+2. **The game's launch configuration** — arguments defined directly on the game.
+3. **Referenced profiles** — applied in order; later profiles override earlier ones where arguments conflict.
+4. **The default profile** — applied only if the launch configuration references no explicit profiles.
 
 Arguments from higher priority sources override those from lower priority sources.
 

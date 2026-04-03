@@ -1,13 +1,13 @@
 ## Primary Purpose
 
-Select a game to add to a user-defined list.
+Select a game to add to a user-defined compilation.
 
 ## Main Screen Design
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <List Name> – Add Game                                                      │
+│  <Compilation Name> – Add Game                                               │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  GAMES LIST                                                                  │
@@ -26,7 +26,7 @@ Select a game to add to a user-defined list.
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Identify the current screen and the list being added to<br/>
+**Purpose:** Identify the current screen and the compilation being added to<br/>
 
 ### GAMES LIST
 
@@ -34,9 +34,9 @@ Select a game to add to a user-defined list.
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
 **Order:** Alphabetically by sort title<br/>
-**Purpose:** Browse all games not already in the list and select one to add<br/>
+**Purpose:** Browse all games not already in the compilation and select one to add<br/>
 
-Only games not already in the list are shown.
+Only games not already in the compilation are shown.
 
 Each row shows:
 - Game title
@@ -47,7 +47,7 @@ Long titles and publisher names are truncated to fit the available column width.
 
 The list supports alphabetical jump navigation. See [Game List Navigation](Game-List-Navigation).
 
-Selecting a game adds it to the list and returns to the [List Detail screen](List-Detail-Screen).
+Selecting a game adds it to the compilation and returns to the [Compilation Details screen](Compilation-Details-Screen).
 
 ### BOTTOM BAR
 
@@ -57,5 +57,5 @@ Selecting a game adds it to the list and returns to the [List Detail screen](Lis
 
 ### Behaviour
 
-- Selecting a game adds it to the list and returns to the [List Detail screen](List-Detail-Screen).
-- Escape cancels and returns to the [List Detail screen](List-Detail-Screen) without making changes.
+- Selecting a game adds it to the compilation and returns to the [Compilation Details screen](Compilation-Details-Screen).
+- Escape cancels and returns to the [Compilation Details screen](Compilation-Details-Screen) without making changes.
