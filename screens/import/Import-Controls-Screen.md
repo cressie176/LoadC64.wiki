@@ -7,7 +7,7 @@ Review and configure the controls for the game being imported before completing 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – Controls                             [Add Player]  [Next]  [Back]  │
+│  Import – The Last Ninja                       [Add Player]  [Next]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -25,7 +25,9 @@ Review and configure the controls for the game being imported before completing 
 
 **Focusable:** [Add Player], [Next], and [Back] CTAs<br/>
 **Interactive:** [Add Player], [Next], and [Back] CTAs<br/>
-**Purpose:** Identify the current step and provide player management and progression actions<br/>
+**Purpose:** Show the game being imported and provide player management and progression actions<br/>
+
+The title displays `Import – <title>` where `<title>` is the game title from the Load!64 Catalogue for recognised games, or the ROM filename for unrecognised games.
 
 ### [Add Player] CTA
 

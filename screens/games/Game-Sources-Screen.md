@@ -1,19 +1,23 @@
 ## Primary Purpose
 
-View, add, and remove external ID associations for a game.
+View, add, and manage external source associations for a game.
 
 ## Main Screen Design
+
+### Standard mode
+
+Reached from the [Game Management screen](Game-Management-Screen).
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – External IDs                                  [Add]  [Back]  │
+│  <Game Title> – Sources                                       [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > MobyGames: 1234                                                      │  │
-│  │   Gamebase64: 44354                                                    │  │
+│  │ > GameBase64: 243                                                      │  │
+│  │   MobyGames: 1234                                                      │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -21,61 +25,91 @@ View, add, and remove external ID associations for a game.
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-If no external IDs have been linked:
+### Import mode
+
+Reached from [Import Summary screen](Import-Summary-Screen) via [Manage Sources].
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – External IDs                                  [Add]  [Back]  │
+│  Import – The Last Ninja – Sources                            [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  No external IDs linked. Select Add to link this game to an external source. │
+│  To import metadata and media, fetch from a source below or add a new one.  │
+│                                                                              │
+│  LIST                                                                        │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ > GameBase64: 243                                                      │  │
+│  │   MobyGames: 1234                                                      │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-If all supported sources are already associated, [Add] is not shown:
+### No sources linked
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – External IDs                                         [Back]  │
+│  <Game Title> – Sources                                       [Add]  [Back]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  No sources linked.                                                          │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+In import mode, the instruction text replaces the "No sources linked." message when the list is empty.
+
+### All sources linked
+
+When all supported sources are already associated, [Add] is not shown:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Game Title> – Sources                                              [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 ```
 
-### TOP BAR
+## TOP BAR
 
-**Focusable:** [Add] and [Back] CTAs (when present)<br/>
-**Interactive:** [Add] and [Back] CTAs (when present)<br/>
-**Purpose:** Identify the game and provide access to adding external IDs<br/>
+**Focusable:** [Add] (when present) and [Back] CTAs<br/>
+**Interactive:** [Add] (when present) and [Back] CTAs<br/>
+**Purpose:** Identify the game and provide access to adding sources<br/>
+
+In standard mode the title is `<Game Title> – Sources`. In import mode the title is `Import – <title> – Sources`, where `<title>` is the game title from the Load!64 Catalogue for recognised games, or the ROM filename for unrecognised games.
 
 ### [Add] CTA
 
-Navigates to the [Import External ID screen](Import-External-ID-Screen). Only shown when at least one supported source is not yet associated with this game.
+Navigates to the [Game Add Source screen](Game-Add-Source-Screen). Only shown when at least one supported source is not yet associated with this game.
 
 ### [Back] CTA
 
 Returns to the previous screen.
 
-### LIST
+## LIST
 
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
 **Order:** Alphabetically by source name<br/>
-**Purpose:** View current external IDs and select one to re-import from<br/>
+**Purpose:** View current source associations and fetch metadata and media from a selected source<br/>
 
-Each row shows the source name and ID (e.g. `MobyGames: 1234`).
+Each row shows the source name and linked ID (e.g. `GameBase64: 243`).
 
-Selecting a row navigates to the [Game Info screen](Game-Info-Screen) in import mode for that source, allowing a re-import without re-entering the source and ID.
+Selecting a row navigates to the [Game Info screen](Game-Info-Screen) in import mode for that source, allowing metadata and media to be fetched without re-entering the source and ID.
 
 ### Context Menu
 
-| Action | Behaviour                                                              |
-|--------|------------------------------------------------------------------------|
-| Remove | Opens a confirmation overlay before removing the focused association   |
+| Action | Behaviour                                                            |
+|--------|----------------------------------------------------------------------|
+| Fetch  | Fetch metadata and media from this source, then navigate to the [Game Info screen](Game-Info-Screen) in import mode |
+| Remove | Opens a confirmation overlay before removing the focused association |
 
 Remove confirmation overlay:
 
@@ -90,18 +124,18 @@ Remove confirmation overlay:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Option | Behaviour                                               |
-|--------|---------------------------------------------------------|
-| Yes    | Remove the association and return focus to the list     |
-| No     | Close the overlay and return focus to the list          |
+| Option | Behaviour                                                           |
+|--------|---------------------------------------------------------------------|
+| Yes    | Remove the association and return focus to the list                 |
+| No     | Close the overlay and return focus to the list                      |
 
-### BOTTOM BAR
+## BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display confirmation messages after removing an external ID<br/>
+**Purpose:** Display confirmation messages after removing a source<br/>
 
-After removing an external ID:
+After removing a source:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤

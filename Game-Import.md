@@ -65,7 +65,7 @@ For each suggested game:
 
 1. **Suggestion** — Load!64 presents what is known about the game. For recognised games, title, publisher, year, and ROM count from the Load!64 Catalogue are shown. For unrecognised games, only the filename and ROM count are shown. The user confirms they want to import the game, or skips it. See [Import Suggestion screen](Import-Suggestion-Screen).
 
-2. **External ID** — The user selects where to import metadata and media from: None, or one of the supported external sources (GameBase64, MobyGames, Launchbox). Catalogue-supplied IDs are pre-populated. Selecting a source and fetching navigates through Game Info and Import Media before returning here. See [Import External ID screen](Import-External-ID-Screen).
+2. **Sources** — The user reviews existing source associations and fetches metadata and media from one, or adds a new source association. Catalogue-supplied IDs are pre-populated. Fetching from a source navigates through Game Info and Import Media before returning here. See [Game Sources screen](Game-Sources-Screen).
 
 3. **Game info** — The user reviews and edits title, publisher, year, colour encoding, true drive emulation, and notes. If a fetch was performed, imported values are shown alongside current values for field-by-field acceptance. See [Game Info screen](Game-Info-Screen).
 
@@ -73,7 +73,7 @@ For each suggested game:
 
 5. **Controls** — The user reviews and configures players and controls. Player count is seeded from the `multiplayer_mode` supplied by the Load!64 Catalogue for recognised games; the user may add or remove players. See [Import Controls screen](Import-Controls-Screen).
 
-6. **Summary** — The user reviews all choices before confirming. They may return to step 2 to fetch from an additional source, or confirm to create the game record. See [Import Summary screen](Import-Summary-Screen).
+6. **Summary** — The user reviews all choices before confirming. They may return to step 2 via [Manage Sources] to fetch from an additional source or manage existing ones, or confirm to create the game record. See [Import Summary screen](Import-Summary-Screen).
 
 ---
 

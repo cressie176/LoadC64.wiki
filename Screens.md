@@ -14,7 +14,8 @@ Index of all Load!64 screens grouped by category.
 - [Game ROM List Screen](Game-ROM-List-Screen) - View and manage ROMs associated with a game
 - [Game ROM Edit Screen](Game-ROM-Edit-Screen) - Add or edit a ROM entry
 - [Game Media Edit Screen](Game-Media-Edit-Screen) - Edit media assets for a game
-- [Game External ID List Screen](Game-External-ID-List-Screen) - View external database identifiers for a game
+- [Game Sources Screen](Game-Sources-Screen) - View and manage external source associations for a game
+- [Game Add Source Screen](Game-Add-Source-Screen) - Link a game to an external source
 - [Game Control List Screen](Game-Control-List-Screen) - View controls defined for a game
 - [Game General Control List Screen](Game-General-Control-List-Screen) - View general controls for a game
 - [Game General Control Edit Screen](Game-General-Control-Edit-Screen) - Add or edit a general control
@@ -83,7 +84,6 @@ Index of all Load!64 screens grouped by category.
 - [Import Games Screen](Import-Games-Screen) - Start a game import
 - [Import Discovery Screen](Import-Discovery-Screen) - Review import discovery results
 - [Import Suggestion Screen](Import-Suggestion-Screen) - Review and accept game identity suggestions
-- [Import External ID Screen](Import-External-ID-Screen) - Assign an external database ID during import
 - [Import Controls Screen](Import-Controls-Screen) - Review and import control mappings
 - [Import Summary Screen](Import-Summary-Screen) - Review the outcome of a completed import
 

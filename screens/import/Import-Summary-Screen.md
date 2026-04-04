@@ -1,13 +1,13 @@
 ## Primary Purpose
 
-Review all choices made during the import flow before confirming or fetching from an additional source.
+Review all choices made during the import flow before confirming or managing external sources.
 
 ## Main Screen Design
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – Summary                           [Add Source]  [Confirm]  [Back]  │
+│  Import – The Last Ninja                [Manage Sources]  [Confirm]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  SUMMARY                                                                     │
@@ -36,17 +36,19 @@ Review all choices made during the import flow before confirming or fetching fro
 
 ## TOP BAR
 
-**Focusable:** [Add Source], [Confirm], and [Back] CTAs<br/>
-**Interactive:** [Add Source], [Confirm], and [Back] CTAs<br/>
-**Purpose:** Identify the current step and provide final actions<br/>
+**Focusable:** [Manage Sources], [Confirm], and [Back] CTAs<br/>
+**Interactive:** [Manage Sources], [Confirm], and [Back] CTAs<br/>
+**Purpose:** Show the game being imported and provide final actions<br/>
+
+The title displays `Import – <title>` where `<title>` is the game title from the Load!64 Catalogue for recognised games, or the ROM filename for unrecognised games.
 
 ### [Back] CTA
 
 Returns to the previous screen.
 
-### [Add Source] CTA
+### [Manage Sources] CTA
 
-Returns to the [Import External ID screen](Import-External-ID-Screen) to fetch from an additional source. On return, any newly fetched values are available for review on the [Game Info screen](Game-Info-Screen) and [Import Media screen](Import-Media-Screen) before reaching this screen again.
+Returns to the [Game Sources screen](Game-Sources-Screen) to add, change, or remove external source links. On return, any newly fetched values are available for review on the [Game Info screen](Game-Info-Screen) and [Import Media screen](Import-Media-Screen) before reaching this screen again.
 
 ### [Confirm] CTA
 

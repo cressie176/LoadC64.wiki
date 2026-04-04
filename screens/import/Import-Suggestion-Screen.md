@@ -11,7 +11,7 @@ This is the first per-game step in the import flow. What is shown depends on whe
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – Suggestion                              [Import]  [Skip]  [Abort]  │
+│  Import – The Last Ninja                          [Import]  [Skip]  [Abort]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  SUMMARY                                                                     │
@@ -38,7 +38,7 @@ This is the first per-game step in the import flow. What is shown depends on whe
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – Suggestion                              [Import]  [Skip]  [Abort]  │
+│  Import – turrican2                               [Import]  [Skip]  [Abort]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ROMS                                                                        │
@@ -56,11 +56,13 @@ This is the first per-game step in the import flow. What is shown depends on whe
 
 **Focusable:** [Skip], [Import], and [Abort] CTAs<br/>
 **Interactive:** [Skip], [Import], and [Abort] CTAs<br/>
-**Purpose:** Identify the current step and provide the import, skip, and abort actions<br/>
+**Purpose:** Show the game being imported and provide the import, skip, and abort actions<br/>
+
+The title displays `Import – <title>` where `<title>` is the game title from the Load!64 Catalogue for recognised games, or the ROM filename for unrecognised games.
 
 ### [Import] CTA
 
-Confirms intent to import this game. Navigates to the [Import External ID screen](Import-External-ID-Screen).
+Confirms intent to import this game. Navigates to the [Game Sources screen](Game-Sources-Screen) in import mode.
 
 ### [Skip] CTA
 

@@ -185,7 +185,7 @@ After a validation error:
 
 ## Behaviour
 
-- In import mode, Escape returns to the [Import External ID screen](Import-External-ID-Screen) without saving.
+- In import mode, Escape returns to the [Game Sources screen](Game-Sources-Screen) without saving.
 
 ## Confidence Tracking
 
