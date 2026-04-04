@@ -52,7 +52,7 @@ Returns to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-
 
 ### [Confirm] CTA
 
-Applies all choices — saves the game record with current info fields, media, controls, and catalogue sources — and advances to the next suggestion in the import queue. Confidence tracking data is submitted to the Load!64 Catalogue.
+Applies all choices — saves the game record with current info fields, media, controls, and catalogue sources — and advances to the next suggestion in the import queue.
 
 ## SUMMARY
 

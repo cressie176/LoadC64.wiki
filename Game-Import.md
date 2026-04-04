@@ -34,9 +34,9 @@ This heuristic is not applied to cartridges (`.crt`) since multiple cartridges f
 
 Where the heuristic would incorrectly group unrelated games (e.g. `turrican2.d64` / `turrican3.d64`), the user is given the option to skip the suggested grouping and import each game individually.
 
-### Online ROMSet lookup
+### ROMSet lookup
 
-Before presenting suggestions, Load!64 computes a ROMSet ID for each candidate group and queries the Load!64 Catalogue to check whether the ROMSet is known. If a match is found, the known title, publisher, year, colour encoding, true drive emulation setting, and any associated catalogue IDs are included in the suggestion. The user may accept, override, or skip.
+Before presenting suggestions, Load!64 computes a ROMSet ID for each candidate group and looks it up in the Load!64 Catalogue. If a match is found, the known title, publisher, year, colour encoding, true drive emulation setting, and any associated catalogue IDs are included in the suggestion. The user may accept, override, or skip.
 
 ### Non-ROM files
 
@@ -75,17 +75,6 @@ For each suggested game:
 
 6. **Summary** — The user reviews all choices before confirming. They may return to step 2 via [Manage Sources] to fetch from an additional source or manage existing ones, or confirm to create the game record. See [Import Summary screen](Import-Summary-Screen).
 
----
-
-## Confidence Tracking
-
-Metadata acceptance and rejection are tracked by the Load!64 Catalogue to build confidence scores for ROMSet-to-metadata associations:
-
-- **Explicit acceptance** (user reviews and accepts) — tracked, increases confidence
-- **Explicit rejection** (user reviews and rejects) — tracked, decreases confidence
-- **Automatic acceptance** (user opts in to auto-import without review) — not tracked
-
-Only metadata with a confidence score above a defined threshold is eligible for automatic acceptance. The threshold is defined by the Load!64 Catalogue and may vary by data source.
 
 ---
 

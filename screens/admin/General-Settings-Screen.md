@@ -5,7 +5,7 @@ Configure application-level settings for Load!64.
 ## Secondary Purpose
 
 - Set the games directory path
-- Configure the Load!64 Server host
+- Configure the Load!64 Catalogue URL
 - Enable or disable the splash screen
 
 The General Settings screen is reached from the Admin Hub.
@@ -27,7 +27,7 @@ When all settings are configured:
 │  │                     └───────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │                     ┌───────────────────────────────────────────────┐  │  │
-│  │  Server             │ api.load64.app:443_                           │  │  │
+│  │  Catalogue URL      │ https://github.com/load64/catalogue/rel…_     │  │  │
 │  │                     └───────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │  Show Splashscreen  [On]                                               │  │
@@ -55,7 +55,7 @@ When no games directory is configured (first run or unconfigured):
 │  │                     └───────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │                     ┌───────────────────────────────────────────────┐  │  │
-│  │  Server             │ _                                             │  │  │
+│  │  Catalogue URL      │ _                                             │  │  │
 │  │                     └───────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │  Show Splashscreen  [On]                                               │  │
@@ -69,12 +69,12 @@ When no games directory is configured (first run or unconfigured):
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When no server host is configured:
+When no catalogue URL is configured:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Online features are disabled. Enter a Server host to enable them.           │
+│  Catalogue features are disabled. Enter a Catalogue URL to enable them.      │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -99,9 +99,9 @@ Fields are pre-populated with current values when already configured. Games Dire
 
 Path to the directory where Load!64 looks for games. A valid games directory is required for Load!64 to function.
 
-### Server
+### Catalogue URL
 
-Host address of the Load!64 Server, including an optional port (e.g. `api.load64.app:443`). Leaving this field empty disables all online features (ROMSet lookup, metadata import, confidence tracking).
+URL of the Load!64 Catalogue ZIP. Leaving this field empty disables catalogue features (ROMSet lookup, metadata seeding, suggested third-party catalogue IDs).
 
 ### Show Splashscreen
 
@@ -150,12 +150,12 @@ When no games directory is configured:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When the Server field is empty (and games directory is configured):
+When the Catalogue URL field is empty (and games directory is configured):
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Online features are disabled. Enter a Server host to enable them.           │
+│  Catalogue features are disabled. Enter a Catalogue URL to enable them.      │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -173,5 +173,5 @@ After a validation error:
 | Name              | Type    | Required | Notes                                                                        |
 |-------------------|---------|----------|------------------------------------------------------------------------------|
 | Games Directory   | String  | Yes      | Must not be empty. Must be an existing directory or one that can be created. |
-| Server            | String  | No       | If provided, must be a valid hostname and optional port.                     |
+| Catalogue URL     | String  | No       | If provided, must be a valid URL.                                            |
 | Show Splashscreen | Boolean | Yes      | Defaults to on.                                                              |

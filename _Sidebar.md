@@ -35,6 +35,7 @@
 - [VICE Arguments](Vice-Arguments)
 - [Key Mappings](Key-Mappings)
 - [Environment Variables](Environment-Variables)
+- [Load!64 Catalogue](Catalogue)
 - [Catalogues](Third-Party-Catalogues)
 - [ID Strategy](ID-Strategy)
 - [Game Import](Game-Import)
@@ -135,6 +136,7 @@
 **Appendix**
 
 - [Duration Formats](Duration-Formats)
+- [TOSEC Naming Convention](TOSEC)
 - [VICE Joystick Mapping File](VICE-Joystick-Mapping-File)
 - [VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File)
 - [VICE TCP Monitor](VICE-TCP-Monitor)
