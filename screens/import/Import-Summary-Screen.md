@@ -50,7 +50,7 @@ Returns to the [Import External ID screen](Import-External-ID-Screen) to fetch f
 
 ### [Confirm] CTA
 
-Applies all choices — saves the game record with current info fields, media, controls, and external ID links — and advances to the next suggestion in the import queue. Confidence tracking data is submitted to the Load!64 online service.
+Applies all choices — saves the game record with current info fields, media, controls, and external ID links — and advances to the next suggestion in the import queue. Confidence tracking data is submitted to the Load!64 Catalogue.
 
 ## SUMMARY
 

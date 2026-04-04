@@ -6,7 +6,7 @@ Configure application-level settings for Load!64.
 
 - Set the games directory path
 - Set paths to VICE machine binaries
-- Configure the Load!64 server URL
+- Configure the Load!64 Server host
 
 The General Settings screen is reached from the Admin Hub.
 
@@ -22,7 +22,7 @@ The General Settings screen is reached from the Admin Hub.
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │ > Games Directory                                                      │  │
 │  │   Machine Binaries                                                     │  │
-│  │   Server URL                                                           │  │
+│  │   Load!64 Server                                                       │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -52,7 +52,7 @@ Returns to the previous screen.
 |------------------|------------------------------------------------------------------------------|
 | Games Directory  | Navigate to the [Games Directory Edit screen](Games-Directory-Edit-Screen)   |
 | Machine Binaries | Navigate to the [Machine Binary List screen](Machine-Binary-List-Screen)     |
-| Server URL       | Navigate to the [Server URL Edit screen](Server-URL-Edit-Screen)             |
+| Load!64 Server   | Navigate to the [Load!64 Server screen](Load64-Server-Screen)                |
 
 ### BOTTOM BAR
 

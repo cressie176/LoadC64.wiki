@@ -87,12 +87,12 @@ Only shown when the Games count is greater than zero. Begins the sequential per-
 The summary always shows:
 
 - **Games** — number of games that will be processed (excludes duplicates)
-- **Recognised** — number of games whose ROMSet was found in the Load!64 online service
+- **Recognised** — number of games whose ROMSet was found in the Load!64 Catalogue
 - **Unrecognised** — number of games whose ROMSet was not found; only the filename is available until the user links an external source
 - **Duplicates** — number of games whose ROMSet already exists in the library; these are excluded from the import queue
 - **Ignored** — number of files that were not recognised ROM formats and were not processed
 
-The **Sample** section is shown only when Games is greater than zero. It shows up to five entries from the import queue, in the order they will be processed. Each row shows the title (from catalogue), publisher, year, and ROM count for recognised games. Unrecognised games show the filename in place of title, and `—` for publisher and year. The sample is for orientation only; the full queue is worked through during the per-game flow.
+The **Sample** section is shown only when Games is greater than zero. It shows up to five entries from the import queue, in the order they will be processed. Each row shows the title (from the Load!64 Catalogue), publisher, year, and ROM count for recognised games. Unrecognised games show the filename in place of title, and `—` for publisher and year. The sample is for orientation only; the full queue is worked through during the per-game flow.
 
 ## BOTTOM BAR
 

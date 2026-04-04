@@ -85,7 +85,7 @@ Focusing a thumbnail highlights it. The focused thumbnail does not automatically
 
 Regardless of the source image dimensions, Load!64 will resize the selected image to fit the expected dimensions for this slot on save. See [Media](Media) for expected dimensions per slot.
 
-Selecting an `Unknown` (uncategorised) image from the external source and saving records the user's assignment of that image to this slot. This data is submitted to the Load!64 online service to improve future automatic categorisation.
+Selecting an `Unknown` (uncategorised) image from the external source and saving records the user's assignment of that image to this slot. This data is submitted to the Load!64 Catalogue to improve future automatic categorisation.
 
 ### [Add]
 

@@ -8,14 +8,14 @@ If `games_directory` is not set, Load!64 will prompt the user to provide it on s
 
 ### Load64Configuration
 
-| Field             | Type    | PK  | FK  | Nullable | Unique | Description                                                                                  |
-|-------------------|---------|-----|-----|----------|--------|----------------------------------------------------------------------------------------------|
-| games_directory   | text    |     |     | yes      |        | Absolute path to the directory containing game folders. Load!64 prompts for this if not set. |
-| show_splashscreen | boolean |     |     |          |        | Whether to show the splashscreen on startup. Defaults to `true`.                             |
-| server_url        | text    |     |     | yes      |        | URL of the Load!64 online service (e.g. `https://api.load64.app`). Used for ROMSet lookup, metadata import, and confidence tracking. If not set, online features are unavailable. |
+| Field             | Type    | PK  | FK  | Nullable | Unique | Description                                                                                                                                                                     |
+|-------------------|---------|-----|-----|----------|--------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| games_directory   | text    |     |     | yes      |        | Absolute path to the directory containing game folders. Load!64 prompts for this if not set.                                                                                    |
+| server            | text    |     |     | yes      |        | Host and port of the Load!64 Server (e.g. `api.load64.app:443`). Used for ROMSet lookup, metadata import, and confidence tracking. If not set, online features are unavailable. |
+| show_splashscreen | boolean |     |     |          |        | Whether to show the splashscreen on startup. Defaults to `true`.                                                                                                                |
 
 ## 3. Example
 
-| games_directory        | show_splashscreen | server_url                    |
-|------------------------|-------------------|-------------------------------|
-| /Users/steve/Games/C64 | true              | https://api.load64.app        |
+| games_directory        | server             | show_splashscreen |
+|------------------------|--------------------|-------------------|
+| /Users/steve/Games/C64 | api.load64.app:443 | true              |

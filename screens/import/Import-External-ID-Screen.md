@@ -41,7 +41,7 @@ Select where to import game metadata and media from.
 **Order:** Source alphabetic order, followed by "None"<br/>
 **Purpose:** Select where to import game metadata and media from<br/>
 
-Every supported source is always shown. Each row displays a radio indicator, the source name, and the linked ID. The ID is pre-populated from the catalogue where available.
+Every supported source is always shown. Each row displays a radio indicator, the source name, and the linked ID. The ID is pre-populated from the Load!64 Catalogue where available.
 
 The ID on a source row is editable. Navigating to a source row and pressing a character key opens the ID field for editing. The edited value is used when [Proceed] is activated. Editing an ID does not change the selection — the user must select the row to make it the active source.
 
@@ -79,8 +79,8 @@ After a fetch error:
 
 ## Behaviour
 
-- Catalogue-supplied IDs are pre-populated and editable. If the user overwrites a catalogue-supplied ID and fetches, the new ID replaces the catalogue value in the `ThirdPartyGame` record.
-- One ID per source is enforced by the domain. Editing the ID field for a source that already has a catalogue-supplied ID replaces it on fetch.
+- Load!64 Catalogue-supplied IDs are pre-populated and editable. If the user overwrites a Load!64 Catalogue-supplied ID and fetches, the new ID replaces the Load!64 Catalogue value in the `ThirdPartyGame` record.
+- One ID per source is enforced by the domain. Editing the ID field for a source that already has a Load!64 Catalogue-supplied ID replaces it on fetch.
 
 ## Validation Rules
 

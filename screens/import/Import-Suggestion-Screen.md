@@ -2,7 +2,7 @@
 
 Confirm whether to import the current game or skip it.
 
-This is the first per-game step in the import flow. What is shown depends on whether the ROMSet was recognised by the Load!64 online service.
+This is the first per-game step in the import flow. What is shown depends on whether the ROMSet was recognised by the Load!64 Catalogue.
 
 ## Main Screen Design
 
@@ -48,7 +48,7 @@ This is the first per-game step in the import flow. What is shown depends on whe
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Not in catalogue — you can add details on the next screens.                 │
+│  Not in Load!64 Catalogue — you can add details on the next screens.         │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -95,7 +95,7 @@ Opens a confirmation overlay before abandoning the import session.
 **Interactive:** No<br/>
 **Purpose:** Show what is known about the game so the user can make an informed decision<br/>
 
-Shown for recognised games only. Displays Title, Publisher, and Year from the catalogue. Not shown for unrecognised games — the ROMS list is the only available information.
+Shown for recognised games only. Displays Title, Publisher, and Year from the Load!64 Catalogue. Not shown for unrecognised games — the ROMS list is the only available information.
 
 ## ROMS
 
@@ -116,7 +116,7 @@ For unrecognised games:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Not in catalogue — you can add details on the next screens.                 │
+│  Not in Load!64 Catalogue — you can add details on the next screens.         │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

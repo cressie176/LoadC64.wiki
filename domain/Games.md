@@ -148,7 +148,7 @@ Computed arguments are generated at launch time from `colour_encoding` and `true
 
 ## 5. Import Defaults
 
-The number of [Player](Player-Controls) records created at import is determined by the game's `multiplayer_mode` as supplied by the Load!64 online catalogue. The player count is not stored on the Game entity — it is derived from the Player records.
+The number of [Player](Player-Controls) records created at import is determined by the game's `multiplayer_mode` as supplied by the Load!64 Catalogue. The player count is not stored on the Game entity — it is derived from the Player records.
 
 | multiplayer_mode  | Players created |
 |-------------------|-----------------|

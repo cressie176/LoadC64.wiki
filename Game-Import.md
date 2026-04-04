@@ -36,7 +36,7 @@ Where the heuristic would incorrectly group unrelated games (e.g. `turrican2.d64
 
 ### Online ROMSet lookup
 
-Before presenting suggestions, Load!64 computes a ROMSet ID for each candidate group and queries the Load!64 online service to check whether the ROMSet is known. If a match is found, the known title, publisher, year, colour encoding, true drive emulation setting, and any associated third-party IDs are included in the suggestion. The user may accept, override, or skip.
+Before presenting suggestions, Load!64 computes a ROMSet ID for each candidate group and queries the Load!64 Catalogue to check whether the ROMSet is known. If a match is found, the known title, publisher, year, colour encoding, true drive emulation setting, and any associated third-party IDs are included in the suggestion. The user may accept, override, or skip.
 
 ### Non-ROM files
 
@@ -63,7 +63,7 @@ Files that are not recognised ROM formats and not ZIP files are ignored. A summa
 
 For each suggested game:
 
-1. **Suggestion** — Load!64 presents what is known about the game. For recognised games, title, publisher, year, and ROM count from the catalogue are shown. For unrecognised games, only the filename and ROM count are shown. The user confirms they want to import the game, or skips it. See [Import Suggestion screen](Import-Suggestion-Screen).
+1. **Suggestion** — Load!64 presents what is known about the game. For recognised games, title, publisher, year, and ROM count from the Load!64 Catalogue are shown. For unrecognised games, only the filename and ROM count are shown. The user confirms they want to import the game, or skips it. See [Import Suggestion screen](Import-Suggestion-Screen).
 
 2. **External ID** — The user selects where to import metadata and media from: None, or one of the supported external sources (GameBase64, MobyGames, Launchbox). Catalogue-supplied IDs are pre-populated. Selecting a source and fetching navigates through Game Info and Import Media before returning here. See [Import External ID screen](Import-External-ID-Screen).
 
@@ -71,7 +71,7 @@ For each suggested game:
 
 4. **Media** — The user reviews cover, loading screen, title screen, and gameplay screen. If a fetch was performed, fetched images are available for each slot. See [Import Media screen](Import-Media-Screen).
 
-5. **Controls** — The user reviews and configures players and controls. Player count is seeded from the `multiplayer_mode` supplied by the catalogue for recognised games; the user may add or remove players. See [Import Controls screen](Import-Controls-Screen).
+5. **Controls** — The user reviews and configures players and controls. Player count is seeded from the `multiplayer_mode` supplied by the Load!64 Catalogue for recognised games; the user may add or remove players. See [Import Controls screen](Import-Controls-Screen).
 
 6. **Summary** — The user reviews all choices before confirming. They may return to step 2 to fetch from an additional source, or confirm to create the game record. See [Import Summary screen](Import-Summary-Screen).
 
@@ -79,13 +79,13 @@ For each suggested game:
 
 ## Confidence Tracking
 
-Metadata acceptance and rejection are tracked by the Load!64 online service to build confidence scores for ROMSet-to-metadata associations:
+Metadata acceptance and rejection are tracked by the Load!64 Catalogue to build confidence scores for ROMSet-to-metadata associations:
 
 - **Explicit acceptance** (user reviews and accepts) — tracked, increases confidence
 - **Explicit rejection** (user reviews and rejects) — tracked, decreases confidence
 - **Automatic acceptance** (user opts in to auto-import without review) — not tracked
 
-Only metadata with a confidence score above a defined threshold is eligible for automatic acceptance. The threshold is defined by the Load!64 online service and may vary by data source.
+Only metadata with a confidence score above a defined threshold is eligible for automatic acceptance. The threshold is defined by the Load!64 Catalogue and may vary by data source.
 
 ---
 

@@ -92,6 +92,6 @@ Index of all Load!64 screens grouped by category.
 - [Admin Hub Screen](Admin-Hub-Screen) - Central access point for administration functions
 - [General Settings Screen](General-Settings-Screen) - Edit general application settings
 - [Games Directory Edit Screen](Games-Directory-Edit-Screen) - Set the games directory path
-- [Server URL Edit Screen](Server-URL-Edit-Screen) - Set the server URL
+- [Load!64 Server Screen](Load64-Server-Screen) - Set the Load!64 Server host
 - [Machine Binary List Screen](Machine-Binary-List-Screen) - View machine binary configurations
 - [Machine Binary Edit Screen](Machine-Binary-Edit-Screen) - Add or edit a machine binary configuration

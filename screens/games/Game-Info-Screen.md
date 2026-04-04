@@ -194,7 +194,7 @@ Import mode only. When [Save] is pressed, Load!64 records the outcome for each f
 - Field value matches imported value → acceptance recorded
 - Field value differs from imported value (user typed their own or pressed [Reset]) → rejection recorded
 
-This data is submitted to the Load!64 online service to improve confidence scores for the source. See [Game Import](Game-Import) for details.
+This data is submitted to the Load!64 Catalogue to improve confidence scores for the source. See [Game Import](Game-Import) for details.
 
 ## Validation Rules
 

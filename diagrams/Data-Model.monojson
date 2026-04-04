@@ -709,7 +709,7 @@
       "frame_anchor_ref" : "7FFEDD42-A5D2-47B3-A376-429333669127",
       "frame_size" : "42,7",
       "model_text" : "E94F7400-3A7D-44D0-B610-6BE5334B5482",
-      "name" : "show_spashscreen: boolean [required]",
+      "name" : "game_directory: text…",
       "object_id" : "2455DC4E-A8DE-4494-8790-2A3F89E02A27",
       "origin" : "5,0",
       "position_refs" : [
@@ -4279,7 +4279,7 @@
       "inset_top" : 1,
       "object_id" : "E94F7400-3A7D-44D0-B610-6BE5334B5482",
       "position" : 0,
-      "text" : "show_spashscreen: boolean [required]",
+      "text" : "game_directory: text [required]\nload64_server: text\nshow_spashscreen: boolean [required]",
       "type_id" : 27
     },
     {

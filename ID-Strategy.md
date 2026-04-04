@@ -26,7 +26,7 @@ ROM Hash              one per ROM file
 ROMSet ID (rsid)      one per ROM collection
    │  catalogue lookup
    ▼
-Load!64 Global ID     one per abstract game in the Load!64 catalogue
+Load!64 Global ID     one per abstract game in the Load!64 Catalogue
 
 Load!64 Local ID      one per library entry, allocated on import
 ```
@@ -35,7 +35,7 @@ Load!64 Local ID      one per library entry, allocated on import
 |-------------------|----------------|-------------------|------------------------------------------------|
 | ROM Hash          | ROM file       | Computed locally  | Identify a specific ROM file by content        |
 | ROMSet ID (rsid)  | ROM collection | Computed locally  | Identify a specific variant or multi-disk set  |
-| Load!64 Global ID | Catalogue      | Load!64 catalogue | Identify the abstract game across all variants |
+| Load!64 Global ID | Catalogue      | Load!64 Catalogue | Identify the abstract game across all variants |
 | Load!64 Local ID  | Installation   | Allocated locally | Identify a library entry on this machine       |
 
 ## 3. ROM Hash
@@ -57,9 +57,9 @@ Sorting before hashing ensures the result is stable regardless of import order. 
 
 ## 5. Load!64 Global ID
 
-The Load!64 Global ID is a permanent, globally unique identifier for an abstract game in the Load!64 catalogue. It is assigned and curated by the catalogue service — not generated locally.
+The Load!64 Global ID is a permanent, globally unique identifier for an abstract game in the Load!64 Catalogue. It is assigned and curated by the Load!64 Catalogue — not generated locally.
 
-When a game is imported, Load!64 queries the catalogue using the rsid. If the catalogue recognises the ROMSet, it returns the corresponding Load!64 Global ID. If the rsid is not recognised, the game remains local-only with no Load!64 Global ID.
+When a game is imported, Load!64 queries the Load!64 Catalogue using the rsid. If the Load!64 Catalogue recognises the ROMSet, it returns the corresponding Load!64 Global ID. If the rsid is not recognised, the game remains local-only with no Load!64 Global ID.
 
 Because the Load!64 Global ID represents the abstract game rather than a specific ROM variant, many ROMSets may map to the same Load!64 Global ID:
 
@@ -73,7 +73,7 @@ An rsid maps to at most one Load!64 Global ID.
 
 ### 5.1. Third-Party IDs
 
-The Load!64 catalogue associates each Load!64 Global ID with identifiers from third-party databases. These are used to facilitate importing metadata and media from external sources. Third-party IDs are optional. Not every game will have an entry in every database.
+The Load!64 Catalogue associates each Load!64 Global ID with identifiers from third-party databases. These are used to facilitate importing metadata and media from external sources. Third-party IDs are optional. Not every game will have an entry in every database.
 
 ## 6. Load!64 Local ID
 

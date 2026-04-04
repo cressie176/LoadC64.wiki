@@ -1,27 +1,27 @@
 ## Primary Purpose
 
-Set the URL of the Load!64 online service.
+Set the host address of the Load!64 Server.
 
 ## Secondary Purpose
 
 - Enable or disable online features (ROMSet lookup, metadata import, confidence tracking)
 
-If no URL is configured, all online features are unavailable. Clearing the URL disables them.
+If no host is configured, all online features are unavailable. Clearing the host disables them.
 
 ## Main Screen Design
 
-When a URL is configured:
+When a host is configured:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Server URL                                                                  │
+│  Load!64 Server                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │                   ┌─────────────────────────────────────────────────┐  │  │
-│  │  URL              │ https://api.load64.app_                         │  │  │
+│  │  Host             │ api.load64.app:443_                             │  │  │
 │  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │ [Save]   [Cancel]                                                      │  │
@@ -32,18 +32,18 @@ When a URL is configured:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When no URL is configured:
+When no host is configured:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Server URL                                                                  │
+│  Load!64 Server                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │                   ┌─────────────────────────────────────────────────┐  │  │
-│  │  URL              │ _                                               │  │  │
+│  │  Host             │ _                                               │  │  │
 │  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │  [Save]   [Cancel]                                                     │  │
@@ -51,7 +51,7 @@ When no URL is configured:
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Online features are disabled. Enter a server URL to enable them.            │
+│  Online features are disabled. Enter a Load!64 Server host to enable them.  │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -66,15 +66,15 @@ When no URL is configured:
 **Type:** Form<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Purpose:** Enter or edit the Load!64 server URL<br/>
+**Purpose:** Enter or edit the Load!64 Server host address<br/>
 
-Pre-populated with the current URL if configured, or empty if not.
+Pre-populated with the current host if configured, or empty if not.
 
-Leaving the field empty and saving clears the configured URL, disabling all online features.
+Leaving the field empty and saving clears the configured host, disabling all online features.
 
 ### [Save] / [Cancel]
 
-- [Save] validates the URL. If valid, saves it and returns to the [General Settings screen](General-Settings-Screen). If invalid, displays an error in the bottom bar and keeps the form open.
+- [Save] validates the host. If valid, saves it and returns to the [General Settings screen](General-Settings-Screen). If invalid, displays an error in the bottom bar and keeps the form open.
 - [Cancel] discards changes and returns to the [General Settings screen](General-Settings-Screen).
 
 ### BOTTOM BAR
@@ -83,12 +83,12 @@ Leaving the field empty and saving clears the configured URL, disabling all onli
 **Interactive:** No<br/>
 **Purpose:** Display status messages and validation errors<br/>
 
-When no URL is configured:
+When no host is configured:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Online features are disabled. Enter a server URL to enable them.            │
+│  Online features are disabled. Enter a Load!64 Server host to enable them.  │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -103,6 +103,6 @@ After a validation error:
 
 ### Validation Rules
 
-| Name | Type   | Required | Notes                                             |
-|------|--------|----------|---------------------------------------------------|
-| URL  | String | No       | If provided, must be a valid HTTP or HTTPS URL.   |
+| Name | Type   | Required | Notes                                              |
+|------|--------|----------|----------------------------------------------------|
+| Host | String | No       | If provided, must be a valid hostname and port.    |

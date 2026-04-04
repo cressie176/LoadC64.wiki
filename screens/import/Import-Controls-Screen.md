@@ -108,7 +108,7 @@ After removing a player:
 
 On entry, the screen is pre-populated as follows:
 
-- **General Controls** — empty unless the ROMSet was recognised by the Load!64 online service and general controls are available for this game.
-- **Player 1** — pre-populated with the six default joystick controls: Move Up (`up`), Move Down (`down`), Move Left (`left`), Move Right (`right`), Fire (`fire`), Space (`space`). If the ROMSet was recognised and player controls are available from the Load!64 online service, those are used instead of the defaults.
+- **General Controls** — empty unless the ROMSet was recognised by the Load!64 Catalogue and general controls are available for this game.
+- **Player 1** — pre-populated with the six default joystick controls: Move Up (`up`), Move Down (`down`), Move Left (`left`), Move Right (`right`), Fire (`fire`), Space (`space`). If the ROMSet was recognised and player controls are available from the Load!64 Catalogue, those are used instead of the defaults.
 
 The user may edit, add, or remove controls before proceeding. Selecting [Next] without making changes proceeds with the pre-populated defaults.
