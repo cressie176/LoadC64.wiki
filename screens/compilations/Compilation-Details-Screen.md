@@ -4,7 +4,7 @@ View and manage the games in a compilation.
 
 ## Secondary Purpose
 
-- Add games to the compilation
+- Add to the compilation
 - Remove games from the compilation
 
 This screen is used for both user-defined compilations and reserved compilations (`"Untested Games"`, `"All Games"`). Reserved compilations cannot be renamed or deleted, but games can be added and removed in the same way as user-defined compilations.
@@ -14,7 +14,7 @@ This screen is used for both user-defined compilations and reserved compilations
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Compilation Name>                                      [Add Games]  [Back]  │
+│  <Compilation Name>                                           [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  GAMES LIST                                                                  │
@@ -35,10 +35,10 @@ If the compilation is empty:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Compilation Name>                                      [Add Games]  [Back]  │
+│  <Compilation Name>                                           [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  Select Add Game to add games to this compilation.                           │
+│  Select Add to add games to this compilation.                                │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -48,9 +48,9 @@ If the compilation is empty:
 
 ### TOP BAR
 
-**Focusable:** [Add Games] and [Back] CTAs only<br/>
-**Interactive:** [Add Games] and [Back] CTAs only<br/>
-**Purpose:** Display the compilation name and provide access to add games and return to the previous screen<br/>
+**Focusable:** [Add] and [Back] CTAs only<br/>
+**Interactive:** [Add] and [Back] CTAs only<br/>
+**Purpose:** Display the compilation name and provide access to Add and return to the previous screen<br/>
 
 ### GAMES LIST
 
@@ -137,7 +137,7 @@ After removing a game:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### [Add Games] CTA
+### [Add] CTA
 
 Navigates to the [Compilation Membership screen](Compilation-Membership-Screen).
 

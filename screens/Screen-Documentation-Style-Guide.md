@@ -484,6 +484,20 @@ Use `<angle brackets>` for values that are substituted at runtime. Use them cons
 | Rename message  | `<Old Family Name> renamed to <New Family Name>` |
 | Count           | `<n> controller(s)`                              |
 
+## Wireframe Value Convention
+
+Each screen area uses either placeholders or examples consistently throughout. Do not mix conventions within the same area.
+
+| Area       | Convention              | Rationale                                                          |
+|------------|-------------------------|--------------------------------------------------------------------|
+| Top bar    | Placeholder             | The title is always runtime-derived (game name, owner, etc.)       |
+| Main area  | Placeholder or Example  | Use whichever makes the layout clearest; apply it consistently     |
+| Bottom bar | Placeholder             | Bottom bar content is always a runtime message or validation error |
+
+**Placeholder** means `<angle bracket>` template variables only — no real values.
+
+**Example** means real representative values only — no `<angle bracket>` placeholders. Use `_` for an empty text input (cursor position), `Waiting...` for an active capture state, and `—` for an unmapped or unconfigured value. These are documentation conventions, not placeholders.
+
 ---
 
 ## Page Template
