@@ -11,7 +11,7 @@ Launch a game with full context.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title>                                    [Manage]  [Delete]  [Back]  │
+│  <Game Title>                                              [Manage]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  DETAILS                                                                     │
@@ -37,37 +37,13 @@ Launch a game with full context.
 
 ### TOP BAR
 
-**Focusable:** [Manage], [Delete], and [Back] CTAs<br/>
-**Interactive:** [Manage], [Delete], and [Back] CTAs<br/>
-**Purpose:** Display the game title and provide access to deletion and management<br/>
+**Focusable:** [Manage] and [Back] CTAs<br/>
+**Interactive:** [Manage] and [Back] CTAs<br/>
+**Purpose:** Display the game title and provide access to management<br/>
 
 ### [Back] CTA
 
 Returns to the previous screen.
-
-### [Delete] CTA
-
-Opens a confirmation overlay before deleting the game.
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                    ┌──────────────────────────────┐                          │
-│                    │ Delete <Game Title>?         │                          │
-│                    │                              │                          │
-│                    │ This will permanently delete │                          │
-│                    │ the game directory and all   │                          │
-│                    │ its files from disk.         │                          │
-│                    │                              │                          │
-│                    │   > Yes                      │                          │
-│                    │     No                       │                          │
-│                    └──────────────────────────────┘                          │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-| Option | Behaviour                                                                                                                                                |
-|--------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Yes    | Delete the game directory and all its files from disk, remove the game from the database, and return to the [Game Carousel screen](Game-Carousel-Screen) |
-| No     | Close the overlay and return to Game Details                                                                                                             |
 
 ### [Manage] CTA
 

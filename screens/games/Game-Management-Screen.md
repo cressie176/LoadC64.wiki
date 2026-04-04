@@ -26,6 +26,7 @@ Manage game configuration and assets.
 │  │   VICE Arguments                                                       │  │
 │  │   Key Mappings                                                         │  │
 │  │   Environment Variables                                                │  │
+│  │   Delete Game                                                          │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -67,7 +68,36 @@ Returns to the previous screen.
 | VICE Arguments        | Navigate to the [Vice Argument List screen](Vice-Argument-List-Screen)                         |
 | Key Mappings          | Navigate to the [Key Mapping List screen](Key-Mapping-List-Screen)                             |
 | Environment Variables | Navigate to the [Environment Variable List screen](Environment-Variable-List-Screen)           |
+| Delete Game           | Opens the Delete Game confirmation overlay                                                      |
 
+### Delete Game
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Delete The Last Ninja?       │                          │
+│                    │                              │                          │
+│                    │ This will permanently delete │                          │
+│                    │ the game directory and all   │                          │
+│                    │ its files from disk.         │                          │
+│                    │                              │                          │
+│                    │ Type the game title to       │                          │
+│                    │ confirm:                     │                          │
+│                    │ ┌──────────────────────────┐ │                          │
+│                    │ │ _                        │ │                          │
+│                    │ └──────────────────────────┘ │                          │
+│                    │                              │                          │
+│                    │   [Delete]   [Cancel]        │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+The overlay displays the game title. The user must type the title exactly (case-insensitive) to enable [Delete]. [Delete] remains disabled until the entered text matches.
+
+| Option   | Behaviour                                                                                                                                               |
+|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [Delete] | Delete the game directory and all its files from disk, remove the game from the database, and return to the [Game Carousel screen](Game-Carousel-Screen) |
+| [Cancel] | Close the overlay and return focus to the list                                                                                                          |
 
 ### BOTTOM BAR
 
