@@ -96,14 +96,3 @@ last-ninja-the-1987--a3f9c2d1/
 The short rsid provides sufficient uniqueness for a personal library while remaining readable. It is content-derived, so it is stable across machines for the same ROM collection.
 
 The folder path (relative to the games directory) is stored in the database. Load!64 uses this stored path to locate game assets. The folder name itself has no special meaning to Load!64 after import — it is not parsed or validated at runtime.
-
-## 8. Folder Re-association
-
-If Load!64 cannot find a game's folder at the stored path — because the user renamed or moved it — it falls back to a ROM-based recovery:
-
-1. Scan the games directory for folders containing a `roms/` subdirectory.
-2. For each candidate folder, compute the rsid from its ROM files.
-3. Match the computed rsid against known rsids in the database.
-4. If a match is found, update the stored `folder_path` for that game.
-
-If the user renames a folder and also replaces or removes the ROM files, no match is possible and Load!64 treats the folder as a new game on next import.
