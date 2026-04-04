@@ -20,6 +20,7 @@ The Admin Hub is reached from the [Admin] CTA on the Game Carousel. This screen 
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │ > General Settings                                                     │  │
+│  │   Binaries                                                             │  │
 │  │   Controller Families                                                  │  │
 │  │   Controllers                                                          │  │
 │  │   Profiles                                                             │  │
@@ -57,6 +58,7 @@ Focus wraps vertically. Returning from a sub-screen restores focus to the previo
 | Item                | Behaviour                                                                          |
 |---------------------|------------------------------------------------------------------------------------|
 | General Settings    | Navigate to the [General Settings screen](General-Settings-Screen)                 |
+| Binaries            | Navigate to the [Binary List screen](Binary-List-Screen)                           |
 | Controller Families | Navigate to the [Controller Family List screen](Controller-Family-List-Screen)     |
 | Controllers         | Navigate to the [Controller List screen](Controller-List-Screen)                   |
 | Profiles            | Navigate to the [Profile List screen](Profile-List-Screen)                         |

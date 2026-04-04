@@ -85,7 +85,7 @@ Each row shows:
 - Configured binary path, or `—` if not configured
 - Status indicator: `✓` if the binary exists and is executable, `✗` if configured but invalid, `—` if not configured
 
-All rows are always selectable. Selecting a row navigates to the [Machine Binary Edit screen](Machine-Binary-Edit-Screen) for that machine.
+All rows are always selectable. Selecting a row navigates to the [Binary Edit screen](Binary-Edit-Screen) for that machine.
 
 ### BOTTOM BAR
 

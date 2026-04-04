@@ -256,7 +256,7 @@ Form regions are named descriptively (e.g. `CONTROL EDITOR`). Document each fiel
 ```
 ┌────────────────────────────────────────────────────────────────────────────┐
 │                  ┌──────────────────────────────────────────────────────┐  │
-│  Control Name    │ _                                                    │  │
+│  Control Name *  │ _                                                    │  │
 │                  └──────────────────────────────────────────────────────┘  │
 │                                                                            │
 │                  ┌──────────────────────────────────────────────────────┐  │
@@ -276,6 +276,24 @@ Field conventions in wireframes:
 | `Value   \/`        | Dropdown (closed)                                                                          |
 | `Waiting...`        | Placeholder shown during an active capture/listening state                                 |
 | `Value_  [Browse]`  | File picker — text editable directly or via OS file picker opened by [Browse]              |
+
+### Required fields
+
+Append ` *` to the field label in the wireframe for any field that is required. Labels in the same form are left-padded to the same width, so the input boxes remain column-aligned.
+
+```
+┌────────────────────────────────────────────────────────────────────────────┐
+│                  ┌──────────────────────────────────────────────────────┐  │
+│  Games Dir *     │ _                                                    │  │
+│                  └──────────────────────────────────────────────────────┘  │
+│                                                                            │
+│                  ┌──────────────────────────────────────────────────────┐  │
+│  Server          │ _                                                    │  │
+│                  └──────────────────────────────────────────────────────┘  │
+└────────────────────────────────────────────────────────────────────────────┘
+```
+
+The ` *` suffix is a wireframe-level documentation convention only. It is not part of the rendered UI label.
 
 ---
 

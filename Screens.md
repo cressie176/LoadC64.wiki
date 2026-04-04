@@ -90,8 +90,6 @@ Index of all Load!64 screens grouped by category.
 ## Admin
 
 - [Admin Hub Screen](Admin-Hub-Screen) - Central access point for administration functions
-- [General Settings Screen](General-Settings-Screen) - Edit general application settings
-- [Games Directory Edit Screen](Games-Directory-Edit-Screen) - Set the games directory path
-- [Load!64 Server Screen](Load64-Server-Screen) - Set the Load!64 Server host
-- [Machine Binary List Screen](Machine-Binary-List-Screen) - View machine binary configurations
-- [Machine Binary Edit Screen](Machine-Binary-Edit-Screen) - Add or edit a machine binary configuration
+- [General Settings Screen](General-Settings-Screen) - Edit games directory, server host, and splash screen settings
+- [Binary List Screen](Binary-List-Screen) - View and configure VICE binary paths
+- [Binary Edit Screen](Binary-Edit-Screen) - Set or clear a specific VICE binary path

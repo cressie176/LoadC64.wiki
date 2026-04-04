@@ -67,8 +67,8 @@ Leaving the field empty and saving clears the configured path, setting the machi
 
 ### [Save] / [Cancel]
 
-- [Save] validates the path. If valid, saves and returns to the [Machine Binary List screen](Machine-Binary-List-Screen). If invalid, displays an error in the bottom bar and keeps the form open.
-- [Cancel] discards changes and returns to the [Machine Binary List screen](Machine-Binary-List-Screen).
+- [Save] validates the path. If valid, saves and returns to the [Binary List screen](Binary-List-Screen). If invalid, displays an error in the bottom bar and keeps the form open.
+- [Cancel] discards changes and returns to the [Binary List screen](Binary-List-Screen).
 
 ### BOTTOM BAR
 
