@@ -6,62 +6,135 @@
 
 **[Architecture](Architecture)**
 
-
-**[Load!64 Configuration](Load64-Configuration)**
-
-**[Controller Families](Controller-Families)**
-
-**[Controllers](Controllers)**
-
-**[Controller Controls](Controller-Controls)**
-
-**[Compilations](Compilations)**
-
-**[Profiles](Profiles)**
-
-**[Games](Games)**
-- [Launch Configuration](Launch-Configuration)
-- [Game Controls](Game-Controls)
-- [Player Controls](Player-Controls)
-- [Control Assignments](Control-Assignments)
-- [Catalogues](Third-Party-Catalogues)
-
-**[Machines](Machines)**
-
-**[ID Strategy](ID-Strategy)**
-
-**[ROMs](ROMs)**
-
-**[Media](Media)**
-
-**[Snapshots](Snapshots)**
-- [Autosave Snapshots](Snapshots#autosave-snapshots)
-- [Quickstart Snapshot](Snapshots#quickstart-snapshot)
-- [Manual Snapshot](Snapshots#manual-snapshot)
-
-**[Session](Session)**
-
-**[State](State)**
-
-**[Audit](Audit)**
-
-
 **[User Experience](User-Experience)**
 
 **[Screens](Screens)**
 
 **[Glossary](Glossary)**
 
-**[Vice Arguments](Vice-Arguments)**
+**Domain**
 
-**[Environment Variables](Environment-Variables)**
+- [Load!64 Configuration](Load64-Configuration)
+- [Machines](Machines)
+- [Games](Games)
+- [ROMs](ROMs)
+- [Media](Media)
+- [Snapshots](Snapshots)
+- [Session](Session)
+- [State](State)
+- [Audit](Audit)
+- [Compilations](Compilations)
+- [Profiles](Profiles)
+- [Launch Configuration](Launch-Configuration)
+- [Game Controls](Game-Controls)
+- [Player Controls](Player-Controls)
+- [Control Assignments](Control-Assignments)
+- [Controller Families](Controller-Families)
+- [Controllers](Controllers)
+- [Controller Controls](Controller-Controls)
+- [VICE Arguments](Vice-Arguments)
+- [Key Mappings](Key-Mappings)
+- [Environment Variables](Environment-Variables)
+- [Catalogues](Third-Party-Catalogues)
+- [ID Strategy](ID-Strategy)
+- [Game Import](Game-Import)
 
-**[Key Mappings](Key-Mappings)**
+**Screens — Carousel**
+
+- [Game Carousel Screen](Game-Carousel-Screen)
+
+**Screens — Games**
+
+- [Game Details Screen](Game-Details-Screen)
+- [Game Info Screen](Game-Info-Screen)
+- [Game Management Screen](Game-Management-Screen)
+- [Game ROM List Screen](Game-ROM-List-Screen)
+- [Game ROM Edit Screen](Game-ROM-Edit-Screen)
+- [Game Media Edit Screen](Game-Media-Edit-Screen)
+- [Game Media Add Screen](Game-Media-Add-Screen)
+- [Game Catalogue Sources List Screen](Game-Catalogue-Sources-List-Screen)
+- [Game Add Catalogue Source Screen](Game-Add-Catalogue-Source-Screen)
+- [Game Control List Screen](Game-Control-List-Screen)
+- [Game General Control List Screen](Game-General-Control-List-Screen)
+- [Game General Control Edit Screen](Game-General-Control-Edit-Screen)
+- [Game Player Control List Screen](Game-Player-Control-List-Screen)
+- [Game Player Control Edit Screen](Game-Player-Control-Edit-Screen)
+- [Game Profiles Selection Screen](Game-Profiles-Selection-Screen)
+
+**Screens — Compilations**
+
+- [Compilation List Screen](Compilation-List-Screen)
+- [Compilation Details Screen](Compilation-Details-Screen)
+- [Compilation Edit Screen](Compilation-Edit-Screen)
+- [Compilation Membership Screen](Compilation-Membership-Screen)
+
+**Screens — Profiles**
+
+- [Profile List Screen](Profile-List-Screen)
+- [Profile Detail Screen](Profile-Detail-Screen)
+- [Profile Edit Screen](Profile-Edit-Screen)
+
+**Screens — Controller Families**
+
+- [Controller Family List Screen](Controller-Family-List-Screen)
+- [Controller Family Edit Screen](Controller-Family-Edit-Screen)
+- [Controller Family Selection Screen](Controller-Family-Selection-Screen)
+
+**Screens — Controllers**
+
+- [Controller List Screen](Controller-List-Screen)
+- [Controller Detail Screen](Controller-Detail-Screen)
+- [Controller Selection Screen](Controller-Selection-Screen)
+
+**Screens — Controls**
+
+- [Control List Screen](Control-List-Screen)
+- [Control Edit Screen](Control-Edit-Screen)
+
+**Screens — Environment Variables**
+
+- [Environment Variable List Screen](Environment-Variable-List-Screen)
+- [Environment Variable Edit Screen](Environment-Variable-Edit-Screen)
+
+**Screens — Key Mappings**
+
+- [Key Mapping List Screen](Key-Mapping-List-Screen)
+- [Key Mapping Edit Screen](Key-Mapping-Edit-Screen)
+
+**Screens — VICE Arguments**
+
+- [Vice Argument List Screen](Vice-Argument-List-Screen)
+- [Vice Argument Edit Screen](Vice-Argument-Edit-Screen)
+
+**Screens — Snapshots**
+
+- [Snapshot List Screen](Snapshot-List-Screen)
+
+**Screens — Now Playing**
+
+- [Now Playing Screen](Now-Playing-Screen)
+- [Now Playing Disk Selection Screen](Now-Playing-Disk-Selection-Screen)
+- [Now Playing Screenshot Screen](Now-Playing-Screenshot-Screen)
+- [Now Playing Snapshot Screen](Now-Playing-Snapshot-Screen)
+
+**Screens — Import**
+
+- [Import Games Screen](Import-Games-Screen)
+- [Import Discovery Screen](Import-Discovery-Screen)
+- [Import Suggestion Screen](Import-Suggestion-Screen)
+- [Import Controls Screen](Import-Controls-Screen)
+- [Import Summary Screen](Import-Summary-Screen)
+
+**Screens — Admin**
+
+- [Admin Hub Screen](Admin-Hub-Screen)
+- [General Settings Screen](General-Settings-Screen)
+- [Machine Binary List Screen](Machine-Binary-List-Screen)
+- [Machine Binary Edit Screen](Machine-Binary-Edit-Screen)
 
 **Appendix**
+
 - [Duration Formats](Duration-Formats)
-
-
 - [VICE Joystick Mapping File](VICE-Joystick-Mapping-File)
 - [VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File)
 - [VICE TCP Monitor](VICE-TCP-Monitor)
