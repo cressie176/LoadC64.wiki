@@ -94,3 +94,4 @@ Index of all Load!64 screens grouped by category.
 - [General Settings Screen](General-Settings-Screen) - Edit games directory, catalogue URL, and splash screen settings
 - [Binary List Screen](Binary-List-Screen) - View and configure VICE binary paths
 - [Binary Edit Screen](Binary-Edit-Screen) - Set or clear a specific VICE binary path
+- [Binary Discover Screen](Binary-Discover-Screen) - Discover VICE binary paths by scanning a supplied directory

@@ -7,7 +7,7 @@ View and configure the VICE binary path for each supported machine platform.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Machine Binaries                                        [Discover]  [Back]  │
+│  Binaries                                                [Discover]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -40,37 +40,7 @@ Returns to the previous screen.
 
 ### [Discover] CTA
 
-Opens the Auto-Discover overlay. The user provides a path to a VICE application bundle or `bin/` directory. Load!64 scans for known binary names and updates any matching `Machine.binary` values. See [Machines](Machines) for the discovery process.
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  Machine Binaries                                        [Discover]  [Back]  │
-├──────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                  ┌────────────────────────────────────────┐            │  │
-│  │  VICE Path       │ /Applications/VICE                     │  [Browse]  │  │
-│  │                  └────────────────────────────────────────┘            │  │
-│  │                                                                        │  │
-│  │  [Discover]   [Cancel]                                                 │  │
-│  └────────────────────────────────────────────────────────────────────────┘  │
-│                                                                              │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-The VICE Path field accepts a typed path or a path chosen via the OS file picker (opened by [Browse]). [Discover] runs auto-discovery and returns to the list. [Cancel] returns without changes.
-
-After auto-discovery:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  Discovered <n> binaries.                                                    │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
+Navigates to the [Binary Discover screen](Binary-Discover-Screen).
 
 ### LIST
 

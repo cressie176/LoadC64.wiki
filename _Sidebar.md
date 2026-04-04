@@ -130,8 +130,9 @@
 
 - [Admin Hub Screen](Admin-Hub-Screen)
 - [General Settings Screen](General-Settings-Screen)
-- [Machine Binary List Screen](Machine-Binary-List-Screen)
-- [Machine Binary Edit Screen](Machine-Binary-Edit-Screen)
+- [Binary List Screen](Binary-List-Screen)
+- [Binary Edit Screen](Binary-Edit-Screen)
+- [Binary Discover Screen](Binary-Discover-Screen)
 
 **Appendix**
 
