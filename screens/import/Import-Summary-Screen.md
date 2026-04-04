@@ -1,6 +1,6 @@
 ## Primary Purpose
 
-Review all choices made during the import flow before confirming or managing external sources.
+Review all choices made during the import flow before confirming or managing catalogue sources.
 
 ## Main Screen Design
 
@@ -48,11 +48,11 @@ Returns to the previous screen.
 
 ### [Manage Sources] CTA
 
-Returns to the [Game Sources screen](Game-Sources-Screen) to add, change, or remove external source links. On return, any newly fetched values are available for review on the [Game Info screen](Game-Info-Screen) and [Import Media screen](Import-Media-Screen) before reaching this screen again.
+Returns to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen) to add, change, or remove catalogue links. On return, any newly fetched values are available for review on the [Game Info screen](Game-Info-Screen) and [Import Media screen](Import-Media-Screen) before reaching this screen again.
 
 ### [Confirm] CTA
 
-Applies all choices — saves the game record with current info fields, media, controls, and external ID links — and advances to the next suggestion in the import queue. Confidence tracking data is submitted to the Load!64 Catalogue.
+Applies all choices — saves the game record with current info fields, media, controls, and catalogue sources — and advances to the next suggestion in the import queue. Confidence tracking data is submitted to the Load!64 Catalogue.
 
 ## SUMMARY
 
@@ -68,14 +68,14 @@ Shows:
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Show the external sources linked during this import session<br/>
+**Purpose:** Show the catalogues linked during this import session<br/>
 
-Lists all external sources linked during this session with their IDs. Not shown if no sources were linked.
+Lists all catalogues linked during this session with their IDs. Not shown if no catalogues are linked.
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Sources: <Source>:<ID>, <Source>:<ID>                                       │
+│  Sources: <Source>, <Source>                                                 │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

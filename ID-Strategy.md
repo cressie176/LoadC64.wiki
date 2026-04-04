@@ -73,7 +73,7 @@ An rsid maps to at most one Load!64 Global ID.
 
 ### 5.1. Third-Party IDs
 
-The Load!64 Catalogue associates each Load!64 Global ID with identifiers from third-party databases. These are used to facilitate importing metadata and media from external sources. Third-party IDs are optional. Not every game will have an entry in every database.
+The Load!64 Catalogue associates each Load!64 Global ID with identifiers from third-party catalogues. These are used to facilitate importing metadata and media. Third-party catalogue IDs are optional. Not every game will have an entry in every catalogue.
 
 ## 6. Load!64 Local ID
 

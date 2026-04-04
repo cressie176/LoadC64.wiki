@@ -14,8 +14,8 @@ Index of all Load!64 screens grouped by category.
 - [Game ROM List Screen](Game-ROM-List-Screen) - View and manage ROMs associated with a game
 - [Game ROM Edit Screen](Game-ROM-Edit-Screen) - Add or edit a ROM entry
 - [Game Media Edit Screen](Game-Media-Edit-Screen) - Edit media assets for a game
-- [Game Sources Screen](Game-Sources-Screen) - View and manage external source associations for a game
-- [Game Add Source Screen](Game-Add-Source-Screen) - Link a game to an external source
+- [Game Catalogue Sources List Screen](Game-Catalogue-Sources-List-Screen) - View and manage sources for a game
+- [Game Add Catalogue Source Screen](Game-Add-Catalogue-Source-Screen) - Link a game to a third party catalogue
 - [Game Control List Screen](Game-Control-List-Screen) - View controls defined for a game
 - [Game General Control List Screen](Game-General-Control-List-Screen) - View general controls for a game
 - [Game General Control Edit Screen](Game-General-Control-Edit-Screen) - Add or edit a general control

@@ -48,7 +48,7 @@ This is the first per-game step in the import flow. What is shown depends on whe
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Not in Load!64 Catalogue — you can add details on the next screens.         │
+│  Not found in the Load!64 Catalogue — Add details on the next screens.       │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -58,11 +58,11 @@ This is the first per-game step in the import flow. What is shown depends on whe
 **Interactive:** [Skip], [Import], and [Abort] CTAs<br/>
 **Purpose:** Show the game being imported and provide the import, skip, and abort actions<br/>
 
-The title displays `Import – <title>` where `<title>` is the game title from the Load!64 Catalogue for recognised games, or the ROM filename for unrecognised games.
+The title displays `Import – <Title>` where `<Title>` is the game title from the Load!64 Catalogue for recognised games, or the ROM filename for unrecognised games.
 
 ### [Import] CTA
 
-Confirms intent to import this game. Navigates to the [Game Sources screen](Game-Sources-Screen) in import mode.
+Confirms intent to import this game. Navigates to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen) in import mode.
 
 ### [Skip] CTA
 
@@ -118,7 +118,7 @@ For unrecognised games:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Not in Load!64 Catalogue — you can add details on the next screens.         │
+│  Not found in thi Load!64 Catalogue — Add details on the next screens.       │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

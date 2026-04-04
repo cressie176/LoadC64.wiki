@@ -1,6 +1,6 @@
 ## Primary Purpose
 
-View, add, and manage external source associations for a game.
+View, add, and manage third party catalogue sources for a game.
 
 ## Main Screen Design
 
@@ -25,30 +25,7 @@ Reached from the [Game Management screen](Game-Management-Screen).
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Import mode
-
-Reached from [Import Summary screen](Import-Summary-Screen) via [Manage Sources].
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  Import – The Last Ninja – Sources                            [Add]  [Back]  │
-├──────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  To import metadata and media, fetch from a source below or add a new one.  │
-│                                                                              │
-│  LIST                                                                        │
-│  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > GameBase64: 243                                                      │  │
-│  │   MobyGames: 1234                                                      │  │
-│  └────────────────────────────────────────────────────────────────────────┘  │
-│                                                                              │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-### No sources linked
+### No catalogues linked
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -56,18 +33,16 @@ Reached from [Import Summary screen](Import-Summary-Screen) via [Manage Sources]
 │  <Game Title> – Sources                                       [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  No sources linked.                                                          │
+│  Add a source to import metadata and media.                                  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-In import mode, the instruction text replaces the "No sources linked." message when the list is empty.
+### All catalogues linked
 
-### All sources linked
-
-When all supported sources are already associated, [Add] is not shown:
+When all supported catalogues are already linked, [Add] is not shown:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -80,13 +55,24 @@ When all supported sources are already associated, [Add] is not shown:
 
 **Focusable:** [Add] (when present) and [Back] CTAs<br/>
 **Interactive:** [Add] (when present) and [Back] CTAs<br/>
-**Purpose:** Identify the game and provide access to adding sources<br/>
+**Purpose:** Identify the game and provide access to adding catalogue sources<br/>
 
-In standard mode the title is `<Game Title> – Sources`. In import mode the title is `Import – <title> – Sources`, where `<title>` is the game title from the Load!64 Catalogue for recognised games, or the ROM filename for unrecognised games.
+In standard mode the title is `<Game Title> – Sources`. In import mode the title is `Import – <Title>`, where `<Title>` is the game title from the Load!64 Catalogue for recognised games, or the ROM filename for unrecognised games.
+
+### Import mode
+
+Reached from [Import Summary screen](Import-Summary-Screen) via [Manage Sources].
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  Import – <Title>                                             [Add]  [Back]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+```
 
 ### [Add] CTA
 
-Navigates to the [Game Add Source screen](Game-Add-Source-Screen). Only shown when at least one supported source is not yet associated with this game.
+Navigates to the [Game Add Catalogue Source screen](Game-Add-Catalogue-Source-Screen). Only shown when at least one supported catalogue is not yet linked to this game.
 
 ### [Back] CTA
 
@@ -97,26 +83,26 @@ Returns to the previous screen.
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** Alphabetically by source name<br/>
-**Purpose:** View current source associations and fetch metadata and media from a selected source<br/>
+**Order:** Alphabetically by catalogue name<br/>
+**Purpose:** View current catalogue sources and fetch metadata and media from a selected catalogue<br/>
 
-Each row shows the source name and linked ID (e.g. `GameBase64: 243`).
+Each row shows the catalogue name and linked ID (e.g. `GameBase64: 243`).
 
-Selecting a row navigates to the [Game Info screen](Game-Info-Screen) in import mode for that source, allowing metadata and media to be fetched without re-entering the source and ID.
+Selecting a row navigates to the [Game Info screen](Game-Info-Screen) in import mode for that catalogue, allowing metadata and media to be fetched without re-entering the catalogue and ID.
 
 ### Context Menu
 
-| Action | Behaviour                                                            |
-|--------|----------------------------------------------------------------------|
-| Fetch  | Fetch metadata and media from this source, then navigate to the [Game Info screen](Game-Info-Screen) in import mode |
-| Remove | Opens a confirmation overlay before removing the focused association |
+| Action | Behaviour                                                                                                               |
+|--------|-------------------------------------------------------------------------------------------------------------------------|
+| Fetch  | Fetch metadata and media from this catalogue, then navigate to the [Game Info screen](Game-Info-Screen) in import mode |
+| Remove | Opens a confirmation overlay before removing the focused catalogue link                                                 |
 
 Remove confirmation overlay:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                    ┌──────────────────────────────┐                          │
-│                    │ Remove <Source>: <Id>?       │                          │
+│                    │ Remove <Source>?             │                          │
 │                    │                              │                          │
 │                    │   > Yes                      │                          │
 │                    │     No                       │                          │
@@ -126,20 +112,20 @@ Remove confirmation overlay:
 
 | Option | Behaviour                                                           |
 |--------|---------------------------------------------------------------------|
-| Yes    | Remove the association and return focus to the list                 |
+| Yes    | Remove the catalogue link and return focus to the list              |
 | No     | Close the overlay and return focus to the list                      |
 
 ## BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display confirmation messages after removing a source<br/>
+**Purpose:** Display confirmation messages after removing a catalogue link<br/>
 
-After removing a source:
+After removing a catalogue link:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <Source>: <Id> removed                                                      │
+│  <Source>  removed                                                  │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```

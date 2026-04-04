@@ -52,8 +52,8 @@ Shown when no games are queued for import (all were duplicates, unsupported, or 
 │  │  Games            0                                                    │  │
 │  │  Recognised       0                                                    │  │
 │  │  Unrecognised     0                                                    │  │
-│  │  Duplicates      14  (already in library — excluded)                   │  │
-│  │  Ignored         53  (unsupported files)                               │  │
+│  │  Duplicates      14                                                    │  │
+│  │  Unsuported      53                                                    │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -88,7 +88,7 @@ The summary always shows:
 
 - **Games** — number of games that will be processed (excludes duplicates)
 - **Recognised** — number of games whose ROMSet was found in the Load!64 Catalogue
-- **Unrecognised** — number of games whose ROMSet was not found; only the filename is available until the user links an external source
+- **Unrecognised** — number of games whose ROMSet was not found; only the filename is available until the user links an third party catalogue
 - **Duplicates** — number of games whose ROMSet already exists in the library; these are excluded from the import queue
 - **Ignored** — number of files that were not recognised ROM formats and were not processed
 

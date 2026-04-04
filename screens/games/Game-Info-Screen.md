@@ -1,6 +1,6 @@
 ## Primary Purpose
 
-Edit game info fields, and optionally review and apply values imported from an external source.
+Edit game info fields, and optionally review and apply values imported from a third party catalogue.
 
 ## Main Screen Design
 
@@ -58,12 +58,12 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 
 ### Import mode
 
-Used when reached from the import flow. Only fields where the imported value differs from the current value show the imported input and `[<]` button. Colour Encoding and True Drive Emulation are always shown but are not supplied by external sources — they are editable dropdowns in both modes.
+Used when reached from the import flow. Only fields where the imported value differs from the current value show the imported input and `[<]` button. Colour Encoding and True Drive Emulation are always shown but are not supplied by third party catalogues — they are editable dropdowns in both modes.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – Game Info                                                          │
+│  Import – Game Info - <Source>                                               │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -115,7 +115,7 @@ Used when reached from the import flow. Only fields where the imported value dif
 **Purpose:** Identify the screen and the current mode<br/>
 
 - Simple edit mode: `<Game Title> – Game Info`
-- Import mode: `Import – Game Info`
+- Import mode: `Import – <Source>`
 
 ## FORM
 
@@ -133,7 +133,7 @@ Used when reached from the import flow. Only fields where the imported value dif
 | True Drive Emulation  | Dropdown         | Yes      | Yes or No. Defaults to No.                           |
 | Notes                 | Multi-line input | No       |                                                      |
 
-In import mode, fields where the imported value differs from the current value show a read-only imported input to the right and a `[<]` button between them. Fields that already match show only the current input. Colour Encoding and True Drive Emulation are not supplied by external sources and are never shown in the two-column import layout.
+In import mode, fields where the imported value differs from the current value show a read-only imported input to the right and a `[<]` button between them. Fields that already match show only the current input. Colour Encoding and True Drive Emulation are not supplied by third party catalogues and are never shown in the two-column import layout.
 
 ### Colour Encoding values
 
@@ -185,16 +185,16 @@ After a validation error:
 
 ## Behaviour
 
-- In import mode, Escape returns to the [Game Sources screen](Game-Sources-Screen) without saving.
+- In import mode, Escape returns to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen) without saving.
 
 ## Confidence Tracking
 
-Import mode only. When [Save] is pressed, Load!64 records the outcome for each field against the external source:
+Import mode only. When [Save] is pressed, Load!64 records the outcome for each field against the third party catalogue:
 
 - Field value matches imported value → acceptance recorded
 - Field value differs from imported value (user typed their own or pressed [Reset]) → rejection recorded
 
-This data is submitted to the Load!64 Catalogue to improve confidence scores for the source. See [Game Import](Game-Import) for details.
+This data is submitted to the Load!64 Catalogue to improve confidence scores for the catalogue. See [Game Import](Game-Import) for details.
 
 ## Validation Rules
 

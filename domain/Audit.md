@@ -8,7 +8,7 @@ The audit does not modify game configuration — it only updates `GameState` and
 
 The audit scans each subdirectory of `games_directory` whose name matches the `<slug>--<id>` pattern.
 
-- **New directory, no matching `Game` row** — the user is taken through the [import process](Game-Import) to register the game, create its `ROMSet` signature, and optionally capture third-party IDs. The audit does not auto-create games.
+- **New directory, no matching `Game` row** — the user is taken through the [import process](Game-Import) to register the game, create its `ROMSet` signature, and optionally link to third party catalogues. The audit does not auto-create games.
 - **Existing `Game` row** — the game is audited as described in sections 3–6 below.
 - **`Game` row with no matching directory** — `GameState.launch_available` is set to `false`.
 

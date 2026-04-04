@@ -1,6 +1,6 @@
 ## Overview
 
-Game import analyses one or more ROM files or directories and guides the user through creating game records, associating ROMs, and optionally fetching metadata and media from external sources.
+Game import analyses one or more ROM files or directories and guides the user through creating game records, associating ROMs, and optionally fetching metadata and media from external catalogues.
 
 Import is reached from the Admin Hub via Import Games.
 
@@ -36,7 +36,7 @@ Where the heuristic would incorrectly group unrelated games (e.g. `turrican2.d64
 
 ### Online ROMSet lookup
 
-Before presenting suggestions, Load!64 computes a ROMSet ID for each candidate group and queries the Load!64 Catalogue to check whether the ROMSet is known. If a match is found, the known title, publisher, year, colour encoding, true drive emulation setting, and any associated third-party IDs are included in the suggestion. The user may accept, override, or skip.
+Before presenting suggestions, Load!64 computes a ROMSet ID for each candidate group and queries the Load!64 Catalogue to check whether the ROMSet is known. If a match is found, the known title, publisher, year, colour encoding, true drive emulation setting, and any associated catalogue IDs are included in the suggestion. The user may accept, override, or skip.
 
 ### Non-ROM files
 
@@ -65,7 +65,7 @@ For each suggested game:
 
 1. **Suggestion** — Load!64 presents what is known about the game. For recognised games, title, publisher, year, and ROM count from the Load!64 Catalogue are shown. For unrecognised games, only the filename and ROM count are shown. The user confirms they want to import the game, or skips it. See [Import Suggestion screen](Import-Suggestion-Screen).
 
-2. **Sources** — The user reviews existing source associations and fetches metadata and media from one, or adds a new source association. Catalogue-supplied IDs are pre-populated. Fetching from a source navigates through Game Info and Import Media before returning here. See [Game Sources screen](Game-Sources-Screen).
+2. **Sources** — The user reviews existing catalogue sources and fetches metadata and media from one, or adds a new catalogue source. IDs pre-populated from the Load!64 Catalogue are shown. Fetching from a catalogue navigates through Game Info and Import Media before returning here. See [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen).
 
 3. **Game info** — The user reviews and edits title, publisher, year, colour encoding, true drive emulation, and notes. If a fetch was performed, imported values are shown alongside current values for field-by-field acceptance. See [Game Info screen](Game-Info-Screen).
 

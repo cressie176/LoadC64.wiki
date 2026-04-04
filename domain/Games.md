@@ -2,7 +2,7 @@
 ```
 ┌─────────────────────────────┐                                                                                   ┌───────────────────────────────┐
 │                             │╲                                                                                 ╱│                               │
-│           Machine           │──┼────────────────────┐                                   ┌─────────────────────○─│        ThirdPartyGame         │
+│           Machine           │──┼────────────────────┐                                   ┌─────────────────────○─│   ThirdPartyCatalogueEntry    │
 │                             │╱                      │                                   │                      ╲│                               │
 └─────────────────────────────┘                       │                                   │                       └───────────────────────────────┘
                                                       ○                                   │
@@ -42,7 +42,7 @@ games/
     └── snapshots/
 ```
 
-A game represents a single C64 title in the library. Each game has exactly one [ROMSet](ROMs), one [LaunchConfiguration](Launch-Configuration), and belongs to zero or more [Compilations](Compilations). Games may also be associated with a [ThirdPartyGame](Third-Party-Games) record linking to external metadata sources.
+A game represents a single C64 title in the library. Each game has exactly one [ROMSet](ROMs), one [LaunchConfiguration](Launch-Configuration), and belongs to zero or more [Compilations](Compilations). Games may also be associated with one or more [ThirdPartyCatalogueEntry](Third-Party-Catalogues) records linking to third party catalogues such as GameBase64.
 
 Every game is added to the `"Untested Games"` compilation on import. The user removes it from that compilation once they have verified the game works correctly.
 

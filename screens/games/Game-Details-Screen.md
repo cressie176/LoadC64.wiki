@@ -31,7 +31,7 @@ Launch a game with full context.
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Sources: <Source>:<Source Id>, <Source>:<Source Id>                         │
+│  Sources: <Source>, <Source>                                                 │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -104,18 +104,18 @@ All four actions are always shown. Unavailable actions are disabled.
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display linked external IDs and contextual messages<br/>
+**Purpose:** Display linked sources and contextual messages<br/>
 
-By default, shows all external IDs linked to this game:
+By default, shows all sources linked to this game:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Sources: <Source>:<Source Id>, <Source>:<Source Id>                         │
+│  Sources: <Source>, <Source>                                                 │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-If no sources are linked, the bottom bar is empty.
+If no catalogues are linked, the bottom bar is empty.
 
 When a disabled launch action is focused, the sources line is replaced with the reason:
 

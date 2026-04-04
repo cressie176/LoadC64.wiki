@@ -24,7 +24,7 @@
 - [Game Controls](Game-Controls)
 - [Player Controls](Player-Controls)
 - [Control Assignments](Control-Assignments)
-- [Third-Party Games](Third-Party-Games)
+- [Catalogues](Third-Party-Catalogues)
 
 **[Machines](Machines)**
 

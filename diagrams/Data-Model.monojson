@@ -591,7 +591,7 @@
       "inset_top" : 1,
       "object_id" : "1F3DBF80-3CA9-4666-8038-CDF81A96FFCD",
       "position" : 0,
-      "text" : "id: integer [pk]\ngame_id: integer [fk, unique(1)]\nthird_party_id: integer [fk, unique(1)]\nthird_party_game_id: integer [unique(ThirdParty), required]\n",
+      "text" : "id: integer [pk]\ngame_id: integer [fk, unique(1)]\ncatalogue_id: integer [fk, unique(1)]\ncatalogue_entry_id: integer [unique(ThirdParty), required]\n",
       "type_id" : 27
     },
     {
@@ -980,7 +980,7 @@
       "frame_anchor_ref" : "D52C9B52-19E1-4CAE-BF02-5633430983DD",
       "frame_size" : "33,5",
       "model_text" : "AB59ED7C-1196-4B5E-9325-3B933247974D",
-      "name" : "ThirdParty",
+      "name" : "ThirdPartyCatalogue",
       "object_id" : "32D05540-9558-46AD-9D48-F162BC2CBC58",
       "origin" : "102,-4",
       "position_refs" : [
@@ -2479,7 +2479,7 @@
     {
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "object_id" : "816E8785-F19A-4F08-9A8A-2CF3984ED679",
-      "text" : "ThirdPartyGame",
+      "text" : "ThirdPartyCatalogueEntry",
       "type_id" : 27
     },
     {
@@ -3185,7 +3185,7 @@
       "frame_anchor_ref" : "2D736F45-436E-424B-802B-DDDEA24237E7",
       "frame_size" : "67,5",
       "model_text" : "816E8785-F19A-4F08-9A8A-2CF3984ED679",
-      "name" : "ThirdPartyGame",
+      "name" : "ThirdPartyCatalogueEntry",
       "object_id" : "A9F4D619-B22D-4AAC-8CEE-BA57B1EFB3FF",
       "origin" : "157,-4",
       "position_refs" : [
@@ -3252,7 +3252,7 @@
     {
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "object_id" : "AB59ED7C-1196-4B5E-9325-3B933247974D",
-      "text" : "ThirdParty",
+      "text" : "ThirdPartyCatalogue",
       "type_id" : 27
     },
     {
