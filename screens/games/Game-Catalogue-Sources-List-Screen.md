@@ -57,7 +57,7 @@ When all supported catalogues are already linked, [Add] is not shown:
 **Interactive:** [Add] (when present) and [Back] CTAs<br/>
 **Purpose:** Identify the game and provide access to adding catalogue sources<br/>
 
-In standard mode the title is `<Game Title> – Sources`. In import mode the title is `Import – <Title>`, where `<Title>` is the game title from the Load!64 Catalogue for recognised games, or the ROM filename for unrecognised games.
+In standard mode the title is `<Game Title> – Sources`. In import mode the title is `Import – <Title>`. See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
 
 ### Import mode
 

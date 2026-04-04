@@ -27,7 +27,7 @@ Review and configure the controls for the game being imported before completing 
 **Interactive:** [Add Player], [Next], and [Back] CTAs<br/>
 **Purpose:** Show the game being imported and provide player management and progression actions<br/>
 
-The title displays `Import – <title>` where `<title>` is the game title from the Load!64 Catalogue for recognised games, or the ROM filename for unrecognised games.
+The title displays `Import – <Title>`. See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
 
 ### [Add Player] CTA
 

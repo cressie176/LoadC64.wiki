@@ -40,7 +40,7 @@ Review all choices made during the import flow before confirming or managing cat
 **Interactive:** [Manage Sources], [Confirm], and [Back] CTAs<br/>
 **Purpose:** Show the game being imported and provide final actions<br/>
 
-The title displays `Import – <title>` where `<title>` is the game title from the Load!64 Catalogue for recognised games, or the ROM filename for unrecognised games.
+The title displays `Import – <Title>`. See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
 
 ### [Back] CTA
 
