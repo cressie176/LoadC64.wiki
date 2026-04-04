@@ -16,6 +16,8 @@ When adding a new family:
 │  │ _                                                                      │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
+│  [Save]   [Cancel]                                                           │
+│                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
@@ -32,6 +34,8 @@ When renaming an existing family:
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │ Logitech_                                                              │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+│  [Save]   [Cancel]                                                           │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -51,6 +55,11 @@ When renaming an existing family:
 **Interactive:** Yes<br/>
 **Purpose:** Enter or edit the family name<br/>
 
+### [Save] / [Cancel]
+
+- [Save] validates and saves the name. On success, navigates to the [Control List screen](Control-List-Screen) for the new family (when adding) or returns to the [Controller Family List screen](Controller-Family-List-Screen) (when renaming).
+- [Cancel] discards changes and returns to the previous screen.
+
 ### BOTTOM BAR
 
 **Focusable:** No<br/>
@@ -68,13 +77,12 @@ After a validation error:
 
 ### Behaviour
 
-- When adding: input is empty on entry. Enter creates the family and navigates to the [Control List screen](Control-List-Screen) for the new family.
-- When renaming: input is pre-populated with the current name. Enter saves the new name, updates any controller references, and returns to the [Controller Family List screen](Controller-Family-List-Screen).
-- Escape cancels and returns to the previous screen without making changes.
-- If validation fails, the error is shown in the bottom bar and the input remains open.
+- When adding: input is empty on entry.
+- When renaming: input is pre-populated with the current name.
+- If validation fails, the error is shown in the bottom bar and the form remains open.
 
 ### Validation Rules
 
-| Name        | Type   | Required | Notes                                                              |
-|-------------|--------|----------|--------------------------------------------------------------------|
-| Family Name | String | Yes      | Must not be empty and must not duplicate an existing family name   |
+| Name        | Type   | Required | Notes                                                            |
+|-------------|--------|----------|------------------------------------------------------------------|
+| Family Name | String | Yes      | Must not be empty and must not duplicate an existing family name |

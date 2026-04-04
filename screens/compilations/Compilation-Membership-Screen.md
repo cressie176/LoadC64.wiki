@@ -1,21 +1,39 @@
 ## Primary Purpose
 
-Select a game to add to a user-defined compilation.
+Select one or more games to add to a user-defined compilation.
 
 ## Main Screen Design
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Compilation Name> – Add Game                                               │
+│  <Compilation Name> – Add Games                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  GAMES LIST                                                                  │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > Bomb Jack              Elite Systems    1986                         │  │
-│  │   Commando               Elite Systems    1985                         │  │
-│  │   Green Beret            Imagine          1986                         │  │
+│  │ > [x] Bomb Jack              Elite Systems    1986                     │  │
+│  │   [ ] Commando               Elite Systems    1985                     │  │
+│  │   [x] Green Beret            Imagine          1986                     │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+│  [Save]   [Cancel]                                                           │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  2 selected                                                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+If all games are already in the compilation:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Compilation Name> – Add Games                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  All games are already in this compilation.                                  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -30,32 +48,44 @@ Select a game to add to a user-defined compilation.
 
 ### GAMES LIST
 
-**Type:** Single-selection vertical list<br/>
+**Type:** Multi-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
 **Order:** Alphabetically by sort title<br/>
-**Purpose:** Browse all games not already in the compilation and select one to add<br/>
+**Purpose:** Browse games not already in the compilation and select one or more to add<br/>
 
 Only games not already in the compilation are shown.
 
 Each row shows:
+- A checkbox indicating pending selection (`[x]` selected, `[ ]` unselected)
 - Game title
 - Publisher (shown as `—` if not set)
 - Year (shown as `—` if not set)
 
 Long titles and publisher names are truncated to fit the available column width.
 
+Selecting a row toggles its pending state. No changes are saved until [Save] is activated.
+
 The list supports alphabetical jump navigation. See [Game List Navigation](User-Experience#game-list-navigation).
 
-Selecting a game adds it to the compilation and returns to the [Compilation Details screen](Compilation-Details-Screen).
+### [Save] / [Cancel]
+
+- [Save] adds all selected games to the compilation and returns to the [Compilation Details screen](Compilation-Details-Screen). If no games are selected, [Save] returns without making changes.
+- [Cancel] discards all selections and returns to the [Compilation Details screen](Compilation-Details-Screen).
 
 ### BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Structural consistency with other screens. No messages are shown on this screen.<br/>
+**Purpose:** Display the current selection count<br/>
 
-### Behaviour
+Shows the number of games currently selected:
 
-- Selecting a game adds it to the compilation and returns to the [Compilation Details screen](Compilation-Details-Screen).
-- Escape cancels and returns to the [Compilation Details screen](Compilation-Details-Screen) without making changes.
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <n> selected                                                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+When no games are selected, the bottom bar is empty.

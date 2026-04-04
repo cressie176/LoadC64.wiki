@@ -5,6 +5,7 @@ Provide the primary navigation entry point for Load!64 administrative configurat
 ## Secondary Purpose
 
 - Provide access to the Audit screen
+- Quit the application
 
 The Admin Hub is reached from the [Admin] CTA on the Game Carousel. This screen performs no state mutation. It is strictly navigational.
 
@@ -13,7 +14,7 @@ The Admin Hub is reached from the [Admin] CTA on the Game Carousel. This screen 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Administration                                                      [Exit]  │
+│  Administration                                                      [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -25,6 +26,7 @@ The Admin Hub is reached from the [Admin] CTA on the Game Carousel. This screen 
 │  │   Compilations                                                         │  │
 │  │   Import Games                                                         │  │
 │  │   Audit                                                                │  │
+│  │   Quit Load!64                                                         │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -34,13 +36,36 @@ The Admin Hub is reached from the [Admin] CTA on the Game Carousel. This screen 
 
 ### TOP BAR
 
-**Focusable:** [Exit] CTA only<br/>
-**Interactive:** [Exit] CTA only<br/>
-**Purpose:** Identify the current screen and provide an exit action<br/>
+**Focusable:** [Back] CTA only<br/>
+**Interactive:** [Back] CTA only<br/>
+**Purpose:** Identify the current screen and provide navigation back to the carousel<br/>
 
-### [Exit] CTA
+### [Back] CTA
 
-Opens the Exit confirmation overlay.
+Returns to the [Game Carousel screen](Game-Carousel-Screen).
+
+### LIST
+
+**Type:** Single-selection vertical list<br/>
+**Focusable:** Yes (primary focus region)<br/>
+**Interactive:** Yes<br/>
+**Order:** Fixed<br/>
+**Purpose:** Navigate to administrative sub-screens or quit the application<br/>
+
+Focus wraps vertically. Returning from a sub-screen restores focus to the previously selected item.
+
+| Item                | Behaviour                                                                          |
+|---------------------|------------------------------------------------------------------------------------|
+| General Settings    | Navigate to the [General Settings screen](General-Settings-Screen)                 |
+| Controller Families | Navigate to the [Controller Family List screen](Controller-Family-List-Screen)     |
+| Controllers         | Navigate to the [Controller List screen](Controller-List-Screen)                   |
+| Profiles            | Navigate to the [Profile List screen](Profile-List-Screen)                         |
+| Compilations        | Navigate to the [Compilation List screen](Compilation-List-Screen)                 |
+| Import Games        | Navigate to the [Import Games screen](Import-Games-Screen)                         |
+| Audit               | Navigate to the [Audit screen](Audit-Screen)                                       |
+| Quit Load!64        | Opens the Quit confirmation overlay                                                |
+
+### Quit Load!64
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -56,27 +81,7 @@ Opens the Exit confirmation overlay.
 | Option | Behaviour                                          |
 |--------|----------------------------------------------------|
 | Yes    | Exit the application                               |
-| No     | Close the overlay and return to the list           |
-
-### LIST
-
-**Type:** Single-selection vertical list<br/>
-**Focusable:** Yes (primary focus region)<br/>
-**Interactive:** Yes<br/>
-**Order:** Fixed<br/>
-**Purpose:** Navigate to administrative sub-screens<br/>
-
-Focus wraps vertically. Returning from a sub-screen restores focus to the previously selected item.
-
-| Item                | Behaviour                                                                          |
-|---------------------|------------------------------------------------------------------------------------|
-| General Settings    | Navigate to the [General Settings screen](General-Settings-Screen)                 |
-| Controller Families | Navigate to the [Controller Family List screen](Controller-Family-List-Screen)     |
-| Controllers         | Navigate to the [Controller List screen](Controller-List-Screen)                   |
-| Profiles            | Navigate to the [Profile List screen](Profile-List-Screen)                         |
-| Compilations        | Navigate to the [Compilation List screen](Compilation-List-Screen)                 |
-| Import Games        | Navigate to the [Import Games screen](Import-Games-Screen)                         |
-| Audit               | Navigate to the [Audit screen](Audit-Screen)                                       |
+| No     | Close the overlay and return focus to the list     |
 
 ### BOTTOM BAR
 

@@ -7,7 +7,7 @@ Review and configure the controls for the game being imported before completing 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – Controls                    [Add Player]  [Remove Player]  [Next]  │
+│  Import – Controls                             [Add Player]  [Next]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -23,19 +23,46 @@ Review and configure the controls for the game being imported before completing 
 
 ### TOP BAR
 
-**Focusable:** [Add Player], [Remove Player], and [Next] CTAs only<br/>
-**Interactive:** [Add Player], [Remove Player], and [Next] CTAs only<br/>
+**Focusable:** [Add Player], [Next], and [Back] CTAs<br/>
+**Interactive:** [Add Player], [Next], and [Back] CTAs<br/>
 **Purpose:** Identify the current step and provide player management and progression actions<br/>
-
-[Remove Player] is disabled unless the last player row is focused.
 
 ### [Add Player] CTA
 
 Adds the next player by cloning Player 1's control definitions. Navigates to the [Game Player Control List screen](Game-Player-Control-List-Screen) for the new player immediately after creation.
 
-### [Remove Player] CTA
+### [Next] CTA
 
-Only active when the last player row is focused. Opens a confirmation overlay before removing that player and all their control assignments.
+Navigates to the [Import Summary screen](Import-Summary-Screen).
+
+### [Back] CTA
+
+Returns to the previous screen.
+
+### LIST
+
+**Type:** Single-selection vertical list<br/>
+**Focusable:** Yes (primary focus region)<br/>
+**Interactive:** Yes<br/>
+**Order:** General Controls first, then Player 1, Player 2, etc.<br/>
+**Purpose:** Navigate to controls for each player or the general controls<br/>
+
+General Controls and Player 1 are always present.
+
+| Row              | Behaviour                                                                            |
+|------------------|--------------------------------------------------------------------------------------|
+| General Controls | Navigate to the [Game General Control List screen](Game-General-Control-List-Screen) |
+| Player `<n>`     | Navigate to the [Game Player Control List screen](Game-Player-Control-List-Screen)   |
+
+### Context Menu
+
+Only available on Player rows. Not available on General Controls.
+
+| Action        | Behaviour                                                                                            |
+|---------------|------------------------------------------------------------------------------------------------------|
+| Remove Player | Only shown on the last player row. Opens a confirmation overlay before removing that player and all their control assignments. |
+
+Remove Player confirmation overlay:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -52,25 +79,6 @@ Only active when the last player row is focused. Opens a confirmation overlay be
 |--------|------------------------------------------------------------------------|
 | Yes    | Remove the player and all their controls and return focus to the list  |
 | No     | Close the overlay and return focus to the list                         |
-
-### [Next] CTA
-
-Navigates to the [Import Summary screen](Import-Summary-Screen).
-
-### LIST
-
-**Type:** Single-selection vertical list<br/>
-**Focusable:** Yes (primary focus region)<br/>
-**Interactive:** Yes<br/>
-**Order:** General Controls first, then Player 1, Player 2, etc.<br/>
-**Purpose:** Navigate to controls for each player or the general controls<br/>
-
-General Controls and Player 1 are always present.
-
-| Row              | Behaviour                                                                            |
-|------------------|--------------------------------------------------------------------------------------|
-| General Controls | Navigate to the [Game General Control List screen](Game-General-Control-List-Screen) |
-| Player `<n>`     | Navigate to the [Game Player Control List screen](Game-Player-Control-List-Screen)   |
 
 ### BOTTOM BAR
 

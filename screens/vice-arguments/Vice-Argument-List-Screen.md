@@ -7,7 +7,7 @@ View and manage VICE command-line arguments for a profile or launch configuratio
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> VICE Arguments                                     [Add]  [Delete]  │
+│  <Owner> VICE Arguments                                       [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -27,7 +27,7 @@ If no arguments have been set:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> VICE Arguments                                               [Add]  │
+│  <Owner> VICE Arguments                                       [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Select Add to add a VICE argument.                                          │
@@ -37,41 +37,21 @@ If no arguments have been set:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When no arguments exist, [Delete] is not shown.
-
 ### TOP BAR
 
-**Focusable:** [Add] and [Delete] CTAs only<br/>
-**Interactive:** [Add] and [Delete] CTAs only<br/>
-**Purpose:** Display the owner name and provide actions to add and delete VICE arguments<br/>
+**Focusable:** [Add] and [Back] CTAs<br/>
+**Interactive:** [Add] and [Back] CTAs<br/>
+**Purpose:** Display the owner name and provide access to add VICE arguments<br/>
 
 `<Owner>` is the name of the profile or launch configuration that owns these arguments.
-
-[Delete] is not shown when the list is empty. [Delete] is disabled when the focused row is inherited from a parent owner.
 
 ### [Add] CTA
 
 Navigates to the [Vice Argument Edit screen](Vice-Argument-Edit-Screen) with empty fields.
 
-### [Delete] CTA
+### [Back] CTA
 
-Disabled when the focused row is inherited from a parent owner. When active, opens a confirmation overlay before deleting the focused argument.
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                    ┌──────────────────────────────┐                          │
-│                    │ Delete <Argument Name>?      │                          │
-│                    │                              │                          │
-│                    │   > Yes                      │                          │
-│                    │     No                       │                          │
-│                    └──────────────────────────────┘                          │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-| Option | Behaviour                                                              |
-|--------|------------------------------------------------------------------------|
-| Yes    | Delete the argument and return focus to the list                       |
-| No     | Close the overlay and return focus to the list                         |
+Returns to the previous screen.
 
 ### LIST
 
@@ -91,6 +71,32 @@ Each row shows:
 Selecting a row owned by the current owner navigates to the [Vice Argument Edit screen](Vice-Argument-Edit-Screen) pre-populated with its name and value.
 
 Selecting an inherited row navigates to the [Vice Argument Edit screen](Vice-Argument-Edit-Screen) pre-populated with the parent's values. Saving adds a new argument to this owner. Unlike environment variables, this does not override the inherited argument — both will be passed to VICE, with higher-priority sources taking precedence where VICE treats them as conflicting.
+
+### Context Menu
+
+Only available on rows owned by the current owner. Not available on inherited rows.
+
+| Action | Behaviour                                                                  |
+|--------|----------------------------------------------------------------------------|
+| Delete | Opens a confirmation overlay before deleting the focused argument          |
+
+Delete confirmation overlay:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Delete <Argument Name>?      │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Option | Behaviour                                                              |
+|--------|------------------------------------------------------------------------|
+| Yes    | Delete the argument and return focus to the list                       |
+| No     | Close the overlay and return focus to the list                         |
 
 ### BOTTOM BAR
 

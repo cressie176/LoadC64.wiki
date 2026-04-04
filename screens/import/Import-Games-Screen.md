@@ -1,26 +1,26 @@
 ## Primary Purpose
 
-Select a ROM source path and analyse its contents.
+Select a ROM source path and discover its contents.
 
 ## Main Screen Design
 
 ### Idle state
 
-Shown on first entry, before analysis has been run.
+Shown on first entry, before discovery has been run.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games                                                                │
+│  Import Games                                                        [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │                   ┌───────────────────────────────────────┐            │  │
-│  │   Path            │ _                                     │  [Browse]  │  │
+│  │  Path             │ _                                     │  [Browse]  │  │
 │  │                   └───────────────────────────────────────┘            │  │
 │  │                                                                        │  │
-│  │   [Analyse]                                                            │  │
+│  │  [Discover]                                                            │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -28,14 +28,14 @@ Shown on first entry, before analysis has been run.
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Analysing state
+### Discovering state
 
 Shown while Load!64 is grouping ROMs, computing ROMSet IDs, and querying the online service.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games                                                                │
+│  Import Games                                                        [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -44,37 +44,41 @@ Shown while Load!64 is grouping ROMs, computing ROMSet IDs, and querying the onl
 │  │   Path            │ /Users/me/Downloads/roms/             │  [Browse]  │  │
 │  │                   └───────────────────────────────────────┘            │  │
 │  │                                                                        │  │
-│  │   [Analyse]                                                            │  │
+│  │   [Discover]                                                           │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Analysing…                                                                  │
+│  Discovering…                                                                  │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ## TOP BAR
 
-**Focusable:** No<br/>
-**Interactive:** No<br/>
+**Focusable:** [Back] CTA only<br/>
+**Interactive:** [Back] CTA only<br/>
 **Purpose:** Identify the current screen<br/>
+
+### [Back] CTA
+
+Returns to the previous screen.
 
 ## FORM
 
 **Type:** Form<br/>
 **Focusable:** Yes (primary focus region)<br/>
-**Interactive:** Yes (idle state only; non-interactive while analysing)<br/>
-**Purpose:** Specify the ROM source path and trigger analysis<br/>
+**Interactive:** Yes (idle state only; non-interactive while discovering)<br/>
+**Purpose:** Specify the ROM source path and trigger discovery<br/>
 
 ### Path
 
 The file system path to a ROM file, ZIP file, or directory. Can be typed directly or selected via the OS file picker opened by [Browse]. Accepts all input types described in [Game Import](Game-Import).
 
-### [Analyse] CTA
+### [Discover] CTA
 
-Validates the path and begins analysis. Load!64 groups ROM files, computes ROMSet IDs, queries the Load!64 online service for known matches, and identifies duplicates already present in the library. While analysis is in progress the form is non-interactive and the bottom bar displays `Analysing…`.
+Validates the path and begins discovery. Load!64 groups ROM files, computes ROMSet IDs, queries the Load!64 online service for known matches, and identifies duplicates already present in the library. While discovery is in progress the form is non-interactive and the bottom bar displays `Discovering…`.
 
-On completion, navigates to the [Import Analysis screen](Import-Analysis-Screen).
+On completion, navigates to the [Import Discovery screen](Import-Discovery-Screen).
 
 On error, an error message is shown in the bottom bar and the form remains active.
 
@@ -82,18 +86,18 @@ On error, an error message is shown in the bottom bar and the form remains activ
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display analysis progress and errors<br/>
+**Purpose:** Display discovery progress and errors<br/>
 
-While analysing:
+While discovering:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Analysing…                                                                  │
+│  Discovering…                                                                  │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-After an analysis error:
+After an discovery error:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -104,7 +108,7 @@ After an analysis error:
 
 ## Behaviour
 
-- [Analyse] is disabled while analysis is in progress.
+- [Discover] is disabled while discovery is in progress.
 
 ## Validation Rules
 

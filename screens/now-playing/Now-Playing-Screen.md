@@ -19,7 +19,8 @@ The Now Playing screen is an in-session overlay displayed after launching VICE. 
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  <Game Title> – <Publisher> – <Year> (Paused)                                │
+│ TOP BAR                                                                      │
+│  <Game Title> – <Publisher> – <Year> (Paused)                        [Quit]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ACTIONS                                     PREVIEW                         │
@@ -30,30 +31,54 @@ The Now Playing screen is an in-session overlay displayed after launching VICE. 
 │  │   Take screenshot                 │      │                             │  │
 │  │   Take snapshot                   │      └─────────────────────────────┘  │
 │  │   View controls                   │                                       │
-│  │   Quit game                       │                                       │
 │  └───────────────────────────────────┘                                       │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│  BOTTOM BAR                                                                  │
+│ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### TOP BAR
 
-**Focusable:** No
-**Interactive:** No
-**Purpose:** Display game metadata with paused indicator
+**Focusable:** [Quit] CTA only<br/>
+**Interactive:** [Quit] CTA only<br/>
+**Purpose:** Display game metadata with paused indicator and provide the quit action<br/>
 
 Displays the game title, publisher, year, and a "(Paused)" indicator to show VICE is paused.
 
+### [Quit] CTA
+
+Opens a confirmation overlay before quitting the game session.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Quit game?                   │                          │
+│                    │                              │                          │
+│                    │ VICE will close and you will │                          │
+│                    │ return to Load!64.           │                          │
+│                    │                              │                          │
+│                    │   > No                       │                          │
+│                    │     Yes                      │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Option | Behaviour                                                                 |
+|--------|---------------------------------------------------------------------------|
+| No     | Close the overlay and return focus to the ACTIONS list                    |
+| Yes    | Close VICE and return to the [Game Carousel screen](Game-Carousel-Screen) |
+
+No is the default selection to prevent accidental quits.
+
 ### ACTIONS
 
-**Type:** Single-selection vertical list
-**Focusable:** Yes (primary focus region)
-**Interactive:** Yes
-**Constraints:** Only one item focused at a time
-**Order:** Fixed
-**Purpose:** Manage the running game session
+**Type:** Single-selection vertical list<br/>
+**Focusable:** Yes (primary focus region)<br/>
+**Interactive:** Yes<br/>
+**Constraints:** Only one item focused at a time<br/>
+**Order:** Fixed<br/>
+**Purpose:** Manage the running game session<br/>
 
 | Action              | Behaviour                                                                           |
 |---------------------|-------------------------------------------------------------------------------------|
@@ -63,7 +88,6 @@ Displays the game title, publisher, year, and a "(Paused)" indicator to show VIC
 | Take screenshot     | Navigate to the [Screenshot screen](Now-Playing-Screenshot-Screen)                  |
 | Take snapshot       | Navigate to the [Snapshot screen](Now-Playing-Snapshot-Screen)                      |
 | View controls       | Navigate to the [Controls screen](Controls-Screen)                                  |
-| Quit game           | Navigate to the [Quit screen](Now-Playing-Quit-Screen)                              |
 
 Swap disks is only shown for disk-based games, and only enabled if more than one disk is available.
 
@@ -77,17 +101,17 @@ Selecting this item navigates to the [Snapshot screen](Now-Playing-Snapshot-Scre
 
 ### PREVIEW
 
-**Focusable:** No
-**Interactive:** No
-**Purpose:** Display the gameplay screenshot for the current game
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Display the gameplay screenshot for the current game<br/>
 
 Displays the game's gameplay screenshot, or a neutral placeholder if none has been assigned. Always displayed at 4:3 aspect ratio.
 
 ### BOTTOM BAR
 
-**Focusable:** No
-**Interactive:** No
-**Purpose:** Display contextual status messages based on the selected action
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Display contextual status messages based on the selected action<br/>
 
 | Selected action     | Message                                          |
 |---------------------|--------------------------------------------------|
@@ -97,7 +121,6 @@ Displays the game's gameplay screenshot, or a neutral placeholder if none has be
 | Take screenshot     | `Take a screenshot`                              |
 | Take snapshot       | `Take a snapshot`                                |
 | View controls       | `View control mappings`                          |
-| Quit game           | `Quit game`                                      |
 
 After swapping joystick ports the message updates immediately to reflect the new mapping:
 

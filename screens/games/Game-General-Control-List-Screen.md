@@ -11,7 +11,7 @@ General controls are machine key controls that apply regardless of player — ty
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – General Controls                            [Add]  [Delete]  │
+│  <Game Title> – General Controls                    [Add]  [Delete]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROLS LIST                                                               │
@@ -31,7 +31,7 @@ If no general controls have been defined:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – General Controls                                      [Add]  │
+│  <Game Title> – General Controls                              [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Select Add to add a general control.                                        │
@@ -45,9 +45,13 @@ When no controls exist, [Delete] is not shown.
 
 ### TOP BAR
 
-**Focusable:** [Add] and [Delete] CTAs only<br/>
-**Interactive:** [Add] and [Delete] CTAs only<br/>
+**Focusable:** [Add], [Delete], and [Back] CTAs<br/>
+**Interactive:** [Add], [Delete], and [Back] CTAs<br/>
 **Purpose:** Display the game name and provide actions to add and delete general controls<br/>
+
+### [Back] CTA
+
+Returns to the previous screen.
 
 ### [Add] CTA
 

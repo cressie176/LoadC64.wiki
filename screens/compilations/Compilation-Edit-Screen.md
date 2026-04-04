@@ -4,8 +4,6 @@ Create a new user-defined game compilation, or rename an existing one.
 
 ## Main Screen Design
 
-CLAUDE: Add the concept of a Hot Key which will quickly add a game to a compilation from the carousel. You may need to update navigation/Game-List-Navigation.md too, although strictly this isn't navigation
-
 When adding a new compilation:
 
 ```
@@ -17,6 +15,8 @@ When adding a new compilation:
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │ _                                                                      │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+│  [Save]   [Cancel]                                                           │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -34,6 +34,8 @@ When renaming an existing compilation:
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │ Favourites_                                                            │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+│  [Save]   [Cancel]                                                           │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -53,6 +55,11 @@ When renaming an existing compilation:
 **Interactive:** Yes<br/>
 **Purpose:** Enter or edit the compilation name<br/>
 
+### [Save] / [Cancel]
+
+- [Save] validates and saves the name. On success, navigates to the [Compilation Details screen](Compilation-Details-Screen) (when adding) or returns to the [Compilation List screen](Compilation-List-Screen) (when renaming).
+- [Cancel] discards changes and returns to the [Compilation List screen](Compilation-List-Screen).
+
 ### BOTTOM BAR
 
 **Focusable:** No<br/>
@@ -70,13 +77,12 @@ After a validation error:
 
 ### Behaviour
 
-- When adding: input is empty on entry. Enter creates the compilation and navigates to the [Compilation Details screen](Compilation-Details-Screen).
-- When renaming: input is pre-populated with the current name. Enter saves the new name and returns to the [Compilation List screen](Compilation-List-Screen).
-- Escape cancels and returns to the [Compilation List screen](Compilation-List-Screen) without making changes.
-- If validation fails, the error is shown in the bottom bar and the input remains open.
+- When adding: input is empty on entry.
+- When renaming: input is pre-populated with the current name.
+- If validation fails, the error is shown in the bottom bar and the form remains open.
 
 ### Validation Rules
 
-| Name             | Type   | Required | Notes                                                                                        |
-|------------------|--------|----------|----------------------------------------------------------------------------------------------|
-| Compilation Name | String | Yes      | Must not be empty, must not be "All Games", must not duplicate an existing compilation name  |
+| Name             | Type   | Required | Notes                                                                                       |
+|------------------|--------|----------|---------------------------------------------------------------------------------------------|
+| Compilation Name | String | Yes      | Must not be empty, must not be "All Games", must not duplicate an existing compilation name |

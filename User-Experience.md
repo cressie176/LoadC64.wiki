@@ -124,20 +124,18 @@ CAROUSEL SCREEN
   │         └─ (Move / Copy) ──────────────> LIST PICKER SUB-VIEW
   │            <──────────────────────────── (Escape / Back or confirm) ────────┘
   │
-  ├─ ([Admin] CTA) ────────────────────────> ADMIN HUB SCREEN
-  │  <──────────────────────── (Escape / Back) ────────────────────────────────┘
-  │
-  └─ (Escape / Back) ──────────────────────> QUIT CONFIRMATION (modal)
-     <──────────────────────── (No / Escape / Back) ──────────────────────────┘
+  └─ ([Admin] CTA) ────────────────────────> ADMIN HUB SCREEN
+     <──────────────────────── (Escape / Back) ────────────────────────────────┘
            │
-           └─ (Yes) ────────────────────────> EXIT APPLICATION
+           └─ (Quit Load!64) ──────────────> EXIT APPLICATION
 ```
 
 Rules:
 
 - Escape/Back never skips screens in the navigation stack
 - Overlays always close before navigating to the previous screen
-- Exit confirmation appears only from the root screen (Carousel)
+- Escape does nothing on the Carousel — it is the root screen
+- Quitting the application is done via the Quit Load!64 action in the Admin Hub
 - Sub-views return to their parent view with focus restored
 
 ### Tab
@@ -153,6 +151,8 @@ Tab moves between focus regions and top-bar CTAs. It never cycles through indivi
 
 **Tab order:** Primary content region first, then top-bar CTAs left to right. Shift+Tab reverses this. Focus wraps — tabbing past the last CTA returns to the primary content region.
 
+Every screen except the Carousel has at least one top-bar CTA ([Back]) so Tab always reaches the top bar.
+
 ### Text Inputs
 
 When a text input is active:
@@ -162,7 +162,7 @@ When a text input is active:
 | A / Select | Enter    | Save and return   |
 | Back       | Escape   | Cancel and return |
 
-The bottom bar always shows: `Enter to save. Escape to cancel.`
+The keyboard shortcuts Enter (save) and Escape (cancel) mirror the controller bindings and are always available in text input contexts.
 
 ### Keyboard Navigation
 
@@ -183,10 +183,12 @@ Game list navigation defines how the user moves through games on the Game Carous
 
 #### Compilation screens (vertical)
 
-| Controller  | Keyboard   | Behaviour             |
-|-------------|------------|-----------------------|
-| D-Pad Up    | Up Arrow   | Move to previous game |
-| D-Pad Down  | Down Arrow | Move to next game     |
+| Controller           | Keyboard   | Behaviour                                                    |
+|----------------------|------------|--------------------------------------------------------------|
+| D-Pad Up             | Up Arrow   | Move to previous game                                        |
+| D-Pad Down           | Down Arrow | Move to next game                                            |
+| Left Thumbstick Up   | —          | Move to previous game; speed proportional to axis deflection |
+| Left Thumbstick Down | —          | Move to next game; speed proportional to axis deflection     |
 
 #### Section Navigation
 
@@ -215,10 +217,56 @@ This allows both precise single-step movement and rapid traversal of large libra
 
 #### Context Summary
 
-| Feature            | Carousel | Compilation |
-|--------------------|----------|-------------|
-| D-Pad Left / Right | Game     | —           |
-| D-Pad Up / Down    | Section  | Game        |
-| Left Thumbstick    | Game     | —           |
-| Shoulder / Page    | Section  | Section     |
-| A–Z / 0–9 jump     | ✓        | ✓           |
+| Feature                    | Carousel | Compilation |
+|----------------------------|----------|-------------|
+| D-Pad Left / Right         | Game     | —           |
+| D-Pad Up / Down            | Section  | Game        |
+| Left Thumbstick Left/Right | Game     | —           |
+| Left Thumbstick Up/Down    | —        | Game        |
+| Shoulder / Page            | Section  | Section     |
+| A–Z / 0–9 jump             | ✓        | ✓           |
+
+
+## Controller Navigation
+
+This section defines how controller buttons interact with lists, context menus, and top-bar CTAs across all screens. These bindings apply everywhere unless a screen explicitly documents an exception.
+
+### Focus Regions and Top-Bar CTAs
+
+| Controller   | Keyboard  | Behaviour                                                                             |
+|--------------|-----------|---------------------------------------------------------------------------------------|
+| Button North | Tab       | Cycle focus forward to the next region (primary content → top bar → primary content) |
+| D-Pad Left   | Shift+Tab | Move focus to the previous top-bar CTA (when focus is in top bar)                    |
+| D-Pad Right  | Tab       | Move focus to the next top-bar CTA (when focus is in top bar)                        |
+| Button South | Enter     | Activate the focused top-bar CTA (when focus is in top bar)                          |
+
+Every screen except the Carousel has at least one top-bar CTA ([Back]), so Button North always reaches the top bar.
+
+On entering a screen, focus lands on the primary content region, not the top bar.
+
+### Context Menu
+
+| Controller   | Keyboard | Behaviour                                                               |
+|--------------|----------|-------------------------------------------------------------------------|
+| Button West  | —        | Open the context menu for the focused item; or close it if already open |
+| D-Pad Up     | Up       | Move to the previous context menu item (when context menu is open)     |
+| D-Pad Down   | Down     | Move to the next context menu item (when context menu is open)         |
+| Button South | Enter    | Activate the focused context menu item                                  |
+
+Context menus contain actions that apply to the currently focused list item. If only one context action is available for the focused item, Button West executes it directly without showing a menu (with a confirmation overlay if the action is destructive).
+
+### Reorder Mode
+
+Some context menus include a Reorder action for lists where items have a user-defined order. Selecting Reorder closes the menu and places the focused item into reorder mode.
+
+While in reorder mode:
+
+| Controller   | Keyboard | Behaviour                            |
+|--------------|----------|--------------------------------------|
+| D-Pad Up     | Up       | Move the held item one position up   |
+| D-Pad Down   | Down     | Move the held item one position down |
+| Button South | Enter    | Confirm and place the item           |
+
+To abort a reorder, move the item back to its original position before confirming with Button South.
+
+The held item must have a distinct visual treatment to make reorder mode unambiguous. The exact visual treatment is an implementation decision.

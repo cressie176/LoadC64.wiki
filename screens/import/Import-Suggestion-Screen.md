@@ -11,7 +11,7 @@ This is the first per-game step in the import flow. What is shown depends on whe
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – Suggestion                                       [Skip]  [Import]  │
+│  Import – Suggestion                              [Import]  [Skip]  [Abort]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  SUMMARY                                                                     │
@@ -38,7 +38,7 @@ This is the first per-game step in the import flow. What is shown depends on whe
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – Suggestion                                       [Skip]  [Import]  │
+│  Import – Suggestion                              [Import]  [Skip]  [Abort]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ROMS                                                                        │
@@ -54,17 +54,40 @@ This is the first per-game step in the import flow. What is shown depends on whe
 
 ## TOP BAR
 
-**Focusable:** [Skip] and [Import] CTAs only<br/>
-**Interactive:** [Skip] and [Import] CTAs only<br/>
-**Purpose:** Identify the current step and provide the import and skip actions<br/>
+**Focusable:** [Skip], [Import], and [Abort] CTAs<br/>
+**Interactive:** [Skip], [Import], and [Abort] CTAs<br/>
+**Purpose:** Identify the current step and provide the import, skip, and abort actions<br/>
+
+### [Import] CTA
+
+Confirms intent to import this game. Navigates to the [Import External ID screen](Import-External-ID-Screen).
 
 ### [Skip] CTA
 
 Does not import this game. Advances to the next suggestion in the queue. No record is created.
 
-### [Import] CTA
+### [Abort] CTA
 
-Confirms intent to import this game. Navigates to the [Import External ID screen](Import-External-ID-Screen).
+Opens a confirmation overlay before abandoning the import session.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Abort import?                │                          │
+│                    │                              │                          │
+│                    │ Remaining games will not be  │                          │
+│                    │ imported.                    │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Option | Behaviour                                                              |
+|--------|------------------------------------------------------------------------|
+| Yes    | Abandon the import session and return to the [Import Games screen](Import-Games-Screen) |
+| No     | Close the overlay and return to the Suggestion screen                  |
 
 ## SUMMARY
 
@@ -99,5 +122,4 @@ For unrecognised games:
 
 ## Behaviour
 
-- Escape returns to the [Import Analysis screen](Import-Analysis-Screen).
 - When all games in the queue have been imported or skipped, returns to the [Import Games screen](Import-Games-Screen).

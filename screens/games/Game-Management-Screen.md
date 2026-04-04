@@ -7,7 +7,7 @@ Manage game configuration and assets.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Manage                                                       │
+│  <Game Title> – Manage                                               [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -35,9 +35,13 @@ Manage game configuration and assets.
 
 ### TOP BAR
 
-**Focusable:** No<br/>
-**Interactive:** No<br/>
+**Focusable:** [Back] CTA only<br/>
+**Interactive:** [Back] CTA only<br/>
 **Purpose:** Identify the game being managed<br/>
+
+### [Back] CTA
+
+Returns to the previous screen.
 
 ### LIST
 

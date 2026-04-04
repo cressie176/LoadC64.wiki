@@ -7,7 +7,7 @@ View and configure the VICE binary path for each supported machine platform.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Machine Binaries                                           [Auto-Discover]  │
+│  Machine Binaries                                        [Discover]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -30,26 +30,30 @@ View and configure the VICE binary path for each supported machine platform.
 
 ### TOP BAR
 
-**Focusable:** [Auto-Discover] CTA only<br/>
-**Interactive:** [Auto-Discover] CTA only<br/>
+**Focusable:** [Discover] and [Back] CTAs<br/>
+**Interactive:** [Discover] and [Back] CTAs<br/>
 **Purpose:** Display the screen title and provide access to auto-discovery<br/>
 
-### [Auto-Discover] CTA
+### [Back] CTA
+
+Returns to the previous screen.
+
+### [Discover] CTA
 
 Opens the Auto-Discover overlay. The user provides a path to a VICE application bundle or `bin/` directory. Load!64 scans for known binary names and updates any matching `Machine.binary` values. See [Machines](Machines) for the discovery process.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Machine Binaries                                           [Auto-Discover]  │
+│  Machine Binaries                                        [Discover]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                   ┌────────────────────────────────────────────────┐   │  │
-│  │   VICE Path       │ /Applications/VICE  [Browse]                   │   │  │
-│  │                   └────────────────────────────────────────────────┘   │  │
+│  │                  ┌─────────────────────────────────────────────────┐   │  │
+│  │  VICE Path       │ /Applications/VICE  [Browse]                    │   │  │
+│  │                  └─────────────────────────────────────────────────┘   │  │
 │  │                                                                        │  │
-│  │   [Discover]   [Cancel]                                                │  │
+│  │  [Discover]   [Cancel]                                                 │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤

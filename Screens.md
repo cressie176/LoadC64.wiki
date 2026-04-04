@@ -77,12 +77,11 @@ Index of all Load!64 screens grouped by category.
 - [Now Playing Disk Selection Screen](Now-Playing-Disk-Selection-Screen) - Swap the active disk image
 - [Now Playing Screenshot Screen](Now-Playing-Screenshot-Screen) - Capture a screenshot
 - [Now Playing Snapshot Screen](Now-Playing-Snapshot-Screen) - Save or restore a snapshot
-- [Now Playing Quit Screen](Now-Playing-Quit-Screen) - Confirm quitting the current session
 
 ## Import
 
 - [Import Games Screen](Import-Games-Screen) - Start a game import
-- [Import Analysis Screen](Import-Analysis-Screen) - Review import analysis results
+- [Import Discovery Screen](Import-Discovery-Screen) - Review import discovery results
 - [Import Suggestion Screen](Import-Suggestion-Screen) - Review and accept game identity suggestions
 - [Import External ID Screen](Import-External-ID-Screen) - Assign an external database ID during import
 - [Import Controls Screen](Import-Controls-Screen) - Review and import control mappings

@@ -7,7 +7,7 @@ Review all choices made during the import flow before confirming or fetching fro
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – Summary                                   [Add Source]  [Confirm]  │
+│  Import – Summary                           [Add Source]  [Confirm]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  SUMMARY                                                                     │
@@ -36,9 +36,13 @@ Review all choices made during the import flow before confirming or fetching fro
 
 ## TOP BAR
 
-**Focusable:** [Add Source] and [Confirm] CTAs only<br/>
-**Interactive:** [Add Source] and [Confirm] CTAs only<br/>
+**Focusable:** [Add Source], [Confirm], and [Back] CTAs<br/>
+**Interactive:** [Add Source], [Confirm], and [Back] CTAs<br/>
 **Purpose:** Identify the current step and provide final actions<br/>
+
+### [Back] CTA
+
+Returns to the previous screen.
 
 ### [Add Source] CTA
 

@@ -19,7 +19,7 @@ Reached from the Admin Hub. `"All Games"` is not shown as games cannot be meanin
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Compilations                                     [Add]  [Rename]  [Delete]  │
+│  Compilations                                                 [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -40,7 +40,7 @@ If no user-defined compilations exist in admin mode:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Compilations                                                         [Add]  │
+│  Compilations                                                 [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -60,7 +60,7 @@ Reached from the [Compilations] CTA on the Game Carousel. No management CTAs are
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Compilations                                                                │
+│  Compilations                                                        [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -79,23 +79,17 @@ Reached from the [Compilations] CTA on the Game Carousel. No management CTAs are
 
 ## TOP BAR
 
-**Focusable:** [Add], [Rename], and [Delete] CTAs only (admin mode); No (browse mode)<br/>
-**Interactive:** [Add], [Rename], and [Delete] CTAs only (admin mode); No (browse mode)<br/>
-**Purpose:** Identify the current screen and, in admin mode, provide access to create, rename, and delete compilations<br/>
-
-[Rename] and [Delete] are not shown in admin mode when no user-defined compilations exist, or when `"Untested Games"` is focused.
+**Focusable:** [Add] and [Back] CTAs only (admin mode); [Back] CTA only (browse mode)<br/>
+**Interactive:** [Add] and [Back] CTAs only (admin mode); [Back] CTA only (browse mode)<br/>
+**Purpose:** Identify the current screen and, in admin mode, provide access to create compilations<br/>
 
 ### [Add] CTA
 
 Admin mode only. Navigates to the [Compilation Edit screen](Compilation-Edit-Screen) with an empty input.
 
-### [Rename] CTA
+### [Back] CTA
 
-Admin mode only. Navigates to the [Compilation Edit screen](Compilation-Edit-Screen) pre-populated with the current compilation name. Not shown when `"Untested Games"` is focused.
-
-### [Delete] CTA
-
-Admin mode only. Opens the Delete confirmation for the currently focused compilation. Not shown when `"Untested Games"` is focused.
+Returns to the previous screen.
 
 ## LIST
 
@@ -109,10 +103,19 @@ Each row shows:
 - Compilation name
 - Game count (e.g. "3 games", "1 game", "0 games")
 
-| Mode        | Selecting an entry                                                                                  |
-|-------------|-----------------------------------------------------------------------------------------------------|
-| Admin mode  | Navigate to the [Compilation Detail screen](Compilation-Detail-Screen)                              |
-| Browse mode | Return to the [Game Carousel screen](Game-Carousel-Screen) with the selected compilation active     |
+| Mode        | Selecting an entry                                                                              |
+|-------------|-------------------------------------------------------------------------------------------------|
+| Admin mode  | Navigate to the [Compilation Detail screen](Compilation-Detail-Screen)                          |
+| Browse mode | Return to the [Game Carousel screen](Game-Carousel-Screen) with the selected compilation active |
+
+### Context Menu (admin mode only)
+
+The context menu is available on user-defined compilations. It is not available on `"Untested Games"`.
+
+| Action | Behaviour                                                                                       |
+|--------|-------------------------------------------------------------------------------------------------|
+| Rename | Navigates to the [Compilation Edit screen](Compilation-Edit-Screen) pre-populated with the current name |
+| Delete | Opens the Delete confirmation overlay                                                           |
 
 ## BOTTOM BAR
 

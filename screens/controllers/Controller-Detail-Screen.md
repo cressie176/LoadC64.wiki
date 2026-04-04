@@ -7,7 +7,7 @@ Review and edit the configuration for a specific controller device.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Device Name> - <Family Name> - <Device GUID>                               │
+│  <Device Name> - <Family Name> - <Device GUID>                       [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -24,9 +24,13 @@ Review and edit the configuration for a specific controller device.
 
 ### TOP BAR
 
-**Focusable:** No<br/>
-**Interactive:** No<br/>
+**Focusable:** [Back] CTA only<br/>
+**Interactive:** [Back] CTA only<br/>
 **Purpose:** Identify the device by name, assigned family, and GUID<br/>
+
+### [Back] CTA
+
+Returns to the previous screen.
 
 The top bar title follows the format `<Device Name> - <Family Name> - <Device GUID>`.
 

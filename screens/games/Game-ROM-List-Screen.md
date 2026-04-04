@@ -7,7 +7,7 @@ View and manage the ROM files for a game.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – ROMs                [Add]  [Move Up]  [Move Down]  [Remove]  │
+│  <Game Title> – ROMs                                          [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -26,7 +26,7 @@ If no ROMs have been added:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – ROMs                                                  [Add]  │
+│  <Game Title> – ROMs                                          [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Select Add to add a ROM file.                                               │
@@ -36,31 +36,43 @@ If no ROMs have been added:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When no ROMs exist, [Move Up], [Move Down], and [Remove] are not shown.
-
 ### TOP BAR
 
-**Focusable:** [Add], [Move Up], [Move Down], and [Remove] CTAs only<br/>
-**Interactive:** [Add], [Move Up], [Move Down], and [Remove] CTAs only<br/>
-**Purpose:** Display the game name and provide actions to manage ROM files<br/>
-
-[Move Up] is disabled when the first ROM is focused. [Move Down] is disabled when the last ROM is focused. [Remove] is always active when a ROM is focused.
+**Focusable:** [Add] and [Back] CTAs only<br/>
+**Interactive:** [Add] and [Back] CTAs only<br/>
+**Purpose:** Display the game name and provide access to add ROM files<br/>
 
 ### [Add] CTA
 
 Navigates to the [Game ROM Edit screen](Game-ROM-Edit-Screen) with empty fields.
 
-### [Move Up] CTA
+### [Back] CTA
 
-Moves the focused ROM one position up in the list. Disabled when the first ROM is focused.
+Returns to the previous screen.
 
-### [Move Down] CTA
+### LIST
 
-Moves the focused ROM one position down in the list. Disabled when the last ROM is focused.
+**Type:** Single-selection vertical list<br/>
+**Focusable:** Yes (primary focus region)<br/>
+**Interactive:** Yes<br/>
+**Order:** User-defined; determines disk swap order during gameplay<br/>
+**Purpose:** View and select ROM files for editing<br/>
 
-### [Remove] CTA
+Each row shows:
+- Position number
+- Label (e.g. `Disk 1`, `Side A`)
+- Filename
 
-Opens a confirmation overlay before removing the focused ROM.
+Selecting a row navigates to the [Game ROM Edit screen](Game-ROM-Edit-Screen) pre-populated with its values.
+
+### Context Menu
+
+| Action  | Behaviour                                                                          |
+|---------|------------------------------------------------------------------------------------|
+| Reorder | Enters reorder mode for the focused ROM. See [Reorder Mode](User-Experience#reorder-mode). |
+| Remove  | Opens a confirmation overlay before removing the focused ROM.                      |
+
+Remove confirmation overlay:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -77,21 +89,6 @@ Opens a confirmation overlay before removing the focused ROM.
 |--------|--------------------------------------------------------------------------|
 | Yes    | Remove the ROM from the list and delete the file from the game directory |
 | No     | Close the overlay and return focus to the list                           |
-
-### LIST
-
-**Type:** Single-selection vertical list<br/>
-**Focusable:** Yes (primary focus region)<br/>
-**Interactive:** Yes<br/>
-**Order:** User-defined; determines disk swap order during gameplay<br/>
-**Purpose:** View and select ROM files for editing<br/>
-
-Each row shows:
-- Position number
-- Label (e.g. `Disk 1`, `Side A`)
-- Filename
-
-Selecting a row navigates to the [Game ROM Edit screen](Game-ROM-Edit-Screen) pre-populated with its values.
 
 ### BOTTOM BAR
 

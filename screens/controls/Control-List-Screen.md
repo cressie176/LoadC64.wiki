@@ -9,7 +9,7 @@ When used for a controller family:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Controls                                                            │
+│  <Owner> Controls                                                    [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROLS LIST                                                               │
@@ -36,7 +36,7 @@ When used for a controller device with a family assigned:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Controls                                                  [Delete]  │
+│  <Owner> Controls                                                    [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROLS LIST                                                               │
@@ -63,7 +63,7 @@ When used for a controller device with no family assigned:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Controls                                                  [Delete]  │
+│  <Owner> Controls                                                    [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROLS LIST                                                               │
@@ -83,37 +83,17 @@ When used for a controller device with no family assigned:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When a controller has no family assigned, [Delete] is shown but always disabled as there are no controller-level mappings to delete.
-
 ### TOP BAR
 
-**Focusable:** [Delete] CTA only (controller context); No (family context)<br/>
-**Interactive:** [Delete] CTA only (controller context); No (family context)<br/>
-**Purpose:** Display the owner name and, in the controller context, provide a delete action<br/>
+**Focusable:** [Back] CTA only<br/>
+**Interactive:** [Back] CTA only<br/>
+**Purpose:** Display the owner name and navigate back<br/>
 
 `<Owner>` is the family name in the family context, or the device name in the controller context.
 
-### [Delete] CTA
+### [Back] CTA
 
-Controller context only. Disabled when the focused row is inherited from a family, or when the controller has no family assigned. When active, opens a confirmation overlay before deleting the focused control mapping.
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                    ┌──────────────────────────────┐                          │
-│                    │ Delete <Control Name>?       │                          │
-│                    │                              │                          │
-│                    │   > Yes                      │                          │
-│                    │     No                       │                          │
-│                    └──────────────────────────────┘                          │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-| Option | Behaviour                                                                    |
-|--------|------------------------------------------------------------------------------|
-| Yes    | Delete the control mapping and return to the list                            |
-| No     | Close the overlay and return to the list                                     |
-
-Deleting a controller-level mapping restores the inherited value from the assigned family if one exists, or removes the control entirely if no family equivalent exists.
+Returns to the previous screen.
 
 ### CONTROLS LIST
 
@@ -130,6 +110,34 @@ All canonical controls are always shown, whether mapped or unmapped. Each row sh
 - Source (controller context only): `—` if defined on this controller, or `<Family Name>` if inherited from the assigned family
 
 Selecting any row opens the [Control Edit screen](Control-Edit-Screen) pre-populated with its current values, or empty if unmapped. In the controller context, selecting an inherited row pre-populates the editor with the family's values; saving creates a new controller-level mapping for that control.
+
+### Context Menu (controller context only)
+
+Only available on rows with a controller-level mapping (Source column shows `—`). Not available on inherited rows or when no family is assigned.
+
+| Action | Behaviour                                                                       |
+|--------|---------------------------------------------------------------------------------|
+| Delete | Opens a confirmation overlay before deleting the focused controller-level mapping |
+
+Delete confirmation overlay:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Delete <Control Name>?       │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Option | Behaviour                                                                    |
+|--------|------------------------------------------------------------------------------|
+| Yes    | Delete the control mapping and return focus to the list                      |
+| No     | Close the overlay and return focus to the list                               |
+
+Deleting a controller-level mapping restores the inherited value from the assigned family if one exists, or removes the control entirely if no family equivalent exists.
 
 ### BOTTOM BAR
 

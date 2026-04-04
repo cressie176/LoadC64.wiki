@@ -15,7 +15,7 @@ The Profiles screen is reached from the Admin Hub. Profiles are reusable launch 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Profiles                          [Add]  [Set Default]  [Rename]  [Delete]  │
+│  Profiles                                                     [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -35,7 +35,7 @@ If no profiles exist:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Profiles                                                             [Add]  │
+│  Profiles                                                     [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Select Add to create a profile.                                             │
@@ -45,31 +45,19 @@ If no profiles exist:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When no profiles exist, [Set Default], [Rename], and [Delete] are not shown as there is nothing to act on.
-
 ### TOP BAR
 
-**Focusable:** [Add], [Set Default], [Rename], and [Delete] CTAs only<br/>
-**Interactive:** [Add], [Set Default], [Rename], and [Delete] CTAs only<br/>
-**Purpose:** Identify the current screen and provide access to add, rename, delete, and set the default profile<br/>
-
-[Set Default], [Rename], and [Delete] are not shown when no profiles exist. [Set Default] is disabled when the focused profile is already the default.
+**Focusable:** [Add] and [Back] CTAs only<br/>
+**Interactive:** [Add] and [Back] CTAs only<br/>
+**Purpose:** Identify the current screen and provide access to create profiles<br/>
 
 ### [Add] CTA
 
 Navigates to the [Edit Profile screen](Edit-Profile-Screen) with an empty input.
 
-### [Set Default] CTA
+### [Back] CTA
 
-Marks the currently focused profile as the default. If another profile was previously the default, it is unset. Takes effect immediately with no confirmation step.
-
-### [Rename] CTA
-
-Navigates to the [Edit Profile screen](Edit-Profile-Screen) pre-populated with the current profile name.
-
-### [Delete] CTA
-
-Opens the Delete confirmation for the currently focused profile.
+Returns to the previous screen.
 
 ### LIST
 
@@ -84,6 +72,16 @@ Each row shows:
 - `(default)` label if the profile is the default
 
 Selecting an entry navigates to the Profile Detail screen.
+
+### Context Menu
+
+| Action      | Behaviour                                                                                          |
+|-------------|----------------------------------------------------------------------------------------------------|
+| Set Default | Marks the focused profile as the default. Takes effect immediately with no confirmation step.      |
+| Rename      | Navigates to the [Edit Profile screen](Edit-Profile-Screen) pre-populated with the current name    |
+| Delete      | Opens the Delete confirmation overlay                                                              |
+
+Set Default is not shown when the focused profile is already the default.
 
 ### BOTTOM BAR
 
@@ -129,7 +127,7 @@ After setting the default:
 
 ### Delete Confirmation
 
-Opens when [Delete] is activated for the focused profile.
+Opens when Delete is selected from the context menu for the focused profile.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐

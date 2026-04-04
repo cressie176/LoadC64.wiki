@@ -14,7 +14,7 @@ This screen is used for both user-defined compilations and reserved compilations
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Compilation Name>                               [Add Game]  [Remove Game]  │
+│  <Compilation Name>                                      [Add Games]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  GAMES LIST                                                                  │
@@ -35,7 +35,7 @@ If the compilation is empty:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Compilation Name>                               [Add Game]  [Remove Game]  │
+│  <Compilation Name>                                      [Add Games]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Select Add Game to add games to this compilation.                           │
@@ -48,11 +48,9 @@ If the compilation is empty:
 
 ### TOP BAR
 
-**Focusable:** [Add Game] and [Remove Game] CTAs only<br/>
-**Interactive:** [Add Game] and [Remove Game] CTAs only<br/>
-**Purpose:** Display the compilation name and provide add and remove actions<br/>
-
-[Remove Game] is disabled when the compilation is empty or when no game is focused in the GAMES LIST.
+**Focusable:** [Add Games] and [Back] CTAs only<br/>
+**Interactive:** [Add Games] and [Back] CTAs only<br/>
+**Purpose:** Display the compilation name and provide access to add games and return to the previous screen<br/>
 
 ### GAMES LIST
 
@@ -71,6 +69,32 @@ Long titles and publisher names are truncated to fit the available column width.
 
 The list supports alphabetical jump navigation. See [Game List Navigation](User-Experience#game-list-navigation).
 
+### Context Menu
+
+| Action      | Behaviour                                                        |
+|-------------|------------------------------------------------------------------|
+| Remove Game | Opens a confirmation overlay before removing the game from the compilation |
+
+Remove Game confirmation overlay:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Remove <Game Title>?         │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Option | Behaviour                                                                                                        |
+|--------|------------------------------------------------------------------------------------------------------------------|
+| Yes    | Remove the game from the compilation and return focus to the [Compilation Details screen](Compilation-Details-Screen) |
+| No     | Close the overlay and return focus to the [Compilation Details screen](Compilation-Details-Screen)               |
+
+Removing a game does not delete it from the library.
+
 ### BOTTOM BAR
 
 **Focusable:** No<br/>
@@ -86,12 +110,21 @@ Default state:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-After adding a game:
+After adding a single game:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
 │  <Game Title> added                                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+After adding multiple games:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <n> games added                                                             │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -104,28 +137,10 @@ After removing a game:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### [Add Game] CTA
+### [Add Games] CTA
 
 Navigates to the [Compilation Membership screen](Compilation-Membership-Screen).
 
-### [Remove Game] CTA
+### [Back] CTA
 
-Disabled when the compilation is empty or no game is focused. When active, opens a confirmation overlay before removing the focused game from the compilation.
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                    ┌──────────────────────────────┐                          │
-│                    │ Remove <Game Title>?         │                          │
-│                    │                              │                          │
-│                    │   > Yes                      │                          │
-│                    │     No                       │                          │
-│                    └──────────────────────────────┘                          │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-| Option | Behaviour                                                                                                          |
-|--------|--------------------------------------------------------------------------------------------------------------------|
-| Yes    | Remove the game from the compilation and return to the [Compilation Details screen](Compilation-Details-Screen)   |
-| No     | Close the overlay and return to the [Compilation Details screen](Compilation-Details-Screen)                      |
-
-Removing a game does not delete it from the library.
+Returns to the previous screen.

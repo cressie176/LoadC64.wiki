@@ -14,7 +14,7 @@ The Controller Families screen is reached from the Admin Hub.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Controller Families                              [Add]  [Rename]  [Delete]  │
+│  Controller Families                                          [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -34,7 +34,7 @@ If no families exist:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Controller Families                                                  [Add]  │
+│  Controller Families                                          [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Select Add to create a controller family.                                   │
@@ -44,27 +44,19 @@ If no families exist:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When no families exist, [Rename] and [Delete] are not shown.
-
 ### TOP BAR
 
-**Focusable:** [Add], [Rename], and [Delete] CTAs only<br/>
-**Interactive:** [Add], [Rename], and [Delete] CTAs only<br/>
-**Purpose:** Identify the current screen and provide access to create, rename, and delete families<br/>
-
-[Rename] and [Delete] are not shown when no families exist.
+**Focusable:** [Add] and [Back] CTAs only<br/>
+**Interactive:** [Add] and [Back] CTAs only<br/>
+**Purpose:** Identify the current screen and provide access to create families<br/>
 
 ### [Add] CTA
 
 Navigates to the [Controller Family Edit screen](Controller-Family-Edit-Screen) with an empty input.
 
-### [Rename] CTA
+### [Back] CTA
 
-Navigates to the [Controller Family Edit screen](Controller-Family-Edit-Screen) pre-populated with the current family name.
-
-### [Delete] CTA
-
-Opens the Delete confirmation for the currently focused family.
+Returns to the previous screen.
 
 ### LIST
 
@@ -75,6 +67,13 @@ Opens the Delete confirmation for the currently focused family.
 **Purpose:** Browse and select controller families for editing<br/>
 
 Selecting a family navigates to the [Control List screen](Control-List-Screen) for that family.
+
+### Context Menu
+
+| Action | Behaviour                                                                                                      |
+|--------|----------------------------------------------------------------------------------------------------------------|
+| Rename | Navigates to the [Controller Family Edit screen](Controller-Family-Edit-Screen) pre-populated with the current name |
+| Delete | Opens the Delete confirmation overlay                                                                          |
 
 ### BOTTOM BAR
 
@@ -111,7 +110,7 @@ After deleting a family:
 
 ### Delete Confirmation
 
-Opens when [Delete] is activated for the focused family.
+Opens when Delete is selected from the context menu for the focused family.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐

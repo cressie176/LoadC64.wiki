@@ -22,9 +22,9 @@ Load!64 accepts the following inputs:
 
 ---
 
-## Analysis Phase
+## Discovery Phase
 
-Before presenting suggestions, Load!64 analyses the input and infers the most likely interpretation.
+Before presenting suggestions, Load!64 discovers the input and infers the most likely interpretation.
 
 ### ROM grouping heuristics
 
@@ -42,14 +42,14 @@ Before presenting suggestions, Load!64 computes a ROMSet ID for each candidate g
 
 Files that are not recognised ROM formats and not ZIP files are ignored. A summary of ignored files is shown to the user.
 
-### Analysis outcomes
+### Discovery outcomes
 
 | Input pattern | Suggested treatment |
 |---------------|---------------------|
 | Single ROM file | Single game, single ROM |
 | Multiple ROMs, similar filenames (one-char diff, same type) | Single game, multiple ROMs — prompt to confirm grouping |
 | Multiple ROMs, dissimilar filenames | Multiple games — one per ROM |
-| Single ZIP | Expand and re-analyse contents |
+| Single ZIP | Expand and re-discover contents |
 | Directory, single ROM | Single game, single ROM |
 | Directory, similar ROMs | Single game, multiple ROMs — prompt to confirm grouping |
 | Directory, dissimilar ROMs | Multiple games — one per ROM |

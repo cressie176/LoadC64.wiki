@@ -7,7 +7,7 @@ View and manage keyboard remappings for a profile or launch configuration.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Key Mappings                                       [Add]  [Delete]  │
+│  <Owner> Key Mappings                                         [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -27,7 +27,7 @@ If no key mappings have been set:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Key Mappings                                                 [Add]  │
+│  <Owner> Key Mappings                                         [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Select Add to add a key mapping.                                            │
@@ -37,41 +37,21 @@ If no key mappings have been set:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When no key mappings exist, [Delete] is not shown.
-
 ### TOP BAR
 
-**Focusable:** [Add] and [Delete] CTAs only<br/>
-**Interactive:** [Add] and [Delete] CTAs only<br/>
-**Purpose:** Display the owner name and provide actions to add and delete key mappings<br/>
+**Focusable:** [Add] and [Back] CTAs<br/>
+**Interactive:** [Add] and [Back] CTAs<br/>
+**Purpose:** Display the owner name and provide access to add key mappings<br/>
 
 `<Owner>` is the name of the profile or launch configuration that owns these mappings.
-
-[Delete] is not shown when the list is empty. [Delete] is disabled when the focused row is inherited from a parent owner.
 
 ### [Add] CTA
 
 Navigates to the [Key Mapping Edit screen](Key-Mapping-Edit-Screen) with empty fields.
 
-### [Delete] CTA
+### [Back] CTA
 
-Disabled when the focused row is inherited from a parent owner. When active, opens a confirmation overlay before deleting the focused key mapping.
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                    ┌──────────────────────────────┐                          │
-│                    │ Delete <Host Key> mapping?   │                          │
-│                    │                              │                          │
-│                    │   > Yes                      │                          │
-│                    │     No                       │                          │
-│                    └──────────────────────────────┘                          │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-| Option | Behaviour                                                              |
-|--------|------------------------------------------------------------------------|
-| Yes    | Delete the mapping and return focus to the list                        |
-| No     | Close the overlay and return focus to the list                         |
+Returns to the previous screen.
 
 ### LIST
 
@@ -89,6 +69,32 @@ Each row shows:
 Selecting a row owned by the current owner navigates to the [Key Mapping Edit screen](Key-Mapping-Edit-Screen) pre-populated with its values.
 
 Selecting an inherited row navigates to the [Key Mapping Edit screen](Key-Mapping-Edit-Screen) pre-populated with the parent's values. Saving creates a new mapping on this owner, overriding the inherited value.
+
+### Context Menu
+
+Only available on rows owned by the current owner. Not available on inherited rows.
+
+| Action | Behaviour                                                                  |
+|--------|----------------------------------------------------------------------------|
+| Delete | Opens a confirmation overlay before deleting the focused key mapping       |
+
+Delete confirmation overlay:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Delete <Host Key> mapping?   │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Option | Behaviour                                                              |
+|--------|------------------------------------------------------------------------|
+| Yes    | Delete the mapping and return focus to the list                        |
+| No     | Close the overlay and return focus to the list                         |
 
 ### BOTTOM BAR
 

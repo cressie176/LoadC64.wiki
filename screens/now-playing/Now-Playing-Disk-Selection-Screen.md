@@ -6,7 +6,8 @@ Select a disk to mount, or eject the current disk, during an active game session
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  <Game Title> – Disks                                               [Eject]  │
+│ TOP BAR                                                                      │
+│  <Game Title> – Disks                                                [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  DISKS                                                                       │
@@ -17,27 +18,27 @@ Select a disk to mount, or eject the current disk, during an active game session
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│  BOTTOM BAR                                                                  │
+│ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### TOP BAR
 
-**Focusable:** [Eject] CTA only
-**Interactive:** [Eject] CTA only
-**Purpose:** Identify the game and provide the eject action
+**Focusable:** [Back] CTA only<br/>
+**Interactive:** [Back] CTA only<br/>
+**Purpose:** Identify the game and provide navigation back<br/>
 
-#### [Eject]
+### [Back] CTA
 
-Detaches the current disk without mounting another and returns to [Now Playing](Now-Playing-Screen).
+Returns to the [Now Playing screen](Now-Playing-Screen).
 
 ### DISKS
 
-**Type:** Single-selection vertical list
-**Focusable:** Yes (primary focus region)
-**Interactive:** Yes
-**Order:** As defined in the game configuration (ROMs array order), followed by "Other…"
-**Purpose:** Switch to a different disk
+**Type:** Single-selection vertical list<br/>
+**Focusable:** Yes (primary focus region)<br/>
+**Interactive:** Yes<br/>
+**Order:** As defined in the game configuration (ROMs array order), followed by "Other…"<br/>
+**Purpose:** Switch to a different disk<br/>
 
 | Item           | Behaviour                                                                                      |
 |----------------|------------------------------------------------------------------------------------------------|
@@ -52,32 +53,54 @@ Blank disk images must be created outside of Load!64 and placed in the game's `d
 
 Some games require a save game disk. If needed, place the save disk image in the game's `disks/` directory and select it via "Other…".
 
+### Context Menu
+
+Only available on the currently mounted disk (the row marked `(current)`).
+
+| Action | Behaviour                                                                          |
+|--------|------------------------------------------------------------------------------------|
+| Eject  | Detach the current disk without mounting another and return to [Now Playing](Now-Playing-Screen) |
+
 ### BOTTOM BAR
 
-**Focusable:** No
-**Interactive:** No
-**Purpose:** Display the current disk status
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Display the current disk status<br/>
+
+Default state:
 
 ```
-Current: Disk <n> of <total>
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Current: Disk <n> of <total>                                                │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 After switching disks:
 
 ```
-Disk <n> mounted
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Disk <n> mounted                                                            │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 After mounting a disk via the file picker:
 
 ```
-<filename> mounted
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Filename> mounted                                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 After ejecting:
 
 ```
-Disk ejected
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Disk ejected                                                                │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ## Future Considerations

@@ -13,7 +13,7 @@ The Controllers screen is reached from the Admin Hub. Each row represents a cont
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Controllers                                                       [Delete]  │
+│  Controllers                                                         [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -34,7 +34,7 @@ When no controllers are connected and none have been previously configured:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Controllers                                                                 │
+│  Controllers                                                          [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Connect any controllers you want to configure.                              │
@@ -44,19 +44,15 @@ When no controllers are connected and none have been previously configured:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When no controllers are connected and none configured, [Delete] is not shown.
-
 ### TOP BAR
 
-**Focusable:** [Delete] CTA only<br/>
-**Interactive:** [Delete] CTA only<br/>
-**Purpose:** Identify the current screen and provide access to delete a controller configuration<br/>
+**Focusable:** [Back] CTA only<br/>
+**Interactive:** [Back] CTA only<br/>
+**Purpose:** Identify the current screen<br/>
 
-[Delete] is not shown when the list is empty.
+### [Back] CTA
 
-### [Delete] CTA
-
-Opens the Delete confirmation for the currently focused controller.
+Returns to the previous screen.
 
 ### LIST
 
@@ -85,24 +81,15 @@ Row behaviour by state:
 | Connected, Configured     | Yes        | Navigates to Controller Detail                                                |
 | Disconnected, Configured  | No         | —                                                                             |
 
-### BOTTOM BAR
+### Context Menu
 
-**Focusable:** No<br/>
-**Interactive:** No<br/>
-**Purpose:** Display confirmation messages after deleting a controller configuration<br/>
+Only available on configured controllers (Connected or Disconnected).
 
-After deleting a controller configuration:
+| Action | Behaviour                                          |
+|--------|----------------------------------------------------|
+| Delete | Opens the Delete confirmation overlay              |
 
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  <Device Name> deleted                                                       │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-### Delete Confirmation
-
-Opens when [Delete] is activated for the focused controller.
+Delete confirmation overlay:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -119,3 +106,18 @@ Opens when [Delete] is activated for the focused controller.
 |--------|------------------------------------------------------------------------------|
 | Yes    | Delete the controller configuration and return focus to the list             |
 | No     | Close the overlay and return focus to the list                               |
+
+### BOTTOM BAR
+
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Display confirmation messages after deleting a controller configuration<br/>
+
+After deleting a controller configuration:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Device Name> deleted                                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
+```

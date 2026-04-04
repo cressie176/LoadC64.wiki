@@ -7,7 +7,7 @@ View and manage the control assignments for a specific player in a game.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Player <n> Controls                         [Add]  [Delete]  │
+│  <Game Title> – Player <n> Controls                           [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROLS LIST                                                               │
@@ -29,17 +29,40 @@ View and manage the control assignments for a specific player in a game.
 
 ### TOP BAR
 
-**Focusable:** [Add] and [Delete] CTAs only<br/>
-**Interactive:** [Add] and [Delete] CTAs only<br/>
-**Purpose:** Display the game and player, and provide actions to add and delete controls<br/>
+**Focusable:** [Add] and [Back] CTAs<br/>
+**Interactive:** [Add] and [Back] CTAs<br/>
+**Purpose:** Display the game and player, and provide access to add controls<br/>
 
 ### [Add] CTA
 
 Navigates to the [Game Player Control Edit screen](Game-Player-Control-Edit-Screen) with empty fields.
 
-### [Delete] CTA
+### [Back] CTA
 
-Opens a confirmation overlay before deleting the focused control entirely — removing its definition, all controller button assignments, and any associated host key mappings.
+Returns to the previous screen.
+
+### CONTROLS LIST
+
+**Type:** Single-selection vertical list<br/>
+**Focusable:** Yes (primary focus region)<br/>
+**Interactive:** Yes<br/>
+**Order:** Fixed (joystick action controls first in default order, then machine key controls alphabetically by key label)<br/>
+**Purpose:** View and edit control assignments for this player<br/>
+
+All game controls for this player are always shown, whether assigned or not. Each row shows:
+- Control description (e.g. `Move Up`, `Attack`, `Start 1 Player`)
+- Controller button labels — all assigned canonical buttons comma-separated (e.g. `Button South, Button West`); shown as `—` if none
+- Keyboard key label — the assigned machine key if any (e.g. `F1`, `Space`); shown as `—` if none
+
+Selecting a row opens the [Game Player Control Edit screen](Game-Player-Control-Edit-Screen) pre-populated with its current assignments.
+
+### Context Menu
+
+| Action | Behaviour                                                                                     |
+|--------|-----------------------------------------------------------------------------------------------|
+| Delete | Opens a confirmation overlay before deleting the focused control entirely — removing its definition, all controller button assignments, and any associated host key mappings. |
+
+Delete confirmation overlay:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -58,21 +81,6 @@ Opens a confirmation overlay before deleting the focused control entirely — re
 | No     | Close the overlay and return focus to the list                   |
 
 To remove only the controller button or host key assignments while keeping the control definition, select the row and edit it via the [Game Player Control Edit screen](Game-Player-Control-Edit-Screen).
-
-### CONTROLS LIST
-
-**Type:** Single-selection vertical list<br/>
-**Focusable:** Yes (primary focus region)<br/>
-**Interactive:** Yes<br/>
-**Order:** Fixed (joystick action controls first in default order, then machine key controls alphabetically by key label)<br/>
-**Purpose:** View and edit control assignments for this player<br/>
-
-All game controls for this player are always shown, whether assigned or not. Each row shows:
-- Control description (e.g. `Move Up`, `Attack`, `Start 1 Player`)
-- Controller button labels — all assigned canonical buttons comma-separated (e.g. `Button South, Button West`); shown as `—` if none
-- Keyboard key label — the assigned machine key if any (e.g. `F1`, `Space`); shown as `—` if none
-
-Selecting a row opens the [Game Player Control Edit screen](Game-Player-Control-Edit-Screen) pre-populated with its current assignments.
 
 ### BOTTOM BAR
 

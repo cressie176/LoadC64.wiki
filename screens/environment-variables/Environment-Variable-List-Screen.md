@@ -7,7 +7,7 @@ View and manage environment variables for a controller family, controller device
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Environment Variables                              [Add]  [Delete]  │
+│  <Owner> Environment Variables                                [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -27,7 +27,7 @@ If no environment variables have been set:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Environment Variables                                        [Add]  │
+│  <Owner> Environment Variables                                [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Select Add to add an environment variable.                                  │
@@ -37,41 +37,21 @@ If no environment variables have been set:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When no environment variables exist, [Delete] is not shown.
-
 ### TOP BAR
 
-**Focusable:** [Add] and [Delete] CTAs only<br/>
-**Interactive:** [Add] and [Delete] CTAs only<br/>
-**Purpose:** Display the owner name and provide actions to add and delete environment variables<br/>
+**Focusable:** [Add] and [Back] CTAs<br/>
+**Interactive:** [Add] and [Back] CTAs<br/>
+**Purpose:** Display the owner name and provide access to add environment variables<br/>
 
 `<Owner>` is the name of the controller family, controller device, profile, or launch configuration that owns these variables.
-
-[Delete] is not shown when the list is empty. [Delete] is disabled when the focused row is inherited from a parent owner.
 
 ### [Add] CTA
 
 Navigates to the [Environment Variable Edit screen](Environment-Variable-Edit-Screen) with empty fields.
 
-### [Delete] CTA
+### [Back] CTA
 
-Disabled when the focused row is inherited from a parent owner. When active, opens a confirmation overlay before deleting the focused environment variable.
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                    ┌──────────────────────────────┐                          │
-│                    │ Delete <Variable Name>?      │                          │
-│                    │                              │                          │
-│                    │   > Yes                      │                          │
-│                    │     No                       │                          │
-│                    └──────────────────────────────┘                          │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-| Option | Behaviour                                                              |
-|--------|------------------------------------------------------------------------|
-| Yes    | Delete the variable and return focus to the list                       |
-| No     | Close the overlay and return focus to the list                         |
+Returns to the previous screen.
 
 ### LIST
 
@@ -89,6 +69,32 @@ Each row shows:
 Selecting a row that is owned by the current owner navigates to the [Environment Variable Edit screen](Environment-Variable-Edit-Screen) pre-populated with its name and value.
 
 Selecting an inherited row navigates to the [Environment Variable Edit screen](Environment-Variable-Edit-Screen) pre-populated with the parent's values. Saving creates a new variable on this owner, overriding the inherited value.
+
+### Context Menu
+
+Only available on rows owned by the current owner. Not available on inherited rows.
+
+| Action | Behaviour                                                                  |
+|--------|----------------------------------------------------------------------------|
+| Delete | Opens a confirmation overlay before deleting the focused environment variable |
+
+Delete confirmation overlay:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Delete <Variable Name>?      │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Option | Behaviour                                                              |
+|--------|------------------------------------------------------------------------|
+| Yes    | Delete the variable and return focus to the list                       |
+| No     | Close the overlay and return focus to the list                         |
 
 ### BOTTOM BAR
 

@@ -1,6 +1,6 @@
 ## Primary Purpose
 
-Review the analysis summary and begin the per-game import flow.
+Review the discovery summary and begin the per-game import flow.
 
 ## Main Screen Design
 
@@ -11,7 +11,7 @@ Shown when at least one game is ready to import. A fixed sample of up to five su
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games                                                      [Import]  │
+│  Import Games                                              [Import]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  SUMMARY                                                                     │
@@ -19,8 +19,8 @@ Shown when at least one game is ready to import. A fixed sample of up to five su
 │  │  Games          312                                                    │  │
 │  │  Recognised     285                                                    │  │
 │  │  Unrecognised    27                                                    │  │
-│  │  Duplicates      14  (already in library — excluded)                   │  │
-│  │  Ignored         53  (unsupported files)                               │  │
+│  │  Duplicates      14                                                    │  │
+│  │  Unsuported      53                                                    │  │
 │  │                                                                        │  │
 │  │  Sample                                                                │  │
 │  │  Title                   Publisher        Year   ROMs                  │  │
@@ -39,12 +39,12 @@ Shown when at least one game is ready to import. A fixed sample of up to five su
 
 ### Nothing to import
 
-Shown when no games are queued for import (all were duplicates, ignored, or the path contained no ROM files).
+Shown when no games are queued for import (all were duplicates, unsupported, or the path contained no ROM files).
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games                                                                │
+│  Import Games                                                        [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  SUMMARY                                                                     │
@@ -66,9 +66,13 @@ Shown when no games are queued for import (all were duplicates, ignored, or the 
 
 ## TOP BAR
 
-**Focusable:** [Import] CTA only (games found)<br/>
-**Interactive:** [Import] CTA only (games found)<br/>
+**Focusable:** [Import] and [Back] CTAs (games found); [Back] CTA only (nothing to import)<br/>
+**Interactive:** [Import] and [Back] CTAs (games found); [Back] CTA only (nothing to import)<br/>
 **Purpose:** Identify the current screen and, when games are ready, start the per-game import flow<br/>
+
+### [Back] CTA
+
+Returns to the previous screen.
 
 ### [Import] CTA
 
@@ -78,7 +82,7 @@ Only shown when the Games count is greater than zero. Begins the sequential per-
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Show analysis results before committing to import<br/>
+**Purpose:** Show discovery results before committing to import<br/>
 
 The summary always shows:
 
@@ -107,6 +111,6 @@ When nothing is queued for import:
 
 ## Behaviour
 
-- Analysing the same path a second time re-runs analysis from scratch. Games imported in a prior session appear as duplicates.
+- Running discovery on the same path a second time re-runs from scratch. Games imported in a prior session appear as duplicates.
 - Returning from a cancelled per-game import resumes from the next unprocessed suggestion.
 - When all suggestions have been imported or skipped, returns to the [Import Games screen](Import-Games-Screen).

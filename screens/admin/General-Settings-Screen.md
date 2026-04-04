@@ -15,7 +15,7 @@ The General Settings screen is reached from the Admin Hub.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  General Settings                                                            │
+│  General Settings                                                    [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -32,9 +32,13 @@ The General Settings screen is reached from the Admin Hub.
 
 ### TOP BAR
 
-**Focusable:** No<br/>
-**Interactive:** No<br/>
+**Focusable:** [Back] CTA only<br/>
+**Interactive:** [Back] CTA only<br/>
 **Purpose:** Identify the current screen<br/>
+
+### [Back] CTA
+
+Returns to the previous screen.
 
 ### LIST
 

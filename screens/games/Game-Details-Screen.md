@@ -11,7 +11,7 @@ Launch a game with full context.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title>                                            [Manage]  [Delete]  │
+│  <Game Title>                                    [Manage]  [Delete]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  DETAILS                                                                     │
@@ -37,9 +37,13 @@ Launch a game with full context.
 
 ### TOP BAR
 
-**Focusable:** [Manage] and [Delete] CTAs only<br/>
-**Interactive:** [Manage] and [Delete] CTAs only<br/>
+**Focusable:** [Manage], [Delete], and [Back] CTAs<br/>
+**Interactive:** [Manage], [Delete], and [Back] CTAs<br/>
 **Purpose:** Display the game title and provide access to deletion and management<br/>
+
+### [Back] CTA
+
+Returns to the previous screen.
 
 ### [Delete] CTA
 
