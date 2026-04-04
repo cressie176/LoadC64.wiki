@@ -18,6 +18,18 @@ Examples:
 - `Add to Favourites` - Exact text shown in a menu item
 
 
+## Source Format
+
+Several screens display a `<Source>` placeholder in their title bar, identifying which third-party catalogue entry the current import step relates to. The format is:
+
+```
+<Catalogue Name>: <Catalogue Entry ID>
+```
+
+For example: `GameBase64: 243` or `MobyGames: 1234`.
+
+This appears in titles such as `Import – Game Info - <Source>` and `Import – <Slot Name> - <Source>`.
+
 ## Date and Time Display
 
 All timestamps must be displayed in the user's local timezone as determined by the operating system.

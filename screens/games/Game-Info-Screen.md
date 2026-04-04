@@ -100,7 +100,7 @@ Used when reached from the import flow. Only fields where the imported value dif
 │  │  │                         │       │                         │         │  │
 │  │  └─────────────────────────┘       └─────────────────────────┘         │  │
 │  │                                                                        │  │
-│  │  [Save]   [Reset]                                                      │  │
+│  │  [Save]   [Cancel]                                                     │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -156,7 +156,7 @@ Import mode only. Appears between the current and imported inputs for each field
 
 Long imported values (e.g. Notes) are truncated in the imported input with a trailing `…`. The full value is copied when `[<]` is pressed.
 
-### [Save] / [Cancel] / [Reset]
+### [Save] / [Cancel]
 
 In simple edit mode:
 
@@ -166,7 +166,7 @@ In simple edit mode:
 In import mode:
 
 - [Save] saves the current field values to the game record, records acceptance or rejection of each imported value for confidence tracking, and navigates to the [Import Media screen](Import-Media-Screen).
-- [Reset] restores all inputs to the values they held when this screen was first entered in this import session. Does not affect the imported values.
+- [Cancel] discards changes and returns to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen).
 
 ## BOTTOM BAR
 
@@ -183,16 +183,12 @@ After a validation error:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## Behaviour
-
-- In import mode, Escape returns to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen) without saving.
-
 ## Confidence Tracking
 
 Import mode only. When [Save] is pressed, Load!64 records the outcome for each field against the third party catalogue:
 
 - Field value matches imported value → acceptance recorded
-- Field value differs from imported value (user typed their own or pressed [Reset]) → rejection recorded
+- Field value differs from imported value (user typed their own or pressed [Cancel]) → rejection recorded
 
 This data is submitted to the Load!64 Catalogue to improve confidence scores for the catalogue. See [Game Import](Game-Import) for details.
 

@@ -25,7 +25,7 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 │                     │ │              │  │              │  │               │  │
 │                     │ └──────────────┘  └──────────────┘  └───────────────┘  │
 │                                                                              │
-│  [Save]   [Reset]                                                            │
+│  [Save]   [Cancel]                                                           │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -53,7 +53,7 @@ Used when reached from the import flow.
 │                     │ │              │  │              │  │               │  │
 │                     │ └──────────────┘  └──────────────┘  └───────────────┘  │
 │                                                                              │
-│  [Save]   [Reset]                                                            │
+│  [Save]   [Cancel]                                                           │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -87,10 +87,17 @@ Regardless of the source image dimensions, Load!64 will resize the selected imag
 
 Selecting an `Unknown` (uncategorised) image from the third party catalogue and saving records the user's assignment of that image to this slot. This data is submitted to the Load!64 Catalogue to improve future automatic categorisation.
 
-### [Add]
+### Context Menu
 
+Only available on candidate thumbnails (not the current image or the [Add] cell).
+
+| Action | Behaviour                                                            |
+|--------|----------------------------------------------------------------------|
+| Remove | Removes the candidate from the grid. No confirmation required.       |
+
+ ### [Add] 
 Opens a choice overlay:
-
+ 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                    ┌──────────────────────────────┐                          │
@@ -102,48 +109,26 @@ Opens a choice overlay:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Option    | Behaviour                                                                                |
-|-----------|------------------------------------------------------------------------------------------|
-| From file | Opens the OS file picker. The selected image is added to the candidate grid and focused. |
-| From URL  | Opens a URL input overlay. The fetched image is added to the candidate grid and focused. |
+On selection navigates to the [Game Media Add screen](Game-Media-Add-Screen).
 
-URL input overlay:
+### [Save] / [Cancel]
 
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                   ┌───────────────────────────────────────┐                  │
-│                   │ URL: _                                │                  │
-│                   └───────────────────────────────────────┘                  │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-### [Reset] / [Save]
-
-- [Reset] restores the slot to the image it held when this screen was first opened.
 - [Save] assigns the currently focused candidate to this slot. If no candidate is focused (or the focused candidate is the current image), the slot is unchanged.
+- [Cancel] discards any candidate additions or removals and returns without changing the slot.
 
 In simple edit mode, [Save] returns to the [Game Management screen](Game-Management-Screen).
 
 In import mode, [Save] navigates to the next step in the import flow:
 
-| Slot            | Next step                                        |
-|-----------------|--------------------------------------------------|
-| Loading Screen  | [Title Screen](Game-Media-Edit-Screen) (import mode)  |
+| Slot            | Next step                                               |
+|-----------------|---------------------------------------------------------|
+| Loading Screen  | [Title Screen](Game-Media-Edit-Screen) (import mode)    |
 | Title Screen    | [Gameplay Screen](Game-Media-Edit-Screen) (import mode) |
 | Gameplay Screen | [Cover Thumbnail](Game-Media-Edit-Screen) (import mode) |
-| Cover Thumbnail | [Import Controls screen](Import-Controls-Screen) |
+| Cover Thumbnail | [Import Controls screen](Import-Controls-Screen)        |
 
 ### BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display error messages<br/>
-
-After a file or URL error:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  <Error message>                                                             │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
+**Purpose:** Structural consistency with other screens. No messages are shown on this screen.<br/>
