@@ -44,7 +44,7 @@ Key mappings can be defined on a [Profile](Profiles) or directly on a [Launch Co
 
 Used by both `KeyMapping.machine_key` and `GameControl.machine_key`. Values are drawn from the C64 keyboard matrix. See [VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File) for the corresponding VICE `row column` values.
 
-**Special keys**
+**Special Keys**
 
 | Value       | Label       |
 |-------------|-------------|
@@ -63,43 +63,106 @@ Used by both `KeyMapping.machine_key` and `GameControl.machine_key`. Values are 
 | crsr_down   | CRSR DOWN   |
 | crsr_left   | CRSR LEFT   |
 | crsr_right  | CRSR RIGHT  |
-| f1          | F1          |
-| f2          | F2          |
-| f3          | F3          |
-| f4          | F4          |
-| f5          | F5          |
-| f6          | F6          |
-| f7          | F7          |
-| f8          | F8          |
 
-**Alphanumeric keys**
+**Function Keys**
 
-`a`–`z`, `0`–`9` — value and label are identical (e.g. value `a`, label `A`).
+| Value | Label |
+|-------|-------|
+| f1    | F1    |
+| f2    | F2    |
+| f3    | F3    |
+| f4    | F4    |
+| f5    | F5    |
+| f6    | F6    |
+| f7    | F7    |
+| f8    | F8    |
+
+**Letter Keys**
+
+`a`–`z` — value and label are identical (e.g. value `a`, label `A`).
+
+**Number Keys**
+
+`0`–`9` — value and label are identical (e.g. value `0`, label `0`).
+
+**Symbol Keys**
+
+| Value       | Label |
+|-------------|-------|
+| plus        | +     |
+| minus       | -     |
+| pound       | £     |
+| asterisk    | *     |
+| at          | @     |
+| left_arrow  | ←     |
+| up_arrow    | ↑     |
+| colon       | :     |
+| semicolon   | ;     |
+| equals      | =     |
+| comma       | ,     |
+| period      | .     |
+| slash       | /     |
 
 ### host_keys
 
 Host keyboard keys used by `KeyMapping.host_key`. Values are the modern key names as listed in the [VICE SDL UK Keyboard Mapping File](VICE-SDL-UK-Keyboard-Mapping-File#26-host-to-c64-mapping-summary).
 
-| Value        | Label        |
-|--------------|--------------|
-| space        | Space        |
-| enter        | Enter        |
-| escape       | Esc          |
-| tab          | Tab          |
-| backspace    | Backspace    |
-| home         | Home         |
-| page_up      | Page Up      |
-| arrow_up     | Up Arrow     |
-| arrow_down   | Down Arrow   |
-| arrow_left   | Left Arrow   |
-| arrow_right  | Right Arrow  |
-| left_shift   | Left Shift   |
-| right_shift  | Right Shift  |
-| left_ctrl    | Left Ctrl    |
-| caps_lock    | Caps Lock    |
-| F1–F8        | F1, F2, etc. |
+**Special Keys**
 
-Plus `a`–`z` and `0`–`9`.
+| Value       | Label       |
+|-------------|-------------|
+| space       | Space       |
+| enter       | Enter       |
+| escape      | Esc         |
+| tab         | Tab         |
+| backspace   | Backspace   |
+| home        | Home        |
+| page_up     | Page Up     |
+| arrow_up    | Up Arrow    |
+| arrow_down  | Down Arrow  |
+| arrow_left  | Left Arrow  |
+| arrow_right | Right Arrow |
+| left_shift  | Left Shift  |
+| right_shift | Right Shift |
+| left_ctrl   | Left Ctrl   |
+| caps_lock   | Caps Lock   |
+
+**Function Keys**
+
+| Value | Label |
+|-------|-------|
+| f1    | F1    |
+| f2    | F2    |
+| f3    | F3    |
+| f4    | F4    |
+| f5    | F5    |
+| f6    | F6    |
+| f7    | F7    |
+| f8    | F8    |
+
+**Letter Keys**
+
+`a`–`z` — value and label are identical (e.g. value `a`, label `A`).
+
+**Number Keys**
+
+`0`–`9` — value and label are identical (e.g. value `0`, label `0`).
+
+**Symbol Keys**
+
+| Value         | Label |
+|---------------|-------|
+| minus         | -     |
+| equals        | =     |
+| left_bracket  | [     |
+| right_bracket | ]     |
+| backslash     | \     |
+| semicolon     | ;     |
+| apostrophe    | '     |
+| comma         | ,     |
+| period        | .     |
+| slash         | /     |
+| grave         | `     |
 
 ## 3. Tables
 

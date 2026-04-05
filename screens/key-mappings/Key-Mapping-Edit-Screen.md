@@ -73,13 +73,13 @@ Fields are pre-populated when editing an existing mapping, or unset when adding 
 
 #### Host Key
 
-Dropdown of available host keys displayed using their human-readable labels (e.g. `Esc`, `Left Arrow`, `Caps Lock`). This is the physical key the user presses.
+Dropdown of available host keys displayed using their human-readable labels (e.g. `Esc`, `Left Arrow`, `Caps Lock`). This is the physical key the user presses. Keys are listed in five groups: Special Keys, Function Keys, Letter Keys, Number Keys, Symbol Keys.
 
 When adding a new mapping, host keys already mapped by the current owner are excluded from the dropdown. When editing an existing mapping, the current host key remains available.
 
 #### Machine Key
 
-Dropdown of all machine keys displayed using their human-readable labels (e.g. `RUN/STOP`, `CRSR LEFT`, `C=`). This is the machine key that VICE will register.
+Dropdown of all machine keys displayed using their human-readable labels (e.g. `RUN/STOP`, `CRSR LEFT`, `C=`). This is the machine key that VICE will register. Keys are listed in five groups: Special Keys, Function Keys, Letter Keys, Number Keys, Symbol Keys.
 
 ### [Save] / [Cancel]
 

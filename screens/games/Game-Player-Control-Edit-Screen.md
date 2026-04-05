@@ -85,10 +85,10 @@ Free-text label describing what this control does (e.g. `Move Up`, `Attack`). Sh
 
 #### Machine Input
 
-Dropdown of all available inputs for this player, listed in two groups:
+Dropdown of all available inputs for this player, listed in groups:
 
 1. **Joystick actions** — `Up`, `Down`, `Left`, `Right`, `Fire`, `Space`. Only actions not already used by another control for this player are shown.
-2. **Machine keys** — all machine keys in human-readable form (e.g. `F1`, `RUN/STOP`). Only keys not already used by another control for this player are shown.
+2. **Machine keys** — all machine keys in human-readable form, sub-grouped as Special Keys, Function Keys, Letter Keys, Number Keys, Symbol Keys (e.g. `F1`, `RUN/STOP`, `.`). Only keys not already used by another control for this player are shown.
 
 #### Host Input
 
