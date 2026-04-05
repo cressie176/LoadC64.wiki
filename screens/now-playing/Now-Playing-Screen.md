@@ -86,7 +86,7 @@ No is the default selection to prevent accidental quits.
 | Swap joystick ports | Immediately swap Port 1 and Port 2 mappings                                         |
 | Swap disks          | Navigate to the [Disk Selection screen](Now-Playing-Disk-Selection-Screen)          |
 | Take screenshot     | Navigate to the [Screenshot screen](Now-Playing-Screenshot-Screen)                  |
-| Take snapshot       | Navigate to the [Snapshot screen](Now-Playing-Snapshot-Screen)                      |
+| Take snapshot       | Navigate to the [Snapshot screen](Now-Playing-Take-Snapshot-Screen)                      |
 | View controls       | Navigate to the [Controls screen](Controls-Screen)                                  |
 
 Swap disks is only shown for disk-based games, and only enabled if more than one disk is available.
@@ -97,7 +97,7 @@ When a snapshot schedule is active, "Take snapshot" is replaced by a status item
 │   Snapshot: every 5 mins          │
 ```
 
-Selecting this item navigates to the [Snapshot screen](Now-Playing-Snapshot-Screen) to change or cancel the schedule.
+Selecting this item navigates to the [Snapshot screen](Now-Playing-Take-Snapshot-Screen) to change or cancel the schedule.
 
 ### PREVIEW
 
