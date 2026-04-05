@@ -11,7 +11,7 @@ Used when reached from the [Game Details screen](Game-Details-Screen).
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Snapshots                                             [Back]  │
+│  <Game Title> – Snapshots                                            [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  NAMES                       SNAPSHOTS                                       │
@@ -38,7 +38,7 @@ Used when reached from the [Game Management screen](Game-Management-Screen).
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Snapshots                                             [Back]  │
+│  <Game Title> – Snapshots                                            [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  NAMES                       SNAPSHOTS                                       │

@@ -41,9 +41,8 @@ All timestamps must be displayed in the user's local timezone as determined by t
 
 ## Controller-First Design
 
-Load!64 is designed for controller-first interaction.
+Load!64 is designed for controller-first interaction, but must still work well on a desktop.
 
-- No mouse cursor is displayed in the main UI.
 - All navigation and actions must be accessible via controller.
 - Focus states must be clear and unambiguous.
 - Only one focus region is active at any time per screen.
