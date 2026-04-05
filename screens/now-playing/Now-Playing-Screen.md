@@ -91,13 +91,6 @@ No is the default selection to prevent accidental quits.
 
 Swap disks is only shown for disk-based games, and only enabled if more than one disk is available.
 
-When a snapshot schedule is active, "Take snapshot" is replaced by a status item:
-
-```
-│   Snapshot: every 5 mins          │
-```
-
-Selecting this item navigates to the [Snapshot screen](Now-Playing-Take-Snapshot-Screen) to change or cancel the schedule.
 
 ### PREVIEW
 
