@@ -109,7 +109,7 @@ Displays the game's gameplay screenshot, or a neutral placeholder if none has be
 |---------------------|--------------------------------------------------|
 | Resume Game         |                                                  |
 | View controls       |                                                  |
-| Swap joystick ports | `Port 1: <DeviceName A>  Port 2: <DeviceName B>` |
+| Swap joystick ports | `Port 1: <DeviceName A>  ◆  Port 2: <DeviceName B>` |
 | Swap disks          | `Current: <Disk Label>`                          |
 | Take screenshot     |                                                  |
 | Take snapshot       |                                                  |
@@ -119,6 +119,6 @@ After swapping joystick ports the message updates immediately to reflect the new
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │  BOTTOM BAR                                                                  │
-│  Port 1: <DeviceName B>  Port 2: <DeviceName A>                              │
+│  Port 1: <DeviceName B>  ◆  Port 2: <DeviceName A>                           │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
