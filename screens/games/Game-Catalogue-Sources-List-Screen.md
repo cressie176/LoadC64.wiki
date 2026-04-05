@@ -88,13 +88,13 @@ Returns to the previous screen.
 
 Each row shows the catalogue name and linked ID (e.g. `GameBase64: 243`).
 
-Selecting a row navigates to the [Game Info screen](Game-Info-Screen) in import mode for that catalogue, allowing metadata and media to be fetched without re-entering the catalogue and ID.
+Selecting a row navigates to the [Game Info Edit screen](Game-Info-Edit-Screen) in import mode for that catalogue, allowing metadata and media to be fetched without re-entering the catalogue and ID.
 
 ### Context Menu
 
 | Action | Behaviour                                                                                                               |
 |--------|-------------------------------------------------------------------------------------------------------------------------|
-| Fetch  | Fetch metadata and media from this catalogue, then navigate to the [Game Info screen](Game-Info-Screen) in import mode |
+| Fetch  | Fetch metadata and media from this catalogue, then navigate to the [Game Info Edit screen](Game-Info-Edit-Screen) in import mode |
 | Remove | Opens a confirmation overlay before removing the focused catalogue link                                                 |
 
 Remove confirmation overlay:

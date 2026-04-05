@@ -67,7 +67,7 @@ For each suggested game:
 
 2. **Sources** — The user reviews existing catalogue sources and fetches metadata and media from one, or adds a new catalogue source. IDs pre-populated from the Load!64 Catalogue are shown. Fetching from a catalogue navigates through Game Info and Import Media before returning here. See [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen).
 
-3. **Game info** — The user reviews and edits title, publisher, year, colour encoding, true drive emulation, and notes. If a fetch was performed, imported values are shown alongside current values for field-by-field acceptance. See [Game Info screen](Game-Info-Screen).
+3. **Game info** — The user reviews and edits title, publisher, year, colour encoding, true drive emulation, and notes. If a fetch was performed, imported values are shown alongside current values for field-by-field acceptance. See [Game Info Edit screen](Game-Info-Edit-Screen).
 
 4. **Media** — The user reviews cover, loading screen, title screen, and gameplay screen. If a fetch was performed, fetched images are available for each slot. See [Import Media screen](Import-Media-Screen).
 
@@ -84,6 +84,6 @@ For each suggested game:
 - [ID Strategy](ID-Strategy)
 - [Game ROM Edit screen](Game-ROM-Edit-Screen)
 - [Import Candidate screen](Import-Candidate-Screen)
-- [Game Info screen](Game-Info-Screen)
+- [Game Info Edit screen](Game-Info-Edit-Screen)
 - [Import Controls screen](Import-Controls-Screen)
 - [Import Summary screen](Import-Summary-Screen)

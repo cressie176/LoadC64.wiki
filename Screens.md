@@ -9,7 +9,7 @@ Index of all Load!64 screens grouped by category.
 ## Games
 
 - [Game Details Screen](Game-Details-Screen) - View game information and choose how to start a selected game
-- [Game Info Screen](Game-Info-Screen) - View extended game metadata
+- [Game Info Edit Screen](Game-Info-Edit-Screen) - View extended game metadata
 - [Game Management Screen](Game-Management-Screen) - Manage game settings and configuration
 - [Game ROM List Screen](Game-ROM-List-Screen) - View and manage ROMs associated with a game
 - [Game ROM Edit Screen](Game-ROM-Edit-Screen) - Add or edit a ROM entry

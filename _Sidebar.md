@@ -47,7 +47,7 @@
 **Screens — Games**
 
 - [Game Details Screen](Game-Details-Screen)
-- [Game Info Screen](Game-Info-Screen)
+- [Game Info Edit Screen](Game-Info-Edit-Screen)
 - [Game Management Screen](Game-Management-Screen)
 - [Game ROM List Screen](Game-ROM-List-Screen)
 - [Game ROM Edit Screen](Game-ROM-Edit-Screen)

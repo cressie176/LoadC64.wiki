@@ -54,7 +54,7 @@ Returns to the previous screen.
 
 | Item                  | Behaviour                                                                                      |
 |-----------------------|------------------------------------------------------------------------------------------------|
-| Game Info             | Navigate to the [Game Info screen](Game-Info-Screen)                                           |
+| Game Info             | Navigate to the [Game Info Edit screen](Game-Info-Edit-Screen)                                           |
 | ROMs                  | Navigate to the [Game ROM List screen](Game-ROM-List-Screen)                                   |
 | Cover Thumbnail       | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Cover Thumbnail                |
 | Loading Screen        | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Loading Screen                 |

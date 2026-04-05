@@ -49,7 +49,7 @@ Returns to the previous screen.
 
 ### [Manage Sources] CTA
 
-Returns to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen) to add, change, or remove catalogue links. On return, any newly fetched values are available for review on the [Game Info screen](Game-Info-Screen) and [Import Media screen](Import-Media-Screen) before reaching this screen again.
+Returns to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen) to add, change, or remove catalogue links. On return, any newly fetched values are available for review on the [Game Info Edit screen](Game-Info-Edit-Screen) and [Import Media screen](Import-Media-Screen) before reaching this screen again.
 
 ### [Confirm] CTA
 
