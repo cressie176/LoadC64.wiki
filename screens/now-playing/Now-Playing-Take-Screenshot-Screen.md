@@ -36,7 +36,7 @@ Once captured, the screen transitions immediately to the Review state.
 │  │                               │    │                                   │  │
 │  │  Name                         │    │                                   │  │
 │  │  ┌─────────────────────────┐  │    │                                   │  │
-│  │  │ Gameplay                │  │    │                                   │  │
+│  │  │ _                       │  │    │                                   │  │
 │  │  └─────────────────────────┘  │    │                                   │  │
 │  │                               │    └───────────────────────────────────┘  │
 │  │  [Save]   [Discard]           │                                           │

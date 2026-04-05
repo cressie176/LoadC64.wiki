@@ -105,14 +105,14 @@ Displays the game's gameplay screenshot, or a neutral placeholder if none has be
 **Interactive:** No<br/>
 **Purpose:** Display contextual status messages based on the selected action<br/>
 
-| Selected action     | Message                                          |
-|---------------------|--------------------------------------------------|
-| Resume Game         |                                                  |
-| View controls       |                                                  |
+| Selected action     | Message                                             |
+|---------------------|-----------------------------------------------------|
+| Resume Game         |                                                     |
+| View controls       |                                                     |
 | Swap joystick ports | `Port 1: <DeviceName A>  ◆  Port 2: <DeviceName B>` |
-| Swap disks          | `Current: <Disk Label>`                          |
-| Take screenshot     |                                                  |
-| Take snapshot       |                                                  |
+| Swap disks          | `Current: <Disk Label>`                             |
+| Take screenshot     |                                                     |
+| Take snapshot       |                                                     |
 
 After swapping joystick ports the message updates immediately to reflect the new mapping:
 

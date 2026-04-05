@@ -9,7 +9,7 @@ With profiles assigned:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > <Title> > Profiles                [Add]  [Next]  [Back]  │
+│  Import Games > <Title> > Profiles                    [Add]  [Next]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  [x] Inherit from default profile                                            │

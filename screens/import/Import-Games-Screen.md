@@ -49,7 +49,7 @@ Shown while Load!64 is grouping ROMs, computing ROMSet IDs, and looking up the L
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Discovering…                                                                  │
+│  Discovering…                                                                │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
