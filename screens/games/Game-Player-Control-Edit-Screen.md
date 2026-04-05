@@ -39,7 +39,7 @@ When editing an existing control:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Controls > Player <n> Controls > <Canonical Name> > Edit     │
+│  <Game Title> > Controls > Player <n> Controls > <Canonical Name>            │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │

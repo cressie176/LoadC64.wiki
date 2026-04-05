@@ -6,7 +6,7 @@ Add or edit a control mapping for a controller family or a controller device.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  <Owner> > Controls > <Canonical Name> > Edit                                │
+│  <Owner> > Controls > <Canonical Name>                                       │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROL EDITOR                                                              │
@@ -35,7 +35,7 @@ When capture mode is active:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  <Owner> > Controls > <Canonical Name> > Edit                                │
+│  <Owner> > Controls > <Canonical Name>                                       │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROL EDITOR                                                              │

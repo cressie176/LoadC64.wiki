@@ -35,7 +35,7 @@ When editing an existing mapping:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> > Key Mappings > <Host Key> > Edit                                  │
+│  <Owner> > Key Mappings > <Host Key>                                         │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -64,10 +64,10 @@ When editing an existing mapping:
 
 `<Owner>` is the full breadcrumb path to the owner. i.e.
 
-| Owner                | Owner Template        | Add Example                                 |  Edit Example                                      |
-|----------------------|-----------------------|---------------------------------------------|----------------------------------------------------|
-| Profile              | Profiles > <Profile>  | Profiles > Multiplayer > Key Mappings > Add | Profiles > Multiplayer > Key Mappings > Esc > Edit |
-| Launch Configuration | <Game Title>          | The Last Ninja > Key Mappings > Add         | The Last Ninja > Key Mappings > Esc > Edit         |
+| Owner                | Owner Template        | Add Example                                 |  Edit Example                               |
+|----------------------|-----------------------|---------------------------------------------|---------------------------------------------|
+| Profile              | Profiles > <Profile>  | Profiles > Multiplayer > Key Mappings > Add | Profiles > Multiplayer > Key Mappings > Esc |
+| Launch Configuration | <Game Title>          | The Last Ninja > Key Mappings > Add         | The Last Ninja > Key Mappings > Esc         |
 
 
 ### FORM

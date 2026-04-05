@@ -35,7 +35,7 @@ When editing an existing variable:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> > Environment Variables > <Variable Name> > Edit                    │
+│  <Owner> > Environment Variables > <Variable Name>                           │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -64,11 +64,11 @@ When editing an existing variable:
 
 `<Owner>` is the full breadcrumb path to the owner. i.e.
 
-| Owner                | Owner Template                      | Add Example                                                      | Edit Example                                                                         |
-|----------------------|-------------------------------------|------------------------------------------------------------------|--------------------------------------------------------------------------------------|
-| Controller Families  | Controller Families > <Family Name> | Controller Families > Logitech > Environment Variables > Add     | Controller Families > Logitech > Environment Variables > SDL_JOYSTICK_MFI > Edit     |
-| Controllers          | Controllers > <Device Name>         | Controllers > Logitech Dual Action > Environment Variables > Add | Controllers > Logitech Dual Action > Environment Variables > SDL_JOYSTICK_MFI > Edit |
-| Launch Configuration | <Game Title>                        | The Last Ninja > Environment Variables > Add                     | The Last Ninja > Environment Variables > SDL_JOYSTICK_MFI > Edit                     |
+| Owner                | Owner Template                      | Add Example                                                      | Edit Example                                                                  |
+|----------------------|-------------------------------------|------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| Controller Families  | Controller Families > <Family Name> | Controller Families > Logitech > Environment Variables > Add     | Controller Families > Logitech > Environment Variables > SDL_JOYSTICK_MFI     |
+| Controllers          | Controllers > <Device Name>         | Controllers > Logitech Dual Action > Environment Variables > Add | Controllers > Logitech Dual Action > Environment Variables > SDL_JOYSTICK_MFI |
+| Launch Configuration | <Game Title>                        | The Last Ninja > Environment Variables > Add                     | The Last Ninja > Environment Variables > SDL_JOYSTICK_MFI                     |
 
 ### FORM
 

@@ -123,7 +123,7 @@ Screen titles follow a breadcrumb pattern that shows the user where they are in 
 Each segment in the breadcrumb is one of:
 
 - A **screen title** — the name of the screen (e.g. `Profiles`, `ROMs`, `Controls`)
-- An **entity name** — the name, title, or label of the current entity (e.g. `The Last Ninja – System 3 – 1987`, `Multiplayer`)
+- An **entity name** — the name, title, or label of the current entity (e.g. `The Last Ninja`, `Multiplayer`)
 - An **action** — an imperative word describing what the user is doing at this node (e.g. `Add`, `Rename`, `Discover`)
 
 ### Omitting purely navigational screens
@@ -139,7 +139,7 @@ The purely navigational screens are:
 
 - **Use full breadcrumbs.** Each screen title includes all non-omitted ancestor segments separated by ` > `, e.g. `Compilations > <Compilation Name> > Add Games`.
 - **Edit screens name the item being edited**, not the word "Edit" (e.g. `Profiles > Multiplayer`, not `Profiles > Multiplayer > Edit`). The screen's form content makes the edit context self-evident.
-- **Add and Rename screens end with an imperative action** because there is no existing item to name (e.g. `Profiles > Add`, `Compilations > <Compilation Name> > Rename`).
+- **Add screens end with an imperative action** because there is no existing item to name (e.g. `Profiles > Add`).
 
 ### Examples
 
@@ -148,7 +148,8 @@ The purely navigational screens are:
 | Admin Hub (only node) | `Admin` |
 | Profiles list (Admin omitted) | `Profiles` |
 | Profile detail | `Profiles > Multiplayer` |
-| Profile rename | `Profiles > Multiplayer > Rename` |
+| Profile rename | `Profiles > Multiplayer ` |
+| Profile add | `Profiles > Add ` |
 | Game details (launched from carousel) | `<Game Title>` |
 | Game info edit (Game Management omitted) | `<Game Title> > Game Info` |
 | Game ROM add | `<Game Title> > ROMs > Add` |
