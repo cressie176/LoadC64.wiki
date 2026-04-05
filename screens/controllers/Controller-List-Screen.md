@@ -19,12 +19,12 @@ The Controllers screen is reached from the Admin Hub. Each row represents a cont
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │   Device              Count    Family            Connected  Configured │  │
+│  │   Device              Family              Count  Connected  Configured │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │ > USB Gamepad             1    —                 Yes        No         │  │
-│  │   DualShock 4             1    Sony DualShock    No         Yes        │  │
-│  │   Logitech Dual Act…      2    Logitech          Yes        Yes        │  │
-│  │   Xbox Wireless Ctrl      1    Microsoft Xbox    Yes        Yes        │  │
+│  │ > USB Gamepad         —                       1          1  No         │  │
+│  │   DualShock 4         Sony DualShock          1          0  Yes        │  │
+│  │   Logitech Dual Act…  Logitech                2          1  Yes        │  │
+│  │   Xbox Wireless Ctrl  Microsoft Xbox          1          1  Yes        │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -74,19 +74,19 @@ The list updates automatically as controllers are connected or disconnected.
 
 Each row shows:
 - Device name
-- Count: total count of physical devices of this model Load!64 is aware of
 - Family: the assigned controller family name, or `—` if none
-- Connected: `Yes` if one or more devices of this model are currently detected via HID, `No` otherwise
+- Count: total count of physical devices of this model Load!64 is aware of
+- Connected: number of devices of this model currently detected via HID
 - Configured: `Yes` if a configuration exists for this device, `No` otherwise
 
 Row behaviour by state:
 
 | Connected | Configured | Can Configure | Can Delete | Can Clear | Behaviour on selection                                                        |
 |-----------|------------|---------------|------------|-----------|-------------------------------------------------------------------------------|
-| Yes       | Yes        | Yes           | No         | Yes       | Navigates to Controller Detail                                                |
-| Yes       | No         | Yes           | No         | No        | Auto-creates a configuration from HID data and navigates to Controller Detail |
-| No        | Yes        | No            | Yes        | Yes       | —                                                                             |
-| No        | No         | No            | Yes        | No        | —                                                                             |
+| > 0       | Yes        | Yes           | No         | Yes       | Navigates to Controller Detail                                                |
+| > 0       | No         | Yes           | No         | No        | Auto-creates a configuration from HID data and navigates to Controller Detail |
+| 0         | Yes        | No            | Yes        | Yes       | —                                                                             |
+| 0         | No         | No            | Yes        | No        | —                                                                             |
 
 ### Context Menu
 
