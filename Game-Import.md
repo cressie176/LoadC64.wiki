@@ -63,7 +63,7 @@ Files that are not recognised ROM formats and not ZIP files are ignored. A summa
 
 For each suggested game:
 
-1. **Suggestion** — Load!64 presents what is known about the game. For recognised games, title, publisher, year, and ROM count from the Load!64 Catalogue are shown. For unrecognised games, only the filename and ROM count are shown. The user confirms they want to import the game, or skips it. See [Import Suggestion screen](Import-Suggestion-Screen).
+1. **Suggestion** — Load!64 presents what is known about the game. For recognised games, title, publisher, year, and ROM count from the Load!64 Catalogue are shown. For unrecognised games, only the filename and ROM count are shown. The user confirms they want to import the game, or skips it. See [Import Candidate screen](Import-Candidate-Screen).
 
 2. **Sources** — The user reviews existing catalogue sources and fetches metadata and media from one, or adds a new catalogue source. IDs pre-populated from the Load!64 Catalogue are shown. Fetching from a catalogue navigates through Game Info and Import Media before returning here. See [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen).
 
@@ -83,7 +83,7 @@ For each suggested game:
 - [Audit](Audit)
 - [ID Strategy](ID-Strategy)
 - [Game ROM Edit screen](Game-ROM-Edit-Screen)
-- [Import Suggestion screen](Import-Suggestion-Screen)
+- [Import Candidate screen](Import-Candidate-Screen)
 - [Game Info screen](Game-Info-Screen)
 - [Import Controls screen](Import-Controls-Screen)
 - [Import Summary screen](Import-Summary-Screen)

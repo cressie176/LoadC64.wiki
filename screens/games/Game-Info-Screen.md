@@ -116,7 +116,7 @@ Used when reached from the import flow. Only fields where the imported value dif
 
 - In standard mode the title is `<Game Title> > Game Info`. 
 - In import mode the title is `Import > <Game Title> > Game Info > <Source>`. 
--  See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
+-  See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
 
 ## FORM
 

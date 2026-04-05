@@ -78,7 +78,7 @@ Returns to the previous screen.
 
 ### [Next] CTA
 
-Only shown when the Games count is greater than zero. Begins the sequential per-game import flow, starting with the first suggestion on the [Import Suggestion screen](Import-Suggestion-Screen). Each game is processed in turn; when all games have been imported or skipped, returns to the [Import Games screen](Import-Games-Screen).
+Only shown when the Games count is greater than zero. Begins the sequential per-game import flow, starting with the first suggestion on the [Import Candidate screen](Import-Candidate-Screen). Each game is processed in turn; when all games have been imported or skipped, returns to the [Import Games screen](Import-Games-Screen).
 
 ## SUMMARY
 

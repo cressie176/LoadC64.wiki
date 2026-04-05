@@ -122,7 +122,7 @@
 
 - [Import Games Screen](Import-Games-Screen)
 - [Import Discovery Screen](Import-Discovery-Screen)
-- [Import Suggestion Screen](Import-Suggestion-Screen)
+- [Import Candidate Screen](Import-Candidate-Screen)
 - [Import Controls Screen](Import-Controls-Screen)
 - [Import Summary Screen](Import-Summary-Screen)
 

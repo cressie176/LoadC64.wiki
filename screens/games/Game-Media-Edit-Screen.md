@@ -69,7 +69,7 @@ Used when reached from the import flow.
 - In standard mode the title is `<Game Title> > <Slot Name>`. 
 - In import mode the title is `Import > <Title> > <Slot Name> > <Source>`. 
 - `<Slot Name>` is one of: `Cover Thumbnail`, `Loading Screen`, `Title Screen`, `Gameplay Screen`.
-- See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
+- See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
 
 ### CURRENT
 

@@ -84,7 +84,7 @@ Index of all Load!64 screens grouped by category.
 
 - [Import Games Screen](Import-Games-Screen) - Start a game import
 - [Import Discovery Screen](Import-Discovery-Screen) - Review import discovery results
-- [Import Suggestion Screen](Import-Suggestion-Screen) - Review and accept game identity suggestions
+- [Import Candidate Screen](Import-Candidate-Screen) - Review and accept game identity suggestions
 - [Import Controls Screen](Import-Controls-Screen) - Review and import control mappings
 - [Import Summary Screen](Import-Summary-Screen) - Review the outcome of a completed import
 

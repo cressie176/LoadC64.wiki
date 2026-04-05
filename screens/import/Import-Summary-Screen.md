@@ -41,7 +41,7 @@ Review all choices made during the import flow before confirming or managing cat
 **Purpose:** Show the game being imported and provide final actions<br/>
 
 - The title displays `Import Games > <Title> > Summary`. 
-- See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
+- See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
 
 ### [Back] CTA
 
