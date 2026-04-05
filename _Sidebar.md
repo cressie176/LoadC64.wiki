@@ -54,7 +54,7 @@
 - [Game Media Edit Screen](Game-Media-Edit-Screen)
 - [Game Media Add Screen](Game-Media-Add-Screen)
 - [Game Catalogue Sources List Screen](Game-Catalogue-Sources-List-Screen)
-- [Game Add Catalogue Source Screen](Game-Add-Catalogue-Source-Screen)
+- [Game Catalogue Source Add Screen](Game-Catalogue-Source-Add-Screen)
 - [Game Control List Screen](Game-Control-List-Screen)
 - [Game General Control List Screen](Game-General-Control-List-Screen)
 - [Game General Control Edit Screen](Game-General-Control-Edit-Screen)

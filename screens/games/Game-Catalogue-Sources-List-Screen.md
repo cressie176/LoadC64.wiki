@@ -72,7 +72,7 @@ Reached from [Import Summary screen](Import-Summary-Screen) via [Manage Sources]
 
 ### [Add] CTA
 
-Navigates to the [Game Add Catalogue Source screen](Game-Add-Catalogue-Source-Screen). Only shown when at least one supported catalogue is not yet linked to this game.
+Navigates to the [Game Catalogue Source Add screen](Game-Catalogue-Source-Add-Screen). Only shown when at least one supported catalogue is not yet linked to this game.
 
 ### [Back] CTA
 
