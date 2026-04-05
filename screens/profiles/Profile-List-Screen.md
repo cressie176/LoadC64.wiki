@@ -150,3 +150,5 @@ If the profile is referenced by one or more games, a warning is shown:
 |--------|------------------------------------------------------------------------------|
 | Yes    | Delete the profile and return focus to the nearest remaining profile         |
 | No     | Close the overlay and return focus to the list                               |
+
+Deleting a profile also permanently deletes all of its key mappings, environment variables, VICE arguments, and controller assignments.

@@ -126,10 +126,12 @@ Opens when Delete is selected from the context menu for the focused family.
 If the family is referenced by one or more controllers, a warning is shown:
 
 ```
-<Family Name> is used by <n> controller(s). Deleting it will remove their family reference.
+<Family Name> is used by <n> controller(s). Deleting it will remove this association from those controllers.
 ```
 
 | Option | Behaviour                                                                    |
 |--------|------------------------------------------------------------------------------|
 | Yes    | Delete the family and return focus to the nearest remaining family           |
 | No     | Close the overlay and return focus to the list                               |
+
+Deleting a family also permanently deletes all of its control mappings and environment variables.

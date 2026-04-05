@@ -99,6 +99,8 @@ The overlay displays the game title. The user must type the title exactly (case-
 | [Delete] | Delete the game directory and all its files from disk, remove the game from the database, and return to the [Game Carousel screen](Game-Carousel-Screen) |
 | [Cancel] | Close the overlay and return focus to the list                                                                                                          |
 
+Deleting a game also permanently deletes all of its associated database records, including ROMs, media, controls, control assignments, launch configuration, snapshots, and compilation membership entries.
+
 ### BOTTOM BAR
 
 **Focusable:** No<br/>

@@ -109,6 +109,8 @@ Delete confirmation overlay:
 | Yes    | Delete the controller configuration and return focus to the list             |
 | No     | Close the overlay and return focus to the list                               |
 
+Deleting a controller also permanently deletes all of its control mappings and environment variables.
+
 ### BOTTOM BAR
 
 **Focusable:** No<br/>
