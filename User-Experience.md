@@ -28,6 +28,8 @@ Several screens display a `<Source>` placeholder in their title bar, identifying
 
 For example: `GameBase64: 243` or `MobyGames: 1234`.
 
+Note: always include a space after the colon. `GameBase64:243` (no space) is not correct.
+
 This appears in titles such as `Import – Game Info - <Source>` and `Import – <Slot Name> - <Source>`.
 
 ## Date and Time Display

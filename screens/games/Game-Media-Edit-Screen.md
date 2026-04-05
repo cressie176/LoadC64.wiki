@@ -67,7 +67,7 @@ Used when reached from the import flow.
 **Purpose:** Identify the slot being edited and, in import mode, the current step and source<br/>
 
 - In standard mode the title is `<Game Title> > <Slot Name>`. 
-- In import mode the title is `Import > <Title> > <Slot Name> > <Catalogue Name>:<Catalogue Entry ID>`, e.g. `Import > The Last Ninja > Cover Thumbnail > GameBase64:3926`.
+- In import mode the title is `Import > <Title> > <Slot Name> > <Catalogue Name>: <Catalogue Entry ID>`.
 - `<Slot Name>` is one of: `Cover Thumbnail`, `Loading Screen`, `Title Screen`, `Gameplay Screen`.
 - See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
 

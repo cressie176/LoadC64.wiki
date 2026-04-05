@@ -30,7 +30,7 @@ Review all choices made during the import flow before confirming or managing cat
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Sources: GameBase64:243, MobyGames:1234                                     │
+│  Sources: GameBase64: 243, MobyGames: 1234                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

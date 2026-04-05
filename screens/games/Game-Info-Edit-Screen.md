@@ -115,7 +115,7 @@ Used when reached from the import flow. Only fields where the imported value dif
 **Purpose:** Identify the screen and the current mode<br/>
 
 - In standard mode the title is `<Game Title> > Game Info`. 
-- In import mode the title is `Import > <Game Title> > Game Info > <Catalogue Name>:<Catalogue Entry ID>`, e.g. `Import > The Last Ninja > Game Info > GameBase64:3926`.
+- In import mode the title is `Import > <Game Title> > Game Info > <Catalogue Name>: <Catalogue Entry ID>`.
 - See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
 
 ## FORM
