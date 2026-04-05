@@ -12,7 +12,7 @@ View and manage the control assignments for a specific player in a game.
 │                                                                              │
 │  CONTROLS LIST                                                               │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │   Control             Controller                    Key                │  │
+│  │   Control           Controller                    Key                  │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > Move Up           D-Pad Up                       —                   │  │
 │  │   Move Down         D-Pad Down                     —                   │  │

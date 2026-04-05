@@ -82,6 +82,23 @@ Whichever treatment is chosen, it must be applied uniformly so users learn the c
 
 Inherited rows are read-only within the context of the current owner. Selecting an inherited row opens the editor pre-populated with the parent's values, allowing the user to create a local definition that overrides the inherited value. The bottom bar displays a hint when an inherited row is focused explaining this behaviour.
 
+## List Header Rows
+
+Every multi-column list must include a header row as the first row of the list, followed by a separator line. The header row labels each column and must be present in all state variants of the list, including empty states where the list body contains only a single row.
+
+## List Column Alignment
+
+- Text columns are left-aligned.
+- Numeric columns are right-aligned.
+
+## List Column Headings and Values
+
+Column headings should describe the value fully so that the value itself can be presented without a unit or suffix. For example, a heading of `Number of Games` with values `5`, `2`, `0` is preferred over a heading of `Games` with values `5 games`, `2 games`, `0 games`. The word "games" should not appear in both the heading and the value.
+
+Use `Number of <Thing>` as the heading when space allows. Where space is tight, an abbreviated heading is acceptable as long as the value remains a bare number.
+
+The `#` sign may be used as a column heading to indicate a row number or count, but this is uncommon and should only be used where the meaning is immediately obvious from context.
+
 ## Text Truncation
 
 When a text value is too long to fit in its allocated column or region, it must be truncated to fit the available width with a trailing ellipsis (`…`). Truncation is applied at render time based on the actual available width and must never cause layout overflow or wrapping.

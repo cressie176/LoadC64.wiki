@@ -4,10 +4,11 @@ Add or edit a control mapping for a controller family or a controller device.
 
 ## Main Screen Design
 
+When used for a controller family:
+
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  <Owner>                                                                     │
+│  <Family Name>                                                               │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROL EDITOR                                                              │
@@ -32,12 +33,40 @@ Add or edit a control mapping for a controller family or a controller device.
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When capture mode is active:
+When used for a controller device:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  <Owner>                                                                     │
+│  <Device Name> Controls                                                      │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  CONTROL EDITOR                                                              │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │  Control Name     │ _                                               │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
+│  │                                                                        │  │
+│  │                   ┌─────────────────────────────────────────────────┐  │  │
+│  │  Canonical Name   │ Button South                                 \/ │  │  │
+│  │                   └─────────────────────────────────────────────────┘  │  │
+│  │                                                                        │  │
+│  │                   ┌───────────────────────────────────────┐            │  │
+│  │  Event            │ button_0                              │ [Capture]  │  │
+│  │                   └───────────────────────────────────────┘            │  │
+│  │                                                                        │  │
+│  │  [Save]   [Cancel]                                                     │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+When capture mode is active (top bar title follows the same context rules as above):
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  <Family Name>                                                               │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROL EDITOR                                                              │
@@ -69,7 +98,7 @@ When capture mode is active:
 **Interactive:** No<br/>
 **Purpose:** Identify the owner of this mapping<br/>
 
-`<Owner>` is the family name when editing a family mapping, or `<Device Name> Controls` when editing a controller mapping.
+The title is `<Family Name>` in the family context, or `<Device Name> Controls` in the controller context.
 
 ### CONTROL EDITOR
 

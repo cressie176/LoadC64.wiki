@@ -8,24 +8,23 @@ When used for a controller family:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  <Owner> Controls                                                    [Back]  │
+│  <Family Name> Controls                                              [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROLS LIST                                                               │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │   Control   Canonical       Event                                      │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │ > A       Button South   button_1                                      │  │
-│  │   B       Button East    button_0                                      │  │
-│  │   X       Button West    button_2                                      │  │
-│  │   Y       Button North   button_3                                      │  │
-│  │   —       D-Pad Up       —                                             │  │
-│  │   —       D-Pad Down     —                                             │  │
-│  │   —       D-Pad Left     —                                             │  │
-│  │   —       D-Pad Right    —                                             │  │
-│  │   Start   Start          button_7                                      │  │
-│  │   Back    Back           button_8                                      │  │
+│  │ > A         Button South    button_1                                   │  │
+│  │   B         Button East     button_0                                   │  │
+│  │   X         Button West     button_2                                   │  │
+│  │   Y         Button North    button_3                                   │  │
+│  │   —         D-Pad Up        —                                          │  │
+│  │   —         D-Pad Down      —                                          │  │
+│  │   —         D-Pad Left      —                                          │  │
+│  │   —         D-Pad Right     —                                          │  │
+│  │   Start     Start           button_7                                   │  │
+│  │   Back      Back            button_8                                   │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -37,24 +36,23 @@ When used for a controller device with a family assigned:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  <Owner> Controls                                                    [Back]  │
+│  <Device Name> Controls                                              [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROLS LIST                                                               │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │   Control   Canonical       Event      Source                          │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │ > A       Button South   button_1   —                                  │  │
-│  │   B       Button East    button_0   —                                  │  │
-│  │   X       Button West    button_2   Logitech                           │  │
-│  │   Y       Button North   button_3   Logitech                           │  │
-│  │   —       D-Pad Up       —          Logitech                           │  │
-│  │   —       D-Pad Down     —          Logitech                           │  │
-│  │   —       D-Pad Left     —          Logitech                           │  │
-│  │   —       D-Pad Right    —          Logitech                           │  │
-│  │   Start   Start          button_7   Logitech                           │  │
-│  │   Back    Back           button_8   Logitech                           │  │
+│  │ > A         Button South    button_1   —                               │  │
+│  │   B         Button East     button_0   —                               │  │
+│  │   X         Button West     button_2   Logitech                        │  │
+│  │   Y         Button North    button_3   Logitech                        │  │
+│  │   —         D-Pad Up        —          Logitech                        │  │
+│  │   —         D-Pad Down      —          Logitech                        │  │
+│  │   —         D-Pad Left      —          Logitech                        │  │
+│  │   —         D-Pad Right     —          Logitech                        │  │
+│  │   Start     Start           button_7   Logitech                        │  │
+│  │   Back      Back            button_8   Logitech                        │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -66,22 +64,21 @@ When used for a controller device with no family assigned:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  <Owner> Controls                                                    [Back]  │
+│  <Device Name> Controls                                              [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROLS LIST                                                               │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │   Control   Canonical       Event      Source                          │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │ > —       Button South   —          —                                  │  │
-│  │   —       Button East    —          —                                  │  │
-│  │   —       Button West    —          —                                  │  │
-│  │   —       Button North   —          —                                  │  │
-│  │   —       D-Pad Up       —          —                                  │  │
-│  │   —       D-Pad Down     —          —                                  │  │
-│  │   —       D-Pad Left     —          —                                  │  │
-│  │   —       D-Pad Right    —          —                                  │  │
+│  │ > —         Button South    —          —                               │  │
+│  │   —         Button East     —          —                               │  │
+│  │   —         Button West     —          —                               │  │
+│  │   —         Button North    —          —                               │  │
+│  │   —         D-Pad Up        —          —                               │  │
+│  │   —         D-Pad Down      —          —                               │  │
+│  │   —         D-Pad Left      —          —                               │  │
+│  │   —         D-Pad Right     —          —                               │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -95,7 +92,7 @@ When used for a controller device with no family assigned:
 **Interactive:** [Back] CTA only<br/>
 **Purpose:** Display the owner name and navigate back<br/>
 
-`<Owner>` is the family name in the family context, or the device name in the controller context.
+The title is `<Family Name> Controls` in the family context, or `<Device Name> Controls` in the controller context.
 
 ### [Back] CTA
 

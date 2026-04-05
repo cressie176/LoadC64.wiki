@@ -24,10 +24,12 @@ Reached from the Admin Hub. `"All Games"` is not shown as games cannot be meanin
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > Untested Games              5 games                                  │  │
-│  │   Favourites                  3 games                                  │  │
-│  │   Multiplayer                 12 games                                 │  │
-│  │   Platform Games              8 games                                  │  │
+│  │   Name                        Number of Games                          │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │ > Untested Games                            5                          │  │
+│  │   Favourites                                3                          │  │
+│  │   Multiplayer                              12                          │  │
+│  │   Platform Games                            8                          │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -45,7 +47,9 @@ If no user-defined compilations exist in admin mode:
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > Untested Games              5 games                                  │  │
+│  │   Name                        Number of Games                          │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │ > Untested Games                            5                          │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -65,11 +69,13 @@ Reached from the [Compilations] CTA on the Game Carousel. No management CTAs are
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > All Games                   142 games                                │  │
-│  │   Untested Games              5 games                                  │  │
-│  │   Favourites                  3 games                                  │  │
-│  │   Multiplayer                 12 games                                 │  │
-│  │   Platform Games              8 games                                  │  │
+│  │   Name                        Number of Games                          │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │ > All Games                               142                          │  │
+│  │   Untested Games                            5                          │  │
+│  │   Favourites                                3                          │  │
+│  │   Multiplayer                              12                          │  │
+│  │   Platform Games                            8                          │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤

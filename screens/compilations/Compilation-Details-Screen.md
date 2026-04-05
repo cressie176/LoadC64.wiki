@@ -19,9 +19,11 @@ This screen is used for both user-defined compilations and reserved compilations
 │                                                                              │
 │  GAMES LIST                                                                  │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > Atic Atac              Ultimate Play the Game  1983                  │  │
-│  │   Boulder Dash II        First Star Software     1985                  │  │
-│  │   Wizball                Ocean                   1987                  │  │
+│  │   Title                  Publisher                 Year                │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │ > Atic Atac              Ultimate Play the Game    1983                │  │
+│  │   Boulder Dash II        First Star Software       1985                │  │
+│  │   Wizball                Ocean                     1987                │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
