@@ -16,7 +16,7 @@ View and manage VICE command-line arguments for a profile or launch configuratio
 │  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > -autostart-warp                       —      —                       │  │
 │  │   +confirmonexit                        —      —                       │  │
-│  │   -sidmodel                             8580   Profile: Default        │  │
+│  │   -sidmodel                             8580   Default (Profile)       │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -68,7 +68,7 @@ Multiple arguments with the same name are permitted and each appears as a separa
 Each row shows:
 - Argument name (e.g. `-autostart-warp`, `+confirmonexit`)
 - Argument value (e.g. `8580`) — shown as `—` if no value
-- Source: `—` if defined on the current owner, or `Profile: <Name>` if inherited from a profile
+- Source: `—` if defined on the current owner, or `<Name> (Profile)` if inherited from a profile
 
 Selecting a row owned by the current owner navigates to the [Vice Argument Edit screen](Vice-Argument-Edit-Screen) pre-populated with its name and value.
 
@@ -111,7 +111,7 @@ When an inherited row is focused:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Inherited from <Type>: <Name>. Select to add a copy to this owner.          │
+│  Inherited from <Name> (<Type>). Select to add a copy to this owner.         │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

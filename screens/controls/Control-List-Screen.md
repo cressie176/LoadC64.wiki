@@ -213,7 +213,7 @@ When an inherited row is focused (controller context only):
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Inherited from Family: <Family Name>. Select to override this mapping.      │
+│  Inherited from <Family Name> (Controller Family). Select to override.       │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

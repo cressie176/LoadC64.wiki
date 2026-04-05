@@ -12,11 +12,11 @@ View and manage environment variables for a controller family, controller device
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │   Name                             Value           Source              │  │
+│  │   Name                  Value           Source                         │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │ > SDL_JOYSTICK_BLACKLIST_DEVICES   0xAAAA/0xBBBB   —                   │  │
-│  │   SDL_JOYSTICK_MFI                 0               Family: Logitech    │  │
-│  │   SDL_JOYSTICK_ALLOW_BACKGROUND    1               Profile: Default    │  │
+│  │ > SDL_JOYSTICK_BLACK…   0xAAAA/0xBBBB   —                              │  │
+│  │   SDL_JOYSTICK_MFI      0               Logitech (Controller Family)   │  │
+│  │   SDL_JOYSTICK_ALLOW…   1               Default (Profile)              │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -66,7 +66,7 @@ Returns to the previous screen.
 Each row shows:
 - Variable name (e.g. `SDL_JOYSTICK_MFI`)
 - Variable value (e.g. `0`) — shown as `—` if empty
-- Source: `—` if defined on the current owner, or the owner type and name if inherited (e.g. `Family: Logitech`, `Profile: Default`, `Controller: Logitech Dual Action`)
+- Source: `—` if defined on the current owner, or the name and owner type if inherited (e.g. `Logitech (Family)`, `Default (Profile)`, `Logitech Dual Action (Controller)`)
 
 Selecting a row that is owned by the current owner navigates to the [Environment Variable Edit screen](Environment-Variable-Edit-Screen) pre-populated with its name and value.
 
