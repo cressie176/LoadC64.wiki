@@ -4,16 +4,20 @@ Assign and order the profiles that apply to this game's launch configuration.
 
 ## Main Screen Design
 
+With profiles assigned:
+
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
 │  <Game Title> > Profiles                                      [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
+│  [x] Inherit from default profile                                            │
+│                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > 1   Default                                                          │  │
-│  │   2   Fast Load                                                        │  │
+│  │ > 1   Fast Load                                                        │  │
+│  │   2   Multiplayer                                                      │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -21,13 +25,15 @@ Assign and order the profiles that apply to this game's launch configuration.
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-If no profiles have been assigned:
+With no profiles assigned:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
 │  <Game Title> > Profiles                                      [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  [x] Inherit from default profile                                            │
 │                                                                              │
 │  Select Add to assign a profile to this game.                                │
 │                                                                              │
@@ -43,6 +49,14 @@ If no profiles have been assigned:
 **Purpose:** Display the game name and provide access to add profiles<br/>
 
 [Add] is disabled when all profiles have already been assigned.
+
+### INHERIT FROM DEFAULT PROFILE
+
+**Focusable:** Yes<br/>
+**Interactive:** Yes<br/>
+**Purpose:** Control whether the default profile is automatically applied before any assigned profiles<br/>
+
+Always visible. Reflects the current value of `inherit_default_profile` on the launch configuration. When checked, the default profile is applied automatically before any profiles in the list. When unchecked, the default profile is not applied automatically; it may still be added explicitly via [Add], in which case it applies at its position in the list.
 
 ### [Add] CTA
 
@@ -89,7 +103,7 @@ Each row shows:
 - Position number
 - Profile name
 
-Profiles are applied in order — later profiles override earlier ones where conflicts occur. If no profiles are assigned, the default profile is automatically applied if one exists. If no profiles are assigned and no default profile exists, the game launches with no profile applied.
+Profiles are applied in order — later profiles override earlier ones where conflicts occur. When `inherit_default_profile` is `true`, the default profile is applied first, ahead of any profiles in this list.
 
 ### Context Menu
 

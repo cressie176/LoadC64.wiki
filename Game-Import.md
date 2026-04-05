@@ -71,7 +71,9 @@ For each candidate game:
 
 5. **Controls** — The user reviews and configures players and controls. Player count is seeded from the `multiplayer_mode` supplied by the Load!64 Catalogue for recognised games; the user may add or remove players. See [Import Controls screen](Import-Controls-Screen).
 
-6. **Summary** — The user reviews all choices before confirming. They may return to step 2 via [Manage Sources] to fetch from an additional source or manage existing ones, or confirm to create the game record. See [Import Summary screen](Import-Summary-Screen).
+6. **Profiles** — The user reviews the default profile inheritance setting and optionally assigns additional profiles to the game's launch configuration. See [Import Profiles screen](Import-Profiles-Screen).
+
+7. **Summary** — The user reviews all choices before confirming. They may return to step 2 via [Manage Sources] to fetch from an additional source or manage existing ones, or confirm to create the game record. See [Import Summary screen](Import-Summary-Screen).
 
 
 ---
@@ -84,4 +86,5 @@ For each candidate game:
 - [Import Candidate screen](Import-Candidate-Screen)
 - [Game Info Edit screen](Game-Info-Edit-Screen)
 - [Import Controls screen](Import-Controls-Screen)
+- [Import Profiles screen](Import-Profiles-Screen)
 - [Import Summary screen](Import-Summary-Screen)

@@ -35,7 +35,7 @@ Adds the next player by cloning Player 1's control definitions. Navigates to the
 
 ### [Next] CTA
 
-Navigates to the [Import Summary screen](Import-Summary-Screen).
+Navigates to the [Import Profiles screen](Import-Profiles-Screen).
 
 ### [Back] CTA
 

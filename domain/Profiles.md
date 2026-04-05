@@ -40,7 +40,7 @@ Profiles define reusable configuration that can be applied to one or more games,
 
 A game's [launch configuration](Launch-Configuration) references one or more profiles by name. Profiles are applied in order — later profiles override earlier ones where conflicts occur.
 
-At most one profile may be marked as the default. The default profile is automatically applied to any launch configuration that does not explicitly reference any profiles. If a launch configuration does reference profiles and also requires the default profile, it must include it explicitly alongside the others.
+At most one profile may be marked as the default. When a launch configuration has `inherit_default_profile` set to `true` (the default), the default profile is automatically applied first, before any explicitly assigned profiles. When `inherit_default_profile` is `false`, the default profile is not applied automatically; the user may still add it explicitly to the profile list, in which case it applies at the position it appears.
 
 ## 2. Tables
 
