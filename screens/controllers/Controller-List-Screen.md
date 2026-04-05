@@ -62,7 +62,7 @@ Returns to the previous screen.
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** Unconfigured controllers first, then alphabetically by device name within each group<br/>
+**Order:** Connected controllers first,  then alphabetically by device name within each group (Connected, Unconnected)<br/>
 **Purpose:** Browse connected and previously configured controllers; select one to configure or edit<br/>
 
 The list combines two sources:
