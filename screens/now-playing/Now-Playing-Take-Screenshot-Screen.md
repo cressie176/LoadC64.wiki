@@ -34,9 +34,9 @@ Once captured, the screen transitions immediately to the Review state.
 │  FORM                                 PREVIEW                                │
 │  ┌───────────────────────────────┐    ┌───────────────────────────────────┐  │
 │  │                               │    │                                   │  │
-│  │  Base filename                │    │                                   │  │
+│  │  Name                         │    │                                   │  │
 │  │  ┌─────────────────────────┐  │    │                                   │  │
-│  │  │ knight                  │  │    │                                   │  │
+│  │  │ Gameplay                │  │    │                                   │  │
 │  │  └─────────────────────────┘  │    │                                   │  │
 │  │                               │    └───────────────────────────────────┘  │
 │  │  [Save]   [Discard]           │                                           │
@@ -67,15 +67,15 @@ Displays the screenshot just captured. Always shown at 4:3 aspect ratio.
 **Interactive:** Yes
 **Purpose:** Name and save the screenshot
 
-#### Base filename
+#### Name
 
-A text input pre-populated with a name derived from the game title, e.g. `knight`. The timestamp and `.png` extension are appended automatically on save — e.g. `knight-2026-03-30-09-15-44.png` — and are not shown in the input. Multiple screenshots sharing the same base filename are grouped together in the media directory.
+A text input pre-populated with a suggested name, e.g. `Gameplay Screen`. Saved to the game's media directory as `<name>.png`.
 
 The user may edit the name freely. The name must be non-empty and must not contain path separators or characters invalid on the host filesystem.
 
 #### [Save]
 
-Saves the captured screenshot to the game's media directory using the base filename and current timestamp. Returns to [Now Playing](Now-Playing-Screen).
+Saves the captured screenshot to the game's media directory. Returns to [Now Playing](Now-Playing-Screen).
 
 If a file with the same name already exists in the media directory, a confirmation overlay is shown:
 
@@ -84,7 +84,7 @@ If a file with the same name already exists in the media directory, a confirmati
 │                    ┌──────────────────────────────┐                          │
 │                    │ File already exists          │                          │
 │                    │                              │                          │
-│                    │ <filename>.png               │                          │
+│                    │ <filename>                   │                          │
 │                    │                              │                          │
 │                    │   > Overwrite                │                          │
 │                    │     Rename                   │                          │
@@ -96,7 +96,7 @@ If a file with the same name already exists in the media directory, a confirmati
 | Option    | Behaviour                                                                        |
 |-----------|----------------------------------------------------------------------------------|
 | Overwrite | Replace the existing file, return to [Now Playing](Now-Playing-Screen)           |
-| Rename    | Close the overlay and return focus to the Base filename input                    |
+| Rename    | Close the overlay and return focus to the Name input                             |
 | Discard   | Discard the captured screenshot, return to [Now Playing](Now-Playing-Screen)     |
 
 #### [Discard]
@@ -114,7 +114,7 @@ After a successful save:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │  BOTTOM BAR                                                                  │
-│  Screenshot saved: <filename>.png                                            │
+│  Screenshot saved: <filename>                                                │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
