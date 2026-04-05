@@ -165,6 +165,7 @@ Rules:
 - Escape does nothing on the Carousel — it is the root screen
 - Quitting the application is done via the Quit Load!64 action in the Admin Hub
 - Sub-views return to their parent view with focus restored
+- When returning to a list screen, the previously selected item is restored so the user does not lose their position
 
 ### Tab
 
