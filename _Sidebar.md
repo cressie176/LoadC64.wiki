@@ -115,7 +115,7 @@
 
 - [Now Playing Screen](Now-Playing-Screen)
 - [Now Playing Disk Selection Screen](Now-Playing-Disk-Selection-Screen)
-- [Now Playing Screenshot Screen](Now-Playing-Screenshot-Screen)
+- [Now Playing Take Screenshot Screen](Now-Playing-Take-Screenshot-Screen)
 - [Now Playing Take Snapshot Screen](Now-Playing-Take-Snapshot-Screen)
 
 **Screens — Import**
