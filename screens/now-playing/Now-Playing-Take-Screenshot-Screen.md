@@ -36,7 +36,7 @@ Once captured, the screen transitions immediately to the Review state.
 │  │                               │    │                                   │  │
 │  │  Name                         │    │                                   │  │
 │  │  ┌─────────────────────────┐  │    │                                   │  │
-│  │  │ Gameplay                │  │    │                                   │  │
+│  │  │ gameplay screen         │  │    │                                   │  │
 │  │  └─────────────────────────┘  │    │                                   │  │
 │  │                               │    └───────────────────────────────────┘  │
 │  │  [Save]   [Discard]           │                                           │
@@ -69,7 +69,7 @@ Displays the screenshot just captured. Always shown at 4:3 aspect ratio.
 
 #### Name
 
-A text input pre-populated with a suggested name, e.g. `Gameplay Screen`. Saved to the game's media directory as `<name>.png`.
+A text input pre-populated with a suggested name, e.g. `Gameplay Screen`. On save, the name is normalised to lowercase and saved as `<name>.png`, e.g. `gameplay screen.png`.
 
 The user may edit the name freely. The name must be non-empty and must not contain path separators or characters invalid on the host filesystem.
 
@@ -114,7 +114,7 @@ After a successful save:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │  BOTTOM BAR                                                                  │
-│  Screenshot saved: <filename>                                                │
+│  Screenshot saved: gameplay screen.png                                       │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
