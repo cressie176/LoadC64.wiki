@@ -19,12 +19,12 @@ The Controllers screen is reached from the Admin Hub. Each row represents a cont
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │   Device                                             Status            │  │
+│  │   Device                                    Connected   Configured     │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │ > USB Gamepad                                        Not configured    │  │
-│  │   DualShock 4                                        Disconnected      │  │
-│  │   Logitech Dual Action (<n>)                         Connected         │  │
-│  │   Xbox Wireless Controller                           Connected         │  │
+│  │ > USB Gamepad                               Yes         No             │  │
+│  │   DualShock 4                               No          Yes            │  │
+│  │   Logitech Dual Action (<n>)                Yes         Yes            │  │
+│  │   Xbox Wireless Controller                  Yes         Yes            │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -74,7 +74,8 @@ The list updates automatically as controllers are connected or disconnected.
 
 Each row shows:
 - Device name, with a count in parentheses if more than one of that model is currently connected (e.g. `Logitech Dual Action (2)`)
-- Status: `Not configured`, `Connected`, or `Disconnected`
+- Connected: `Yes` if the device is currently detected via HID, `No` otherwise
+- Configured: `Yes` if a configuration exists for this device, `No` otherwise
 
 Row behaviour by state:
 
