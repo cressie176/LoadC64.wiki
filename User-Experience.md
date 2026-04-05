@@ -114,6 +114,18 @@ Columns within a row share the available width. Where multiple columns are prese
 - Directional navigation (Up/Down/Left/Right) should behave predictably within each screen context.
 
 
+## Screen Titles
+
+Screen titles follow a breadcrumb-style pattern that tells the user where they are without being redundant. The guiding principles are:
+
+- **Show location, not action.** The title identifies where the user is, not what they are doing. The screen's own content (CTAs, form fields, list items) already communicates the action. For example, the game management screen shows `<Game Title>` — the [Delete], [Game Info], [ROMs] actions make the context self-evident.
+- **Include enough context to be unambiguous.** A bare name is sufficient when it is unique at that level (e.g. `Profiles`, `Controllers`). A breadcrumb prefix is added when the name alone would be ambiguous or when it is a child of a named parent (e.g. `Profiles – Multiplayer`, `Controllers – Logitech Dual Action`).
+- **Omit redundant segments.** Not every level of the navigation hierarchy needs to appear. If a segment adds no information the user does not already have, leave it out. For example, `Profiles – Multiplayer` not `Admin – Profiles – Multiplayer – Edit`.
+- **Use ` – ` as the separator** between breadcrumb segments.
+- **Edit screens show the item being edited** as the final segment, not the word "Edit" (e.g. `Profiles – Multiplayer`, not `Profiles – Multiplayer – Edit`).
+- **Add and Rename screens** are an exception: their titles are imperative (e.g. `Add Profile`, `Rename Compilation`) because there is no existing item to name the screen after.
+
+
 ## General Navigation
 
 Load!64 has a consistent navigation model across all screens. The rules below apply everywhere unless a screen explicitly documents an exception.
