@@ -112,11 +112,17 @@ Discards the captured screenshot without saving. Returns to [Now Playing](Now-Pl
 After a successful save:
 
 ```
-Screenshot saved: <filename>.png
+├──────────────────────────────────────────────────────────────────────────────┤
+│  BOTTOM BAR                                                                  │
+│  Screenshot saved: <filename>.png                                            │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 After a save error:
 
 ```
-Failed to save screenshot: <reason>
+├──────────────────────────────────────────────────────────────────────────────┤
+│  BOTTOM BAR                                                                  │
+│  Failed to save screenshot: <reason>                                         │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
