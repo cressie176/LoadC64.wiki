@@ -26,11 +26,11 @@ The Now Playing screen is an in-session overlay displayed after launching VICE. 
 │  ACTIONS                                     PREVIEW                         │
 │  ┌───────────────────────────────────┐      ┌─────────────────────────────┐  │
 │  │ > Resume Game                     │      │                             │  │
+│  │   View controls                   │      │                             │  │
 │  │   Swap joystick ports             │      │                             │  │
 │  │   Swap disks                      │      │                             │  │
 │  │   Take screenshot                 │      │                             │  │
 │  │   Take snapshot                   │      └─────────────────────────────┘  │
-│  │   View controls                   │                                       │
 │  └───────────────────────────────────┘                                       │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -80,17 +80,16 @@ No is the default selection to prevent accidental quits.
 **Order:** Fixed<br/>
 **Purpose:** Manage the running game session<br/>
 
-| Action              | Behaviour                                                                           |
-|---------------------|-------------------------------------------------------------------------------------|
-| Resume Game         | Hide (macOS) or minimise (Linux) Load!64 and unpause VICE                           |
-| Swap joystick ports | Immediately swap Port 1 and Port 2 mappings                                         |
-| Swap disks          | Navigate to the [Disk Selection screen](Now-Playing-Swap-Disks-Screen)          |
-| Take screenshot     | Navigate to the [Screenshot screen](Now-Playing-Take-Screenshot-Screen)                  |
-| Take snapshot       | Navigate to the [Snapshot screen](Now-Playing-Take-Snapshot-Screen)                      |
-| View controls       | Navigate to the [Controls screen](Controls-Screen)                                  |
+| Action              | Behaviour                                                               |
+|---------------------|-------------------------------------------------------------------------|
+| Resume Game         | Hide (macOS) or minimise (Linux) Load!64 and unpause VICE               |
+| View controls       | Navigate to the [Controls screen](Controls-Screen)                      |
+| Swap joystick ports | Immediately swap Port 1 and Port 2 mappings                             |
+| Swap disks          | Navigate to the [Disk Selection screen](Now-Playing-Swap-Disks-Screen)  |
+| Take screenshot     | Navigate to the [Screenshot screen](Now-Playing-Take-Screenshot-Screen) |
+| Take snapshot       | Navigate to the [Snapshot screen](Now-Playing-Take-Snapshot-Screen)     |
 
-Swap disks is only shown for disk-based games, and only enabled if more than one disk is available.
-
+Counterintuitively Swap disks is shown even for non disk based games, as any game might save to a disk.
 
 ### PREVIEW
 
@@ -108,15 +107,18 @@ Displays the game's gameplay screenshot, or a neutral placeholder if none has be
 
 | Selected action     | Message                                          |
 |---------------------|--------------------------------------------------|
-| Resume Game         | `Resume game`                                    |
+| Resume Game         |                                                  |
+| View controls       |                                                  |
 | Swap joystick ports | `Port 1: <DeviceName A>  Port 2: <DeviceName B>` |
-| Swap disks          | `Current: Disk <n> of <total>`                   |
-| Take screenshot     | `Take a screenshot`                              |
-| Take snapshot       | `Take a snapshot`                                |
-| View controls       | `View control mappings`                          |
+| Swap disks          | `Current: <Disk Label>`                          |
+| Take screenshot     |                                                  |
+| Take snapshot       |                                                  |
 
 After swapping joystick ports the message updates immediately to reflect the new mapping:
 
 ```
-Port 1: <DeviceName B>  Port 2: <DeviceName A>
+├──────────────────────────────────────────────────────────────────────────────┤
+│  BOTTOM BAR                                                                  │
+│  Port 1: <DeviceName B>  Port 2: <DeviceName A>                              │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
