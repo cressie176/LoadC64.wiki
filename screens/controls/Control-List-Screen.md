@@ -155,10 +155,10 @@ Two separate menus apply depending on the row type.
 
 **On controller-level rows** (Source column shows `—`):
 
-| Action | Behaviour                                                                        |
-|--------|----------------------------------------------------------------------------------|
-| Clear  | Opens a confirmation overlay before clearing the focused controller-level mapping |
-| Delete | Opens a confirmation overlay before deleting the focused controller-level mapping |
+| Action | Availability                                          | Behaviour                                                                        |
+|--------|-------------------------------------------------------|----------------------------------------------------------------------------------|
+| Clear  | Only when the row is mapped (Control Name is not `—`) | Opens a confirmation overlay before clearing the focused controller-level mapping |
+| Delete | Only when a family equivalent exists to fall back to  | Opens a confirmation overlay before deleting the focused controller-level mapping |
 
 Clear removes the control name and event, leaving the canonical slot explicitly unmapped at the controller level. The family value is not restored — use Delete to fall back to the family instead.
 
