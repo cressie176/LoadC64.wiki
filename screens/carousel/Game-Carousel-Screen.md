@@ -32,6 +32,36 @@ The Game Carousel is controller friendly and keyboard efficient. It is the entry
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+If the library contains no games:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  All Games                                          [Compilations]  [Admin]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  No games in your library. Select Admin to import games.                     │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+If the active compilation contains no games:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Compilation Name>                                 [Compilations]  [Admin]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  No games in this compilation. Select Compilations to switch compilation.    │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
 ### TOP BAR
 
 **Focusable:** [Compilations] and [Admin] CTAs only<br/>
@@ -121,4 +151,6 @@ Enter still opens Game Details for unlaunchable games. Direct launch actions are
 
 - The carousel opens on the last viewed compilation. On first launch it defaults to All Games.
 - The last known position within each compilation is restored when returning to that compilation.
+- If the library contains no games, the carousel is not shown and a message directs the user to Admin to import games.
+- If the active compilation contains no games, the carousel is not shown and a message directs the user to select a different compilation.
 - Escape does nothing. This screen has no parent.

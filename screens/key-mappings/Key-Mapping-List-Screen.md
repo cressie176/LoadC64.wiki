@@ -12,6 +12,8 @@ View and manage keyboard remappings for a profile or launch configuration.
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │   Host Key         Machine Key     Source                              │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > Esc              RUN/STOP        —                                   │  │
 │  │   Left Arrow       CRSR LEFT       —                                   │  │
 │  │   Right Arrow      CRSR RIGHT      Profile: Default                    │  │

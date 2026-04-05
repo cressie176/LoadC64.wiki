@@ -12,6 +12,8 @@ View and manage environment variables for a controller family, controller device
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │   Name                             Value           Source              │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > SDL_JOYSTICK_BLACKLIST_DEVICES   0xAAAA/0xBBBB   —                   │  │
 │  │   SDL_JOYSTICK_MFI                 0               Family: Logitech    │  │
 │  │   SDL_JOYSTICK_ALLOW_BACKGROUND    1               Profile: Default    │  │

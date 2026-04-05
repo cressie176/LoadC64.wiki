@@ -14,6 +14,8 @@ When used for a controller family:
 │                                                                              │
 │  CONTROLS LIST                                                               │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │   Control   Canonical       Event                                      │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > A       Button South   button_1                                      │  │
 │  │   B       Button East    button_0                                      │  │
 │  │   X       Button West    button_2                                      │  │
@@ -41,6 +43,8 @@ When used for a controller device with a family assigned:
 │                                                                              │
 │  CONTROLS LIST                                                               │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │   Control   Canonical       Event      Source                          │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > A       Button South   button_1   —                                  │  │
 │  │   B       Button East    button_0   —                                  │  │
 │  │   X       Button West    button_2   Logitech                           │  │
@@ -68,6 +72,8 @@ When used for a controller device with no family assigned:
 │                                                                              │
 │  CONTROLS LIST                                                               │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │   Control   Canonical       Event      Source                          │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > —       Button South   —          —                                  │  │
 │  │   —       Button East    —          —                                  │  │
 │  │   —       Button West    —          —                                  │  │

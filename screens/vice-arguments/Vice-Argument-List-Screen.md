@@ -12,8 +12,10 @@ View and manage VICE command-line arguments for a profile or launch configuratio
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > -autostart-warp                       —                              │  │
-│  │   +confirmonexit                        —                              │  │
+│  │   Argument                              Value  Source                  │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │ > -autostart-warp                       —      —                       │  │
+│  │   +confirmonexit                        —      —                       │  │
 │  │   -sidmodel                             8580   Profile: Default        │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │

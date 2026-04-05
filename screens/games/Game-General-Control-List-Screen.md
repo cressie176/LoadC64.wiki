@@ -16,6 +16,8 @@ General controls are machine key controls that apply regardless of player — ty
 │                                                                              │
 │  CONTROLS LIST                                                               │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │   Control             Controller     Key                               │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > Start 1 Player    Start          F1                                  │  │
 │  │   Start 2 Players   —              F2                                  │  │
 │  │   Pause             —              P                                   │  │

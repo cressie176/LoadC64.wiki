@@ -12,6 +12,8 @@ Select one or more games to add to a user-defined compilation.
 │                                                                              │
 │  GAMES LIST                                                                  │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │       Title                  Publisher        Year                     │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > [x] Bomb Jack              Elite Systems    1986                     │  │
 │  │   [ ] Commando               Elite Systems    1985                     │  │
 │  │   [x] Green Beret            Imagine          1986                     │  │

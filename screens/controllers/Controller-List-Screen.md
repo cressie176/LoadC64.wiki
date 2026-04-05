@@ -18,6 +18,8 @@ The Controllers screen is reached from the Admin Hub. Each row represents a cont
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │   Device                                             Status            │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > USB Gamepad                                        Not configured    │  │
 │  │   DualShock 4                                        Disconnected      │  │
 │  │   Logitech Dual Action (<n>)                         Connected         │  │

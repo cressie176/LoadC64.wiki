@@ -12,6 +12,8 @@ View and configure the VICE binary path for each supported machine platform.
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │   Machine           Path                            Status             │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > Commodore 64      /Applications/VICE/bin/x64sc   ✓                   │  │
 │  │   C64 DTV           —                              —                   │  │
 │  │   Commodore 128     —                              —                   │  │
