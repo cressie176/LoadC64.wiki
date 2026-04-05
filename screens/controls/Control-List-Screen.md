@@ -102,7 +102,10 @@ The title is `<Family Name> Controls` in the family context, or `<Device Name> C
 
 ### [Back] CTA
 
-Returns to the previous screen.
+Returns to the previous screen. The destination is context-dependent:
+
+- **Normal navigation** (e.g. reached via [Manage] from the [Controller Family List screen](Controller-Family-List-Screen)): returns to the [Controller Family List screen](Controller-Family-List-Screen).
+- **Post-add navigation** (reached via [Add] on the [Controller Family List screen](Controller-Family-List-Screen) → [Save] on the [Controller Family Edit screen](Controller-Family-Edit-Screen)): returns directly to the [Controller Family List screen](Controller-Family-List-Screen), bypassing the edit screen. The edit screen is already complete and there is nothing to return to there.
 
 ### CONTROLS LIST
 
