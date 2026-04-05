@@ -7,7 +7,7 @@ View and manage controller configurations for connected and previously configure
 - Clear a controller configuration back to unconfigured state
 - Delete a controller configuration
 
-The Controllers screen is reached from the Admin Hub. Each row represents a controller model identified by its hardware GUID, not an individual physical device. If two controllers of the same model are connected, they share one configuration row and the count reflects how many are connected.
+The Controllers screen is reached from the Admin Hub. Each row represents a controller model identified by its hardware GUID, not an individual physical device. If two controllers of the same model are connected, they share one configuration row. The Number of Devices column reflects how many physical devices of that model Load!64 is aware of.
 
 ## Main Screen Design
 
@@ -19,12 +19,12 @@ The Controllers screen is reached from the Admin Hub. Each row represents a cont
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │   Device                                    Connected   Configured     │  │
+│  │   Device                      Number of Devices  Connected  Configured │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │ > USB Gamepad                               Yes         No             │  │
-│  │   DualShock 4                               No          Yes            │  │
-│  │   Logitech Dual Action (<n>)                Yes         Yes            │  │
-│  │   Xbox Wireless Controller                  Yes         Yes            │  │
+│  │ > USB Gamepad                                 1  Yes        No         │  │
+│  │   DualShock 4                                 1  No         Yes        │  │
+│  │   Logitech Dual Action                        2  Yes        Yes        │  │
+│  │   Xbox Wireless Controller                    1  Yes        Yes        │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -73,8 +73,9 @@ The list combines two sources:
 The list updates automatically as controllers are connected or disconnected.
 
 Each row shows:
-- Device name, with a count in parentheses if more than one of that model is currently connected (e.g. `Logitech Dual Action (2)`)
-- Connected: `Yes` if the device is currently detected via HID, `No` otherwise
+- Device name
+- Number of Devices: total count of physical devices of this model Load!64 is aware of
+- Connected: `Yes` if one or more devices of this model are currently detected via HID, `No` otherwise
 - Configured: `Yes` if a configuration exists for this device, `No` otherwise
 
 Row behaviour by state:
@@ -95,7 +96,7 @@ Row behaviour by state:
 
 Clear resets the controller back to unconfigured state, discarding all control mappings and environment variables, but keeps the row visible if the device is still connected. Use Clear when you want to reconfigure a connected controller from scratch. Use Delete to remove a disconnected controller's record entirely.
 
-Clear confirmation overlay:
+Clear confirmation overlay (single device):
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -105,6 +106,21 @@ Clear confirmation overlay:
 │                    │   > Yes                      │                          │
 │                    │     No                       │                          │
 │                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+Clear confirmation overlay (multiple devices):
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌───────────────────────────────┐                         │
+│                    │ Clear <Device Name>?          │                         │
+│                    │                               │                         │
+│                    │ <n> devices will be affected. │                         │
+│                    │                               │                         │
+│                    │   > Yes                       │                         │
+│                    │     No                        │                         │
+│                    └───────────────────────────────┘                         │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -118,13 +134,15 @@ Clearing a controller permanently deletes all of its control mappings and enviro
 Delete confirmation overlay:
 
 ```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                    ┌──────────────────────────────┐                          │
-│                    │ Delete <Device Name>?        │                          │
-│                    │                              │                          │
-│                    │   > Yes                      │                          │
-│                    │     No                       │                          │
-│                    └──────────────────────────────┘                          │
+┌────────────────────────────────────────────────────────────────────────────┐
+│                  ┌────────────────────────────────────┐                    │
+│                  │ Delete <Device Name>?              │                    │
+│                  │                                    │                    │
+│                  │ 1 of <n> devices will be affected. │                    │
+│                  │                                    │                    │
+│                  │   > Yes                            │                    │
+│                  │     No                             │                    │
+│                  └────────────────────────────────────┘                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -141,12 +159,21 @@ Deleting a controller also permanently deletes all of its control mappings and e
 **Interactive:** No<br/>
 **Purpose:** Display confirmation messages after clearing or deleting a controller configuration<br/>
 
-After clearing a controller configuration:
+After clearing a controller configuration (single device):
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
 │  <Device Name> cleared                                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+After clearing a controller configuration (multiple devices):
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Device Name> cleared (<n> devices affected)                                │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
