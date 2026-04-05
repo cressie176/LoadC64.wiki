@@ -76,7 +76,7 @@ Index of all Load!64 screens grouped by category.
 ## Now Playing
 
 - [Now Playing Screen](Now-Playing-Screen) - In-session overlay for managing the running game
-- [Now Playing Disk Selection Screen](Now-Playing-Disk-Selection-Screen) - Swap the active disk image
+- [Now Playing Swap Disks Screen](Now-Playing-Swap-Disks-Screen) - Swap the active disk image
 - [Now Playing Take Screenshot Screen](Now-Playing-Take-Screenshot-Screen) - Capture a screenshot
 - [Now Playing Take Snapshot Screen](Now-Playing-Take-Snapshot-Screen) - Save or restore a snapshot
 

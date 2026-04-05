@@ -114,7 +114,7 @@
 **Screens — Now Playing**
 
 - [Now Playing Screen](Now-Playing-Screen)
-- [Now Playing Disk Selection Screen](Now-Playing-Disk-Selection-Screen)
+- [Now Playing Swap Disks Screen](Now-Playing-Swap-Disks-Screen)
 - [Now Playing Take Screenshot Screen](Now-Playing-Take-Screenshot-Screen)
 - [Now Playing Take Snapshot Screen](Now-Playing-Take-Snapshot-Screen)
 

@@ -84,7 +84,7 @@ No is the default selection to prevent accidental quits.
 |---------------------|-------------------------------------------------------------------------------------|
 | Resume Game         | Hide (macOS) or minimise (Linux) Load!64 and unpause VICE                           |
 | Swap joystick ports | Immediately swap Port 1 and Port 2 mappings                                         |
-| Swap disks          | Navigate to the [Disk Selection screen](Now-Playing-Disk-Selection-Screen)          |
+| Swap disks          | Navigate to the [Disk Selection screen](Now-Playing-Swap-Disks-Screen)          |
 | Take screenshot     | Navigate to the [Screenshot screen](Now-Playing-Take-Screenshot-Screen)                  |
 | Take snapshot       | Navigate to the [Snapshot screen](Now-Playing-Take-Snapshot-Screen)                      |
 | View controls       | Navigate to the [Controls screen](Controls-Screen)                                  |
