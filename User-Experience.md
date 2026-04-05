@@ -116,14 +116,43 @@ Columns within a row share the available width. Where multiple columns are prese
 
 ## Screen Titles
 
-Screen titles follow a breadcrumb-style pattern that tells the user where they are without being redundant. The guiding principles are:
+Screen titles follow a breadcrumb pattern that shows the user where they are in the navigation hierarchy. The breadcrumb uses ` > ` as the separator between segments.
 
-- **Show location, not action.** The title identifies where the user is, not what they are doing. The screen's own content (CTAs, form fields, list items) already communicates the action. For example, the game management screen shows `<Game Title>` — the [Delete], [Game Info], [ROMs] actions make the context self-evident.
-- **Include enough context to be unambiguous.** A bare name is sufficient when it is unique at that level (e.g. `Profiles`, `Controllers`). A breadcrumb prefix is added when the name alone would be ambiguous or when it is a child of a named parent (e.g. `Profiles – Multiplayer`, `Controllers – Logitech Dual Action`).
-- **Omit redundant segments.** Not every level of the navigation hierarchy needs to appear. If a segment adds no information the user does not already have, leave it out. For example, `Profiles – Multiplayer` not `Admin – Profiles – Multiplayer – Edit`.
-- **Use ` – ` as the separator** between breadcrumb segments.
-- **Edit screens show the item being edited** as the final segment, not the word "Edit" (e.g. `Profiles – Multiplayer`, not `Profiles – Multiplayer – Edit`).
-- **Add and Rename screens** are an exception: their titles are imperative (e.g. `Add Profile`, `Rename Compilation`) because there is no existing item to name the screen after.
+### Breadcrumb segments
+
+Each segment in the breadcrumb is one of:
+
+- A **screen title** — the name of the screen (e.g. `Profiles`, `ROMs`, `Controls`)
+- An **entity name** — the name, title, or label of the current entity (e.g. `The Last Ninja – System 3 – 1987`, `Multiplayer`)
+- An **action** — an imperative word describing what the user is doing at this node (e.g. `Add`, `Rename`, `Discover`)
+
+### Omitting purely navigational screens
+
+Screens whose sole purpose is to present a navigation menu — with no content of their own — are **purely navigational**. Their screen title is omitted from the breadcrumb unless they are the only segment (i.e. the screen has no meaningful parent to show instead).
+
+The purely navigational screens are:
+
+- **Admin Hub** — omit from children's breadcrumbs (e.g. `Profiles` not `Admin > Profiles`); shown as `Admin` when it is the only segment
+- **Game Management** — omit from children's breadcrumbs (e.g. `<Game Title> > Game Info` not `<Game Title> > Manage > Game Info`)
+
+### Rules
+
+- **Use full breadcrumbs.** Each screen title includes all non-omitted ancestor segments separated by ` > `, e.g. `Compilations > <Compilation Name> > Add Games`.
+- **Edit screens name the item being edited**, not the word "Edit" (e.g. `Profiles > Multiplayer`, not `Profiles > Multiplayer > Edit`). The screen's form content makes the edit context self-evident.
+- **Add and Rename screens end with an imperative action** because there is no existing item to name (e.g. `Profiles > Add`, `Compilations > <Compilation Name> > Rename`).
+
+### Examples
+
+| Situation | Title |
+|-----------|-------|
+| Admin Hub (only node) | `Admin` |
+| Profiles list (Admin omitted) | `Profiles` |
+| Profile detail | `Profiles > Multiplayer` |
+| Profile rename | `Profiles > Multiplayer > Rename` |
+| Game details (launched from carousel) | `<Game Title>` |
+| Game info edit (Game Management omitted) | `<Game Title> > Game Info` |
+| Game ROM add | `<Game Title> > ROMs > Add` |
+| Import per-game controls step | `Import Games > <Game Title> > Controls` |
 
 
 ## General Navigation
