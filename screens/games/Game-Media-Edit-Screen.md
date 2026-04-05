@@ -11,7 +11,7 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – <Slot Name>                                                  │
+│  <Game Title> > <Slot Name> > Select                                         │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ┌────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌───────────────┐  │
@@ -39,7 +39,7 @@ Used when reached from the import flow.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – <Slot Name> - <Source>                                             │
+│  Import – <Slot Name> - <Source> > Select                                    │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ┌────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌───────────────┐  │
@@ -66,7 +66,7 @@ Used when reached from the import flow.
 **Interactive:** No<br/>
 **Purpose:** Identify the slot being edited and, in import mode, the current step and source<br/>
 
-- Simple edit mode: `<Game Title> – <Slot Name>`
+- Simple edit mode: `<Game Title> > <Slot Name>`
 - Import mode: `Import – <Slot Name> - <Source>`
 
 Where `<Slot Name>` is one of: `Cover Thumbnail`, `Loading Screen`, `Title Screen`, `Gameplay Screen`.

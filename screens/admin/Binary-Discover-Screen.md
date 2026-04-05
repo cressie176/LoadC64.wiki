@@ -7,7 +7,7 @@ Discover VICE binary paths automatically by scanning a user-supplied path to a V
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Binaries – Discover                                                 [Back]  │
+│  Binaries > Discover                                                 [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  DISCOVER FORM                                                               │

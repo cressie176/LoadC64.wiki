@@ -7,7 +7,7 @@ Assign and order the profiles that apply to this game's launch configuration.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Profiles                                      [Add]  [Back]  │
+│  <Game Title> > Profiles                                      [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -26,7 +26,7 @@ If no profiles have been assigned:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Profiles                                      [Add]  [Back]  │
+│  <Game Title> > Profiles                                      [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Select Add to assign a profile to this game.                                │
@@ -51,7 +51,7 @@ Disabled when all profiles have already been assigned. When active, opens the Pr
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Profiles                                      [Add]  [Back]  │
+│  <Game Title> > Profiles                                      [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │                    ┌──────────────────────────────┐                          │

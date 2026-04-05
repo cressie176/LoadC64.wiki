@@ -7,7 +7,7 @@ View and manage environment variables for a controller family, controller device
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> – Environment Variables                              [Add]  [Back]  │
+│  <Owner> > Environment Variables                              [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -29,7 +29,7 @@ If no environment variables have been set:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> – Environment Variables                              [Add]  [Back]  │
+│  <Owner> > Environment Variables                              [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Select Add to add an environment variable.                                  │
@@ -45,7 +45,7 @@ If no environment variables have been set:
 **Interactive:** [Add] and [Back] CTAs<br/>
 **Purpose:** Display the owner name and provide access to add environment variables<br/>
 
-`<Owner>` is the name of the controller family, controller device, profile, or launch configuration that owns these variables.
+`<Owner>` is the full breadcrumb path to the owner. For a controller family: `Controller Families > <Family Name>`. For a controller device: `Controllers > <Device Name>`. For a profile: `Profiles > <Profile Name>`. For a game (launch configuration): `<Game Title>`.
 
 ### [Add] CTA
 

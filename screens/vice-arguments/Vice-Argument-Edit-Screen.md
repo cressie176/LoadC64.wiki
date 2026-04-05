@@ -9,7 +9,7 @@ When adding a new argument:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> – VICE Arguments – <Argument Name>                                  │
+│  <Owner> > VICE Arguments > <Argument Name>                                  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -35,7 +35,7 @@ When editing an existing argument:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> – VICE Arguments – <Argument Name>                                  │
+│  <Owner> > VICE Arguments > <Argument Name>                                  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │

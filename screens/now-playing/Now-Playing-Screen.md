@@ -20,7 +20,7 @@ The Now Playing screen is an in-session overlay displayed after launching VICE. 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – <Publisher> – <Year>                                 [Quit]  │
+│  Now Playing > <Game Title>                                          [Quit]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ACTIONS                                     PREVIEW                         │

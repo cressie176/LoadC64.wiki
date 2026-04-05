@@ -11,7 +11,7 @@ Shown when at least one game is ready to import. A fixed sample of up to five su
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – Discover                                         [Import]  [Back]  │
+│  Import Games > Discover                                   [Import]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  SUMMARY                                                                     │
@@ -46,7 +46,7 @@ Shown when no games are queued for import (all were duplicates, unsupported, or 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – Discover                                                   [Back]  │
+│  Import Games > Discover                                             [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  SUMMARY                                                                     │

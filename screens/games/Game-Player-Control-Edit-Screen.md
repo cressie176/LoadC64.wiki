@@ -9,7 +9,7 @@ When adding a new control:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Player <n> Controls                                          │
+│  <Game Title> > Controls > Player <n> Controls > <Canonical Name> > Add      │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -39,7 +39,7 @@ When editing an existing control:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Player <n> Controls                                          │
+│  <Game Title> > Controls > Player <n> Controls > <Canonical Name> > Edit     │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │

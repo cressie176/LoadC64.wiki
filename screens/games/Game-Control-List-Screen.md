@@ -7,7 +7,7 @@ Navigate to the general controls or player-specific controls for a game, and man
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Controls                               [Add Player]  [Back]  │
+│  <Game Title> > Controls                               [Add Player]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │

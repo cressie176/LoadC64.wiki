@@ -7,7 +7,7 @@ View and manage the configuration for a profile.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Profiles – <Profile Name>                                           [Back]  │
+│  Profiles > <Profile Name>                                           [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  SETTINGS                                                                    │

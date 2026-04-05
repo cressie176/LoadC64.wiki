@@ -6,7 +6,7 @@ Take a named VICE snapshot of the current game state, with an optional recurring
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  <Game Title> – Snapshot                                                     │
+│  Now Playing > <Game Title> > Snapshot                                       │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
@@ -18,7 +18,7 @@ Take a named VICE snapshot of the current game state, with an optional recurring
 │  │   Schedule        │ —                                           \/ │   │  │
 │  │                   └────────────────────────────────────────────────┘   │  │
 │  │                                                                        │  │
-│  │  [Take Now]                                                            │  │
+│  │  [Take Snapshot]                                                       │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -44,7 +44,7 @@ A text input pre-populated with the last used name for this game session. The en
 
 #### Schedule
 
-A dropdown selecting an optional recurring interval. Selecting a schedule starts it immediately after [Take Now] is pressed.
+A dropdown selecting an optional recurring interval. Selecting a schedule starts it immediately after [Take Snapshot] is pressed.
 
 See [Duration Formats](Duration-Formats) for supported interval values.
 
@@ -58,7 +58,7 @@ See [Duration Formats](Duration-Formats) for supported interval values.
 
 The schedule runs until the game session ends. There is no rolling limit — all snapshots are kept.
 
-#### [Take Now]
+#### [Take Snapshot]
 
 Takes a snapshot immediately using the current name and starts the schedule if one is set. Returns to [Now Playing](Now-Playing-Screen).
 
@@ -83,4 +83,4 @@ When a snapshot schedule is active, the "Take snapshot" entry in the [Now Playin
 │   Snapshot: every 5 mins          │
 ```
 
-Selecting this item navigates back to this screen, where the name or schedule can be changed. Selecting `—` in the Schedule dropdown and pressing [Take Now] cancels the schedule.
+Selecting this item navigates back to this screen, where the name or schedule can be changed. Selecting `—` in the Schedule dropdown and pressing [Take Snapshot] cancels the schedule.

@@ -7,7 +7,7 @@ View and manage VICE command-line arguments for a profile or launch configuratio
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> – VICE Arguments                                     [Add]  [Back]  │
+│  <Owner> > VICE Arguments                                     [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -29,7 +29,7 @@ If no arguments have been set:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> – VICE Arguments                                     [Add]  [Back]  │
+│  <Owner> > VICE Arguments                                     [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Select Add to add a VICE argument.                                          │

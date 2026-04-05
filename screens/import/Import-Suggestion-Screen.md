@@ -11,7 +11,7 @@ This is the first per-game step in the import flow. What is shown depends on whe
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – The Last Ninja                          [Import]  [Skip]  [Abort]  │
+│  Import Games > The Last Ninja                    [Import]  [Skip]  [Abort]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  SUMMARY                                                                     │
@@ -38,7 +38,7 @@ This is the first per-game step in the import flow. What is shown depends on whe
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – turrican2                               [Import]  [Skip]  [Abort]  │
+│  Import Games > turrican2                         [Import]  [Skip]  [Abort]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ROMS                                                                        │
@@ -58,7 +58,7 @@ This is the first per-game step in the import flow. What is shown depends on whe
 **Interactive:** [Skip], [Import], and [Abort] CTAs<br/>
 **Purpose:** Show the game being imported and provide the import, skip, and abort actions<br/>
 
-The title displays `Import – <Title>` where `<Title>` is:
+The title displays `Import Games > <Title>` where `<Title>` is:
 
 - **Recognised games** — the game title from the Load!64 Catalogue
 - **Unrecognised, single ROM** — the ROM filename without extension

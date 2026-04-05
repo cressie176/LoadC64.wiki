@@ -7,7 +7,7 @@ Select a disk to mount, or eject the current disk, during an active game session
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Disks                                                [Back]  │
+│  Now Playing > <Game Title> > Disks                                  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  DISKS                                                                       │

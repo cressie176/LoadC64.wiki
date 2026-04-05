@@ -7,7 +7,7 @@ Review and configure the controls for the game being imported before completing 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – The Last Ninja                       [Add Player]  [Next]  [Back]  │
+│  Import Games > The Last Ninja > Controls      [Add Player]  [Next]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -27,7 +27,7 @@ Review and configure the controls for the game being imported before completing 
 **Interactive:** [Add Player], [Next], and [Back] CTAs<br/>
 **Purpose:** Show the game being imported and provide player management and progression actions<br/>
 
-The title displays `Import – <Title>`. See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
+The title displays `Import Games > <Title> > Controls`. See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
 
 ### [Add Player] CTA
 

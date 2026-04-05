@@ -7,7 +7,7 @@ View and manage the control assignments for a specific player in a game.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Player <n> Controls                           [Add]  [Back]  │
+│  <Game Title> > Controls > Player <n> Controls                [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROLS LIST                                                               │

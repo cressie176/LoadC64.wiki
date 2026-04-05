@@ -11,7 +11,7 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Game Info                                                    │
+│  <Game Title> > Game Info                                                    │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -114,7 +114,7 @@ Used when reached from the import flow. Only fields where the imported value dif
 **Interactive:** No<br/>
 **Purpose:** Identify the screen and the current mode<br/>
 
-- Simple edit mode: `<Game Title> – Game Info`
+- Simple edit mode: `<Game Title> > Game Info`
 - Import mode: `Import – <Source>`
 
 ## FORM

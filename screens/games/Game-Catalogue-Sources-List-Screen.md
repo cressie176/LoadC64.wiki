@@ -11,7 +11,7 @@ Reached from the [Game Management screen](Game-Management-Screen).
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Sources                                       [Add]  [Back]  │
+│  <Game Title> > Sources                                       [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -30,7 +30,7 @@ Reached from the [Game Management screen](Game-Management-Screen).
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Sources                                       [Add]  [Back]  │
+│  <Game Title> > Sources                                       [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Add a source to import metadata and media.                                  │
@@ -47,7 +47,7 @@ When all supported catalogues are already linked, [Add] is not shown:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Sources                                              [Back]  │
+│  <Game Title> > Sources                                              [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 ```
 
@@ -57,7 +57,7 @@ When all supported catalogues are already linked, [Add] is not shown:
 **Interactive:** [Add] (when present) and [Back] CTAs<br/>
 **Purpose:** Identify the game and provide access to adding catalogue sources<br/>
 
-In standard mode the title is `<Game Title> – Sources`. In import mode the title is `Import – <Title>`. See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
+In standard mode the title is `<Game Title> > Sources`. In import mode the title is `Import Games > <Title>`. See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
 
 ### Import mode
 
@@ -66,7 +66,7 @@ Reached from [Import Summary screen](Import-Summary-Screen) via [Manage Sources]
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – <Title>                                             [Add]  [Back]  │
+│  Import Games > <Title>                                       [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 ```
 

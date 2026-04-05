@@ -7,7 +7,7 @@ Assign or remove the controller family for a specific device.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Select Controller Family                                            [Back]  │
+│  Controllers > <Device Name> > Controller Family > Select            [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │

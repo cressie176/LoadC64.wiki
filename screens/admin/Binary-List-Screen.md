@@ -1,6 +1,6 @@
 ## Primary Purpose
 
-View and configure the VICE binary path for each supported machine platform.
+View and configure the VICE path for each supported binary.
 
 ## Main Screen Design
 
@@ -12,7 +12,7 @@ View and configure the VICE binary path for each supported machine platform.
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │   Machine           Path                            Status             │  │
+│  │   Binary            Path                            Status             │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > Commodore 64      /Applications/VICE/bin/x64sc   ✓                   │  │
 │  │   C64 DTV           —                              —                   │  │
@@ -50,14 +50,14 @@ Navigates to the [Binary Discover screen](Binary-Discover-Screen).
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
 **Order:** Fixed — Commodore 64, C64 DTV, Commodore 128, VIC-20, Commodore Plus/4, Commodore PET, CBM-II, CBM 5x0, SuperCPU 64<br/>
-**Purpose:** View and edit the binary path for each supported machine platform<br/>
+**Purpose:** View and edit the binary path for each supported machine (and potentially other binaries in future)<br/>
 
 Each row shows:
-- Machine name
+- Binary name
 - Configured binary path, or `—` if not configured
 - Status indicator: `✓` if the binary exists and is executable, `✗` if configured but invalid, `—` if not configured
 
-All rows are always selectable. Selecting a row navigates to the [Binary Edit screen](Binary-Edit-Screen) for that machine.
+All rows are always selectable. Selecting a row navigates to the [Binary Edit screen](Binary-Edit-Screen) for that binary.
 
 ### BOTTOM BAR
 

@@ -7,7 +7,7 @@ Select one or more games to add to a user-defined compilation.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Compilations – <Compilation Name> - Add Games                               │
+│  Compilations > <Compilation Name> > Add                                     │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  GAMES LIST                                                                  │
@@ -32,7 +32,7 @@ If all games are already in the compilation:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Compilations – <Compilation Name> - Add Games                               │
+│  Compilations > <Compilation Name> > Add                                     │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  All games are already in this compilation.                                  │

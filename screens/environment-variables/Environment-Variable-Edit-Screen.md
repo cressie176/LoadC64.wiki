@@ -9,7 +9,7 @@ When adding a new variable:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> – Environment Variables – <Variable Name>                           │
+│  <Owner> > Environment Variables > <Variable Name>                           │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -35,7 +35,7 @@ When editing an existing variable:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> – Environment Variables – <Variable Name>                           │
+│  <Owner> > Environment Variables > <Variable Name>                           │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -61,6 +61,8 @@ When editing an existing variable:
 **Focusable:** No<br/>
 **Interactive:** No<br/>
 **Purpose:** Identify the owner and the variable being edited<br/>
+
+`<Owner>` is the full breadcrumb path to the owner. For a controller family: `Controller Families > <Family Name>`. For a controller device: `Controllers > <Device Name>`. For a profile: `Profiles > <Profile Name>`. For a game (launch configuration): `<Game Title>`.
 
 ### FORM
 
@@ -99,7 +101,7 @@ After a validation error:
 
 ### Validation Rules
 
-| Name  | Type   | Required | Notes                                              |
-|-------|--------|----------|----------------------------------------------------|
+| Name  | Type   | Required | Notes                                                 |
+|-------|--------|----------|-------------------------------------------------------|
 | Name  | String | Yes      | Must not be empty and must be unique within the owner |
-| Value | String | No       | May be empty                                       |
+| Value | String | No       | May be empty                                          |

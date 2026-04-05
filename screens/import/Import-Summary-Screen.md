@@ -7,7 +7,7 @@ Review all choices made during the import flow before confirming or managing cat
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – The Last Ninja                [Manage Sources]  [Confirm]  [Back]  │
+│  Import Games > <Title> > Summary       [Manage Sources]  [Confirm]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  SUMMARY                                                                     │
@@ -40,7 +40,7 @@ Review all choices made during the import flow before confirming or managing cat
 **Interactive:** [Manage Sources], [Confirm], and [Back] CTAs<br/>
 **Purpose:** Show the game being imported and provide final actions<br/>
 
-The title displays `Import – <Title>`. See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
+The title displays `Import Games > <Title> > Summary`. See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
 
 ### [Back] CTA
 

@@ -7,7 +7,7 @@ Review and edit the configuration for a specific controller device.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Controllers – <Device Name>                                         [Back]  │
+│  Controllers > <Device Name>                                         [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │

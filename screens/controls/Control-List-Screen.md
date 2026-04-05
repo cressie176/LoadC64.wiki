@@ -8,7 +8,7 @@ When used for a controller family:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  Controller Families – <Family Name> – Controls                      [Back]  │
+│  Controller Families > <Family Name> > Controls                      [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROLS LIST                                                               │
@@ -38,7 +38,7 @@ When used for a controller device with a family assigned:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  Controllers – <Device Name> – Controls                              [Back]  │
+│  Controllers > <Device Name> > Controls                              [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROLS LIST                                                               │
@@ -68,7 +68,7 @@ When used for a controller device with no family assigned:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  Controllers – <Device Name> – Controls                              [Back]  │
+│  Controllers > <Device Name> > Controls                              [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROLS LIST                                                               │
@@ -98,7 +98,7 @@ When used for a controller device with no family assigned:
 **Interactive:** [Back] CTA only<br/>
 **Purpose:** Display the owner name and navigate back<br/>
 
-The title is `Controller Families – <Family Name> – Controls` in the family context, or `Controllers – <Device Name> – Controls` in the controller context.
+The title is `Controller Families > <Family Name> > Controls` in the family context, or `Controllers > <Device Name> > Controls` in the controller context.
 
 ### [Back] CTA
 
