@@ -32,6 +32,8 @@ When used for a controller family:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+> **Note:** The screen design above is truncated for brevity. At runtime the list contains one row for every canonical control name, not just the subset shown here.
+
 When used for a controller device with a family assigned:
 
 ```
@@ -60,6 +62,8 @@ When used for a controller device with a family assigned:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+> **Note:** The screen design above is truncated for brevity. At runtime the list contains one row for every canonical control name, not just the subset shown here.
+
 When used for a controller device with no family assigned:
 
 ```
@@ -85,6 +89,8 @@ When used for a controller device with no family assigned:
 │ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
+
+> **Note:** The screen design above is truncated for brevity. At runtime the list contains one row for every canonical control name, not just the subset shown here.
 
 ### TOP BAR
 
