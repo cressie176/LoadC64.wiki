@@ -12,7 +12,7 @@ Entered on navigation from [Now Playing](Now-Playing-Screen). VICE is paused. A 
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  Now Playing > <Game Title> > Screenshot                                     │
+│  Now Playing > <Game Title> > Take Screenshot                                │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Capturing…                                                                  │
@@ -28,7 +28,7 @@ Once captured, the screen transitions immediately to the Review state.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  Now Playing > <Game Title> > Screenshot                                     │
+│  Now Playing > <Game Title> > Take Screenshot                                │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  PREVIEW                              FORM                                   │

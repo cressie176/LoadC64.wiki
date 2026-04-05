@@ -45,7 +45,13 @@ If no arguments have been set:
 **Interactive:** [Add] and [Back] CTAs<br/>
 **Purpose:** Display the owner name and provide access to add VICE arguments<br/>
 
-`<Owner>` is the name of the profile or launch configuration that owns these arguments.
+`<Owner>` is the full breadcrumb path to the owner. i.e.
+
+| Owner                | Owner Template                      | Example                                             |
+|----------------------|-------------------------------------|-----------------------------------------------------|
+| Controller Families  | Controller Families > <Family Name> | Controller Families > Logitech > VICE Arguments     |
+| Controllers          | Controllers > <Device Name>         | Controllers > Logitech Dual Action > VICE Arguments |
+| Launch Configuration | <Game Title>                        | The Last Ninja > VICE Arguments                     |
 
 ### [Add] CTA
 

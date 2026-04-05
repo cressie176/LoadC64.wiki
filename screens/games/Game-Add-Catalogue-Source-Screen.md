@@ -37,14 +37,14 @@ Link a game to a third party catalogue by selecting the catalogue and entering i
 **Interactive:** [Back] CTA only<br/>
 **Purpose:** Identify the game and the current action<br/>
 
-In standard mode the title is `<Game Title> > Sources > Add`. In import mode the title is `Import Games > <Title>`. See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
+In standard mode the title is `<Game Title> > Sources > Add`. In import mode the title is `Import Games > <Title> > Sources > Add`. See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
 
 ### Import mode
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > <Title>                                       [Add]  [Back]  │
+│  Import Games > <Title> > Sources > Add                       [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 ```
 

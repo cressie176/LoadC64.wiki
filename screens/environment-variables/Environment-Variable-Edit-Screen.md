@@ -9,7 +9,7 @@ When adding a new variable:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> > Environment Variables > <Variable Name>                           │
+│  <Owner> > Environment Variables > Add                                       │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -35,7 +35,7 @@ When editing an existing variable:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> > Environment Variables > <Variable Name>                           │
+│  <Owner> > Environment Variables > <Variable Name> > Edit                    │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -62,7 +62,13 @@ When editing an existing variable:
 **Interactive:** No<br/>
 **Purpose:** Identify the owner and the variable being edited<br/>
 
-`<Owner>` is the full breadcrumb path to the owner. For a controller family: `Controller Families > <Family Name>`. For a controller device: `Controllers > <Device Name>`. For a profile: `Profiles > <Profile Name>`. For a game (launch configuration): `<Game Title>`.
+`<Owner>` is the full breadcrumb path to the owner. i.e.
+
+| Owner                | Owner Template                      | Add Example                                                      | Edit Example                                                                         |
+|----------------------|-------------------------------------|------------------------------------------------------------------|--------------------------------------------------------------------------------------|
+| Controller Families  | Controller Families > <Family Name> | Controller Families > Logitech > Environment Variables > Add     | Controller Families > Logitech > Environment Variables > SDL_JOYSTICK_MFI > Edit     |
+| Controllers          | Controllers > <Device Name>         | Controllers > Logitech Dual Action > Environment Variables > Add | Controllers > Logitech Dual Action > Environment Variables > SDL_JOYSTICK_MFI > Edit |
+| Launch Configuration | <Game Title>                        | The Last Ninja > Environment Variables > Add                     | The Last Ninja > Environment Variables > SDL_JOYSTICK_MFI > Edit                     |
 
 ### FORM
 

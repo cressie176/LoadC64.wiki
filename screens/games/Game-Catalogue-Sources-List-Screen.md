@@ -57,7 +57,7 @@ When all supported catalogues are already linked, [Add] is not shown:
 **Interactive:** [Add] (when present) and [Back] CTAs<br/>
 **Purpose:** Identify the game and provide access to adding catalogue sources<br/>
 
-In standard mode the title is `<Game Title> > Sources`. In import mode the title is `Import Games > <Title>`. See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
+In standard mode the title is `<Game Title> > Sources`. In import mode the title is `Import Games > <Title> > Sources`. See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
 
 ### Import mode
 
@@ -66,7 +66,7 @@ Reached from [Import Summary screen](Import-Summary-Screen) via [Manage Sources]
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > <Title>                                       [Add]  [Back]  │
+│  Import Games > <Title> > Sources                             [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 ```
 

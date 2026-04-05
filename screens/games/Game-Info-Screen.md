@@ -11,7 +11,7 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Game Info                                                    │
+│  <Game Title> > Game Info > Edit                                             │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -63,7 +63,7 @@ Used when reached from the import flow. Only fields where the imported value dif
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – Game Info - <Source>                                               │
+│  Import > <Title> > Game Info > <Source>                                     │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -114,8 +114,9 @@ Used when reached from the import flow. Only fields where the imported value dif
 **Interactive:** No<br/>
 **Purpose:** Identify the screen and the current mode<br/>
 
-- Simple edit mode: `<Game Title> > Game Info`
-- Import mode: `Import – <Source>`
+- In standard mode the title is `<Game Title> > Game Info > Edit`. 
+- In import mode the title is `Import > <Game Title> > Game Info > <Source>`. 
+-  See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
 
 ## FORM
 

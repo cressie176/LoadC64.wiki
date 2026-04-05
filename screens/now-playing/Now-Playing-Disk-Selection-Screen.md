@@ -7,13 +7,15 @@ Select a disk to mount, or eject the current disk, during an active game session
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Now Playing > <Game Title> > Disks                                  [Back]  │
+│  Now Playing > <Game Title> > Swap Disks                             [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  DISKS                                                                       │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > Disk 1: disk-a.d64   (current)                                       │  │
-│  │   Disk 2: disk-b.d64                                                   │  │
+│  │   Label          Filename              Current                         │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │ > Disk 1         turrican2-1.d64       Yes                             │  │
+│  │   Disk 2         turrican2-2.d64                                       │  │
 │  │   Other…                                                               │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │

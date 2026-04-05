@@ -9,7 +9,7 @@ When adding a new argument:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> > VICE Arguments > <Argument Name>                                  │
+│  <Owner> > VICE Arguments > Add                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -35,7 +35,7 @@ When editing an existing argument:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> > VICE Arguments > <Argument Name>                                  │
+│  <Owner> > VICE Arguments > <Argument Name> > Edit                           │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -61,6 +61,14 @@ When editing an existing argument:
 **Focusable:** No<br/>
 **Interactive:** No<br/>
 **Purpose:** Identify the owner and the argument being edited<br/>
+
+`<Owner>` is the full breadcrumb path to the owner. i.e.
+
+| Owner                | Owner Template                      | Add Example                                               | Edit Example                                                           |
+|----------------------|-------------------------------------|-----------------------------------------------------------|------------------------------------------------------------------------|
+| Controller Families  | Controller Families > <Family Name> | Controller Families > Logitech > VICE Arguments > Add     | Controller Families > Logitech > VICE Arguments > -sidmodel > Edit     |
+| Controllers          | Controllers > <Device Name>         | Controllers > Logitech Dual Action > VICE Arguments > Add | Controllers > Logitech Dual Action > VICE Arguments > -sidmodel > Edit |
+| Launch Configuration | <Game Title>                        | The Last Ninja > VICE Arguments > Add                     | The Last Ninja > VICE Arguments > -sidmodel > Edit                     |
 
 ### FORM
 

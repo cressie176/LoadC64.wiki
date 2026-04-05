@@ -45,7 +45,13 @@ If no environment variables have been set:
 **Interactive:** [Add] and [Back] CTAs<br/>
 **Purpose:** Display the owner name and provide access to add environment variables<br/>
 
-`<Owner>` is the full breadcrumb path to the owner. For a controller family: `Controller Families > <Family Name>`. For a controller device: `Controllers > <Device Name>`. For a profile: `Profiles > <Profile Name>`. For a game (launch configuration): `<Game Title>`.
+`<Owner>` is the full breadcrumb path to the owner. i.e.
+
+| Owner                | Owner Template                      | Example                                                    |
+|----------------------|-------------------------------------|------------------------------------------------------------|
+| Controller Families  | Controller Families > <Family Name> | Controller Families > Logitech > Environment Variables     |
+| Controllers          | Controllers > <Device Name>         | Controllers > Logitech Dual Action > Environment Variables |
+| Launch Configuration | <Game Title>                        | The Last Ninja > Environment Variables                     |
 
 ### [Add] CTA
 

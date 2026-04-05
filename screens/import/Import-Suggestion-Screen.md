@@ -11,7 +11,7 @@ This is the first per-game step in the import flow. What is shown depends on whe
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > The Last Ninja                    [Import]  [Skip]  [Abort]  │
+│  Import Games > <Title>                             [Next]  [Skip]  [Abort]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  SUMMARY                                                                     │
@@ -23,9 +23,10 @@ This is the first per-game step in the import flow. What is shown depends on whe
 │                                                                              │
 │  ROMS                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │  last-ninja-1.d64                                                      │  │
-│  │  last-ninja-2.d64                                                      │  │
-│  │  last-ninja-3.d64                                                      │  │
+│  │ Label          Filename                                                │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │ Disk 1         last-ninja-the-disk1.d64                                │  │
+│  │ Disk 2         last-ninja-the-disk2.d64                                │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -38,12 +39,15 @@ This is the first per-game step in the import flow. What is shown depends on whe
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > turrican2                         [Import]  [Skip]  [Abort]  │
+│  Import Games > <Title>                             [Next]  [Skip]  [Abort]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ROMS                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │  turrican2.d64                                                         │  │
+│  │ Label          Filename                                                │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │ Disk 1         turrican2-1.d64                                         │  │
+│  │ Disk 2         turrican2-2.d64                                         │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -52,10 +56,12 @@ This is the first per-game step in the import flow. What is shown depends on whe
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+ROM Labels are assigned in the filenames alphabetical order based on the file type (.d64 extention is a Disk, t64 for Tape etc).
+
 ## TOP BAR
 
-**Focusable:** [Skip], [Import], and [Abort] CTAs<br/>
-**Interactive:** [Skip], [Import], and [Abort] CTAs<br/>
+**Focusable:** [Skip], [Next], and [Abort] CTAs<br/>
+**Interactive:** [Skip], [Next], and [Abort] CTAs<br/>
 **Purpose:** Show the game being imported and provide the import, skip, and abort actions<br/>
 
 The title displays `Import Games > <Title>` where `<Title>` is:
@@ -64,7 +70,7 @@ The title displays `Import Games > <Title>` where `<Title>` is:
 - **Unrecognised, single ROM** — the ROM filename without extension
 - **Unrecognised, multiple ROMs** — the common filename prefix without extension (e.g. `last-ninja-1.d64` / `last-ninja-2.d64` → `last-ninja`)
 
-### [Import] CTA
+### [Next] CTA
 
 Confirms intent to import this game. Navigates to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen) in import mode.
 

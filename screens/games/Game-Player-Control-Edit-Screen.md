@@ -9,7 +9,7 @@ When adding a new control:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Controls > Player <n> Controls > <Canonical Name> > Add      │
+│  <Game Title> > Controls > Player <n> Controls > Add                         │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │

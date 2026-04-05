@@ -6,7 +6,7 @@ Take a named VICE snapshot of the current game state, with an optional recurring
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  Now Playing > <Game Title> > Snapshot                                       │
+│  Now Playing > <Game Title> > Take Snapshot                                  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │

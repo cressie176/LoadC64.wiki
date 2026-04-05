@@ -7,7 +7,7 @@ Review and configure the controls for the game being imported before completing 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > The Last Ninja > Controls      [Add Player]  [Next]  [Back]  │
+│  Import Games > <Title> > Controls             [Add Player]  [Next]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │

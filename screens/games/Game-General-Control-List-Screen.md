@@ -11,7 +11,7 @@ General controls are machine key controls that apply regardless of player — ty
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Controls > General Controls          [Add]  [Delete]  [Back]  │
+│  <Game Title> > Controls > General Controls         [Add]  [Delete]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROLS LIST                                                               │

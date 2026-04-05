@@ -11,7 +11,7 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > <Slot Name> > Select                                         │
+│  <Game Title> > <Slot Name>                                                  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ┌────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌───────────────┐  │
@@ -39,7 +39,7 @@ Used when reached from the import flow.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import – <Slot Name> - <Source> > Select                                    │
+│  Import > <Title> > <Slot Name> > <Source>                                   │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ┌────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌───────────────┐  │
@@ -66,10 +66,10 @@ Used when reached from the import flow.
 **Interactive:** No<br/>
 **Purpose:** Identify the slot being edited and, in import mode, the current step and source<br/>
 
-- Simple edit mode: `<Game Title> > <Slot Name>`
-- Import mode: `Import – <Slot Name> - <Source>`
-
-Where `<Slot Name>` is one of: `Cover Thumbnail`, `Loading Screen`, `Title Screen`, `Gameplay Screen`.
+- In standard mode the title is `<Game Title> > <Slot Name>`. 
+- In import mode the title is `Import > <Title> > <Slot Name> > <Source>`. 
+- `<Slot Name>` is one of: `Cover Thumbnail`, `Loading Screen`, `Title Screen`, `Gameplay Screen`.
+- See [Import Suggestion screen](Import-Suggestion-Screen) for the `<Title>` derivation rule.
 
 ### CURRENT
 

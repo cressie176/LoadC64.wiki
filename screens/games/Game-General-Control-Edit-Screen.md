@@ -13,7 +13,7 @@ When adding a new control:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Controls > General Controls > <Canonical Name>               │
+│  <Game Title> > Controls > General Controls > Add                            │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -43,7 +43,7 @@ When editing an existing control:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Controls > General Controls > <Canonical Name>               │
+│  <Game Title> > Controls > General Controls > <Description> > Edit           │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │

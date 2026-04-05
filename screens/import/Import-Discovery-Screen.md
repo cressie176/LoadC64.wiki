@@ -11,7 +11,7 @@ Shown when at least one game is ready to import. A fixed sample of up to five su
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > Discover                                   [Import]  [Back]  │
+│  Import Games > Discover                                     [Next]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  SUMMARY                                                                     │
@@ -64,19 +64,19 @@ Shown when no games are queued for import (all were duplicates, unsupported, or 
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-[Import] is not shown. Escape returns to the [Import Games screen](Import-Games-Screen) to select a different path.
+[Next] is not shown. Escape returns to the [Import Games screen](Import-Games-Screen) to select a different path.
 
 ## TOP BAR
 
-**Focusable:** [Import] and [Back] CTAs (games found); [Back] CTA only (nothing to import)<br/>
-**Interactive:** [Import] and [Back] CTAs (games found); [Back] CTA only (nothing to import)<br/>
+**Focusable:** [Next] and [Back] CTAs (games found); [Back] CTA only (nothing to import)<br/>
+**Interactive:** [Next] and [Back] CTAs (games found); [Back] CTA only (nothing to import)<br/>
 **Purpose:** Identify the current screen and, when games are ready, start the per-game import flow<br/>
 
 ### [Back] CTA
 
 Returns to the previous screen.
 
-### [Import] CTA
+### [Next] CTA
 
 Only shown when the Games count is greater than zero. Begins the sequential per-game import flow, starting with the first suggestion on the [Import Suggestion screen](Import-Suggestion-Screen). Each game is processed in turn; when all games have been imported or skipped, returns to the [Import Games screen](Import-Games-Screen).
 

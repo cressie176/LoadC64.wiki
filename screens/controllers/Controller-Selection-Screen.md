@@ -4,12 +4,10 @@ Assign or remove controllers for a profile or launch configuration.
 
 ## Main Screen Design
 
-When the owner is a profile:
-
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Profiles > <Profile Name> > Controllers > Select                            │
+│  <Owner> > Controllers                                                       │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -26,49 +24,12 @@ When the owner is a profile:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When the owner is a game:
+If no controllers have been configured:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Controllers > Select                                         │
-├──────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  FORM                                                                        │
-│  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > [x] Logitech Dual Action                                             │  │
-│  │   [x] Xbox Wireless Controller                                         │  │
-│  │   [ ] DualShock 4                                                      │  │
-│  └────────────────────────────────────────────────────────────────────────┘  │
-│                                                                              │
-│  [Save]   [Cancel]                                                           │
-│                                                                              │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-If no controllers have been configured (profile owner):
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  Profiles > <Profile Name> > Controllers > Select                    [Back]  │
-├──────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  No controllers configured. Add controllers from the Admin Hub.              │
-│                                                                              │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-If no controllers have been configured (game owner):
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  <Game Title> > Controllers > Select                                 [Back]  │
+│  <Owner> > Controllers                                               [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  No controllers configured. Add controllers from the Admin Hub.              │
@@ -84,7 +45,12 @@ If no controllers have been configured (game owner):
 **Interactive:** [Back] CTA only (when no controllers configured); No (otherwise)<br/>
 **Purpose:** Identify the owner these controllers are being assigned to<br/>
 
-When the owner is a profile, the title is `Profiles > <Profile Name> > Controllers > Select`. When the owner is a game (launch configuration), the title is `<Game Title> > Controllers > Select`.
+`<Owner>` is the full breadcrumb path to the owner. i.e.
+
+| Owner                | Owner Template       | Example                               |
+|----------------------|----------------------|---------------------------------------|
+| Profile              | Profiles > <Profile> | Profiles > Multiplayer > Controllers  |
+| Launch Configuration | <Game Title>         | The Last Ninja > Controllers          |
 
 When no controllers are configured, [Back] is shown as the only way to leave the screen.
 

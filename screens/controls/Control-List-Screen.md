@@ -8,7 +8,7 @@ When used for a controller family:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  Controller Families > <Family Name> > Controls                      [Back]  │
+│  <Owner> > Controls                                                  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROLS LIST                                                               │
@@ -34,11 +34,11 @@ When used for a controller family:
 
 > **Note:** The screen design above is truncated for brevity. At runtime the list contains one row for every canonical control name, not just the subset shown here.
 
-When used for a controller device with a family assigned:
+When used for a controller device:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  Controllers > <Device Name> > Controls                              [Back]  │
+│  <Owner> > Controls                                                  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROLS LIST                                                               │
@@ -64,41 +64,18 @@ When used for a controller device with a family assigned:
 
 > **Note:** The screen design above is truncated for brevity. At runtime the list contains one row for every canonical control name, not just the subset shown here.
 
-When used for a controller device with no family assigned:
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│  Controllers > <Device Name> > Controls                              [Back]  │
-├──────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  CONTROLS LIST                                                               │
-│  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │   Control   Canonical       Event      Source                          │  │
-│  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │ > —         Button South    —          —                               │  │
-│  │   —         Button East     —          —                               │  │
-│  │   —         Button West     —          —                               │  │
-│  │   —         Button North    —          —                               │  │
-│  │   —         D-Pad Up        —          —                               │  │
-│  │   —         D-Pad Down      —          —                               │  │
-│  │   —         D-Pad Left      —          —                               │  │
-│  │   —         D-Pad Right     —          —                               │  │
-│  └────────────────────────────────────────────────────────────────────────┘  │
-│                                                                              │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-> **Note:** The screen design above is truncated for brevity. At runtime the list contains one row for every canonical control name, not just the subset shown here.
-
 ### TOP BAR
 
 **Focusable:** [Back] CTA only<br/>
 **Interactive:** [Back] CTA only<br/>
 **Purpose:** Display the owner name and navigate back<br/>
 
-The title is `Controller Families > <Family Name> > Controls` in the family context, or `Controllers > <Device Name> > Controls` in the controller context.
+`<Owner>` is the full breadcrumb path to the owner. i.e.
+
+| Owner               | Owner Template                      | Example                                      |
+|---------------------|-------------------------------------|----------------------------------------------|
+| Controller Families | Controller Families > <Family Name> | Controller Families > Logitech > Controls    |
+| Controller          | Controllers > <Device Name>         | Controllers > Logitech Dual Sense > Controls |
 
 ### [Back] CTA
 

@@ -45,7 +45,12 @@ If no key mappings have been set:
 **Interactive:** [Add] and [Back] CTAs<br/>
 **Purpose:** Display the owner name and provide access to add key mappings<br/>
 
-`<Owner>` is the name of the profile or launch configuration that owns these mappings.
+`<Owner>` is the full breadcrumb path to the owner. i.e.
+
+| Owner                | Owner Template       | Example                               |
+|----------------------|----------------------|---------------------------------------|
+| Profile              | Profiles > <Profile> | Profiles > Multiplayer > Key Mappings |
+| Launch Configuration | <Game Title>         | The Last Ninja > Key Mappings         |
 
 ### [Add] CTA
 

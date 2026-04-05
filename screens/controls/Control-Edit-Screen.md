@@ -4,11 +4,9 @@ Add or edit a control mapping for a controller family or a controller device.
 
 ## Main Screen Design
 
-When used for a controller family:
-
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  Controller Families > <Family Name> > Controls > <Canonical Name>           │
+│  <Owner> > Controls > <Canonical Name> > Edit                                │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROL EDITOR                                                              │
@@ -33,40 +31,11 @@ When used for a controller family:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When used for a controller device:
+When capture mode is active:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  Controllers > <Device Name> > Controls > <Canonical Name>                   │
-├──────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  CONTROL EDITOR                                                              │
-│  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                   ┌─────────────────────────────────────────────────┐  │  │
-│  │  Control Name     │ _                                               │  │  │
-│  │                   └─────────────────────────────────────────────────┘  │  │
-│  │                                                                        │  │
-│  │                   ┌─────────────────────────────────────────────────┐  │  │
-│  │  Canonical Name   │ Button South                                 \/ │  │  │
-│  │                   └─────────────────────────────────────────────────┘  │  │
-│  │                                                                        │  │
-│  │                   ┌───────────────────────────────────────┐            │  │
-│  │  Event            │ button_0                              │ [Capture]  │  │
-│  │                   └───────────────────────────────────────┘            │  │
-│  │                                                                        │  │
-│  │  [Save]   [Cancel]                                                     │  │
-│  └────────────────────────────────────────────────────────────────────────┘  │
-│                                                                              │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-When capture mode is active (top bar title follows the same context rules as above):
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│  Controller Families > <Family Name> > Controls > <Canonical Name>           │
+│  <Owner> > Controls > <Canonical Name> > Edit                                │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROL EDITOR                                                              │
@@ -98,7 +67,13 @@ When capture mode is active (top bar title follows the same context rules as abo
 **Interactive:** No<br/>
 **Purpose:** Identify the owner of this mapping<br/>
 
-The title is `Controller Families > <Family Name> > Controls > <Canonical Name>` in the family context, or `Controllers > <Device Name> > Controls > <Canonical Name>` in the controller context.
+`<Owner>` is the full breadcrumb path to the owner. i.e.
+
+| Owner               | Owner Template                      | Example                                                            |
+|---------------------|-------------------------------------|--------------------------------------------------------------------|
+| Controller Families | Controller Families > <Family Name> | Controller Families > Logitech > Controls > Button South > Edit    |
+| Controller          | Controllers > <Device Name>         | Controllers > Logitech Dual Sense > Controls > Button South > Edit |
+
 
 ### CONTROL EDITOR
 
