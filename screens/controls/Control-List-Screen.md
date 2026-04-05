@@ -123,13 +123,62 @@ All canonical controls are always shown, whether mapped or unmapped. Each row sh
 
 Selecting any row opens the [Control Edit screen](Control-Edit-Screen) pre-populated with its current values, or empty if unmapped. In the controller context, selecting an inherited row pre-populates the editor with the family's values; saving creates a new controller-level mapping for that control.
 
-### Context Menu (controller context only)
+### Context Menu (family context)
 
-Only available on rows with a controller-level mapping (Source column shows `—`). Not available on inherited rows or when no family is assigned.
+Available on any mapped row (Control Name is not `—`). Not available on unmapped rows.
 
-| Action | Behaviour                                                                       |
-|--------|---------------------------------------------------------------------------------|
+| Action | Behaviour                                                               |
+|--------|-------------------------------------------------------------------------|
+| Clear  | Opens a confirmation overlay before clearing the focused control mapping |
+
+Clear confirmation overlay:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Clear <Control Name>?        │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Option | Behaviour                                                                    |
+|--------|------------------------------------------------------------------------------|
+| Yes    | Clear the control name and event, leaving the canonical slot unmapped        |
+| No     | Close the overlay and return focus to the list                               |
+
+### Context Menu (controller context)
+
+Two separate menus apply depending on the row type.
+
+**On controller-level rows** (Source column shows `—`):
+
+| Action | Behaviour                                                                        |
+|--------|----------------------------------------------------------------------------------|
+| Clear  | Opens a confirmation overlay before clearing the focused controller-level mapping |
 | Delete | Opens a confirmation overlay before deleting the focused controller-level mapping |
+
+Clear removes the control name and event, leaving the canonical slot explicitly unmapped at the controller level. The family value is not restored — use Delete to fall back to the family instead.
+
+Clear confirmation overlay:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Clear <Control Name>?        │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Option | Behaviour                                                                    |
+|--------|------------------------------------------------------------------------------|
+| Yes    | Clear the control name and event, leaving the canonical slot unmapped        |
+| No     | Close the overlay and return focus to the list                               |
 
 Delete confirmation overlay:
 
@@ -150,6 +199,8 @@ Delete confirmation overlay:
 | No     | Close the overlay and return focus to the list                               |
 
 Deleting a controller-level mapping restores the inherited value from the assigned family if one exists, or removes the control entirely if no family equivalent exists.
+
+**On inherited rows** (Source column shows `<Family Name>`): no context menu is available.
 
 ### BOTTOM BAR
 
@@ -172,6 +223,15 @@ After saving a mapping:
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
 │  <Control Name> saved                                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+After clearing a mapping:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Canonical Name> cleared                                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
