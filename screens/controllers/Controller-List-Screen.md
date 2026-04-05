@@ -7,7 +7,7 @@ View and manage controller configurations for connected and previously configure
 - Clear a controller configuration back to unconfigured state
 - Delete a controller configuration
 
-The Controllers screen is reached from the Admin Hub. Each row represents a controller model identified by its hardware GUID, not an individual physical device. If two controllers of the same model are connected, they share one configuration row. The Number of Devices column reflects how many physical devices of that model Load!64 is aware of.
+The Controllers screen is reached from the Admin Hub. Each row represents a controller model identified by its hardware GUID, not an individual physical device. If two controllers of the same model are connected, they share one configuration row. The Count column reflects how many physical devices of that model Load!64 is aware of.
 
 ## Main Screen Design
 
@@ -19,12 +19,12 @@ The Controllers screen is reached from the Admin Hub. Each row represents a cont
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │   Device                      Number of Devices  Connected  Configured │  │
+│  │   Device              Count    Family            Connected  Configured │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │ > USB Gamepad                                 1  Yes        No         │  │
-│  │   DualShock 4                                 1  No         Yes        │  │
-│  │   Logitech Dual Action                        2  Yes        Yes        │  │
-│  │   Xbox Wireless Controller                    1  Yes        Yes        │  │
+│  │ > USB Gamepad             1    —                 Yes        No         │  │
+│  │   DualShock 4             1    Sony DualShock    No         Yes        │  │
+│  │   Logitech Dual Act…      2    Logitech          Yes        Yes        │  │
+│  │   Xbox Wireless Ctrl      1    Microsoft Xbox    Yes        Yes        │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -74,7 +74,8 @@ The list updates automatically as controllers are connected or disconnected.
 
 Each row shows:
 - Device name
-- Number of Devices: total count of physical devices of this model Load!64 is aware of
+- Count: total count of physical devices of this model Load!64 is aware of
+- Family: the assigned controller family name, or `—` if none
 - Connected: `Yes` if one or more devices of this model are currently detected via HID, `No` otherwise
 - Configured: `Yes` if a configuration exists for this device, `No` otherwise
 
