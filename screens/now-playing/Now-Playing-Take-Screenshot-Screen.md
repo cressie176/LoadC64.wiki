@@ -34,9 +34,9 @@ Once captured, the screen transitions immediately to the Review state.
 │  FORM                                 PREVIEW                                │
 │  ┌───────────────────────────────┐    ┌───────────────────────────────────┐  │
 │  │                               │    │                                   │  │
-│  │  File name                    │    │                                   │  │
+│  │  Base filename                │    │                                   │  │
 │  │  ┌─────────────────────────┐  │    │                                   │  │
-│  │  │ knight-title_           │  │    │                                   │  │
+│  │  │ knight                  │  │    │                                   │  │
 │  │  └─────────────────────────┘  │    │                                   │  │
 │  │                               │    └───────────────────────────────────┘  │
 │  │  [Save]   [Discard]           │                                           │
@@ -67,15 +67,15 @@ Displays the screenshot just captured. Always shown at 4:3 aspect ratio.
 **Interactive:** Yes
 **Purpose:** Name and save the screenshot
 
-#### File name
+#### Base filename
 
-A text input pre-populated with a suggested name derived from the game title and the current timestamp, e.g. `knight-title-2026-03-30-09-15-44`. The `.png` extension is appended automatically on save and is not shown in the input.
+A text input pre-populated with a name derived from the game title, e.g. `knight`. The timestamp and `.png` extension are appended automatically on save — e.g. `knight-2026-03-30-09-15-44.png` — and are not shown in the input. Multiple screenshots sharing the same base filename are grouped together in the media directory.
 
 The user may edit the name freely. The name must be non-empty and must not contain path separators or characters invalid on the host filesystem.
 
 #### [Save]
 
-Saves the captured screenshot to the game's media directory using the entered file name. Returns to [Now Playing](Now-Playing-Screen).
+Saves the captured screenshot to the game's media directory using the base filename and current timestamp. Returns to [Now Playing](Now-Playing-Screen).
 
 If a file with the same name already exists in the media directory, a confirmation overlay is shown:
 
@@ -96,7 +96,7 @@ If a file with the same name already exists in the media directory, a confirmati
 | Option    | Behaviour                                                                        |
 |-----------|----------------------------------------------------------------------------------|
 | Overwrite | Replace the existing file, return to [Now Playing](Now-Playing-Screen)           |
-| Rename    | Close the overlay and return focus to the File name input                        |
+| Rename    | Close the overlay and return focus to the Base filename input                    |
 | Discard   | Discard the captured screenshot, return to [Now Playing](Now-Playing-Screen)     |
 
 #### [Discard]
