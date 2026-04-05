@@ -4,6 +4,7 @@ View and manage controller configurations for connected and previously configure
 
 ## Secondary Purpose
 
+- Clear a controller configuration back to unconfigured state
 - Delete a controller configuration
 
 The Controllers screen is reached from the Admin Hub. Each row represents a controller model identified by its hardware GUID, not an individual physical device. If two controllers of the same model are connected, they share one configuration row and the count reflects how many are connected.
@@ -36,7 +37,7 @@ When no controllers are connected and none have been previously configured:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Controllers                                                          [Back]  │
+│  Controllers                                                         [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Connect any controllers you want to configure.                              │
@@ -77,19 +78,41 @@ Each row shows:
 
 Row behaviour by state:
 
-| State                     | Selectable | Behaviour on selection                                                        |
-|---------------------------|------------|-------------------------------------------------------------------------------|
-| Connected, Not configured | Yes        | Auto-creates a configuration from HID data and navigates to Controller Detail |
-| Connected, Configured     | Yes        | Navigates to Controller Detail                                                |
-| Disconnected, Configured  | No         | —                                                                             |
+| Connected | Configured | Can Configure | Can Delete | Can Clear | Behaviour on selection                                                        |
+|-----------|------------|---------------|------------|-----------|-------------------------------------------------------------------------------|
+| Yes       | Yes        | Yes           | No         | Yes       | Navigates to Controller Detail                                                |
+| Yes       | No         | Yes           | No         | No        | Auto-creates a configuration from HID data and navigates to Controller Detail |
+| No        | Yes        | No            | Yes        | Yes       | —                                                                             |
+| No        | No         | No            | Yes        | No        | —                                                                             |
 
 ### Context Menu
 
-Only available on configured controllers (Connected or Disconnected).
+| Action | Availability                              | Behaviour                                         |
+|--------|-------------------------------------------|---------------------------------------------------|
+| Clear  | Configured controllers only               | Opens the Clear confirmation overlay              |
+| Delete | Disconnected configured controllers only  | Opens the Delete confirmation overlay             |
 
-| Action | Behaviour                                          |
-|--------|----------------------------------------------------|
-| Delete | Opens the Delete confirmation overlay              |
+Clear resets the controller back to unconfigured state, discarding all control mappings and environment variables, but keeps the row visible if the device is still connected. Use Clear when you want to reconfigure a connected controller from scratch. Use Delete to remove a disconnected controller's record entirely.
+
+Clear confirmation overlay:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Clear <Device Name>?         │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Option | Behaviour                                                                         |
+|--------|-----------------------------------------------------------------------------------|
+| Yes    | Reset the controller to unconfigured state and return focus to the list           |
+| No     | Close the overlay and return focus to the list                                    |
+
+Clearing a controller permanently deletes all of its control mappings and environment variables.
 
 Delete confirmation overlay:
 
@@ -115,7 +138,16 @@ Deleting a controller also permanently deletes all of its control mappings and e
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display confirmation messages after deleting a controller configuration<br/>
+**Purpose:** Display confirmation messages after clearing or deleting a controller configuration<br/>
+
+After clearing a controller configuration:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Device Name> cleared                                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
 
 After deleting a controller configuration:
 
