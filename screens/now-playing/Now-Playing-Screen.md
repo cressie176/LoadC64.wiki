@@ -20,7 +20,7 @@ The Now Playing screen is an in-session overlay displayed after launching VICE. 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – <Publisher> – <Year> (Paused)                        [Quit]  │
+│  <Game Title> – <Publisher> – <Year>                                 [Quit]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ACTIONS                                     PREVIEW                         │
@@ -42,9 +42,9 @@ The Now Playing screen is an in-session overlay displayed after launching VICE. 
 
 **Focusable:** [Quit] CTA only<br/>
 **Interactive:** [Quit] CTA only<br/>
-**Purpose:** Display game metadata with paused indicator and provide the quit action<br/>
+**Purpose:** Display game metadata and provide the quit action<br/>
 
-Displays the game title, publisher, year, and a "(Paused)" indicator to show VICE is paused.
+Displays the game title, publisher, and year.
 
 ### [Quit] CTA
 

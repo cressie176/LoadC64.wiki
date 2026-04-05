@@ -7,7 +7,7 @@ Select one or more games to add to a user-defined compilation.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Compilation Name> – Add Games                                              │
+│  Compilations – <Compilation Name>                                           │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  GAMES LIST                                                                  │
@@ -32,7 +32,7 @@ If all games are already in the compilation:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Compilation Name> – Add Games                                              │
+│  Compilations – <Compilation Name>                                           │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  All games are already in this compilation.                                  │
@@ -46,7 +46,7 @@ If all games are already in the compilation:
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Identify the current screen and the compilation being added to<br/>
+**Purpose:** Identify the compilation being added to<br/>
 
 ### GAMES LIST
 

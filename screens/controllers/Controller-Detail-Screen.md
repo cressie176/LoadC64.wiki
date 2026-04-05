@@ -7,7 +7,7 @@ Review and edit the configuration for a specific controller device.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Device Name> - <Family Name> - <Device GUID>                       [Back]  │
+│  Controllers – <Device Name>                                         [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -26,16 +26,11 @@ Review and edit the configuration for a specific controller device.
 
 **Focusable:** [Back] CTA only<br/>
 **Interactive:** [Back] CTA only<br/>
-**Purpose:** Identify the device by name, assigned family, and GUID<br/>
+**Purpose:** Identify the current controller device<br/>
 
 ### [Back] CTA
 
 Returns to the previous screen.
-
-The top bar title follows the format `<Device Name> - <Family Name> - <Device GUID>`.
-
-- If no family is assigned, `(No Family)` is shown in place of `<Family Name>`.
-- The GUID is truncated with a trailing `…` if it is too long to fit, per the standard truncation behaviour defined in [User Experience](User-Experience#text-truncation).
 
 ### LIST
 

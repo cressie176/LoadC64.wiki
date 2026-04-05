@@ -7,7 +7,7 @@ View and manage the configuration for a profile.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Profile Name>                                                      [Back]  │
+│  Profiles – <Profile Name>                                           [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  SETTINGS                                                                    │
@@ -27,7 +27,7 @@ View and manage the configuration for a profile.
 
 **Focusable:** [Back] CTA only<br/>
 **Interactive:** [Back] CTA only<br/>
-**Purpose:** Display the profile name<br/>
+**Purpose:** Identify the current profile<br/>
 
 ### [Back] CTA
 

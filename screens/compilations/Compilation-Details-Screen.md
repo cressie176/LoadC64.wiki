@@ -14,7 +14,7 @@ This screen is used for both user-defined compilations and reserved compilations
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Compilation Name>                                           [Add]  [Back]  │
+│  Compilations – <Compilation Name>                            [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  GAMES LIST                                                                  │
@@ -37,7 +37,7 @@ If the compilation is empty:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Compilation Name>                                           [Add]  [Back]  │
+│  Compilations – <Compilation Name>                            [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Select Add to add games to this compilation.                                │

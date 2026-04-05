@@ -9,7 +9,7 @@ When a path is already configured:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Machine Name> Binary                                                       │
+│  Binaries – <Machine Name>                                                   │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -31,7 +31,7 @@ When no path is configured:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Machine Name> Binary                                                       │
+│  Binaries – <Machine Name>                                                   │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -52,7 +52,7 @@ When no path is configured:
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Identify which machine platform is being configured<br/>
+**Purpose:** Identify the machine platform being configured<br/>
 
 ### FORM
 

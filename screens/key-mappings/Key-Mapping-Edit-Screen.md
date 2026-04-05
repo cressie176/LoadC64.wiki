@@ -9,7 +9,7 @@ When adding a new mapping:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Key Mappings                                                        │
+│  <Owner> – Key Mappings – <Host Key>                                         │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -35,7 +35,7 @@ When editing an existing mapping:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Key Mappings                                                        │
+│  <Owner> – Key Mappings – <Host Key>                                         │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -60,7 +60,7 @@ When editing an existing mapping:
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Identify the owner of this key mapping<br/>
+**Purpose:** Identify the owner and the key mapping being edited<br/>
 
 ### FORM
 

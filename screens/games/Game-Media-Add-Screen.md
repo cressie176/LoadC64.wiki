@@ -9,7 +9,7 @@ Add an image from a local file or remote URL to the candidate grid on the [Game 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Select Image                                                 │
+│  <Game Title> – <Slot Name>                                                  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -34,7 +34,7 @@ Add an image from a local file or remote URL to the candidate grid on the [Game 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Download Image                                               │
+│  <Game Title> – <Slot Name>                                                  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -60,8 +60,7 @@ Add an image from a local file or remote URL to the candidate grid on the [Game 
 **Interactive:** No<br/>
 **Purpose:** Identify the screen and the source type<br/>
 
-- File mode: `<Game Title> – Select Image`
-- URL mode: `<Game Title> – Download Image`
+Both file mode and URL mode use `<Game Title> – <Slot Name>`.
 
 ### FORM
 

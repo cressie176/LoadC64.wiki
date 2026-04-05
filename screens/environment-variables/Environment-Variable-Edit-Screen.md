@@ -9,7 +9,7 @@ When adding a new variable:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Environment Variables                                               │
+│  <Owner> – Environment Variables – <Variable Name>                           │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -35,7 +35,7 @@ When editing an existing variable:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Environment Variables                                               │
+│  <Owner> – Environment Variables – <Variable Name>                           │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -60,7 +60,7 @@ When editing an existing variable:
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Identify the owner of this environment variable<br/>
+**Purpose:** Identify the owner and the variable being edited<br/>
 
 ### FORM
 

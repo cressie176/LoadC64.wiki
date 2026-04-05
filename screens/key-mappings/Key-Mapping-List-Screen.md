@@ -7,7 +7,7 @@ View and manage keyboard remappings for a profile or launch configuration.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Key Mappings                                         [Add]  [Back]  │
+│  <Owner> – Key Mappings                                       [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -29,7 +29,7 @@ If no key mappings have been set:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Key Mappings                                         [Add]  [Back]  │
+│  <Owner> – Key Mappings                                       [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  Select Add to add a key mapping.                                            │

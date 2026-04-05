@@ -7,7 +7,7 @@ Assign or remove controllers for a profile or launch configuration.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Controllers                                                         │
+│  <Owner> – Controllers                                                       │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -29,7 +29,7 @@ If no controllers have been configured:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> Controllers                                                 [Back]  │
+│  <Owner> – Controllers                                               [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  No controllers configured. Add controllers from the Admin Hub.              │
@@ -45,7 +45,7 @@ If no controllers have been configured:
 **Interactive:** [Back] CTA only (when no controllers configured); No (otherwise)<br/>
 **Purpose:** Identify the owner these controllers are being assigned to<br/>
 
-`<Owner>` is the name of the profile or launch configuration.
+`<Owner>` is the name of the profile or launch configuration that owns these controller assignments.
 
 When no controllers are configured, [Back] is shown as the only way to leave the screen.
 

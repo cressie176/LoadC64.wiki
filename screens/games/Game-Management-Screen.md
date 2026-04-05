@@ -7,7 +7,7 @@ Manage game configuration and assets.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> – Manage                                               [Back]  │
+│  <Game Title>                                                        [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -18,7 +18,7 @@ Manage game configuration and assets.
 │  │   Loading Screen                                                       │  │
 │  │   Title Screen                                                         │  │
 │  │   Gameplay Screen                                                      │  │
-│  │   Catalogues                                                           │  │
+│  │   Catalogue Sources                                                    │  │
 │  │   Snapshots                                                            │  │
 │  │   Controls                                                             │  │
 │  │   Controllers                                                          │  │
@@ -60,7 +60,7 @@ Returns to the previous screen.
 | Loading Screen        | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Loading Screen                 |
 | Title Screen          | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Title Screen                   |
 | Gameplay Screen       | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Gameplay Screen                |
-| Catalogues            | Navigate to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen)       |
+| Catalogue Sources     | Navigate to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen)       |
 | Snapshots             | Navigate to the [Snapshot List screen](Snapshot-List-Screen) in manage mode                    |
 | Controls              | Navigate to the [Game Control List screen](Game-Control-List-Screen)                           |
 | Controllers           | Navigate to the [Controller Selection screen](Controller-Selection-Screen)                     |

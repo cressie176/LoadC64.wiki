@@ -9,7 +9,7 @@ When adding a new argument:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> VICE Arguments                                                      │
+│  <Owner> – VICE Arguments – <Argument Name>                                  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -35,7 +35,7 @@ When editing an existing argument:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Owner> VICE Arguments                                                      │
+│  <Owner> – VICE Arguments – <Argument Name>                                  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -60,7 +60,7 @@ When editing an existing argument:
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Identify the owner of this argument<br/>
+**Purpose:** Identify the owner and the argument being edited<br/>
 
 ### FORM
 

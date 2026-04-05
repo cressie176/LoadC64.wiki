@@ -14,7 +14,7 @@ The Admin Hub is reached from the [Admin] CTA on the Game Carousel. This screen 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Administration                                                      [Back]  │
+│  Admin                                                               [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │

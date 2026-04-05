@@ -8,7 +8,7 @@ When used for a controller family:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  <Family Name>                                                               │
+│  <Family Name> – <Canonical Name>                                            │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROL EDITOR                                                              │
@@ -37,7 +37,7 @@ When used for a controller device:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  <Device Name> Controls                                                      │
+│  <Device Name> – <Canonical Name>                                            │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROL EDITOR                                                              │
@@ -66,7 +66,7 @@ When capture mode is active (top bar title follows the same context rules as abo
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  <Family Name>                                                               │
+│  <Family Name> – <Canonical Name>                                            │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  CONTROL EDITOR                                                              │
@@ -98,7 +98,7 @@ When capture mode is active (top bar title follows the same context rules as abo
 **Interactive:** No<br/>
 **Purpose:** Identify the owner of this mapping<br/>
 
-The title is `<Family Name>` in the family context, or `<Device Name> Controls` in the controller context.
+The title is `<Family Name> – <Canonical Name>` in the family context, or `<Device Name> – <Canonical Name>` in the controller context.
 
 ### CONTROL EDITOR
 
