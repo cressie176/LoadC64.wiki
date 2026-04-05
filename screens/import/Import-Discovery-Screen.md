@@ -94,7 +94,11 @@ The summary always shows:
 - **Duplicates** — number of games whose ROMSet already exists in the library; these are excluded from the import queue
 - **Ignored** — number of files that were not recognised ROM formats and were not processed
 
-The **Sample** section is shown only when Games is greater than zero. It shows up to five entries from the import queue, in the order they will be processed. Each row shows the title (from the Load!64 Catalogue), publisher, year, and ROM count for recognised games. Unrecognised games show the filename in place of title, and `—` for publisher and year. The sample is for orientation only; the full queue is worked through during the per-game flow.
+The **Sample** section is shown only when Games is greater than zero. It shows up to five entries from the import queue, in the order they will be processed. Each row shows the title (from the Load!64 Catalogue), publisher, year, and ROM count for recognised games. 
+
+Unrecognised games derive the `<Title>` from the filename , and `—` for publisher and year. See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
+
+The sample is for orientation only; the full queue is worked through during the per-game flow.
 
 ## BOTTOM BAR
 

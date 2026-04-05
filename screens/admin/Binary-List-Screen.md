@@ -12,17 +12,17 @@ View and configure the VICE path for each supported binary.
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │   Binary            Path                            Status             │  │
+│  │   Binary            Path                                      Status   │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │ > Commodore 64      /Applications/VICE/bin/x64sc   ✓                   │  │
-│  │   C64 DTV           —                              —                   │  │
-│  │   Commodore 128     —                              —                   │  │
-│  │   VIC-20            /Applications/VICE/bin/vic-20  ✗                   │  │
-│  │   Commodore Plus/4  —                              —                   │  │
-│  │   Commodore PET     —                              —                   │  │
-│  │   CBM-II            —                              —                   │  │
-│  │   CBM 5x0           —                              —                   │  │
-│  │   SuperCPU 64       —                              —                   │  │
+│  │ > Commodore 64      /Applications/VICE/bin/x64sc                   ✓   │  │
+│  │   C64 DTV           —                                              —   │  │
+│  │   Commodore 128     —                                              —   │  │
+│  │   VIC-20            /Applications/VICE/bin/vic-20                  ✗   │  │
+│  │   Commodore Plus/4  —                                              —   │  │
+│  │   Commodore PET     —                                              —   │  │
+│  │   CBM-II            —                                              —   │  │
+│  │   CBM 5x0           —                                              —   │  │
+│  │   SuperCPU 64       —                                              —   │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤

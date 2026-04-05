@@ -91,6 +91,7 @@ Every multi-column list must include a header row as the first row of the list, 
 ## List Column Alignment
 
 - Text columns are left-aligned.
+- Icon columns (✓, ✗, etc) are right aligned.
 - Numeric columns are right-aligned.
 
 ## List Column Headings and Values
