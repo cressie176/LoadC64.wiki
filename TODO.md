@@ -3,7 +3,6 @@
 - Review contextual messages
 - Move Game-Catalogue-Sources-screens to their own folder (catalogue-sources). Group the "Game-" prefix
   - Game-Catalogue-Sources-List-Screen (needs a Next for Import context)
-- Highlight dangerous options (Quit and Delete) This could be using colour and/or iconography and/or a DANGER ZONE group heading (do this,its cool!)
 
 # POC TODOs
 
@@ -119,3 +118,29 @@ Specs: `Load64-wiki/User-Experience.md` (Waiting and Capture States section), `L
 - Remove `ProfileController` from the seed data and store. No screen should navigate to a controller selection screen from a profile or game.
 - Delete any `ControllerSelectionScreen` component and remove its route/navigation wiring.
 - The Admin controllers screens (Controller List, Controller Detail, Controller Family Assignment) are unaffected.
+
+---
+
+## Implement DANGER ZONE group on Admin Hub and Game Management screens
+
+Specs: `Load64-wiki/screens/admin/Admin-Hub-Screen.md`, `Load64-wiki/screens/games/Game-Management-Screen.md`, `Load64-wiki/User-Experience.md` (Menu Groups section).
+
+Destructive menu items are now placed in a dedicated DANGER ZONE group, always the last group in the menu. The group header and its items must be rendered with a distinct visual treatment (e.g. red or warning colour) to make their destructive nature immediately obvious. The exact colour and styling are an implementation decision but must be applied consistently across both screens.
+
+### Admin Hub Screen
+
+- The `Quit Load!64` item moves from an ungrouped trailing position into a `DANGER ZONE` group as the fourth and final group.
+- Remove the blank line separator that previously separated the ungrouped item from the TOOLS group.
+- The group is rendered with the DANGER ZONE visual treatment.
+- No navigation or behavioural changes — the Quit confirmation overlay is unchanged.
+
+### Game Management Screen
+
+- The `Delete Game` item moves from an ungrouped trailing position into a `DANGER ZONE` group as the fourth and final group.
+- Remove the blank line separator that previously separated the ungrouped item from the CONFIGURATION group.
+- The group is rendered with the DANGER ZONE visual treatment.
+- No navigation or behavioural changes — the Delete Game confirmation overlay is unchanged.
+
+### No data model changes
+
+No seed data or store changes are required.

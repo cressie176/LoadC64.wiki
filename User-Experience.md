@@ -80,16 +80,16 @@ Navigation menus with 6 or more selectable items should be organised into named 
 - Group headers are rendered in ALL CAPS and are visually distinct from selectable items (e.g. smaller text, muted colour, or a different weight). The exact treatment is an implementation decision but must be applied consistently.
 - Group headers are non-selectable. Directional navigation skips them.
 
-### Ungrouped trailing items
+### DANGER ZONE group
 
-A single item that does not belong to any group (e.g. Quit Load!64) may be placed after the last group, separated by a blank line, with no header. Use this pattern sparingly — only when the item is genuinely orthogonal to all other groups.
+Destructive or irreversible actions (e.g. Delete Game, Quit Load!64) must be placed in a group named **DANGER ZONE**, always as the last group in the menu. This group is rendered with a distinct visual treatment — for example, the group header and its items in red or a warning colour — to make the destructive nature immediately obvious. The exact colour and styling are an implementation decision but must be applied consistently across all screens that use this group.
 
 ### Group names in use
 
-| Screen          | Groups                                                        |
-|-----------------|---------------------------------------------------------------|
-| Admin Hub       | SYSTEM CONFIGURATION, GAMING CONFIGURATION, TOOLS            |
-| Game Management | GAME, MEDIA, CONFIGURATION                                    |
+| Screen          | Groups                                                             |
+|-----------------|--------------------------------------------------------------------|
+| Admin Hub       | SYSTEM CONFIGURATION, GAMING CONFIGURATION, TOOLS, DANGER ZONE    |
+| Game Management | GAME, MEDIA, CONFIGURATION, DANGER ZONE                            |
 
 
 ## Inherited Items

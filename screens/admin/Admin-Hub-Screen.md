@@ -34,6 +34,7 @@ The Admin Hub is reached from the [Admin] CTA on the Game Carousel. This screen 
 │  │   Update Load!64 Catalogue                                             │  │
 │  │   Audit                                                                │  │
 │  │                                                                        │  │
+│  │   DANGER ZONE                                                          │  │
 │  │   Quit Load!64                                                         │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
@@ -60,7 +61,9 @@ Returns to the [Game Carousel screen](Game-Carousel-Screen).
 **Order:** Fixed<br/>
 **Purpose:** Navigate to administrative sub-screens or quit the application<br/>
 
-Items are organised into three named groups followed by one ungrouped item. Group headers (SYSTEM CONFIGURATION, GAMING CONFIGURATION, TOOLS) are non-selectable; directional navigation skips them. Focus wraps vertically. Returning from a sub-screen restores focus to the previously selected item.
+Items are organised into four named groups. Group headers (SYSTEM CONFIGURATION, GAMING CONFIGURATION, TOOLS, DANGER ZONE) are non-selectable; directional navigation skips them. Focus wraps vertically. Returning from a sub-screen restores focus to the previously selected item.
+
+The DANGER ZONE group contains destructive or irreversible actions. It is rendered with a distinct visual treatment (e.g. red or warning colour) to make its nature immediately obvious. The exact treatment is an implementation decision but must be applied consistently.
 
 | Item                        | Group                | Behaviour                                                                                        |
 |-----------------------------|----------------------|--------------------------------------------------------------------------------------------------|
@@ -73,7 +76,7 @@ Items are organised into three named groups followed by one ungrouped item. Grou
 | Import Games                | TOOLS                | Navigate to the [Import Games screen](Import-Games-Screen)                                       |
 | Update Load!64 Catalogue    | TOOLS                | Navigate to the [Load!64 Catalogue Update screen](Load64-Catalogue-Update-Screen)                |
 | Audit                       | TOOLS                | Navigate to the [Audit screen](Audit-Screen)                                                     |
-| Quit Load!64                | (ungrouped)          | Opens the Quit confirmation overlay                                                               |
+| Quit Load!64                | DANGER ZONE          | Opens the Quit confirmation overlay                                                               |
 
 ### Quit Load!64
 
