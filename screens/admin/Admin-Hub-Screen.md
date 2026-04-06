@@ -31,6 +31,7 @@ The Admin Hub is reached from the [Admin] CTA on the Game Carousel. This screen 
 │  │                                                                        │  │
 │  │   TOOLS                                                                │  │
 │  │   Import Games                                                         │  │
+│  │   Update Load!64 Catalogue                                             │  │
 │  │   Audit                                                                │  │
 │  │                                                                        │  │
 │  │   Quit Load!64                                                         │  │
@@ -61,17 +62,18 @@ Returns to the [Game Carousel screen](Game-Carousel-Screen).
 
 Items are organised into three named groups followed by one ungrouped item. Group headers (SYSTEM CONFIGURATION, GAMING CONFIGURATION, TOOLS) are non-selectable; directional navigation skips them. Focus wraps vertically. Returning from a sub-screen restores focus to the previously selected item.
 
-| Item                | Group                | Behaviour                                                                      |
-|---------------------|----------------------|--------------------------------------------------------------------------------|
-| General Settings    | SYSTEM CONFIGURATION | Navigate to the [General Settings screen](General-Settings-Screen)             |
-| Binaries            | SYSTEM CONFIGURATION | Navigate to the [Binary List screen](Binary-List-Screen)                       |
-| Controller Families | GAMING CONFIGURATION | Navigate to the [Controller Family List screen](Controller-Family-List-Screen) |
-| Controllers         | GAMING CONFIGURATION | Navigate to the [Controller List screen](Controller-List-Screen)               |
-| Profiles            | GAMING CONFIGURATION | Navigate to the [Profile List screen](Profile-List-Screen)                     |
-| Compilations        | GAMING CONFIGURATION | Navigate to the [Compilation List screen](Compilation-List-Screen)             |
-| Import Games        | TOOLS                | Navigate to the [Import Games screen](Import-Games-Screen)                     |
-| Audit               | TOOLS                | Navigate to the [Audit screen](Audit-Screen)                                   |
-| Quit Load!64        | (ungrouped)          | Opens the Quit confirmation overlay                                             |
+| Item                        | Group                | Behaviour                                                                                        |
+|-----------------------------|----------------------|--------------------------------------------------------------------------------------------------|
+| General Settings            | SYSTEM CONFIGURATION | Navigate to the [General Settings screen](General-Settings-Screen)                               |
+| Binaries                    | SYSTEM CONFIGURATION | Navigate to the [Binary List screen](Binary-List-Screen)                                         |
+| Controller Families         | GAMING CONFIGURATION | Navigate to the [Controller Family List screen](Controller-Family-List-Screen)                   |
+| Controllers                 | GAMING CONFIGURATION | Navigate to the [Controller List screen](Controller-List-Screen)                                 |
+| Profiles                    | GAMING CONFIGURATION | Navigate to the [Profile List screen](Profile-List-Screen)                                       |
+| Compilations                | GAMING CONFIGURATION | Navigate to the [Compilation List screen](Compilation-List-Screen)                               |
+| Import Games                | TOOLS                | Navigate to the [Import Games screen](Import-Games-Screen)                                       |
+| Update Load!64 Catalogue    | TOOLS                | Navigate to the [Load!64 Catalogue Update screen](Load64-Catalogue-Update-Screen)                |
+| Audit                       | TOOLS                | Navigate to the [Audit screen](Audit-Screen)                                                     |
+| Quit Load!64                | (ungrouped)          | Opens the Quit confirmation overlay                                                               |
 
 ### Quit Load!64
 

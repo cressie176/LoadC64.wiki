@@ -131,6 +131,7 @@
 
 - [Admin Hub Screen](Admin-Hub-Screen)
 - [General Settings Screen](General-Settings-Screen)
+- [Load!64 Catalogue Update Screen](Load64-Catalogue-Update-Screen)
 - [Binary List Screen](Binary-List-Screen)
 - [Binary Edit Screen](Binary-Edit-Screen)
 - [Binary Discover Screen](Binary-Discover-Screen)

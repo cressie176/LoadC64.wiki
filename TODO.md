@@ -6,38 +6,14 @@
   - take snapshot / screenshot uses the main area
   - what about escaping?
 - Import SAMPLE working from Import Games > Discover
-- Add an Update Load64 Catalogue to the Admin Menu under Import
 - Review contextual messages
 - Move Game-Catalogue-Sources-screens to their own folder (catalogue-sources). Group the "Game-" prefix
   - Game-Catalogue-Sources-List-Screen (needs a Next for Import context)
 
 # POC TODOs
 
-## Add Browse button to Games Directory and Binary Path fields, and wire all Browse buttons
-
-Specs: `Load64-wiki/screens/admin/General-Settings-Screen.md` and `Load64-wiki/screens/admin/Binary-Edit-Screen.md`.
-
-Two screens are missing a [Browse] button on their file path input fields and must be updated:
-
-- **General Settings** (`AdminGeneralSettingsScreen` or equivalent) — Games Directory field must show a [Browse] button to the right of the input. The input box is narrower to accommodate it (see wireframe in spec). Clicking [Browse] opens the OS directory picker and populates the field.
-- **Binary Edit** (`AdminBinaryEditScreen` or equivalent) — Path field must show a [Browse] button to the right of the input. Clicking [Browse] opens the OS file picker and populates the field.
-
-The following screens already show [Browse] in their wireframes but the button may not yet be wired up:
-
-- Import Games — Path field (directory picker)
-- Binary Discover — VICE Path field (directory or app bundle picker)
-- Game ROM Edit — File field (file picker, ROM files)
-- Game Media Add — File field in file mode (file picker, JPEG/PNG)
-
-For all of the above, [Browse] must open the appropriate OS picker and populate the associated text input with the selected path. If the user cancels the picker without selecting, the field is unchanged.
-
----
 
 ## Add Joystick Actions to Controls dropdown
-
----
-
-## Fix Controller Families > game-turrican > Controls Bug
 
 ---
 
@@ -46,32 +22,6 @@ For all of the above, [Browse] must open the appropriate OS picker and populate 
 Spec: `Load64-wiki/screens/Screen-Documentation-Style-Guide.md` and `Load64-wiki/User-Experience.md` (CTA Controls section).
 
 Top bar CTAs that navigate to a screen must be rendered as nav bar links. Top bar CTAs that open an overlay, trigger an action, or switch mode must be buttons. Form-area CTAs ([Save], [Cancel], etc.) must be buttons. Apply this consistently across all screens.
-
----
-
-## Replace Controller Family Selection screen with Controller Family Assignment form
-
-Spec: `Load64-wiki/screens/controllers/Controller-Family-Assignment-Screen.md`.
-
-The Controller Detail screen > Family item currently navigates to a full-screen list picker. Replace it with a form screen containing a family dropdown (pre-populated with the current assignment, or None) and [Save] / [Cancel] buttons. [Save] saves the assignment and returns to Controller Detail. [Cancel] discards and returns to Controller Detail.
-
----
-
-## Omit Source column from Key Mapping and Environment Variable list screens when owner is a profile
-
-Specs: `Load64-wiki/screens/key-mappings/Key-Mapping-List-Screen.md` and `Load64-wiki/screens/environment-variables/Environment-Variable-List-Screen.md`.
-
-Profiles have no parent to inherit from, so the Source column is meaningless in that context. When the owner is a profile, render the list without the Source column. For launch configuration and controller owners, keep Source as before.
-
----
-
-## Game Catalogue Sources List — bottom bar hint when all catalogues are linked
-
-Spec: `Load64-wiki/screens/games/Game-Catalogue-Sources-List-Screen.md`.
-
-When all supported catalogues are already linked to a game, the [Add] CTA is hidden. Show a persistent bottom bar message: `<Game Title> is linked to all supported catalogues.`
-
----
 
 ## Now Playing — port separator
 
@@ -142,7 +92,7 @@ Update the Admin Hub LIST with three named groups and one ungrouped trailing ite
 
 - **SYSTEM CONFIGURATION**: General Settings, Binaries
 - **GAMING CONFIGURATION**: Controller Families, Controllers, Profiles, Compilations
-- **TOOLS**: Import Games, Audit
+- **TOOLS**: Import Games, Update Load!64 Catalogue, Audit
 - **Quit Load!64** (ungrouped, separated by a blank line after TOOLS)
 
 ### Game Management
@@ -153,3 +103,37 @@ Update the Game Management LIST with three named groups and one ungrouped traili
 - **MEDIA**: Cover Thumbnail, Loading Screen, Title Screen, Gameplay Screen
 - **CONFIGURATION**: Controls, Controllers, Profiles, VICE Arguments, Key Mappings, Environment Variables
 - **Delete Game** (ungrouped, separated by a blank line after CONFIGURATION)
+
+---
+
+## Implement the Load!64 Catalogue Update screen
+
+Spec: `Load64-wiki/screens/admin/Load64-Catalogue-Update-Screen.md`.
+
+Add "Update Load!64 Catalogue" to the Admin Hub TOOLS group, between "Import Games" and "Audit". Selecting it navigates to a new `Load64CatalogueUpdateScreen`.
+
+### Screen behaviour
+
+The screen shows a read-only DETAILS region with three fields: Catalogue URL, Version, and Last updated.
+
+- **Catalogue URL**: the URL from General Settings, truncated with ellipsis if too long. Shows `Not configured` if not set.
+- **Version**: version string from the last imported catalogue. Shows `—` if never imported.
+- **Last updated**: date and time of the last successful import in the format `D Mon YYYY at HH:MM`. Shows `Never` if never imported.
+
+The [Update] CTA appears in the top bar only when a Catalogue URL is configured and no update is in progress. Activating [Update] simulates the update flow:
+
+1. Hide [Update] and show `Updating catalogue…` in the bottom bar.
+2. After a short simulated delay (e.g. 1.5 s), update the Version and Last updated fields to reflect a new version and the current date/time, then show `Catalogue updated successfully.` in the bottom bar and restore [Update].
+
+[Back] and Escape both return to the Admin Hub. They remain available during the simulated update.
+
+When no Catalogue URL is configured, [Update] is not shown and the bottom bar shows: `Catalogue features are disabled. Enter a Catalogue URL to enable them.`
+
+### Seed data
+
+Add a catalogue state record to the seed with a realistic version (e.g. `1.4.2`) and a last-updated timestamp a few weeks before today. Use this as the initial DETAILS values.
+
+### Navigation wiring
+
+- Admin Hub > Update Load!64 Catalogue → Load!64 Catalogue Update screen
+- Load!64 Catalogue Update screen [Back] / Escape → Admin Hub
