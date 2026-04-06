@@ -1,14 +1,14 @@
 ## 1. Overview
 
 ```
-┌───────────────────────────────┐             ┌─────────────────────────────────────────────────────┐             ┌───────────────────────────────┐
-│                               │╲           ╱│                                                     │╲           ╱│                               │
-│             Game              │─○─────────○─│               GameCompilationEntry                  │─○─── ─────○─│        GameCompilation        │
-│                               │╱           ╲│                                                     │╱           ╲│                               │
-└───────────────────────────────┘             ├─────────────────────────────────────────────────────┤             ├───────────────────────────────┤
-                                              │ game_id: integer [pk, fk(Game), unique(1)]          │             │ id: integer [pk]              │
-                                              │ game_compilation_id: integer [pk, fk(GameCompilation), unique(1)] │             │ name: text [unique, required] │
-                                              └─────────────────────────────────────────────────────┘             └───────────────────────────────┘
+┌───────────────────────────────┐             ┌───────────────────────────────────────────────────────────────────┐            ┌───────────────────────────────┐
+│                               │╲           ╱│                                                                   │╲          ╱│                               │
+│             Game              │─○─────────○─│                      GameCompilationEntry                         │─○────────○─│        GameCompilation        │
+│                               │╱           ╲│                                                                   │╱          ╲│                               │
+└───────────────────────────────┘             ├───────────────────────────────────────────────────────────────────┤            ├───────────────────────────────┤
+                                              │ game_id: integer [pk, fk(Game), unique(1)]                        │            │ id: integer [pk]              │
+                                              │ game_compilation_id: integer [pk, fk(GameCompilation), unique(1)] │            │ name: text [unique, required] │
+                                              └───────────────────────────────────────────────────────────────────┘            └───────────────────────────────┘
 ```
 
 Compilations are user-defined named collections of games, used to organise and filter the library. A game may belong to zero or more compilations, and a compilation may contain zero or more games. Games within a compilation are sorted alphabetically by the game's `sort_title`.

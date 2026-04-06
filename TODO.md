@@ -85,20 +85,6 @@ Specs: `Load64-wiki/User-Experience.md` (Waiting and Capture States section), `L
 
 ---
 
-## Implement DANGER ZONE group on Now Playing screen
-
-Spec: `Load64-wiki/screens/now-playing/Now-Playing-Screen.md`, `Load64-wiki/User-Experience.md` (Menu Groups section).
-
-- Remove the `[Quit Game]` CTA from the TOP BAR entirely. The top bar now has no CTAs and is non-focusable.
-- Add a `DANGER ZONE` group at the bottom of the ACTIONS list, below `Take snapshot`, containing a single item: `Quit Game`.
-- The DANGER ZONE group header and `Quit Game` item are rendered with the DANGER ZONE visual treatment (e.g. red or warning colour), consistent with the treatment already applied on the Admin Hub and Game Management screens.
-- `Quit Game` opens a confirmation overlay (`No` is the default selection). On `Yes`, VICE closes and the user returns to the screen the game was launched from (Game Carousel or Game Details).
-- Escape does not navigate back from the Now Playing screen — the only exit path remains `Quit Game` in the DANGER ZONE group.
-
-No seed data or store changes are required.
-
----
-
 ## Update carousel bottom bar launch action format
 
 Spec: `Load64-wiki/screens/carousel/Game-Carousel-Screen.md`.

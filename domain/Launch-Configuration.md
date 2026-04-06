@@ -21,19 +21,19 @@
                                            │ game_id: integer [fk] │
                                            │                       │┼○─────────────┐
                                            └───────────────────────┘               │               ┌──────────────────────────────────────┐
-                                                ╲│╱         ┼                      │              ╱│                                      │
-                                                 ○          ○                      └─────────────○─│           ViceArgument               │
-                                                 │          │                                    ╲│                                      │
-                                                 │          │                                     └──────────────────────────────────────┘
-                                                 │          │
-                                                 │          ○
-                                                 │         ╱│╲
-                                                 │          │
-                                                 │   ┌───────────────────────────────┐
-                                                 │   │                               │
-                                                 │   │            Profile            │
-                                                 │   │                               │
-                                                 │   └───────────────────────────────┘
+                                                      ┼                            │              ╱│                                      │
+                                                      ○                            └─────────────○─│           ViceArgument               │
+                                                      │                                           ╲│                                      │
+                                                      │                                            └──────────────────────────────────────┘
+                                                      │
+                                                      ○
+                                                      │
+                                                     ╱│╲
+                                       ┌───────────────────────────────┐
+                                       │                               │
+                                       │            Profile            │
+                                       │                               │
+                                       └───────────────────────────────┘
 ```
 
 A launch configuration defines the emulator settings for a specific game — VICE arguments, key mappings, and environment variables. Each game has exactly one launch configuration.
