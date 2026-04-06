@@ -96,3 +96,34 @@ Spec: `Load64-wiki/screens/now-playing/Now-Playing-Screen.md`, `Load64-wiki/User
 - Escape does not navigate back from the Now Playing screen — the only exit path remains `Quit Game` in the DANGER ZONE group.
 
 No seed data or store changes are required.
+
+---
+
+## Update carousel bottom bar launch action format
+
+Spec: `Load64-wiki/screens/carousel/Game-Carousel-Screen.md`.
+
+Update the `buildLaunchActions` function in `src/screens/carousel/game-carousel/GameCarouselScreen.tsx` to use the new format for available launch actions shown in the bottom bar.
+
+### New format rules
+
+The bottom bar shows a `◆`-separated list of launch actions. Each action uses the format:
+
+```
+<Action>: <controller input> or <keyboard shortcut>
+```
+
+For example: `Load: B or CTRL+Enter ◆ Continue: Y or Shift+Enter`
+
+Controller input rules:
+- Use the canonical control name (the name from the Controls list, e.g. Button South maps to `A`).
+- If a controller is connected but not configured, use the canonical button name.
+- If multiple controllers are connected, use the first controller.
+- If no controller is connected, omit the controller input entirely (show only the keyboard shortcut, e.g. `Load: CTRL+Enter`).
+
+Keyboard shortcut rules:
+- Quickstart is OS-dependent: `Option+Enter` on Apple, `Alt+Enter` on Microsoft and Linux. For the POC, detect the platform via `navigator.platform` or `navigator.userAgent` and show the appropriate shortcut.
+- Load: `CTRL+Enter`
+- Continue: `Shift+Enter`
+
+The current POC uses the old format `Action (Controller | Keyboard)` — replace it with `Action: Controller or Keyboard` throughout. No other screens are affected. No seed data or store changes are required.
