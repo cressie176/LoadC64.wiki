@@ -5,29 +5,17 @@
   - import uses bottom bar
   - take snapshot / screenshot uses the main area
   - what about escaping?
-- Import SAMPLE working from Import Games > Discover
 - Review contextual messages
 - Move Game-Catalogue-Sources-screens to their own folder (catalogue-sources). Group the "Game-" prefix
   - Game-Catalogue-Sources-List-Screen (needs a Next for Import context)
 
 # POC TODOs
 
-
-## Add Joystick Actions to Controls dropdown
-
----
-
 ## Implement CTA control types rule
 
 Spec: `Load64-wiki/screens/Screen-Documentation-Style-Guide.md` and `Load64-wiki/User-Experience.md` (CTA Controls section).
 
 Top bar CTAs that navigate to a screen must be rendered as nav bar links. Top bar CTAs that open an overlay, trigger an action, or switch mode must be buttons. Form-area CTAs ([Save], [Cancel], etc.) must be buttons. Apply this consistently across all screens.
-
-## Now Playing — port separator
-
-Spec: `Load64-wiki/screens/now-playing/Now-Playing-Screen.md`.
-
-When Swap joystick ports is focused, display port assignments in the bottom bar separated by a diamond: `Port 1: <DeviceName A>  ◆  Port 2: <DeviceName B>`. Apply the same format after a swap.
 
 ---
 
@@ -47,14 +35,6 @@ Spec: `Load64-wiki/screens/games/Game-Details-Screen.md`.
 
 - Move catalogue sources from the bottom bar into the DETAILS region, displayed inline alongside publisher and year. Omit the sources line if no catalogues are linked.
 - The bottom bar is now empty by default; it shows contextual messages only when a disabled launch action is focused.
-
----
-
-## Compilation List — Working, Broken, Total columns
-
-Spec: `Load64-wiki/screens/compilations/Compilation-List-Screen.md`.
-
-Replace the single `Number of Games` column with three right-aligned numeric columns: Working (games with at least one working ROM), Broken (games with no working ROMs), and Total (all games in the compilation).
 
 ---
 
@@ -137,3 +117,31 @@ Add a catalogue state record to the seed with a realistic version (e.g. `1.4.2`)
 
 - Admin Hub > Update Load!64 Catalogue → Load!64 Catalogue Update screen
 - Load!64 Catalogue Update screen [Back] / Escape → Admin Hub
+
+---
+
+## Take Screenshot — media slot assignment
+
+Spec: `Load64-wiki/screens/now-playing/Now-Playing-Take-Screenshot-Screen.md`.
+
+Extend the Take Screenshot Review state FORM with a multi-select checklist that lets the user apply the captured screenshot to one or more media slots before saving.
+
+### Checklist
+
+Below the Name input, add an "Apply as media" section containing three independent checkboxes, all unchecked by default:
+
+- `[ ] Loading Screen`
+- `[ ] Title Screen`
+- `[ ] Gameplay Screen`
+
+The Cover slot must not be included. The checkboxes are part of the primary FORM focus region and are navigable with directional keys alongside the Name input.
+
+### Save behaviour
+
+When [Save] is pressed, save the screenshot file as before. Additionally, for each checked slot, assign the saved screenshot file to that slot in the game's media state, replacing any existing assignment for that slot.
+
+If the "File already exists" overlay is shown and the user chooses Discard, neither the file nor any media slot assignments are applied. If the user chooses Overwrite or Rename-then-save, the media slot assignments are applied as normal.
+
+### No data model changes
+
+No new fields are required. The existing media slot assignments in the in-memory store are updated directly.
