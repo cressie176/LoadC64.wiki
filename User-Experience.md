@@ -86,9 +86,10 @@ A single item that does not belong to any group (e.g. Quit Load!64) may be place
 
 ### Group names in use
 
-| Screen     | Groups                                                        |
-|------------|---------------------------------------------------------------|
-| Admin Hub  | SYSTEM CONFIGURATION, GAMING CONFIGURATION, TOOLS            |
+| Screen          | Groups                                                        |
+|-----------------|---------------------------------------------------------------|
+| Admin Hub       | SYSTEM CONFIGURATION, GAMING CONFIGURATION, TOOLS            |
+| Game Management | GAME, MEDIA, CONFIGURATION                                    |
 
 
 ## Inherited Items

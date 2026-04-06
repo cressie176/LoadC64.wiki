@@ -12,20 +12,26 @@ Manage game configuration and assets.
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │   GAME                                                                 │  │
 │  │ > Game Info                                                            │  │
+│  │   Catalogue Sources                                                    │  │
 │  │   ROMs                                                                 │  │
+│  │   Snapshots                                                            │  │
+│  │                                                                        │  │
+│  │   MEDIA                                                                │  │
 │  │   Cover Thumbnail                                                      │  │
 │  │   Loading Screen                                                       │  │
 │  │   Title Screen                                                         │  │
 │  │   Gameplay Screen                                                      │  │
-│  │   Catalogue Sources                                                    │  │
-│  │   Snapshots                                                            │  │
+│  │                                                                        │  │
+│  │   CONFIGURATION                                                        │  │
 │  │   Controls                                                             │  │
 │  │   Controllers                                                          │  │
 │  │   Profiles                                                             │  │
 │  │   VICE Arguments                                                       │  │
 │  │   Key Mappings                                                         │  │
 │  │   Environment Variables                                                │  │
+│  │                                                                        │  │
 │  │   Delete Game                                                          │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
@@ -46,29 +52,31 @@ Returns to the previous screen.
 
 ### LIST
 
-**Type:** Single-selection vertical list<br/>
+**Type:** Single-selection vertical list with group headers<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
 **Order:** Fixed<br/>
 **Purpose:** Navigate to individual management areas for this game<br/>
 
-| Item                  | Behaviour                                                                                      |
-|-----------------------|------------------------------------------------------------------------------------------------|
-| Game Info             | Navigate to the [Game Info Edit screen](Game-Info-Edit-Screen)                                           |
-| ROMs                  | Navigate to the [Game ROM List screen](Game-ROM-List-Screen)                                   |
-| Cover Thumbnail       | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Cover Thumbnail                |
-| Loading Screen        | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Loading Screen                 |
-| Title Screen          | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Title Screen                   |
-| Gameplay Screen       | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Gameplay Screen                |
-| Catalogue Sources     | Navigate to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen)       |
-| Snapshots             | Navigate to the [Snapshot List screen](Snapshot-List-Screen) in manage mode                    |
-| Controls              | Navigate to the [Game Control List screen](Game-Control-List-Screen)                           |
-| Controllers           | Navigate to the [Controller Selection screen](Controller-Selection-Screen)                     |
-| Profiles              | Navigate to the [Game Profiles Selection screen](Game-Profiles-Selection-Screen)               |
-| VICE Arguments        | Navigate to the [Vice Argument List screen](Vice-Argument-List-Screen)                         |
-| Key Mappings          | Navigate to the [Key Mapping List screen](Key-Mapping-List-Screen)                             |
-| Environment Variables | Navigate to the [Environment Variable List screen](Environment-Variable-List-Screen)           |
-| Delete Game           | Opens the Delete Game confirmation overlay                                                      |
+Items are organised into three named groups followed by one ungrouped item. Group headers (GAME, MEDIA, CONFIGURATION) are non-selectable; directional navigation skips them. Focus wraps vertically. Returning from a sub-screen restores focus to the previously selected item.
+
+| Item                  | Group         | Behaviour                                                                                |
+|-----------------------|---------------|------------------------------------------------------------------------------------------|
+| Game Info             | GAME          | Navigate to the [Game Info Edit screen](Game-Info-Edit-Screen)                           |
+| Catalogue Sources     | GAME          | Navigate to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen) |
+| ROMs                  | GAME          | Navigate to the [Game ROM List screen](Game-ROM-List-Screen)                             |
+| Snapshots             | GAME          | Navigate to the [Snapshot List screen](Snapshot-List-Screen) in manage mode              |
+| Cover Thumbnail       | MEDIA         | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Cover Thumbnail          |
+| Loading Screen        | MEDIA         | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Loading Screen           |
+| Title Screen          | MEDIA         | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Title Screen             |
+| Gameplay Screen       | MEDIA         | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Gameplay Screen          |
+| Controls              | CONFIGURATION | Navigate to the [Game Control List screen](Game-Control-List-Screen)                     |
+| Controllers           | CONFIGURATION | Navigate to the [Controller Selection screen](Controller-Selection-Screen)               |
+| Profiles              | CONFIGURATION | Navigate to the [Game Profiles Selection screen](Game-Profiles-Selection-Screen)         |
+| VICE Arguments        | CONFIGURATION | Navigate to the [Vice Argument List screen](Vice-Argument-List-Screen)                   |
+| Key Mappings          | CONFIGURATION | Navigate to the [Key Mapping List screen](Key-Mapping-List-Screen)                       |
+| Environment Variables | CONFIGURATION | Navigate to the [Environment Variable List screen](Environment-Variable-List-Screen)     |
+| Delete Game           | (ungrouped)   | Opens the Delete Game confirmation overlay                                                |
 
 ### Delete Game
 
