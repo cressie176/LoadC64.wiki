@@ -39,7 +39,7 @@ Once captured, the screen transitions immediately to the Review state.
 │  │  │ _                       │  │    │                                   │  │
 │  │  └─────────────────────────┘  │    │                                   │  │
 │  │                               │    └───────────────────────────────────┘  │
-│  │  [Save]   [Discard]           │                                           │
+│  │  [Save]   [Cancel]            │                                           │
 │  └───────────────────────────────┘                                           │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -99,7 +99,7 @@ Because the timestamp is appended to the filename, collisions are unlikely. If a
 | Rename    | Close the overlay and return focus to the Name input                         |
 | Discard   | Discard the captured snapshot, return to [Now Playing](Now-Playing-Screen)   |
 
-#### [Discard]
+#### [Cancel]
 
 Discards the captured snapshot without saving. Returns to [Now Playing](Now-Playing-Screen).
 

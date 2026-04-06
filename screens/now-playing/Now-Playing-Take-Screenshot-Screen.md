@@ -48,7 +48,7 @@ Once captured, the screen transitions immediately to the Review state.
 │  │  [ ] Title Screen             │    │                                   │  │
 │  │  [ ] Gameplay Screen          │    └───────────────────────────────────┘  │
 │  │                               │                                           │
-│  │  [Save]   [Discard]           │                                           │
+│  │  [Save]   [Cancel]            │                                           │
 │  └───────────────────────────────┘                                           │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -74,7 +74,7 @@ Displays the screenshot just captured. Always shown at 4:3 aspect ratio.
 
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Purpose:** Name the screenshot, optionally assign it to media slots, and save or discard<br/>
+**Purpose:** Name the screenshot, optionally assign it to media slots, and save or cancel<br/>
 
 #### Name
 
@@ -124,7 +124,7 @@ Media slot assignments (from the checkboxes) are applied regardless of whether t
 
 Returns to [Now Playing](Now-Playing-Screen) on success.
 
-#### [Discard]
+#### [Cancel]
 
 Discards the captured screenshot without saving. No media slots are updated. Returns to [Now Playing](Now-Playing-Screen).
 

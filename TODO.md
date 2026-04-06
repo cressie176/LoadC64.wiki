@@ -63,34 +63,6 @@ Add a catalogue state record to the seed with a realistic version (e.g. `1.4.2`)
 
 ---
 
-## Take Screenshot — media slot assignment
-
-Spec: `Load64-wiki/screens/now-playing/Now-Playing-Take-Screenshot-Screen.md`.
-
-Extend the Take Screenshot Review state FORM with a multi-select checklist that lets the user apply the captured screenshot to one or more media slots before saving.
-
-### Checklist
-
-Below the Name input, add an "Apply as media" section containing three independent checkboxes, all unchecked by default:
-
-- `[ ] Loading Screen`
-- `[ ] Title Screen`
-- `[ ] Gameplay Screen`
-
-The Cover slot must not be included. The checkboxes are part of the primary FORM focus region and are navigable with directional keys alongside the Name input.
-
-### Save behaviour
-
-When [Save] is pressed, save the screenshot file as before. Additionally, for each checked slot, assign the saved screenshot file to that slot in the game's media state, replacing any existing assignment for that slot.
-
-If the "File already exists" overlay is shown and the user chooses Discard, neither the file nor any media slot assignments are applied. If the user chooses Overwrite or Rename-then-save, the media slot assignments are applied as normal.
-
-### No data model changes
-
-No new fields are required. The existing media slot assignments in the in-memory store are updated directly.
-
----
-
 ## Standardise waiting/capture states; remove controller assignment from games and profiles
 
 Specs: `Load64-wiki/User-Experience.md` (Waiting and Capture States section), `Load64-wiki/screens/controls/Control-Edit-Screen.md`, `Load64-wiki/screens/games/Game-General-Control-Edit-Screen.md`, `Load64-wiki/screens/games/Game-Player-Control-Edit-Screen.md`, `Load64-wiki/screens/import/Import-Games-Screen.md`, `Load64-wiki/screens/now-playing/Now-Playing-Take-Screenshot-Screen.md`, `Load64-wiki/screens/now-playing/Now-Playing-Take-Snapshot-Screen.md`, `Load64-wiki/screens/games/Game-Management-Screen.md`, `Load64-wiki/screens/profiles/Profile-Detail-Screen.md`, `Load64-wiki/screens/profiles/Profile-List-Screen.md`.
