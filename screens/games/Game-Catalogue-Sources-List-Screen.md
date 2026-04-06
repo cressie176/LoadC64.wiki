@@ -49,6 +49,17 @@ When all supported catalogues are already linked, [Add] is not shown:
 │ TOP BAR                                                                      │
 │  <Game Title> > Sources                                              [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  LIST                                                                        │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ > GameBase64: 243                                                      │  │
+│  │   MobyGames: 1234                                                      │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Game Title> is linked to all supported catalogues.                         │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ## TOP BAR
@@ -119,13 +130,22 @@ Remove confirmation overlay:
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display confirmation messages after removing a catalogue link<br/>
+**Purpose:** Display contextual hints and confirmation messages<br/>
+
+When all supported catalogues are linked:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Game Title> is linked to all supported catalogues.                         │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
 
 After removing a catalogue link:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <Source>  removed                                                  │
+│  <Source>  removed                                                           │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```

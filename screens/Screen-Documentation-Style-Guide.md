@@ -301,6 +301,16 @@ The ` *` suffix is a wireframe-level documentation convention only. It is not pa
 
 CTAs are written in square brackets: `[Save]`, `[Cancel]`, `[Delete]`, `[Add]`, `[Rename]`, `[Capture]`.
 
+### Control types
+
+The control type used to implement a CTA depends on what it does:
+
+| CTA type | Control | Rationale |
+|----------|---------|-----------|
+| Top bar CTA that navigates to a screen | Nav bar link | Represents a navigation destination |
+| Top bar CTA that opens an overlay, triggers an action, or switches mode | Button | Does not navigate; produces an in-place effect |
+| Form-area CTA (`[Save]`, `[Cancel]`, etc.) | Button | Acts within a form context |
+
 Each CTA that appears on screen gets its own `###` section documenting what it does.
 
 ### Primary action CTAs (top bar)
