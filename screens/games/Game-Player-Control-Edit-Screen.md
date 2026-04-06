@@ -23,7 +23,7 @@ When adding a new control:
 │  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │                   ┌──────────────────────────────────┐                 │  │
-│  │  Host Input       │ —                                │ [Capture]  [X]  │  │
+│  │  Host Inputs      │ —                                │ [Capture]  [X]  │  │
 │  │                   └──────────────────────────────────┘                 │  │
 │  │                                                                        │  │
 │  │  [Save]   [Cancel]                                                     │  │
@@ -53,7 +53,7 @@ When editing an existing control:
 │  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │                   ┌──────────────────────────────────┐                 │  │
-│  │  Host Input       │ Button South, Enter              │ [Capture]  [X]  │  │
+│  │  Host Inputs      │ Button South, Enter              │ [Capture]  [X]  │  │
 │  │                   └──────────────────────────────────┘                 │  │
 │  │                                                                        │  │
 │  │  [Save]   [Cancel]                                                     │  │
