@@ -53,7 +53,7 @@ Returns to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-
 
 ### [Confirm] CTA
 
-Applies all choices — saves the game record with current info fields, media, controls, profiles, and catalogue sources — and advances to the next suggestion in the import queue.
+Applies all choices — saves the game record with current info fields, media, controls, profiles, compilations, and catalogue sources — and advances to the next suggestion in the import queue.
 
 ## SUMMARY
 
@@ -82,4 +82,4 @@ Lists all catalogues linked during this session with their IDs. Not shown if no 
 
 ## Behaviour
 
-- Escape returns to the [Import Profiles screen](Import-Profiles-Screen) without discarding any choices.
+- Escape returns to the [Import Compilations screen](Import-Compilations-Screen) without discarding any choices.

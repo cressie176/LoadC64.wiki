@@ -7,7 +7,7 @@ View and manage the games in a compilation.
 - Add to the compilation
 - Remove games from the compilation
 
-This screen is used for both user-defined compilations and reserved compilations (`"Untested Games"`, `"All Games"`). Reserved compilations cannot be renamed or deleted, but games can be added and removed in the same way as user-defined compilations.
+This screen is used for both user-defined compilations and the reserved `"All Games"` compilation. `"All Games"` cannot be renamed or deleted, but games can be added and removed in the same way as user-defined compilations.
 
 ## Main Screen Design
 

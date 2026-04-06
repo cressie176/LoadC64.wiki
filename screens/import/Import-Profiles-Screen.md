@@ -81,7 +81,7 @@ When [Add] is focused but disabled (all profiles assigned):
 
 ### [Next] CTA
 
-Navigates to the [Import Summary screen](Import-Summary-Screen).
+Navigates to the [Import Compilations screen](Import-Compilations-Screen).
 
 ### [Back] CTA
 

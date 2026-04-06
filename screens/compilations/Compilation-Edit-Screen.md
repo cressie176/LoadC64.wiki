@@ -57,8 +57,15 @@ When renaming an existing compilation:
 
 ### [Save] / [Cancel]
 
+When reached from the Compilation List screen (standard mode):
+
 - [Save] validates and saves the name. On success, navigates to the [Compilation Details screen](Compilation-Details-Screen) (when adding) or returns to the [Compilation List screen](Compilation-List-Screen) (when renaming).
 - [Cancel] discards changes and returns to the [Compilation List screen](Compilation-List-Screen).
+
+When reached from the Import Compilations screen (import mode):
+
+- [Save] validates and saves the name. On success, creates the compilation and returns to the [Import Compilations screen](Import-Compilations-Screen) with the new compilation pre-selected.
+- [Cancel] discards changes and returns to the [Import Compilations screen](Import-Compilations-Screen).
 
 ### BOTTOM BAR
 

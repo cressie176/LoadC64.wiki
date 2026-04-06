@@ -124,6 +124,7 @@
 - [Import Discovery Screen](Import-Discovery-Screen)
 - [Import Candidate Screen](Import-Candidate-Screen)
 - [Import Controls Screen](Import-Controls-Screen)
+- [Import Compilations Screen](Import-Compilations-Screen)
 - [Import Summary Screen](Import-Summary-Screen)
 
 **Screens — Admin**

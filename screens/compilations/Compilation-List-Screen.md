@@ -8,7 +8,7 @@ Manage game compilations.
 - Rename or delete a user-defined compilation
 - Select a compilation to browse on the Game Carousel
 
-The Compilations screen is reached from the Admin Hub (admin mode) or from the [Compilations] CTA on the Game Carousel (browse mode). Compilations are named collections of games used to organise the library. `"Untested Games"` is a reserved compilation that appears at the top and can be navigated into to add or remove games, but cannot be renamed or deleted.
+The Compilations screen is reached from the Admin Hub (admin mode) or from the [Compilations] CTA on the Game Carousel (browse mode). Compilations are named collections of games used to organise the library.
 
 ## Main Screen Design
 
@@ -26,8 +26,7 @@ Reached from the Admin Hub. `"All Games"` is not shown as games cannot be meanin
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │   Name                                    Working   Broken    Total    │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │ > Untested Games                                5        2        7    │  │
-│  │   Favourites                                    3        0        3    │  │
+│  │ > Favourites                                    3        0        3    │  │
 │  │   Multiplayer                                  10        2       12    │  │
 │  │   Platform Games                                6        2        8    │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
@@ -37,7 +36,7 @@ Reached from the Admin Hub. `"All Games"` is not shown as games cannot be meanin
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-If no user-defined compilations exist in admin mode:
+If no compilations exist in admin mode:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -45,12 +44,7 @@ If no user-defined compilations exist in admin mode:
 │  Compilations                                                 [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  LIST                                                                        │
-│  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │   Name                                    Working   Broken    Total    │  │
-│  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │ > Untested Games                                5        2        7    │  │
-│  └────────────────────────────────────────────────────────────────────────┘  │
+│  Select Add to create a compilation.                                         │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -72,7 +66,6 @@ Reached from the [Compilations] CTA on the Game Carousel. No management CTAs are
 │  │   Name                                    Working   Broken    Total    │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > All Games                                   130       12      142    │  │
-│  │   Untested Games                                5        2        7    │  │
 │  │   Favourites                                    3        0        3    │  │
 │  │   Multiplayer                                  10        2       12    │  │
 │  │   Platform Games                                6        2        8    │  │
@@ -102,7 +95,7 @@ Returns to the previous screen.
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** All Games first (browse mode only), then Untested Games, then user-defined compilations alphabetically by name<br/>
+**Order:** All Games first (browse mode only), then user-defined compilations alphabetically by name<br/>
 **Purpose:** Browse and select compilations<br/>
 
 Each row shows:
@@ -118,7 +111,7 @@ Each row shows:
 
 ### Context Menu (admin mode only)
 
-The context menu is available on user-defined compilations. It is not available on `"Untested Games"`.
+The context menu is available on all compilations.
 
 | Action | Behaviour                                                                                       |
 |--------|-------------------------------------------------------------------------------------------------|

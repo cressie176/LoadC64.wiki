@@ -73,7 +73,9 @@ For each candidate game:
 
 6. **Profiles** — The user reviews the default profile inheritance setting and optionally assigns additional profiles to the game's launch configuration. See [Import Profiles screen](Import-Profiles-Screen).
 
-7. **Summary** — The user reviews all choices before confirming. They may return to step 2 via [Manage Sources] to fetch from an additional source or manage existing ones, or confirm to create the game record. See [Import Summary screen](Import-Summary-Screen).
+7. **Compilations** — The user optionally assigns the game to one or more compilations, or creates a new compilation. See [Import Compilations screen](Import-Compilations-Screen).
+
+8. **Summary** — The user reviews all choices before confirming. They may return to step 2 via [Manage Sources] to fetch from an additional source or manage existing ones, or confirm to create the game record. See [Import Summary screen](Import-Summary-Screen).
 
 
 ---
@@ -87,4 +89,5 @@ For each candidate game:
 - [Game Info Edit screen](Game-Info-Edit-Screen)
 - [Import Controls screen](Import-Controls-Screen)
 - [Import Profiles screen](Import-Profiles-Screen)
+- [Import Compilations screen](Import-Compilations-Screen)
 - [Import Summary screen](Import-Summary-Screen)
