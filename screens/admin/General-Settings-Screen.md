@@ -22,9 +22,9 @@ When all settings are configured:
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                     ┌───────────────────────────────────────────────┐  │  │
-│  │  Games Directory *  │ /Users/steve/Games/C64_                       │  │  │
-│  │                     └───────────────────────────────────────────────┘  │  │
+│  │                     ┌─────────────────────────────────────┐            │  │
+│  │  Games Directory *  │ /Users/steve/Games/C64_             │  [Browse]  │  │
+│  │                     └─────────────────────────────────────┘            │  │
 │  │                                                                        │  │
 │  │                     ┌───────────────────────────────────────────────┐  │  │
 │  │  Catalogue URL      │ https://github.com/load64/catalogue/rel…_     │  │  │
@@ -50,9 +50,9 @@ When no games directory is configured (first run or unconfigured):
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                     ┌───────────────────────────────────────────────┐  │  │
-│  │  Games Directory *  │ _                                             │  │  │
-│  │                     └───────────────────────────────────────────────┘  │  │
+│  │                     ┌─────────────────────────────────────┐            │  │
+│  │  Games Directory *  │ _                                   │  [Browse]  │  │
+│  │                     └─────────────────────────────────────┘            │  │
 │  │                                                                        │  │
 │  │                     ┌───────────────────────────────────────────────┐  │  │
 │  │  Catalogue URL      │ _                                             │  │  │
@@ -97,7 +97,7 @@ Fields are pre-populated with current values when already configured. Games Dire
 
 ### Games Directory
 
-Path to the directory where Load!64 looks for games. A valid games directory is required for Load!64 to function.
+Path to the directory where Load!64 looks for games. Can be typed directly or selected via the OS file picker opened by [Browse]. A valid games directory is required for Load!64 to function.
 
 ### Catalogue URL
 

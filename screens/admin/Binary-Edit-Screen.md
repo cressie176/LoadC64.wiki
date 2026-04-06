@@ -14,9 +14,9 @@ When a path is already configured:
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                   ┌─────────────────────────────────────────────────┐  │  │
-│  │  Path             │ /Applications/VICE/bin/x64sc_                   │  │  │
-│  │                   └─────────────────────────────────────────────────┘  │  │
+│  │                   ┌───────────────────────────────────────┐            │  │
+│  │  Path             │ /Applications/VICE/bin/x64sc_         │  [Browse]  │  │
+│  │                   └───────────────────────────────────────┘            │  │
 │  │                                                                        │  │
 │  │  [Save]    [Cancel]                                                    │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
@@ -36,9 +36,9 @@ When no path is configured:
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                   ┌─────────────────────────────────────────────────┐  │  │
-│  │   Path            │ _                                               │  │  │
-│  │                   └─────────────────────────────────────────────────┘  │  │
+│  │                   ┌───────────────────────────────────────┐            │  │
+│  │  Path             │ _                                     │  [Browse]  │  │
+│  │                   └───────────────────────────────────────┘            │  │
 │  │                                                                        │  │
 │  │   [Save]   [Cancel]                                                    │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
@@ -61,7 +61,7 @@ When no path is configured:
 **Interactive:** Yes<br/>
 **Purpose:** Enter or edit the path to the VICE binary for this platform<br/>
 
-Pre-populated with the current path if configured, or empty if not.
+Pre-populated with the current path if configured, or empty if not. Can be typed directly or selected via the OS file picker opened by [Browse].
 
 Leaving the field empty and saving clears the configured path, setting the machine to `Not configured`.
 
