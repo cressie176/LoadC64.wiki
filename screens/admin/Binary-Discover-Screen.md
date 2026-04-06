@@ -68,6 +68,6 @@ Returns to the [Binary List screen](Binary-List-Screen) without making any chang
 
 ### Validation Rules
 
-| Name      | Type   | Required | Notes                                                             |
-|-----------|--------|----------|-------------------------------------------------------------------|
+| Name      | Type   | Required | Notes                                                            |
+|-----------|--------|----------|------------------------------------------------------------------|
 | VICE Path | String | Yes      | Must be a path to a VICE application bundle or `bin/` directory  |

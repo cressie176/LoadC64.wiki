@@ -82,7 +82,7 @@ Navigation menus with 6 or more selectable items should be organised into named 
 
 ### DANGER ZONE group
 
-Destructive or irreversible actions (e.g. Delete Game, Quit Load!64) must be placed in a group named **DANGER ZONE**, always as the last group in the menu. This group is rendered with a distinct visual treatment — for example, the group header and its items in red or a warning colour — to make the destructive nature immediately obvious. The exact colour and styling are an implementation decision but must be applied consistently across all screens that use this group.
+Destructive or irreversible actions (e.g. Delete Game, Quit Load!64) must be placed in a group named **DANGER ZONE**, always as the last group in the menu. This group header is rendered with a distinct visual treatment — for example, in red or a warning colour — to make the destructive nature immediately obvious. The exact colour and styling are an implementation decision but must be applied consistently across all screens that use this group.
 
 ### Group names in use
 

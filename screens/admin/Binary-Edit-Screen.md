@@ -91,6 +91,6 @@ Where `<Reason>` is one of:
 
 ### Validation Rules
 
-| Name | Type   | Required | Notes                                                               |
-|------|--------|----------|---------------------------------------------------------------------|
+| Name | Type   | Required | Notes                                                                    |
+|------|--------|----------|--------------------------------------------------------------------------|
 | Path | String | No       | If provided, must be an existing executable file. Empty clears the path. |

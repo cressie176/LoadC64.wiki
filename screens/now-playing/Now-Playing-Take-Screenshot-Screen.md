@@ -43,7 +43,7 @@ Once captured, the screen transitions immediately to the Review state.
 │  │  │ _                       │  │    │                                   │  │
 │  │  └─────────────────────────┘  │    │                                   │  │
 │  │                               │    │                                   │  │
-│  │  Apply as media               │    │                                   │  │
+│  │  Set as                       │    │                                   │  │
 │  │  [ ] Loading Screen           │    │                                   │  │
 │  │  [ ] Title Screen             │    │                                   │  │
 │  │  [ ] Gameplay Screen          │    └───────────────────────────────────┘  │
