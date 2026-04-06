@@ -117,6 +117,17 @@ Columns within a row share the available width. Where multiple columns are prese
 - Directional navigation (Up/Down/Left/Right) should behave predictably within each screen context.
 
 
+## CTA Controls
+
+The control type used to implement a CTA depends on what it does:
+
+| CTA type | Control | Rationale |
+|----------|---------|-----------|
+| Top bar CTA that navigates to a screen | Nav bar link | Represents a navigation destination |
+| Top bar CTA that opens an overlay, triggers an action, or switches mode | Button | Does not navigate; produces an in-place effect |
+| Form-area CTA (`[Save]`, `[Cancel]`, etc.) | Button | Acts within a form context |
+
+
 ## Screen Titles
 
 Screen titles follow a breadcrumb pattern that shows the user where they are in the navigation hierarchy. The breadcrumb uses ` > ` as the separator between segments.
