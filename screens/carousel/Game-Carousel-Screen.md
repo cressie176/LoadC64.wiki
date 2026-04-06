@@ -17,20 +17,27 @@ The Game Carousel is controller friendly and keyboard efficient. It is the entry
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │                                   CAROUSEL                                   │
-│                                 ┌──────────┐                                 │
-│  ┌────────┐     ┌────────┐      │          │      ┌────────┐     ┌────────┐  │
-│  │        │     │        │      │ SELECTED │      │        │     │        │  │
-│  │  Box   │     │  Box   │      │   Box    │      │  Box   │     │  Box   │  │
-│  │ Cover  │     │ Cover  │      │  Cover   │      │ Cover  │     │ Cover  │  │
-│  │        │     │        │      │          │      │        │     │        │  │
-│  └────────┘     └────────┘      │          │      └────────┘     └────────┘  │
-│                                 └──────────┘                                 │
+│                               ┌──────────────┐                               │
+│                ┌─────────┐    │              │    ┌─────────┐                │
+│   ┌───────┐    │         │    │              │    │         │    ┌───────┐   │
+│   │       │    │         │    │   SELECTED   │    │         │    │       │   │
+│   │  Box  │    │   Box   │    │     Box      │    │   Box   │    │  Box  │   │
+│   │ Cover │    │  Cover  │    │    Cover     │    │  Cover  │    │ Cover │   │
+│   │       │    │         │    │              │    │         │    │       │   │
+│   └───────┘    │         │    │              │    │         │    └───────┘   │
+│                └─────────┘    │              │    └─────────┘                │
+│                               └──────────────┘                               │
+│                                                                              │
+│                        <Title> - <Publisher> - <Year>                        │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <Title> - <Publisher> - <Year>: <Launch options or blocking reason>         │
+│  <Launch options or blocking reason>                                         │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
+
+The carousel should appear as a 3D carousel / Perspective carousel where the selected game appears closer than the immediate next and previous game, and those games appear closer than the ones to their respective left / rights. 
+The exact number of games on visible in the carousel is responsive. The Game Title, Publisher and Year for the currently selected game is displayed centrally below the carousel. The Publisher and Year are omitted if unknown.
 
 If the library contains no games:
 
@@ -91,14 +98,15 @@ The user can always proceed from the carousel to the Game Details screen, even f
 
 For game navigation see [Game List Navigation](User-Experience#game-list-navigation).
 
-Launch controls:
+Launch actions:
 
-| Controller   | Keyboard           | Behaviour                                      |
-|--------------|--------------------|------------------------------------------------|
-| Button South | Enter              | Open Game Details screen                       |
-| Button East  | (Alt/Option)+Enter | Launch Quickstart                              |
-| Button West  | Ctrl+Enter         | Launch default ROM                             |
-| Button North | Shift+Enter        | Continue (most recent non-quickstart snapshot) |
+| Action       | Controller   | Keyboard           | Behaviour                                      |
+|--------------|--------------|--------------------|------------------------------------------------|
+| Game Deatils | Button South | Enter              | Open Game Details screen                       |
+| Quickstart   | Button East  | (Alt/Option)+Enter | Launch the game from the quickstart snapshot   |
+| Load         | Button West  | CTRL+Enter         | Launch the game from the first ROM             |
+| Continue     | Button North | Shift+Enter        | Continue (most recent non-quickstart snapshot) |
+
 
 ### BOTTOM BAR
 
@@ -115,16 +123,24 @@ Launchable games show the available direct launch actions in the bottom bar.
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <Title> - <Publisher> - <Year>: <Available Options>                         │
+│  <Title> - <Publisher> - <Year>: <Available Launch Actions>                  │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Modified Enter combinations execute direct launch actions from the carousel. If the requested launch option is unavailable (missing ROM, no save, no quickstart snapshot), do not navigate — display a clear message in the bottom bar.
+Modified Enter combinations execute direct launch actions from the carousel. `<Available Launch Actions>` is a ◆ separated list of Launch Actions, e.g.
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│ Load (B | CTLR+Enter) ◆ Continue (Y | Shift+Enter)                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+ If the requested launch option is unavailable (missing ROM, no save, no quickstart snapshot), do not navigate — display a clear message in the bottom bar.
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <Title> - <Publisher> - <Year>: <Reason>                                    │
+│  <Reason>                                                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -141,7 +157,7 @@ Visual treatment:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <Title> - <Publisher> - <Year>: <Reason>                                    │
+│  <Reason>                                                                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

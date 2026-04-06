@@ -38,6 +38,8 @@ The Now Playing screen is an in-session overlay displayed after launching VICE. 
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+- Escape does not move Back from this screen. The only way to return to the Game Details or Carousel is via the [Quit Game] CTA
+
 ### TOP BAR
 
 **Focusable:** [Quit Game] CTA only<br/>
@@ -64,10 +66,10 @@ Opens a confirmation overlay before quitting the game session.
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Option | Behaviour                                                                 |
-|--------|---------------------------------------------------------------------------|
-| No     | Close the overlay and return focus to the ACTIONS list                    |
-| Yes    | Close VICE and return to the [Game Carousel screen](Game-Carousel-Screen) |
+| Option | Behaviour                                                                                                                                                              |
+|--------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| No     | Close the overlay and return focus to the ACTIONS list                                                                                                                 |
+| Yes    | Close VICE and return to the screen the game was launched from; either the [Game Carousel screen](Game-Carousel-Screen) or [Game-Details-Screen](Game-Details-Screen)] |
 
 No is the default selection to prevent accidental quits.
 
