@@ -13,7 +13,23 @@
 
 # POC TODOs
 
-## Hitting Browse should populate the associated file input box
+## Add Browse button to Games Directory and Binary Path fields, and wire all Browse buttons
+
+Specs: `Load64-wiki/screens/admin/General-Settings-Screen.md` and `Load64-wiki/screens/admin/Binary-Edit-Screen.md`.
+
+Two screens are missing a [Browse] button on their file path input fields and must be updated:
+
+- **General Settings** (`AdminGeneralSettingsScreen` or equivalent) — Games Directory field must show a [Browse] button to the right of the input. The input box is narrower to accommodate it (see wireframe in spec). Clicking [Browse] opens the OS directory picker and populates the field.
+- **Binary Edit** (`AdminBinaryEditScreen` or equivalent) — Path field must show a [Browse] button to the right of the input. Clicking [Browse] opens the OS file picker and populates the field.
+
+The following screens already show [Browse] in their wireframes but the button may not yet be wired up:
+
+- Import Games — Path field (directory picker)
+- Binary Discover — VICE Path field (directory or app bundle picker)
+- Game ROM Edit — File field (file picker, ROM files)
+- Game Media Add — File field in file mode (file picker, JPEG/PNG)
+
+For all of the above, [Browse] must open the appropriate OS picker and populate the associated text input with the selected path. If the user cancels the picker without selecting, the field is unchanged.
 
 ---
 
@@ -107,20 +123,33 @@ Specs: `Load64-wiki/screens/import/Import-Compilations-Screen.md`, `Load64-wiki/
 
 ---
 
-## Apply menu group layout to Admin Hub
+## Apply menu group layout to Admin Hub and Game Management
 
-Spec: `Load64-wiki/screens/admin/Admin-Hub-Screen.md` and `Load64-wiki/User-Experience.md` (Menu Groups section).
+Specs: `Load64-wiki/screens/admin/Admin-Hub-Screen.md`, `Load64-wiki/screens/games/Game-Management-Screen.md`, and `Load64-wiki/User-Experience.md` (Menu Groups section).
 
-Update the Admin Hub screen (`Load64-poc/src/screens/admin/AdminHubScreen.tsx` or equivalent) to render the LIST with three named groups and one ungrouped trailing item:
+### Group header rules (apply to both screens)
+
+Group headers must be:
+- Rendered visually distinct from selectable items (e.g. uppercase label in a muted colour or smaller text weight — choose a consistent treatment and apply it to both screens)
+- Non-selectable: directional navigation (D-Pad Up/Down, Up/Down arrow) must skip over them
+- Not focusable
+
+All existing navigation behaviours are unchanged: selecting an item navigates to its target screen, focus wraps vertically, and returning from a sub-screen restores focus to the previously selected item.
+
+### Admin Hub
+
+Update the Admin Hub LIST with three named groups and one ungrouped trailing item:
 
 - **SYSTEM CONFIGURATION**: General Settings, Binaries
 - **GAMING CONFIGURATION**: Controller Families, Controllers, Profiles, Compilations
 - **TOOLS**: Import Games, Audit
 - **Quit Load!64** (ungrouped, separated by a blank line after TOOLS)
 
-Group headers (SYSTEM CONFIGURATION, GAMING CONFIGURATION, TOOLS) must be:
-- Rendered visually distinct from selectable items (e.g. uppercase label in a muted colour or smaller text weight — choose a consistent treatment and apply it)
-- Non-selectable: directional navigation (D-Pad Up/Down, Up/Down arrow) must skip over them
-- Not focusable
+### Game Management
 
-All existing navigation behaviours are unchanged: selecting an item navigates to its target screen, focus wraps vertically, and returning from a sub-screen restores focus to the previously selected item.
+Update the Game Management LIST with three named groups and one ungrouped trailing item:
+
+- **GAME**: Game Info, Catalogue Sources, ROMs, Snapshots
+- **MEDIA**: Cover Thumbnail, Loading Screen, Title Screen, Gameplay Screen
+- **CONFIGURATION**: Controls, Controllers, Profiles, VICE Arguments, Key Mappings, Environment Variables
+- **Delete Game** (ungrouped, separated by a blank line after CONFIGURATION)
