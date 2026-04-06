@@ -24,12 +24,12 @@ Reached from the Admin Hub. `"All Games"` is not shown as games cannot be meanin
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │   Name                        Number of Games                          │  │
+│  │   Name                                    Working   Broken    Total    │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │ > Untested Games                            5                          │  │
-│  │   Favourites                                3                          │  │
-│  │   Multiplayer                              12                          │  │
-│  │   Platform Games                            8                          │  │
+│  │ > Untested Games                                5        2        7    │  │
+│  │   Favourites                                    3        0        3    │  │
+│  │   Multiplayer                                  10        2       12    │  │
+│  │   Platform Games                                6        2        8    │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -47,9 +47,9 @@ If no user-defined compilations exist in admin mode:
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │   Name                        Number of Games                          │  │
+│  │   Name                                    Working   Broken    Total    │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │ > Untested Games                            5                          │  │
+│  │ > Untested Games                                5        2        7    │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -69,13 +69,13 @@ Reached from the [Compilations] CTA on the Game Carousel. No management CTAs are
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │   Name                        Number of Games                          │  │
+│  │   Name                                    Working   Broken    Total    │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │ > All Games                               142                          │  │
-│  │   Untested Games                            5                          │  │
-│  │   Favourites                                3                          │  │
-│  │   Multiplayer                              12                          │  │
-│  │   Platform Games                            8                          │  │
+│  │ > All Games                                   130       12      142    │  │
+│  │   Untested Games                                5        2        7    │  │
+│  │   Favourites                                    3        0        3    │  │
+│  │   Multiplayer                                  10        2       12    │  │
+│  │   Platform Games                                6        2        8    │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -107,7 +107,9 @@ Returns to the previous screen.
 
 Each row shows:
 - Compilation name
-- Game count (e.g. "3 games", "1 game", "0 games")
+- Working — number of games in the compilation with at least one working ROM
+- Broken — number of games with no working ROMs
+- Total — total number of games in the compilation
 
 | Mode        | Selecting an entry                                                                              |
 |-------------|-------------------------------------------------------------------------------------------------|

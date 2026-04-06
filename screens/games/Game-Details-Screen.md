@@ -19,7 +19,7 @@ Launch a game with full context.
 │  │            │  <Game Title>                              │              │  │
 │  │   Cover    │  <Publisher>                               │   Screens    │  │
 │  │            │  <Year>                                    │              │  │
-│  │            │                                            └──────────────┘  │
+│  │            │  <Sources>                                 └──────────────┘  │
 │  └────────────┘                                                              │
 │  <Notes>                                                                     │
 │                                                                              │
@@ -31,7 +31,6 @@ Launch a game with full context.
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Sources: <Source>, <Source>                                                 │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -55,7 +54,7 @@ Navigates to the [Game Management screen](Game-Management-Screen).
 **Interactive:** No<br/>
 **Purpose:** Display game details<br/>
 
-Shows cover thumbnail, title, publisher, year, and notes. If no notes have been entered, the notes area is left empty.
+Shows cover thumbnail, title, publisher, year, linked catalogue sources, and notes.
 
 The screenshots panel cycles automatically through available screenshots in this order: Loading Screen, Title Screen, Gameplay Screen. Only screenshots that are present are shown. If no screenshots are available, the panel is left empty. See [Media](Media) for expected dimensions per slot.
 
@@ -80,20 +79,9 @@ All four actions are always shown. Unavailable actions are disabled.
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display linked sources and contextual messages<br/>
+**Purpose:** Display contextual messages for disabled launch actions<br/>
 
-By default, shows all sources linked to this game:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  Sources: <Source>, <Source>                                                 │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-If no catalogues are linked, the bottom bar is empty.
-
-When a disabled launch action is focused, the sources line is replaced with the reason:
+Empty by default. When a disabled launch action is focused, shows the reason:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
