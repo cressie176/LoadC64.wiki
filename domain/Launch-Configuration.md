@@ -1,4 +1,5 @@
 ## 1. Overview
+
 ```
                                        ┌───────────────────────────────┐
                                        │                               │
@@ -13,38 +14,31 @@
 ┌──────────────────────────┐               ┌───────────────────────┐               │               ╲│                                      │
 │                          │╲              │                       │               │                └──────────────────────────────────────┘
 │   EnvironmentVariable    │─○───────────○┼│  LaunchConfiguration  │┼○─────────────┘
-│                          │╱              │                       │                               ┌───────────────────────────────────────┐
-└──────────────────────────┘               ├───────────────────────┤                              ╱│                                       │
-                                           │                       │┼────────────────────────────○─│         AutosaveConfiguration         │
-                                           │ id: integer [pk]      │                              ╲│                                       │
-                                           │ game_id: integer [fk] │                               └───────────────────────────────────────┘
+│                          │╱              │                       │
+└──────────────────────────┘               ├───────────────────────┤
+                                           │                       │
+                                           │ id: integer [pk]      │
+                                           │ game_id: integer [fk] │
                                            │                       │┼○─────────────┐
-                                           └───────────────────────┘               │               ┌───────────────────────────────────────┐
-                                                ╲│╱    ┼     ┼                     │              ╱│                                       │
-                                                 ○     ○     ○                     └─────────────○─│           AutosaveSchedule            │
-                                                 │     │     │                                    ╲│                                       │
-                               ┌─────────────────┘     │     └──────────────────┐                  └───────────────────────────────────────┘
-                               │                       │                        │
-                               ○                       │                        ○
-                              ╱│╲                      │                       ╱│╲
-            ┌────────────────────────────────────┐     │     ┌────────────────────────────────────┐
-            │                                    │     │     │                                    │
-            │             Controller             │     │     │            ViceArgument            │
-            │                                    │     │     │                                    │
-            └────────────────────────────────────┘     │     └────────────────────────────────────┘
-                                                       │
-                                                       ○
-                                                      ╱│╲
-                                      ┌───────────────────────────────┐
-                                      │                               │
-                                      │            Profile            │
-                                      │                               │
-                                      └───────────────────────────────┘
+                                           └───────────────────────┘               │               ┌──────────────────────────────────────┐
+                                                ╲│╱         ┼                      │              ╱│                                      │
+                                                 ○          ○                      └─────────────○─│           ViceArgument               │
+                                                 │          │                                    ╲│                                      │
+                                                 │          │                                     └──────────────────────────────────────┘
+                                                 │          │
+                                                 │          ○
+                                                 │         ╱│╲
+                                                 │          │
+                                                 │   ┌───────────────────────────────┐
+                                                 │   │                               │
+                                                 │   │            Profile            │
+                                                 │   │                               │
+                                                 │   └───────────────────────────────┘
 ```
 
-A launch configuration defines the emulator settings for a specific game — the controllers assigned to it, VICE arguments, autosave schedules, key mappings, and environment variables. Each game has exactly one launch configuration.
+A launch configuration defines the emulator settings for a specific game — VICE arguments, key mappings, and environment variables. Each game has exactly one launch configuration.
 
-Settings can be defined directly on the launch configuration or inherited from one or more [profiles](Profiles). Profiles are applied in order; later profiles override earlier ones where conflicts occur. Settings defined directly on the launch configuration take precedence over all profiles.
+Settings can be defined directly on the launch configuration or inherited from one or more [profiles](Profiles). Profiles are applied in order; later profiles take precedence over earlier ones where conflicts occur. Settings defined directly on the launch configuration take precedence over all profiles.
 
 When `inherit_default_profile` is `true` (the default), the default profile is automatically applied first, before any explicitly assigned profiles. When `false`, the default profile is not applied automatically; the user may still include it explicitly in the profile list, in which case it applies at the position it appears.
 

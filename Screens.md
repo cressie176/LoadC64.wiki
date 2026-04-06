@@ -47,7 +47,6 @@ Index of all Load!64 screens grouped by category.
 - [Controller List Screen](Controller-List-Screen) - List detected controller devices
 - [Controller Detail Screen](Controller-Detail-Screen) - Review and edit configuration for a specific controller
 - [Controller Family Assignment Screen](Controller-Family-Assignment-Screen) - Assign a family to a controller
-- [Controller Selection Screen](Controller-Selection-Screen) - Select a controller
 
 ## Controls
 

@@ -26,7 +26,6 @@ Manage game configuration and assets.
 │  │                                                                        │  │
 │  │   CONFIGURATION                                                        │  │
 │  │   Controls                                                             │  │
-│  │   Controllers                                                          │  │
 │  │   Profiles                                                             │  │
 │  │   VICE Arguments                                                       │  │
 │  │   Key Mappings                                                         │  │
@@ -71,7 +70,6 @@ Items are organised into three named groups followed by one ungrouped item. Grou
 | Title Screen          | MEDIA         | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Title Screen             |
 | Gameplay Screen       | MEDIA         | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Gameplay Screen          |
 | Controls              | CONFIGURATION | Navigate to the [Game Control List screen](Game-Control-List-Screen)                     |
-| Controllers           | CONFIGURATION | Navigate to the [Controller Selection screen](Controller-Selection-Screen)               |
 | Profiles              | CONFIGURATION | Navigate to the [Game Profiles Selection screen](Game-Profiles-Selection-Screen)         |
 | VICE Arguments        | CONFIGURATION | Navigate to the [Vice Argument List screen](Vice-Argument-List-Screen)                   |
 | Key Mappings          | CONFIGURATION | Navigate to the [Key Mapping List screen](Key-Mapping-List-Screen)                       |

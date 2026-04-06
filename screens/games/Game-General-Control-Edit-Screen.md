@@ -98,7 +98,7 @@ Dropdown of all available inputs, listed in groups:
 
 Displays the currently assigned controller buttons and host keys as a comma-separated list (e.g. `Start, F1`). Shows `—` if none assigned.
 
-[Capture] enters capture mode. While active, Load!64 navigation is suspended and the next controller button pressed or key pressed is added to the list. If the input is already mapped to any other control in this game — across all general controls and all player controls — it is rejected and the bottom bar shows the conflict message. Capture mode exits automatically after each capture, or can be cancelled with Escape.
+[Capture] enters capture mode. While active, the entire form is non-interactive. Load!64 detects the next controller button pressed or keyboard key pressed, resolves it to its canonical name or keyboard key, and adds it to the list if not already present. Any input is a valid capture target — including Escape — so there is no cancel mechanism; press [Cancel] (form footer) to discard the whole form, or use [X] after exiting capture mode to clear unwanted additions. If the detected input is already mapped to any other control in this game — across all general controls and all player controls — it is rejected, the bottom bar shows the conflict message, and capture mode remains active waiting for the next input. Capture mode exits automatically after each accepted capture, restoring normal form interaction.
 
 [X] removes all host input assignments for this control.
 
@@ -118,7 +118,7 @@ When capture mode is active:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Press a button or key to capture. Escape to cancel.                         │
+│  Press a button or key to capture.                                           │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

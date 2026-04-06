@@ -382,3 +382,36 @@ While in reorder mode:
 To abort a reorder, move the item back to its original position before confirming with Button South.
 
 The held item must have a distinct visual treatment to make reorder mode unambiguous. The exact visual treatment is an implementation decision.
+
+
+## Waiting and Capture States
+
+Some screens or form fields enter a waiting state in which the user cannot interact with the UI. There are three canonical patterns, each used in a specific context.
+
+### Pattern A — Field capture (control edit screens)
+
+Used when the user explicitly triggers input capture on a form field (e.g. pressing [Capture] on the Event or Host Input field).
+
+- The field displays `Waiting...` in place of its current value.
+- The bottom bar displays a capture instruction.
+- The entire form is non-interactive while capture is active. No other field can be focused or edited.
+- The first accepted input populates the field and exits capture mode automatically, restoring normal form interaction.
+- **Escape to cancel:** Escape cancels capture mode without changing the field *only* when Escape is not itself a capturable input (e.g. the Control Edit screen, which captures SDL controller events only). On screens that capture keyboard keys — where any key press including Escape is a valid input — there is no cancel mechanism. The user must press [Cancel] (form footer) to discard the whole form, or use [X] after capture completes to remove unwanted entries.
+
+### Pattern B — Async operation (import, discovery)
+
+Used when a background operation is running following a user action (e.g. pressing [Discover] on the Import Games screen).
+
+- The bottom bar displays a progress message (e.g. `Discovering…`).
+- The entire form or screen is non-interactive for the duration of the operation.
+- Escape is non-functional. The operation runs to completion before any navigation is possible.
+- On completion, the screen navigates forward or updates as specified by the screen's own behaviour.
+
+### Pattern C — Automatic capture on entry (screenshot, snapshot)
+
+Used when a capture is triggered automatically the moment the user navigates to a screen (e.g. Take Screenshot, Take Snapshot).
+
+- The main content area displays `Capturing…` while the capture runs.
+- The screen is fully non-interactive. No input is accepted until the capture completes.
+- The transition to the next state (e.g. Review) happens immediately on completion.
+- Escape is not applicable to this state. Because the capture is instantaneous, the screen always transitions before any user input can be processed.

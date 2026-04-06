@@ -12,7 +12,7 @@ The screenshot screen has two states: **Capture** and **Review**.
 
 ### Capture State
 
-Entered on navigation from [Now Playing](Now-Playing-Screen). VICE is paused. A screenshot of the current frame is captured immediately on entry.
+Entered on navigation from [Now Playing](Now-Playing-Screen). VICE is paused. A screenshot of the current frame is captured immediately on entry. The screen is fully non-interactive during this state — no input is accepted. Because the capture is instantaneous, the screen always transitions to Review before any user input can be processed.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐

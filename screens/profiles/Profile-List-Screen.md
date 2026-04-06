@@ -8,7 +8,7 @@ Manage reusable launch configuration profiles.
 - Rename or delete a profile
 - Set the default profile
 
-The Profiles screen is reached from the Admin Hub. Profiles are reusable launch configurations (controller mappings, key mappings, environment variables, and VICE arguments) that can be applied to one or more games. At most one profile may be marked as the default. The default profile is automatically applied to any game whose launch configuration does not explicitly reference any profiles.
+The Profiles screen is reached from the Admin Hub. Profiles are reusable launch configurations (key mappings, environment variables, and VICE arguments) that can be applied to one or more games. At most one profile may be marked as the default. The default profile is automatically applied to any game whose launch configuration does not explicitly reference any profiles.
 
 ## Main Screen Design
 
@@ -153,4 +153,4 @@ If the profile is referenced by one or more games, a warning is shown:
 | Yes    | Delete the profile and return focus to the nearest remaining profile         |
 | No     | Close the overlay and return focus to the list                               |
 
-Deleting a profile also permanently deletes all of its key mappings, environment variables, VICE arguments, and controller assignments.
+Deleting a profile also permanently deletes all of its key mappings, environment variables, and VICE arguments.

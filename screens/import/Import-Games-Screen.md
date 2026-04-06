@@ -109,6 +109,7 @@ After an discovery error:
 ## Behaviour
 
 - [Discover] is disabled while discovery is in progress.
+- While discovery is in progress the screen is fully non-interactive. Escape is non-functional; discovery runs to completion before any navigation is possible.
 
 ## Validation Rules
 
