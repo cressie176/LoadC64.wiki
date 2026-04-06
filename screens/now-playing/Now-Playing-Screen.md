@@ -20,7 +20,7 @@ The Now Playing screen is an in-session overlay displayed after launching VICE. 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Now Playing > <Game Title>                                     [Quit Game]  │
+│  Now Playing > <Game Title>                                                  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ACTIONS                                     PREVIEW                         │
@@ -31,6 +31,9 @@ The Now Playing screen is an in-session overlay displayed after launching VICE. 
 │  │   Swap disks                      │      │                             │  │
 │  │   Take screenshot                 │      │                             │  │
 │  │   Take snapshot                   │      └─────────────────────────────┘  │
+│  │                                   │                                       │
+│  │  DANGER ZONE                      │                                       │
+│  │   Quit Game                       │                                       │
 │  └───────────────────────────────────┘                                       │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -38,40 +41,15 @@ The Now Playing screen is an in-session overlay displayed after launching VICE. 
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-- Escape does not move Back from this screen. The only way to return to the Game Details or Carousel is via the [Quit Game] CTA
+- Escape does not move Back from this screen. The only way to return to the Game Details or Carousel is via the Quit Game action in the DANGER ZONE group
 
 ### TOP BAR
 
-**Focusable:** [Quit Game] CTA only<br/>
-**Interactive:** [Quit Game] CTA only<br/>
-**Purpose:** Display game metadata and provide the quit action<br/>
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Display the game title<br/>
 
-Displays the game title, publisher, and year.
-
-### [Quit Game] CTA
-
-Opens a confirmation overlay before quitting the game session.
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                    ┌──────────────────────────────┐                          │
-│                    │ Quit game?                   │                          │
-│                    │                              │                          │
-│                    │ VICE will close and you will │                          │
-│                    │ return to Load!64.           │                          │
-│                    │                              │                          │
-│                    │   > No                       │                          │
-│                    │     Yes                      │                          │
-│                    └──────────────────────────────┘                          │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-| Option | Behaviour                                                                                                                                                              |
-|--------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| No     | Close the overlay and return focus to the ACTIONS list                                                                                                                 |
-| Yes    | Close VICE and return to the screen the game was launched from; either the [Game Carousel screen](Game-Carousel-Screen) or [Game-Details-Screen](Game-Details-Screen)] |
-
-No is the default selection to prevent accidental quits.
+Displays the game title.
 
 ### ACTIONS
 
@@ -90,8 +68,36 @@ No is the default selection to prevent accidental quits.
 | Swap disks          | Navigate to the [Disk Selection screen](Now-Playing-Swap-Disks-Screen)  |
 | Take screenshot     | Navigate to the [Screenshot screen](Now-Playing-Take-Screenshot-Screen) |
 | Take snapshot       | Navigate to the [Snapshot screen](Now-Playing-Take-Snapshot-Screen)     |
+| Quit Game           | Opens a confirmation overlay before quitting the game session           |
 
 Counterintuitively Swap disks is shown even for non disk based games, as any game might save to a disk.
+
+The DANGER ZONE group appears below all other items. Its header and items are rendered with a distinct visual treatment (e.g. red or warning colour) consistent with the DANGER ZONE convention used on other screens.
+
+### Quit Game
+
+Opens a confirmation overlay before quitting the game session.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Quit game?                   │                          │
+│                    │                              │                          │
+│                    │ VICE will close and you will │                          │
+│                    │ return to Load!64.           │                          │
+│                    │                              │                          │
+│                    │   > No                       │                          │
+│                    │     Yes                      │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Option | Behaviour                                                                                                                                                            |
+|--------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| No     | Close the overlay and return focus to the ACTIONS list                                                                                                               |
+| Yes    | Close VICE and return to the screen the game was launched from; either the [Game Carousel screen](Game-Carousel-Screen) or [Game Details screen](Game-Details-Screen) |
+
+No is the default selection to prevent accidental quits.
 
 ### PREVIEW
 
@@ -115,6 +121,7 @@ Displays the game's gameplay screenshot, or a neutral placeholder if none has be
 | Swap disks          | `Current: <Disk Label>`                             |
 | Take screenshot     |                                                     |
 | Take snapshot       |                                                     |
+| Quit Game           |                                                     |
 
 After swapping joystick ports the message updates immediately to reflect the new mapping:
 

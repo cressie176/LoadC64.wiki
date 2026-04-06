@@ -90,6 +90,7 @@ Destructive or irreversible actions (e.g. Delete Game, Quit Load!64) must be pla
 |-----------------|--------------------------------------------------------------------|
 | Admin Hub       | SYSTEM CONFIGURATION, GAMING CONFIGURATION, TOOLS, DANGER ZONE    |
 | Game Management | GAME, MEDIA, CONFIGURATION, DANGER ZONE                            |
+| Now Playing     | DANGER ZONE                                                        |
 
 
 ## Inherited Items
