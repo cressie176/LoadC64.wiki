@@ -100,12 +100,12 @@ For game navigation see [Game List Navigation](User-Experience#game-list-navigat
 
 Launch actions:
 
-| Action       | Controller   | Keyboard           | Behaviour                                      |
-|--------------|--------------|--------------------|------------------------------------------------|
-| Game Deatils | Button South | Enter              | Open Game Details screen                       |
-| Quickstart   | Button East  | (Alt/Option)+Enter | Launch the game from the quickstart snapshot   |
-| Load         | Button West  | CTRL+Enter         | Launch the game from the first ROM             |
-| Continue     | Button North | Shift+Enter        | Continue (most recent non-quickstart snapshot) |
+| Action       | Controller   | Keyboard                                              | Behaviour                                      |
+|--------------|--------------|-------------------------------------------------------|------------------------------------------------|
+| Game Deatils | Button South | Enter                                                 | Open Game Details screen                       |
+| Quickstart   | Button East  | Option+Enter (Apple), Alt+Enter (Microsoft and Linux) | Launch the game from the quickstart snapshot.  |
+| Load         | Button West  | CTRL+Enter                                            | Launch the game from the first ROM             |
+| Continue     | Button North | Shift+Enter                                           | Continue (most recent non-quickstart snapshot) |
 
 
 ### BOTTOM BAR
@@ -123,15 +123,23 @@ Launchable games show the available direct launch actions in the bottom bar.
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <Title> - <Publisher> - <Year>: <Available Launch Actions>                  │
+│  <Available Launch Actions>                                                  │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Modified Enter combinations execute direct launch actions from the carousel. `<Available Launch Actions>` is a ◆ separated list of Launch Actions, e.g.
+Modified Enter combinations execute direct launch actions from the carousel. 
+
+`<Available Launch Actions>` a ◆ separated list of Launch Actions. 
+- The controller input is the name of the control which maps to the Controls canonical name, i.e. Button South = 'A'
+- If a controller is connected but not configured, use the canonical name
+- If multiple controllers are connected use the first controller
+- If no controllers are connected omit the controller input altogher 
+- The keybaord shortcut may be OS dependent
+
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│ Load (B | CTLR+Enter) ◆ Continue (Y | Shift+Enter)                           │
+│ Load: B or CTLR+Enter ◆ Continue: Y or Shift+Enter                           │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
