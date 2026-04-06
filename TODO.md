@@ -85,32 +85,14 @@ Specs: `Load64-wiki/User-Experience.md` (Waiting and Capture States section), `L
 
 ---
 
-## Implement DANGER ZONE group on Admin Hub, Game Management, and Now Playing screens
+## Implement DANGER ZONE group on Now Playing screen
 
-Specs: `Load64-wiki/screens/admin/Admin-Hub-Screen.md`, `Load64-wiki/screens/games/Game-Management-Screen.md`, `Load64-wiki/screens/now-playing/Now-Playing-Screen.md`, `Load64-wiki/User-Experience.md` (Menu Groups section).
-
-Destructive menu items are placed in a dedicated DANGER ZONE group, always the last group in the menu. The group header and its items must be rendered with a distinct visual treatment (e.g. red or warning colour) consistently across all three screens.
-
-### Admin Hub Screen
-
-- The `Quit Load!64` item moves from an ungrouped trailing position into a `DANGER ZONE` group as the fourth and final group.
-- Remove the blank line separator that previously separated the ungrouped item from the TOOLS group.
-- No navigation or behavioural changes — the Quit confirmation overlay is unchanged.
-
-### Game Management Screen
-
-- The `Delete Game` item moves from an ungrouped trailing position into a `DANGER ZONE` group as the fourth and final group.
-- Remove the blank line separator that previously separated the ungrouped item from the CONFIGURATION group.
-- No navigation or behavioural changes — the Delete Game confirmation overlay is unchanged.
-
-### Now Playing Screen
+Spec: `Load64-wiki/screens/now-playing/Now-Playing-Screen.md`, `Load64-wiki/User-Experience.md` (Menu Groups section).
 
 - Remove the `[Quit Game]` CTA from the TOP BAR entirely. The top bar now has no CTAs and is non-focusable.
 - Add a `DANGER ZONE` group at the bottom of the ACTIONS list, below `Take snapshot`, containing a single item: `Quit Game`.
-- The DANGER ZONE group header and `Quit Game` item are rendered with the DANGER ZONE visual treatment.
+- The DANGER ZONE group header and `Quit Game` item are rendered with the DANGER ZONE visual treatment (e.g. red or warning colour), consistent with the treatment already applied on the Admin Hub and Game Management screens.
 - `Quit Game` opens a confirmation overlay (`No` is the default selection). On `Yes`, VICE closes and the user returns to the screen the game was launched from (Game Carousel or Game Details).
 - Escape does not navigate back from the Now Playing screen — the only exit path remains `Quit Game` in the DANGER ZONE group.
-
-### No data model changes
 
 No seed data or store changes are required.
