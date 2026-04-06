@@ -4,6 +4,8 @@ View and manage environment variables for a controller family, controller device
 
 ## Main Screen Design
 
+When the owner is a controller or launch configuration (can inherit from parent):
+
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
@@ -17,6 +19,28 @@ View and manage environment variables for a controller family, controller device
 │  │ > SDL_JOYSTICK_BLACK…   0xAAAA/0xBBBB   —                              │  │
 │  │   SDL_JOYSTICK_MFI      0               Logitech (Controller Family)   │  │
 │  │   SDL_JOYSTICK_ALLOW…   1               Default (Profile)              │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+When the owner is a profile (no inheritance; Source column is omitted):
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Owner> > Environment Variables                              [Add]  [Back]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  LIST                                                                        │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │   Name                  Value                                          │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │ > SDL_JOYSTICK_BLACK…   0xAAAA/0xBBBB                                  │  │
+│  │   SDL_JOYSTICK_MFI      0                                              │  │
+│  │   SDL_JOYSTICK_ALLOW…   1                                              │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -51,6 +75,7 @@ If no environment variables have been set:
 |----------------------|-------------------------------------|------------------------------------------------------------|
 | Controller Families  | Controller Families > <Family Name> | Controller Families > Logitech > Environment Variables     |
 | Controllers          | Controllers > <Device Name>         | Controllers > Logitech Dual Action > Environment Variables |
+| Profile              | Profiles > <Profile Name>           | Profiles > Default > Environment Variables                 |
 | Launch Configuration | <Game Title>                        | The Last Ninja > Environment Variables                     |
 
 ### [Add] CTA
@@ -72,7 +97,7 @@ Returns to the previous screen.
 Each row shows:
 - Variable name (e.g. `SDL_JOYSTICK_MFI`)
 - Variable value (e.g. `0`) — shown as `—` if empty
-- Source: `—` if defined on the current owner, or the name and owner type if inherited (e.g. `Logitech (Family)`, `Default (Profile)`, `Logitech Dual Action (Controller)`)
+- Source (controller and launch configuration owners only): `—` if defined on the current owner, or the name and owner type if inherited (e.g. `Logitech (Family)`, `Default (Profile)`, `Logitech Dual Action (Controller)`). Omitted when the owner is a profile, as profiles have no parent to inherit from.
 
 Selecting a row that is owned by the current owner navigates to the [Environment Variable Edit screen](Environment-Variable-Edit-Screen) pre-populated with its name and value.
 

@@ -4,6 +4,8 @@ View and manage keyboard remappings for a profile or launch configuration.
 
 ## Main Screen Design
 
+When the owner is a launch configuration (can inherit from profiles):
+
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
@@ -17,6 +19,28 @@ View and manage keyboard remappings for a profile or launch configuration.
 │  │ > Esc              RUN/STOP        —                                   │  │
 │  │   Left Arrow       CRSR LEFT       —                                   │  │
 │  │   Right Arrow      CRSR RIGHT      Default (Profile)                   │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+When the owner is a profile (no inheritance; Source column is omitted):
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Owner> > Key Mappings                                       [Add]  [Back]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  LIST                                                                        │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │   Host Key         Machine Key                                         │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │ > Esc              RUN/STOP                                            │  │
+│  │   Left Arrow       CRSR LEFT                                           │  │
+│  │   Right Arrow      CRSR RIGHT                                          │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -71,7 +95,7 @@ Returns to the previous screen.
 Each row shows:
 - Host Key — the physical key pressed (e.g. `Esc`, `Left Arrow`)
 - Machine Key — the machine key it maps to (e.g. `RUN/STOP`, `CRSR LEFT`)
-- Source: `—` if defined on the current owner, or `<Name> (Profile)` if inherited
+- Source (launch configuration owners only): `—` if defined on the current owner, or `<Name> (Profile)` if inherited. Omitted when the owner is a profile, as profiles have no parent to inherit from.
 
 Selecting a row owned by the current owner navigates to the [Key Mapping Edit screen](Key-Mapping-Edit-Screen) pre-populated with its values.
 
