@@ -1,13 +1,9 @@
 # Wiki TODOs
 
-- Be consistent about where we should capturing / waiting...
-  - The controls use the field element (works well), need to be sure we cant interact with the page
-  - import uses bottom bar
-  - take snapshot / screenshot uses the main area
-  - what about escaping?
 - Review contextual messages
 - Move Game-Catalogue-Sources-screens to their own folder (catalogue-sources). Group the "Game-" prefix
   - Game-Catalogue-Sources-List-Screen (needs a Next for Import context)
+- Highlight dangerous options (Quit and Delete) This could be using colour and/or iconography and/or a DANGER ZONE group heading (do this,its cool!)
 
 # POC TODOs
 
@@ -16,25 +12,6 @@
 Spec: `Load64-wiki/screens/Screen-Documentation-Style-Guide.md` and `Load64-wiki/User-Experience.md` (CTA Controls section).
 
 Top bar CTAs that navigate to a screen must be rendered as nav bar links. Top bar CTAs that open an overlay, trigger an action, or switch mode must be buttons. Form-area CTAs ([Save], [Cancel], etc.) must be buttons. Apply this consistently across all screens.
-
----
-
-## Carousel redesign
-
-Spec: `Load64-wiki/screens/carousel/Game-Carousel-Screen.md`.
-
-- Render as a perspective/3D layout where the selected game appears larger/closer than its neighbours, which appear larger than games further out. The number of visible games is responsive.
-- Move game title, publisher, and year from the bottom bar to below the carousel (centred). Omit publisher and year if unknown.
-- Update launch controls: add an Action column, rename section to "launch actions". In the bottom bar, show available actions as a diamond-separated list, e.g. `Load (B | CTRL+Enter) ◆ Continue (Y | Shift+Enter)`.
-
----
-
-## Game Details screen redesign
-
-Spec: `Load64-wiki/screens/games/Game-Details-Screen.md`.
-
-- Move catalogue sources from the bottom bar into the DETAILS region, displayed inline alongside publisher and year. Omit the sources line if no catalogues are linked.
-- The bottom bar is now empty by default; it shows contextual messages only when a disabled launch action is focused.
 
 ---
 
@@ -50,39 +27,6 @@ Specs: `Load64-wiki/screens/import/Import-Compilations-Screen.md`, `Load64-wiki/
 - Wire [Next] on Import Profiles to Import Compilations (was Import Summary).
 - Wire Escape on Import Summary to Import Compilations (was Import Profiles).
 - Add compilations to the data saved by [Confirm] on Import Summary.
-
----
-
-## Apply menu group layout to Admin Hub and Game Management
-
-Specs: `Load64-wiki/screens/admin/Admin-Hub-Screen.md`, `Load64-wiki/screens/games/Game-Management-Screen.md`, and `Load64-wiki/User-Experience.md` (Menu Groups section).
-
-### Group header rules (apply to both screens)
-
-Group headers must be:
-- Rendered visually distinct from selectable items (e.g. uppercase label in a muted colour or smaller text weight — choose a consistent treatment and apply it to both screens)
-- Non-selectable: directional navigation (D-Pad Up/Down, Up/Down arrow) must skip over them
-- Not focusable
-
-All existing navigation behaviours are unchanged: selecting an item navigates to its target screen, focus wraps vertically, and returning from a sub-screen restores focus to the previously selected item.
-
-### Admin Hub
-
-Update the Admin Hub LIST with three named groups and one ungrouped trailing item:
-
-- **SYSTEM CONFIGURATION**: General Settings, Binaries
-- **GAMING CONFIGURATION**: Controller Families, Controllers, Profiles, Compilations
-- **TOOLS**: Import Games, Update Load!64 Catalogue, Audit
-- **Quit Load!64** (ungrouped, separated by a blank line after TOOLS)
-
-### Game Management
-
-Update the Game Management LIST with three named groups and one ungrouped trailing item:
-
-- **GAME**: Game Info, Catalogue Sources, ROMs, Snapshots
-- **MEDIA**: Cover Thumbnail, Loading Screen, Title Screen, Gameplay Screen
-- **CONFIGURATION**: Controls, Controllers, Profiles, VICE Arguments, Key Mappings, Environment Variables
-- **Delete Game** (ungrouped, separated by a blank line after CONFIGURATION)
 
 ---
 
@@ -145,3 +89,33 @@ If the "File already exists" overlay is shown and the user chooses Discard, neit
 ### No data model changes
 
 No new fields are required. The existing media slot assignments in the in-memory store are updated directly.
+
+---
+
+## Standardise waiting/capture states; remove controller assignment from games and profiles
+
+Specs: `Load64-wiki/User-Experience.md` (Waiting and Capture States section), `Load64-wiki/screens/controls/Control-Edit-Screen.md`, `Load64-wiki/screens/games/Game-General-Control-Edit-Screen.md`, `Load64-wiki/screens/games/Game-Player-Control-Edit-Screen.md`, `Load64-wiki/screens/import/Import-Games-Screen.md`, `Load64-wiki/screens/now-playing/Now-Playing-Take-Screenshot-Screen.md`, `Load64-wiki/screens/now-playing/Now-Playing-Take-Snapshot-Screen.md`, `Load64-wiki/screens/games/Game-Management-Screen.md`, `Load64-wiki/screens/profiles/Profile-Detail-Screen.md`, `Load64-wiki/screens/profiles/Profile-List-Screen.md`.
+
+### Waiting and capture state rules (three patterns)
+
+**Pattern A — Field capture (Control Edit, Game General Control Edit, Game Player Control Edit)**
+
+- While capture mode is active the entire form is non-interactive. No other field can be focused or edited.
+- On `Control-Edit-Screen` (SDL controller events only): Escape cancels capture mode without changing the field. Bottom bar shows `Press a control to capture. Escape to cancel.`
+- On `Game-General-Control-Edit-Screen` and `Game-Player-Control-Edit-Screen` (controller buttons and keyboard keys): any input including Escape is a valid capture target — there is no cancel mechanism. Bottom bar shows `Press a button or key to capture.` If a captured input is already mapped to another control in the game, it is rejected, the conflict message is shown in the bottom bar, and capture mode stays open. [X] clears all host inputs after capture mode exits.
+
+**Pattern B — Async operation (Import Games)**
+
+- While `Discovering…` the form is fully non-interactive. Escape is non-functional until discovery completes.
+
+**Pattern C — Automatic capture on entry (Take Screenshot, Take Snapshot)**
+
+- The Capture state is fully non-interactive. The screen always transitions to Review before any user input can be processed. No Escape handling needed.
+
+### Remove controller assignment from games and profiles
+
+- Remove the `Controllers` row from `Profile-Detail-Screen` SETTINGS list. Profile detail now shows: VICE Arguments, Key Mappings, Environment Variables.
+- Remove the `Controllers` item from the `Game-Management-Screen` CONFIGURATION group. The group now contains: Controls, Profiles, VICE Arguments, Key Mappings, Environment Variables.
+- Remove `ProfileController` from the seed data and store. No screen should navigate to a controller selection screen from a profile or game.
+- Delete any `ControllerSelectionScreen` component and remove its route/navigation wiring.
+- The Admin controllers screens (Controller List, Controller Detail, Controller Family Assignment) are unaffected.
