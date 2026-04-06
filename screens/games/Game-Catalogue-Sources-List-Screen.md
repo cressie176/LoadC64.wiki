@@ -68,18 +68,7 @@ When all supported catalogues are already linked, [Add] is not shown:
 **Interactive:** [Add] (when present) and [Back] CTAs<br/>
 **Purpose:** Identify the game and provide access to adding catalogue sources<br/>
 
-In standard mode the title is `<Game Title> > Sources`. In import mode the title is `Import Games > <Title> > Sources`. See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
-
-### Import mode
-
-Reached from [Import Summary screen](Import-Summary-Screen) via [Manage Sources].
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  Import Games > <Title> > Sources                             [Add]  [Back]  │
-├──────────────────────────────────────────────────────────────────────────────┤
-```
+The title is `<Game Title> > Sources`.
 
 ### [Add] CTA
 
@@ -95,18 +84,15 @@ Returns to the previous screen.
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
 **Order:** Alphabetically by catalogue name<br/>
-**Purpose:** View current catalogue sources and fetch metadata and media from a selected catalogue<br/>
+**Purpose:** View and manage the catalogue sources linked to this game<br/>
 
 Each row shows the catalogue name and linked ID (e.g. `GameBase64: 243`).
 
-Selecting a row navigates to the [Game Info Edit screen](Game-Info-Edit-Screen) in import mode for that catalogue, allowing metadata and media to be fetched without re-entering the catalogue and ID.
-
 ### Context Menu
 
-| Action | Behaviour                                                                                                               |
-|--------|-------------------------------------------------------------------------------------------------------------------------|
-| Fetch  | Fetch metadata and media from this catalogue, then navigate to the [Game Info Edit screen](Game-Info-Edit-Screen) in import mode |
-| Remove | Opens a confirmation overlay before removing the focused catalogue link                                                 |
+| Action | Behaviour                                                            |
+|--------|----------------------------------------------------------------------|
+| Remove | Opens a confirmation overlay before removing the focused catalogue link |
 
 Remove confirmation overlay:
 

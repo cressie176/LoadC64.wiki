@@ -17,6 +17,8 @@ Index of all Load!64 screens grouped by category.
 - [Game Media Add Screen](Game-Media-Add-Screen) - Add an image to the candidate grid from a local file or URL
 - [Game Catalogue Sources List Screen](Game-Catalogue-Sources-List-Screen) - View and manage sources for a game
 - [Game Catalogue Source Add Screen](Game-Catalogue-Source-Add-Screen) - Link a game to a third party catalogue
+- [Game Catalogue Selection Screen](Game-Catalogue-Selection-Screen) - Pick a catalogue to fetch metadata and media from
+- [Game Catalogue Fetch Screen](Game-Catalogue-Fetch-Screen) - Confirm or edit a catalogue entry ID and trigger a fetch
 - [Game Control List Screen](Game-Control-List-Screen) - View controls defined for a game
 - [Game General Control List Screen](Game-General-Control-List-Screen) - View general controls for a game
 - [Game General Control Edit Screen](Game-General-Control-Edit-Screen) - Add or edit a general control

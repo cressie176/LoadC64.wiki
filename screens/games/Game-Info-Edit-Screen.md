@@ -11,7 +11,7 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Game Info                                                    │
+│  <Game Title> > Game Info                                            [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -56,14 +56,66 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Import mode
+### Import mode — no fetch yet
 
-Used when reached from the import flow. Only fields where the imported value differs from the current value show the imported input and `[<]` button. Colour Encoding and True Drive Emulation are always shown but are not supplied by third party catalogues — they are editable dropdowns in both modes.
+Used when reached from the import flow before any fetch has been performed. The form shows only current values; no imported column is visible.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import > <Title> > Game Info > <Catalogue Name>:<Catalogue Entry ID>        │
+│  Import Games > <Title> > Game Info                 [Fetch]  [Next]  [Back]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  FORM                                                                        │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │                                                                        │  │
+│  │  Title                                                                 │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ The Last Ninja_         │                                           │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
+│  │  Publisher                                                             │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ System 3_               │                                           │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
+│  │  Year                                                                  │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ 1987_                   │                                           │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
+│  │  Colour Encoding                                                       │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ PAL                  \/ │                                           │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
+│  │  True Drive Emulation                                                  │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ No                   \/ │                                           │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
+│  │  Notes                                                                 │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ _                       │                                           │  │
+│  │  │                         │                                           │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
+│  │  [Save]   [Cancel]                                                     │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Import mode — after fetch
+
+After a fetch has been performed, the breadcrumb updates to include the source and the imported column appears for fields where the fetched value differs from the current value.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  Import Games > <Title> > Game Info > <Source>      [Fetch]  [Next]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -110,13 +162,29 @@ Used when reached from the import flow. Only fields where the imported value dif
 
 ## TOP BAR
 
-**Focusable:** No<br/>
-**Interactive:** No<br/>
+**Focusable:** [Fetch], [Next], and [Back] CTAs (import mode); [Back] CTA (simple edit mode)<br/>
+**Interactive:** [Fetch], [Next], and [Back] CTAs (import mode); [Back] CTA (simple edit mode)<br/>
 **Purpose:** Identify the screen and the current mode<br/>
 
-- In standard mode the title is `<Game Title> > Game Info`. 
-- In import mode the title is `Import > <Game Title> > Game Info > <Catalogue Name>: <Catalogue Entry ID>`.
+- In simple edit mode the title is `<Game Title> > Game Info`.
+- In import mode before a fetch the title is `Import Games > <Title> > Game Info`.
+- In import mode after a fetch the title is `Import Games > <Title> > Game Info > <Source>`.
 - See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
+- See [User Experience](User-Experience) for the `<Source>` format.
+
+### [Fetch] CTA
+
+Import mode only. Navigates to the [Game Catalogue Selection screen](Game-Catalogue-Selection-Screen), where the user picks a catalogue, confirms or edits the ID, and triggers a fetch. On return, the imported column is populated with the fetched values and the breadcrumb updates to include the source. [Fetch] remains available after a fetch has been performed, allowing the user to re-fetch from the same or a different catalogue.
+
+### [Next] CTA
+
+Import mode only. Saves the current field values to the game record, records acceptance or rejection of each imported value for confidence tracking, and navigates to the [Import Media screen](Import-Media-Screen).
+
+### [Back] CTA
+
+In simple edit mode, returns to the [Game Management screen](Game-Management-Screen).
+
+In import mode, returns to the [Import Candidate screen](Import-Candidate-Screen).
 
 ## FORM
 
@@ -125,16 +193,16 @@ Used when reached from the import flow. Only fields where the imported value dif
 **Interactive:** Yes<br/>
 **Purpose:** Edit game info fields, and in import mode review and apply imported values field by field<br/>
 
-| Field                 | Type             | Required | Notes                                                |
-|-----------------------|------------------|----------|------------------------------------------------------|
-| Title                 | Text input       | Yes      | Must not be empty.                                   |
-| Publisher             | Text input       | No       |                                                      |
-| Year                  | Text input       | No       |                                                      |
-| Colour Encoding       | Dropdown         | Yes      | PAL, NTSC, or Unknown. Defaults to Unknown.          |
-| True Drive Emulation  | Dropdown         | Yes      | Yes or No. Defaults to No.                           |
-| Notes                 | Multi-line input | No       |                                                      |
+| Field                | Type             | Required | Notes                                       |
+|----------------------|------------------|----------|---------------------------------------------|
+| Title                | Text input       | Yes      | Must not be empty.                          |
+| Publisher            | Text input       | No       |                                             |
+| Year                 | Text input       | No       |                                             |
+| Colour Encoding      | Dropdown         | Yes      | PAL, NTSC, or Unknown. Defaults to Unknown. |
+| True Drive Emulation | Dropdown         | Yes      | Yes or No. Defaults to No.                  |
+| Notes                | Multi-line input | No       |                                             |
 
-In import mode, fields where the imported value differs from the current value show a read-only imported input to the right and a `[<]` button between them. Fields that already match show only the current input. Colour Encoding and True Drive Emulation are not supplied by third party catalogues and are never shown in the two-column import layout.
+In import mode after a fetch, fields where the fetched value differs from the current value show a read-only imported input to the right and a `[<]` button between them. Fields that already match show only the current input. Colour Encoding and True Drive Emulation are not supplied by third party catalogues and are never shown in the two-column import layout.
 
 ### Colour Encoding values
 
@@ -159,15 +227,10 @@ Long imported values (e.g. Notes) are truncated in the imported input with a tra
 
 ### [Save] / [Cancel]
 
-In simple edit mode:
+Simple edit mode only.
 
 - [Save] saves the current field values to the game record and returns to the [Game Management screen](Game-Management-Screen).
 - [Cancel] discards changes and returns to the [Game Management screen](Game-Management-Screen).
-
-In import mode:
-
-- [Save] saves the current field values to the game record, records acceptance or rejection of each imported value for confidence tracking, and navigates to the [Import Media screen](Import-Media-Screen).
-- [Cancel] discards changes and returns to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen).
 
 ## BOTTOM BAR
 
@@ -186,10 +249,10 @@ After a validation error:
 
 ## Confidence Tracking
 
-Import mode only. When [Save] is pressed, Load!64 records the outcome for each field against the third party catalogue:
+Import mode only. When [Next] is pressed, Load!64 records the outcome for each field against the third party catalogue:
 
-- Field value matches imported value → acceptance recorded
-- Field value differs from imported value (user typed their own or pressed [Cancel]) → rejection recorded
+- Field value matches fetched value → acceptance recorded
+- Field value differs from fetched value (user typed their own) → rejection recorded
 
 See [Game Import](Game-Import) for details.
 

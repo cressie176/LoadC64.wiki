@@ -63,19 +63,17 @@ For each candidate game:
 
 1. **Candidate** — Load!64 presents what is known about the game. For recognised games, title, publisher, year, and ROM count from the Load!64 Catalogue are shown. For unrecognised games, only the filename and ROM count are shown. The user confirms they want to import the game, or skips it. See [Import Candidate screen](Import-Candidate-Screen).
 
-2. **Sources** — The user reviews existing catalogue sources and fetches metadata and media from one, or adds a new catalogue source. IDs pre-populated from the Load!64 Catalogue are shown. Fetching from a catalogue navigates through Game Info and Import Media before returning here. See [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen).
+2. **Game info** — The user reviews and edits title, publisher, year, colour encoding, true drive emulation, and notes. A [Fetch] CTA opens the Catalogues picker, where the user selects a catalogue, confirms or edits the ID, and triggers a fetch. Fetched values are shown alongside current values for field-by-field acceptance. Fetching is optional — the user may skip it and proceed directly. See [Game Info Edit screen](Game-Info-Edit-Screen).
 
-3. **Game info** — The user reviews and edits title, publisher, year, colour encoding, true drive emulation, and notes. If a fetch was performed, imported values are shown alongside current values for field-by-field acceptance. See [Game Info Edit screen](Game-Info-Edit-Screen).
+3. **Media** — The user reviews cover, loading screen, title screen, and gameplay screen. If a fetch was performed, fetched images are available for each slot. See [Import Media screen](Import-Media-Screen).
 
-4. **Media** — The user reviews cover, loading screen, title screen, and gameplay screen. If a fetch was performed, fetched images are available for each slot. See [Import Media screen](Import-Media-Screen).
+4. **Controls** — The user reviews and configures players and controls. Player count is seeded from the `multiplayer_mode` supplied by the Load!64 Catalogue for recognised games; the user may add or remove players. See [Import Controls screen](Import-Controls-Screen).
 
-5. **Controls** — The user reviews and configures players and controls. Player count is seeded from the `multiplayer_mode` supplied by the Load!64 Catalogue for recognised games; the user may add or remove players. See [Import Controls screen](Import-Controls-Screen).
+5. **Profiles** — The user reviews the default profile inheritance setting and optionally assigns additional profiles to the game's launch configuration. See [Import Profiles screen](Import-Profiles-Screen).
 
-6. **Profiles** — The user reviews the default profile inheritance setting and optionally assigns additional profiles to the game's launch configuration. See [Import Profiles screen](Import-Profiles-Screen).
+6. **Compilations** — The user optionally assigns the game to one or more compilations, or creates a new compilation. See [Import Compilations screen](Import-Compilations-Screen).
 
-7. **Compilations** — The user optionally assigns the game to one or more compilations, or creates a new compilation. See [Import Compilations screen](Import-Compilations-Screen).
-
-8. **Summary** — The user reviews all choices before confirming. They may return to step 2 via [Manage Sources] to fetch from an additional source or manage existing ones, or confirm to create the game record. See [Import Summary screen](Import-Summary-Screen).
+7. **Summary** — The user reviews all choices before confirming, then confirms to create the game record. See [Import Summary screen](Import-Summary-Screen).
 
 
 ---
@@ -87,6 +85,8 @@ For each candidate game:
 - [Game ROM Edit screen](Game-ROM-Edit-Screen)
 - [Import Candidate screen](Import-Candidate-Screen)
 - [Game Info Edit screen](Game-Info-Edit-Screen)
+- [Game Catalogue Selection screen](Game-Catalogue-Selection-Screen)
+- [Game Catalogue Fetch screen](Game-Catalogue-Fetch-Screen)
 - [Import Controls screen](Import-Controls-Screen)
 - [Import Profiles screen](Import-Profiles-Screen)
 - [Import Compilations screen](Import-Compilations-Screen)

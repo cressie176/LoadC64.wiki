@@ -7,7 +7,7 @@ Review all choices made during the import flow before confirming or managing cat
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > <Title> > Summary       [Manage Sources]  [Confirm]  [Back]  │
+│  Import Games > <Title> > Summary                         [Confirm]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  SUMMARY                                                                     │
@@ -36,20 +36,16 @@ Review all choices made during the import flow before confirming or managing cat
 
 ## TOP BAR
 
-**Focusable:** [Manage Sources], [Confirm], and [Back] CTAs<br/>
-**Interactive:** [Manage Sources], [Confirm], and [Back] CTAs<br/>
+**Focusable:** [Confirm] and [Back] CTAs<br/>
+**Interactive:** [Confirm] and [Back] CTAs<br/>
 **Purpose:** Show the game being imported and provide final actions<br/>
 
-- The title displays `Import Games > <Title> > Summary`. 
+- The title displays `Import Games > <Title> > Summary`.
 - See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
 
 ### [Back] CTA
 
 Returns to the previous screen.
-
-### [Manage Sources] CTA
-
-Returns to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen) to add, change, or remove catalogue links. On return, any newly fetched values are available for review on the [Game Info Edit screen](Game-Info-Edit-Screen) and [Import Media screen](Import-Media-Screen) before reaching this screen again.
 
 ### [Confirm] CTA
 
