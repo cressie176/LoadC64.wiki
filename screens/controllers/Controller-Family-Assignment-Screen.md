@@ -10,13 +10,11 @@ Assign or remove the controller family for a specific device.
 │  Controllers > <Device Name> > Controller Family                     [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > Logitech                                                             │  │
-│  │   Microsoft Xbox                                                       │  │
-│  │   Sony DualShock                                                       │  │
-│  │   None                                                                 │  │
+│  │ Logitech_                                                           \/ │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+│  [Save]   [Cancel]                                                           │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -31,21 +29,22 @@ Assign or remove the controller family for a specific device.
 
 ### [Back] CTA
 
-Returns to the previous screen.
+Returns to the previous screen without saving.
 
-### LIST
+### FORM
 
-**Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** Alphabetically by family name, `None` last<br/>
-**Purpose:** Select a controller family to assign to the device, or remove the current assignment<br/>
+**Purpose:** Select and save the controller family assignment<br/>
 
-The currently assigned family (or `None` if none is assigned) is pre-selected on entry.
+#### Family dropdown
 
-Selecting a family assigns it to the device and returns to the Controller Detail screen.
+Pre-populated with the currently assigned family, or `None` if no family is assigned. Options are all defined controller families in alphabetical order, with `None` last.
 
-Selecting `None` removes the current family assignment and returns to the Controller Detail screen.
+#### [Save] / [Cancel]
+
+- [Save] saves the assignment and returns to the [Controller Detail screen](Controller-Detail-Screen).
+- [Cancel] discards changes and returns to the [Controller Detail screen](Controller-Detail-Screen).
 
 ### BOTTOM BAR
 

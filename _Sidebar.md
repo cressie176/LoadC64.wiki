@@ -79,12 +79,12 @@
 
 - [Controller Family List Screen](Controller-Family-List-Screen)
 - [Controller Family Edit Screen](Controller-Family-Edit-Screen)
-- [Controller Family Selection Screen](Controller-Family-Selection-Screen)
 
 **Screens — Controllers**
 
 - [Controller List Screen](Controller-List-Screen)
 - [Controller Detail Screen](Controller-Detail-Screen)
+- [Controller Family Assignment Screen](Controller-Family-Assignment-Screen)
 - [Controller Selection Screen](Controller-Selection-Screen)
 
 **Screens — Controls**

@@ -41,12 +41,12 @@ Index of all Load!64 screens grouped by category.
 
 - [Controller Family List Screen](Controller-Family-List-Screen) - List and manage controller families
 - [Controller Family Edit Screen](Controller-Family-Edit-Screen) - Create or rename a controller family
-- [Controller Family Selection Screen](Controller-Family-Selection-Screen) - Assign a family to a controller
 
 ## Controllers
 
 - [Controller List Screen](Controller-List-Screen) - List detected controller devices
 - [Controller Detail Screen](Controller-Detail-Screen) - Review and edit configuration for a specific controller
+- [Controller Family Assignment Screen](Controller-Family-Assignment-Screen) - Assign a family to a controller
 - [Controller Selection Screen](Controller-Selection-Screen) - Select a controller
 
 ## Controls

@@ -42,7 +42,7 @@ Returns to the previous screen.
 
 | Item                  | Behaviour                                                                                 |
 |-----------------------|-------------------------------------------------------------------------------------------|
-| Family                | Navigates to the [Controller Family Selection screen](Controller-Family-Selection-Screen) |
+| Family                | Navigates to the [Controller Family Assignment screen](Controller-Family-Assignment-Screen) |
 | Controls              | Navigates to the [Control List screen](Control-List-Screen)                               |
 | Environment Variables | Navigates to the [Environment Variable List screen](Environment-Variable-List-Screen)     |
 
