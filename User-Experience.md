@@ -65,6 +65,32 @@ Load!64 is designed for controller-first interaction, but must still work well o
 - Preview images and metadata should support decision-making without requiring interaction.
 
 
+## Menu Groups
+
+Navigation menus with 6 or more selectable items should be organised into named groups to reduce cognitive load. Groups apply to flat navigation lists such as the Admin Hub and Game Management screen.
+
+### When to group
+
+- Apply grouping when a menu has 6 or more selectable items.
+- Groups must have a meaningful shared theme. Do not create groups purely for visual symmetry.
+- A single-item group is acceptable when that item is clearly distinct from all others (e.g. a destructive or system-level action).
+
+### Group headers
+
+- Group headers are rendered in ALL CAPS and are visually distinct from selectable items (e.g. smaller text, muted colour, or a different weight). The exact treatment is an implementation decision but must be applied consistently.
+- Group headers are non-selectable. Directional navigation skips them.
+
+### Ungrouped trailing items
+
+A single item that does not belong to any group (e.g. Quit Load!64) may be placed after the last group, separated by a blank line, with no header. Use this pattern sparingly — only when the item is genuinely orthogonal to all other groups.
+
+### Group names in use
+
+| Screen     | Groups                                                        |
+|------------|---------------------------------------------------------------|
+| Admin Hub  | SYSTEM CONFIGURATION, GAMING CONFIGURATION, TOOLS            |
+
+
 ## Inherited Items
 
 Several entities in Load!64 support inheritance, where a child owner's configuration is supplemented by values from a parent owner. The two cases are:
