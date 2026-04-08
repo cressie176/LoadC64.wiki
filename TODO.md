@@ -1,6 +1,5 @@
 # Wiki TODOs
 
-- Review contextual messages
 - Move Game-Catalogue-Sources-screens to their own folder (catalogue-sources). Group the "Game-" prefix
 
 # POC TODOs
@@ -128,3 +127,34 @@ New screen at `src/screens/games/game-catalogue-fetch/GameCatalogueFetchScreen.t
 - Import Summary top bar: [Confirm] and [Back] only
 
 ---
+
+## Fix snapshot and screenshot save outcome messages
+
+Specs:
+- `Load64-wiki/screens/now-playing/Now-Playing-Screen.md`
+- `Load64-wiki/screens/now-playing/Now-Playing-Take-Snapshot-Screen.md`
+- `Load64-wiki/screens/now-playing/Now-Playing-Take-Screenshot-Screen.md`
+
+Save outcome messages for snapshot and screenshot operations must appear on the **Now Playing screen** after returning from the sub-screen, not on the sub-screen itself (which navigates away immediately on save).
+
+### Now Playing screen — bottom bar
+
+After returning from Take Snapshot, display one of:
+
+- `Snapshot saved: <filename>` — where `<filename>` is the full filename including timestamp (e.g. `gameplay-2026-03-29-14-32-11.vsf`)
+- `Failed to save snapshot: <reason>`
+
+After returning from Take Screenshot, display one of:
+
+- `Screenshot saved: <filename>` — where `<filename>` is the saved filename (e.g. `gameplay.png`)
+- `Failed to save screenshot: <reason>`
+
+These messages replace whatever was previously in the bottom bar. They persist until the user navigates away or selects a different action (at which point the usual context-sensitive message for the selected action takes over).
+
+### Take Snapshot and Take Screenshot screens
+
+Remove any bottom bar message states from these screens. The bottom bar on both is purely structural (no messages shown while the screen is open).
+
+### No other changes
+
+Do not change any navigation, form behaviour, or other bottom bar messages. This is a targeted fix to message placement only.
