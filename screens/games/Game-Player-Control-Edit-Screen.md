@@ -107,7 +107,7 @@ Displays the currently assigned controller buttons and host keys as a comma-sepa
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display capture mode instructions and conflict errors<br/>
+**Purpose:** Display capture mode instructions, conflict errors, and validation errors<br/>
 
 When capture mode is active:
 
@@ -130,6 +130,15 @@ When a captured input is already mapped:
 Where `<Control FQN>` is:
 - `Player <n> – <Description>` for a player control (e.g. `Player 1 – Attack`)
 - `<Description>` for a general control (e.g. `Start 1 Player`)
+
+After a validation error:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Error message>                                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
 
 ### Behaviour
 

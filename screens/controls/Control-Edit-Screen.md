@@ -120,6 +120,15 @@ Enters capture mode. While active:
 **Interactive:** No<br/>
 **Purpose:** Display validation errors and capture mode instructions<br/>
 
+When capture mode is active:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Press a control to capture.                                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
 After a validation error:
 
 ```

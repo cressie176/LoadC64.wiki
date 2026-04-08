@@ -87,7 +87,7 @@ Shows the number of compilations currently selected:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  <n> compliations selected                                                   │
+│  <n> compilations selected                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

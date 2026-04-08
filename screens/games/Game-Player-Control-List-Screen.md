@@ -88,7 +88,7 @@ To remove only the controller button or host key assignments while keeping the c
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display confirmation messages after saving or clearing a control assignment<br/>
+**Purpose:** Display confirmation messages after adding or deleting a control<br/>
 
 After saving:
 

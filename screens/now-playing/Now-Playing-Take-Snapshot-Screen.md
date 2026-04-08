@@ -105,24 +105,6 @@ Discards the captured snapshot without saving. Returns to [Now Playing](Now-Play
 
 ### BOTTOM BAR
 
-**Focusable:** No
-**Interactive:** No
-**Purpose:** Display status messages
-
-After a successful save:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│  BOTTOM BAR                                                                  │
-│  Snapshot saved: gameplay-2026-03-29-14-32-11.vsf                            │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-After a save error:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│  BOTTOM BAR                                                                  │
-│  Failed to save snapshot: <reason>                                           │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Structural consistency with other screens. Save outcome messages are shown on the [Now Playing screen](Now-Playing-Screen) after returning.<br/>

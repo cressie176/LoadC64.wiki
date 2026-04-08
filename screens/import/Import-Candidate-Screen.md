@@ -128,7 +128,7 @@ For unrecognised games:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Not found in thi Load!64 Catalogue — Add details on the next screens.       │
+│  Not found in the Load!64 Catalogue — Add details on the next screens.       │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

@@ -132,22 +132,4 @@ Discards the captured screenshot without saving. No media slots are updated. Ret
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display status messages<br/>
-
-After a successful save:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│  BOTTOM BAR                                                                  │
-│  Screenshot saved: gameplay.png                                              │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-After a save error:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│  BOTTOM BAR                                                                  │
-│  Failed to save screenshot: <reason>                                         │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
+**Purpose:** Structural consistency with other screens. Save outcome messages are shown on the [Now Playing screen](Now-Playing-Screen) after returning.<br/>

@@ -111,7 +111,7 @@ Displays the game's gameplay screenshot, or a neutral placeholder if none has be
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display contextual status messages based on the selected action<br/>
+**Purpose:** Display contextual status messages based on the selected action, and confirmation messages on return from sub-screens<br/>
 
 | Selected action     | Message                                             |
 |---------------------|-----------------------------------------------------|
@@ -129,5 +129,41 @@ After swapping joystick ports the message updates immediately to reflect the new
 ├──────────────────────────────────────────────────────────────────────────────┤
 │  BOTTOM BAR                                                                  │
 │  Port 1: <DeviceName B>  ◆  Port 2: <DeviceName A>                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+After saving a snapshot:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│  BOTTOM BAR                                                                  │
+│  Snapshot saved: <filename>                                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+After a snapshot save error:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│  BOTTOM BAR                                                                  │
+│  Failed to save snapshot: <reason>                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+After saving a screenshot:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│  BOTTOM BAR                                                                  │
+│  Screenshot saved: <filename>                                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+After a screenshot save error:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│  BOTTOM BAR                                                                  │
+│  Failed to save screenshot: <reason>                                         │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
