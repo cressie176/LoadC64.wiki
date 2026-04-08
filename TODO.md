@@ -4,40 +4,6 @@
 
 # POC TODOs
 
-## Implement the Load!64 Catalogue Update screen
-
-Spec: `Load64-wiki/screens/admin/Load64-Catalogue-Update-Screen.md`.
-
-Add "Update Load!64 Catalogue" to the Admin Hub TOOLS group, between "Import Games" and "Audit". Selecting it navigates to a new `Load64CatalogueUpdateScreen`.
-
-### Screen behaviour
-
-The screen shows a read-only DETAILS region with three fields: Catalogue URL, Version, and Last updated.
-
-- **Catalogue URL**: the URL from General Settings, truncated with ellipsis if too long. Shows `Not configured` if not set.
-- **Version**: version string from the last imported catalogue. Shows `—` if never imported.
-- **Last updated**: date and time of the last successful import in the format `D Mon YYYY at HH:MM`. Shows `Never` if never imported.
-
-The [Update] CTA appears in the top bar only when a Catalogue URL is configured and no update is in progress. Activating [Update] simulates the update flow:
-
-1. Hide [Update] and show `Updating catalogue…` in the bottom bar.
-2. After a short simulated delay (e.g. 1.5 s), update the Version and Last updated fields to reflect a new version and the current date/time, then show `Catalogue updated successfully.` in the bottom bar and restore [Update].
-
-[Back] and Escape both return to the Admin Hub. They remain available during the simulated update.
-
-When no Catalogue URL is configured, [Update] is not shown and the bottom bar shows: `Catalogue features are disabled. Enter a Catalogue URL to enable them.`
-
-### Seed data
-
-Add a catalogue state record to the seed with a realistic version (e.g. `1.4.2`) and a last-updated timestamp a few weeks before today. Use this as the initial DETAILS values.
-
-### Navigation wiring
-
-- Admin Hub > Update Load!64 Catalogue → Load!64 Catalogue Update screen
-- Load!64 Catalogue Update screen [Back] / Escape → Admin Hub
-
----
-
 ## Redesign import fetch flow
 
 Specs:
