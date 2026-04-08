@@ -4,20 +4,6 @@
 
 # POC TODOs
 
-## Add Import Compilations step
-
-Specs: `Load64-wiki/screens/import/Import-Compilations-Screen.md`
-
-- Add step 7 (Compilations) to the import wizard between Profiles and Summary. The screen is a multi-select checklist of all compilations in alphabetical order. The first entry is always `Add new compilation…` (no checkbox) — selecting it navigates to the Compilation Edit screen in import mode; on save the new compilation is created and the user returns here with it pre-selected.
-- [Next] advances to Import Summary with selections applied. [Back] returns to Import Profiles. Escape returns to Import Profiles without discarding selections.
-- BOTTOM BAR shows `<n> selected` when compilations are selected; empty otherwise.
-- Compilation Edit screen in import mode: [Save] returns to Import Compilations with the new compilation pre-selected; [Cancel] returns to Import Compilations without creating anything.
-- Wire [Next] on Import Profiles to Import Compilations (was Import Summary).
-- Wire Escape on Import Summary to Import Compilations (was Import Profiles).
-- Add compilations to the data saved by [Confirm] on Import Summary.
-
----
-
 ## Implement the Load!64 Catalogue Update screen
 
 Spec: `Load64-wiki/screens/admin/Load64-Catalogue-Update-Screen.md`.
