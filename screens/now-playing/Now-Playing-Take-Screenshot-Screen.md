@@ -78,7 +78,7 @@ Displays the screenshot just captured. Always shown at 4:3 aspect ratio.
 
 #### Name
 
-A text input pre-populated with a suggested name, e.g. `Gameplay Screen`. On save, the name is normalised to lowercase and saved as `<name>.png`, e.g. `gameplay.png`.
+A text input with no default value. On save, the name is normalised (lowercased, use only a-z, 0-9 and _), and extension forced to .png.
 
 The user may edit the name freely. The name must be non-empty and must not contain path separators or characters invalid on the host filesystem.
 

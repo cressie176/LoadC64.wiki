@@ -69,7 +69,7 @@ Displays the screenshot captured alongside the snapshot. Always shown at 4:3 asp
 
 #### Name
 
-A text input pre-populated with a suggested name, e.g. `Gameplay`. On save, the name is normalised to lowercase and saved as `<name>-<timestamp>.vsf`, e.g. `gameplay-2026-03-29-14-32-11.vsf`. The timestamp is appended automatically and cannot be edited.
+A text input with no default value. On save, the name is normalised (lowercased, use only a-z, 0-9 and _), appended with a timestamp, and the extension forced to  `vsf`, e.g. `save-2026-03-29-14-32-11.vsf`. 
 
 The user may edit the name freely. The name must be non-empty and must not contain path separators or characters invalid on the host filesystem.
 
