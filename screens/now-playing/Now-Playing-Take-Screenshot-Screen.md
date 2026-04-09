@@ -98,6 +98,8 @@ The user may navigate between the Name field and the checkboxes using directiona
 
 Saves the captured screenshot to the game's media directory. For each checked media slot, also assigns the saved screenshot file to that slot, replacing any existing assignment.
 
+If the Name field is empty, the save is rejected and an error message is shown in the bottom bar: `Name is required`. No overlay is shown and no navigation occurs.
+
 If a file with the same name already exists in the media directory, a confirmation overlay is shown:
 
 ```
@@ -132,4 +134,4 @@ Discards the captured screenshot without saving. No media slots are updated. Ret
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Structural consistency with other screens. Save outcome messages are shown on the [Now Playing screen](Now-Playing-Screen) after returning.<br/>
+**Purpose:** Display validation errors on this screen. Save outcome messages are shown on the [Now Playing screen](Now-Playing-Screen) after returning.<br/>
