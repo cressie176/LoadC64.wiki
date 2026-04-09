@@ -19,10 +19,7 @@ Manage game configuration and assets.
 │  │   Snapshots                                                            │  │
 │  │                                                                        │  │
 │  │   MEDIA                                                                │  │
-│  │   Cover Thumbnail                                                      │  │
-│  │   Loading Screen                                                       │  │
-│  │   Title Screen                                                         │  │
-│  │   Gameplay Screen                                                      │  │
+│  │   Media                                                                │  │
 │  │                                                                        │  │
 │  │   CONFIGURATION                                                        │  │
 │  │   Controls                                                             │  │
@@ -68,10 +65,7 @@ The DANGER ZONE group contains destructive or irreversible actions. It is render
 | Catalogue Sources     | GAME          | Navigate to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen) |
 | ROMs                  | GAME          | Navigate to the [Game ROM List screen](Game-ROM-List-Screen)                             |
 | Snapshots             | GAME          | Navigate to the [Snapshot List screen](Snapshot-List-Screen) in manage mode              |
-| Cover Thumbnail       | MEDIA         | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Cover Thumbnail          |
-| Loading Screen        | MEDIA         | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Loading Screen           |
-| Title Screen          | MEDIA         | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Title Screen             |
-| Gameplay Screen       | MEDIA         | Navigate to the [Game Media screen](Game-Media-Edit-Screen) for Gameplay Screen          |
+| Media                 | MEDIA         | Navigate to the [Game Media Slots screen](Game-Media-Slots-Screen)                       |
 | Controls              | CONFIGURATION | Navigate to the [Game Control List screen](Game-Control-List-Screen)                     |
 | Profiles              | CONFIGURATION | Navigate to the [Game Profiles Selection screen](Game-Profiles-Selection-Screen)         |
 | VICE Arguments        | CONFIGURATION | Navigate to the [Vice Argument List screen](Vice-Argument-List-Screen)                   |

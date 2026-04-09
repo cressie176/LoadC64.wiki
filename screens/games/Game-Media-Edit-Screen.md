@@ -6,12 +6,12 @@ Select an image for a media slot from candidates or a local/remote source.
 
 ### Simple edit mode
 
-Used when reached from [Game Management screen](Game-Management-Screen).
+Used when reached from the [Game Media Slots screen](Game-Media-Slots-Screen).
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > <Slot Name>                                                  │
+│  <Game Title> > Media > <Slot Name>                                          │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ┌────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌───────────────┐  │
@@ -66,7 +66,7 @@ Used when reached from the import flow.
 **Interactive:** No<br/>
 **Purpose:** Identify the slot being edited and, in import mode, the current step and source<br/>
 
-- In standard mode the title is `<Game Title> > <Slot Name>`. 
+- In standard mode the title is `<Game Title> > Media > <Slot Name>`.
 - In import mode the title is `Import > <Title> > <Slot Name> > <Catalogue Name>: <Catalogue Entry ID>`.
 - `<Slot Name>` is one of: `Cover Thumbnail`, `Loading Screen`, `Title Screen`, `Gameplay Screen`.
 - See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
@@ -116,7 +116,7 @@ On selection navigates to the [Game Media Add screen](Game-Media-Add-Screen).
 - [Save] assigns the currently focused candidate to this slot. If no candidate is focused (or the focused candidate is the current image), the slot is unchanged.
 - [Cancel] discards any candidate additions or removals and returns without changing the slot.
 
-In simple edit mode, [Save] returns to the [Game Management screen](Game-Management-Screen).
+In simple edit mode, both [Save] and [Cancel] return to the [Game Media Slots screen](Game-Media-Slots-Screen).
 
 In import mode, [Save] navigates to the next step in the import flow:
 

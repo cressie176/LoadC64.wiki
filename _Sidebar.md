@@ -51,6 +51,7 @@
 - [Game Management Screen](Game-Management-Screen)
 - [Game ROM List Screen](Game-ROM-List-Screen)
 - [Game ROM Edit Screen](Game-ROM-Edit-Screen)
+- [Game Media Slots Screen](Game-Media-Slots-Screen)
 - [Game Media Edit Screen](Game-Media-Edit-Screen)
 - [Game Media Add Screen](Game-Media-Add-Screen)
 - [Game Catalogue Sources List Screen](Game-Catalogue-Sources-List-Screen)

@@ -13,6 +13,7 @@ Index of all Load!64 screens grouped by category.
 - [Game Management Screen](Game-Management-Screen) - Manage game settings and configuration
 - [Game ROM List Screen](Game-ROM-List-Screen) - View and manage ROMs associated with a game
 - [Game ROM Edit Screen](Game-ROM-Edit-Screen) - Add or edit a ROM entry
+- [Game Media Slots Screen](Game-Media-Slots-Screen) - Select a media slot to view or edit its assigned image
 - [Game Media Edit Screen](Game-Media-Edit-Screen) - Edit media assets for a game
 - [Game Media Add Screen](Game-Media-Add-Screen) - Add an image to the candidate grid from a local file or URL
 - [Game Catalogue Sources List Screen](Game-Catalogue-Sources-List-Screen) - View and manage sources for a game
