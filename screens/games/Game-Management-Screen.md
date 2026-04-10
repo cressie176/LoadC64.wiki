@@ -17,8 +17,6 @@ Manage game configuration and assets.
 │  │   Catalogue Sources                                                    │  │
 │  │   ROMs                                                                 │  │
 │  │   Snapshots                                                            │  │
-│  │                                                                        │  │
-│  │   MEDIA                                                                │  │
 │  │   Media                                                                │  │
 │  │                                                                        │  │
 │  │   CONFIGURATION                                                        │  │
@@ -55,7 +53,7 @@ Returns to the previous screen.
 **Order:** Fixed<br/>
 **Purpose:** Navigate to individual management areas for this game<br/>
 
-Items are organised into four named groups. Group headers (GAME, MEDIA, CONFIGURATION, DANGER ZONE) are non-selectable; directional navigation skips them. Focus wraps vertically. Returning from a sub-screen restores focus to the previously selected item.
+Items are organised into three named groups. Group headers (GAME, CONFIGURATION, DANGER ZONE) are non-selectable; directional navigation skips them. Focus wraps vertically. Returning from a sub-screen restores focus to the previously selected item.
 
 The DANGER ZONE group contains destructive or irreversible actions. It is rendered with a distinct visual treatment (e.g. red or warning colour) to make its nature immediately obvious. The exact treatment is an implementation decision but must be applied consistently.
 
@@ -65,13 +63,13 @@ The DANGER ZONE group contains destructive or irreversible actions. It is render
 | Catalogue Sources     | GAME          | Navigate to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen) |
 | ROMs                  | GAME          | Navigate to the [Game ROM List screen](Game-ROM-List-Screen)                             |
 | Snapshots             | GAME          | Navigate to the [Snapshot List screen](Snapshot-List-Screen) in manage mode              |
-| Media                 | MEDIA         | Navigate to the [Game Media Slots screen](Game-Media-Slots-Screen)                       |
+| Media                 | GAME          | Navigate to the [Game Media Slots screen](Game-Media-Slots-Screen)                       |
 | Controls              | CONFIGURATION | Navigate to the [Game Control List screen](Game-Control-List-Screen)                     |
 | Profiles              | CONFIGURATION | Navigate to the [Game Profiles Selection screen](Game-Profiles-Selection-Screen)         |
 | VICE Arguments        | CONFIGURATION | Navigate to the [Vice Argument List screen](Vice-Argument-List-Screen)                   |
 | Key Mappings          | CONFIGURATION | Navigate to the [Key Mapping List screen](Key-Mapping-List-Screen)                       |
 | Environment Variables | CONFIGURATION | Navigate to the [Environment Variable List screen](Environment-Variable-List-Screen)     |
-| Delete Game           | DANGER ZONE   | Opens the Delete Game confirmation overlay                                                |
+| Delete Game           | DANGER ZONE   | Opens the Delete Game confirmation overlay                                               |
 
 ### Delete Game
 
@@ -97,10 +95,10 @@ The DANGER ZONE group contains destructive or irreversible actions. It is render
 
 The overlay displays the game title. The user must type the title exactly (case-insensitive) to enable [Delete]. [Delete] remains disabled until the entered text matches.
 
-| Option   | Behaviour                                                                                                                                               |
-|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Option   | Behaviour                                                                                                                                                |
+|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [Delete] | Delete the game directory and all its files from disk, remove the game from the database, and return to the [Game Carousel screen](Game-Carousel-Screen) |
-| [Cancel] | Close the overlay and return focus to the list                                                                                                          |
+| [Cancel] | Close the overlay and return focus to the list                                                                                                           |
 
 Deleting a game also permanently deletes all of its associated database records, including ROMs, media, controls, control assignments, launch configuration, snapshots, and compilation membership entries.
 
