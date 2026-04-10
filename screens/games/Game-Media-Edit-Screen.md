@@ -19,7 +19,7 @@ Used when reached from the [Game Media Slots screen](Game-Media-Slots-Screen).
 │  │    Current     │ │ │              │  │              │  │               │  │
 │  │                │ │ │              │  │              │  │               │  │
 │  └────────────────┘ │ └──────────────┘  └──────────────┘  └───────────────┘  │
-│                     │ ┌──────────────┐  ┌──────────────┐  ┌───────────────┐  │
+│       Current       │ ┌──────────────┐  ┌──────────────┐  ┌───────────────┐  │
 │                     │ │              │  │              │  │               │  │
 │                     │ │              │  │              │  │     [Add]     │  │
 │                     │ │              │  │              │  │               │  │
@@ -79,7 +79,7 @@ The leftmost panel shows the image currently assigned to this slot at the same s
 
 A 3×2 grid of thumbnail images to the right of the divider. Each thumbnail represents a candidate image — either fetched from the third party catalogue in import mode, or added via [Add]. Thumbnails are displayed at the aspect ratio for this slot — see [Media](Media).
 
-The last cell of the grid contains the [Add] action rather than an image. If there are fewer than five candidate images, the remaining cells before [Add] are empty.
+The last cell of the grid contains the [Add] action rather than an image. Candidates fill the grid left-to-right, top-to-bottom from the first cell. If there are fewer than five candidates, the cells between the last candidate and [Add] are empty.
 
 Focusing a thumbnail highlights it. The focused thumbnail does not automatically become the selected image — [Save] commits the choice.
 
