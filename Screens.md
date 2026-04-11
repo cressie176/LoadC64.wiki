@@ -14,8 +14,8 @@ Index of all Load!64 screens grouped by category.
 - [ROM List Screen](ROM-List-Screen) - View and manage ROMs associated with a game
 - [ROM Add Screen](ROM-Add-Screen) - Add a new ROM entry
 - [ROM Edit Screen](ROM-Edit-Screen) - Edit an existing ROM entry
-- [Media Slots Screen](Media-Slots-Screen) - Select a media slot to view or edit its assigned image
-- [Media List Screen](Media-List-Screen) - Edit media assets for a game
+- [Cover Art Screen](Cover-Art-Screen) - Assign or replace the cover art image for a game
+- [Screenshots Screen](Screenshots-Screen) - Assign loading, title, and gameplay screenshots for a game
 - [Media Add Screen](Media-Add-Screen) - Add an image to the candidate grid from a local file or URL
 - [Game Control List Screen](Game-Control-List-Screen) - View controls defined for a game
 - [Game General Control List Screen](Game-General-Control-List-Screen) - View general controls for a game
@@ -24,10 +24,9 @@ Index of all Load!64 screens grouped by category.
 - [Game Player Control Edit Screen](Game-Player-Control-Edit-Screen) - Add or edit a player control
 ## Catalogues
 
-- [Catalogue Sources List Screen](Catalogue-Sources-List-Screen) - View and manage sources for a game
-- [Catalogue Source Add Screen](Catalogue-Source-Add-Screen) - Link a game to a third party catalogue
-- [Catalogue Selection Screen](Catalogue-Selection-Screen) - Pick a catalogue to fetch metadata and media from
-- [Catalogue Fetch Screen](Catalogue-Fetch-Screen) - Confirm or edit a catalogue entry ID and trigger a fetch
+- [Game Catalogue Links Screen](Game-Catalogue-Links-Screen) - View and manage catalogue links for a game
+- [Game Catalogue Link Add Screen](Game-Catalogue-Link-Add-Screen) - Link a game to a third-party catalogue
+- [Game Catalogue Link Edit Screen](Game-Catalogue-Link-Edit-Screen) - Edit the ID for an existing catalogue link
 
 ## Compilations
 
@@ -90,6 +89,7 @@ Index of all Load!64 screens grouped by category.
 - [Import Games Screen](Import-Games-Screen) - Start a game import
 - [Import Discovery Screen](Import-Discovery-Screen) - Review import discovery results
 - [Import Candidate Screen](Import-Candidate-Screen) - Review and accept game identity suggestions
+- [Import Catalogues Screen](Game-Catalogue-Links-Screen) - Link the imported game to third-party catalogues
 - [Import Controls Screen](Import-Controls-Screen) - Review and import control mappings
 - [Import Compilations Screen](Import-Compilations-Screen) - Assign the imported game to compilations
 - [Import Summary Screen](Import-Summary-Screen) - Review the outcome of a completed import

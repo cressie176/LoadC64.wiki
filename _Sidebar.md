@@ -52,8 +52,8 @@
 - [ROM List Screen](ROM-List-Screen)
 - [ROM Add Screen](ROM-Add-Screen)
 - [ROM Edit Screen](ROM-Edit-Screen)
-- [Media Slots Screen](Media-Slots-Screen)
-- [Media List Screen](Media-List-Screen)
+- [Cover Art Screen](Cover-Art-Screen)
+- [Screenshots Screen](Screenshots-Screen)
 - [Media Add Screen](Media-Add-Screen)
 - [Game Control List Screen](Game-Control-List-Screen)
 - [Game General Control List Screen](Game-General-Control-List-Screen)
@@ -63,10 +63,9 @@
 
 **Screens — Catalogues**
 
-- [Catalogue Sources List Screen](Catalogue-Sources-List-Screen)
-- [Catalogue Source Add Screen](Catalogue-Source-Add-Screen)
-- [Catalogue Selection Screen](Catalogue-Selection-Screen)
-- [Catalogue Fetch Screen](Catalogue-Fetch-Screen)
+- [Game Catalogue Links Screen](Game-Catalogue-Links-Screen)
+- [Game Catalogue Link Add Screen](Game-Catalogue-Link-Add-Screen)
+- [Game Catalogue Link Edit Screen](Game-Catalogue-Link-Edit-Screen)
 
 **Screens — Compilations**
 
@@ -129,6 +128,7 @@
 - [Import Games Screen](Import-Games-Screen)
 - [Import Discovery Screen](Import-Discovery-Screen)
 - [Import Candidate Screen](Import-Candidate-Screen)
+- [Import Catalogues Screen](Game-Catalogue-Links-Screen)
 - [Import Controls Screen](Import-Controls-Screen)
 - [Import Compilations Screen](Import-Compilations-Screen)
 - [Import Summary Screen](Import-Summary-Screen)

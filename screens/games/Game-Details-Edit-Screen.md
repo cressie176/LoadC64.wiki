@@ -11,7 +11,7 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Game Details                                         [Back]  │
+│  <Game Title> > Game Details                                [Fetch]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -52,7 +52,7 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                    │
+│ BOTTOM BAR                                                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -162,8 +162,8 @@ After a fetch has been performed, the breadcrumb updates to include the source a
 
 ## TOP BAR
 
-**Focusable:** [Fetch], [Next], and [Back] CTAs (import mode); [Back] CTA (simple edit mode)<br/>
-**Interactive:** [Fetch], [Next], and [Back] CTAs (import mode); [Back] CTA (simple edit mode)<br/>
+**Focusable:** [Fetch] and [Back] CTAs (simple edit mode); [Fetch], [Next], and [Back] CTAs (import mode)<br/>
+**Interactive:** [Fetch] and [Back] CTAs (simple edit mode); [Fetch], [Next], and [Back] CTAs (import mode)<br/>
 **Purpose:** Identify the screen and the current mode<br/>
 
 - In simple edit mode the title is `<Game Title> > Game Details`.
@@ -174,17 +174,39 @@ After a fetch has been performed, the breadcrumb updates to include the source a
 
 ### [Fetch] CTA
 
-Import mode only. Navigates to the [Catalogue Selection screen](Catalogue-Selection-Screen), where the user picks a catalogue, confirms or edits the ID, and triggers a fetch. On return, the imported column is populated with the fetched values and the breadcrumb updates to include the source. [Fetch] remains available after a fetch has been performed, allowing the user to re-fetch from the same or a different catalogue.
+Available in both simple edit mode and import mode. Opens a context menu listing the catalogues currently linked to this game:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Fetch from                   │                          │
+│                    │                              │                          │
+│                    │   > GameBase64               │                          │
+│                    │     MobyGames                │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+Selecting a catalogue fetches game details from that catalogue using the Pattern B async operation (see [User Experience](User-Experience)). On success, the imported column is populated with the fetched values and the breadcrumb updates to include the source. [Fetch] remains available after a fetch has been performed, allowing the user to re-fetch from the same or a different catalogue.
+
+If no catalogues are linked to the game, [Fetch] is disabled. When [Fetch] is focused, the bottom bar shows:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  No catalogues linked. Add a catalogue link to enable fetch.                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
 
 ### [Next] CTA
 
-Import mode only. Saves the current field values to the game record, records acceptance or rejection of each imported value for confidence tracking, and navigates to the [Import Media screen](Import-Media-Screen).
+Import mode only. Saves the current field values to the game record, records acceptance or rejection of each imported value for confidence tracking, and navigates to the [Cover Art screen](Cover-Art-Screen) in import mode.
 
 ### [Back] CTA
 
 In simple edit mode, returns to the [Game Management screen](Game-Management-Screen).
 
-In import mode, returns to the [Import Candidate screen](Import-Candidate-Screen).
+In import mode, returns to the [Game Catalogue Links screen](Game-Catalogue-Links-Screen).
 
 ## FORM
 
@@ -236,7 +258,34 @@ Simple edit mode only.
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display validation errors<br/>
+**Purpose:** Display fetch hints and validation errors<br/>
+
+When [Fetch] is focused and no catalogues are linked:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  No catalogues linked. Add a catalogue link to enable fetch.                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+While fetching:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Fetching from <Catalogue Name>…                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+After a fetch error:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Could not fetch from <Catalogue Name>. Check the ID and try again.          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
 
 After a validation error:
 

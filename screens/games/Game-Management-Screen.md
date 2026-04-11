@@ -14,10 +14,11 @@ Manage game configuration and assets.
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │   GAME                                                                 │  │
 │  │ > Details                                                              │  │
-│  │   Catalogue Sources                                                    │  │
+│  │   Catalogues                                                           │  │
 │  │   ROMs                                                                 │  │
 │  │   Snapshots                                                            │  │
-│  │   Media                                                                │  │
+│  │   Cover Art                                                            │  │
+│  │   Screenshots                                                          │  │
 │  │                                                                        │  │
 │  │   CONFIGURATION                                                        │  │
 │  │   Controls                                                             │  │
@@ -60,10 +61,11 @@ The DANGER ZONE group contains destructive or irreversible actions. It is render
 | Item                  | Group         | Behaviour                                                                                |
 |-----------------------|---------------|------------------------------------------------------------------------------------------|
 | Details               | GAME          | Navigate to the [Game Details Edit screen](Game-Details-Edit-Screen)                     |
-| Catalogue Sources     | GAME          | Navigate to the [Catalogue Sources List screen](Catalogue-Sources-List-Screen)           |
+| Catalogues            | GAME          | Navigate to the [Game Catalogue Links screen](Game-Catalogue-Links-Screen)               |
 | ROMs                  | GAME          | Navigate to the [ROM List screen](ROM-List-Screen)                                       |
 | Snapshots             | GAME          | Navigate to the [Snapshot List screen](Snapshot-List-Screen) in manage mode              |
-| Media                 | GAME          | Navigate to the [Media Slots screen](Media-Slots-Screen)                       |
+| Cover Art             | GAME          | Navigate to the [Cover Art screen](Cover-Art-Screen)                                     |
+| Screenshots           | GAME          | Navigate to the [Screenshots screen](Screenshots-Screen)                                 |
 | Controls              | CONFIGURATION | Navigate to the [Game Control List screen](Game-Control-List-Screen)                     |
 | Profiles              | CONFIGURATION | Navigate to the [Profile Selection screen](Profile-Selection-Screen)                     |
 | VICE Arguments        | CONFIGURATION | Navigate to the [Vice Argument List screen](Vice-Argument-List-Screen)                   |
