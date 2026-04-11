@@ -127,9 +127,9 @@ Only available on candidate thumbnails (not the [Add] cell). Opens a menu overla
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Action | Behaviour                                                            |
-|--------|----------------------------------------------------------------------|
-| Remove | Removes the candidate from the grid. No confirmation required.       |
+| Action | Behaviour                                                                                                                                                                   |
+|--------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Remove | Removes the candidate from the grid. No confirmation required. Focus moves to the next candidate in the grid; if the removed candidate was the last, focus moves to the new last candidate; if the grid is now empty, focus moves to [Add]. |
 
 ### [Add]
 
