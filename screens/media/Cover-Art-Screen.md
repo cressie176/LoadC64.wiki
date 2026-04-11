@@ -95,7 +95,7 @@ In import mode, returns to the [Game Details Edit screen](Game-Details-Edit-Scre
 
 A vertical panel on the left side of the screen, separated from the candidates by a vertical divider. Displays the image currently saved to the `cover_thumbnail` slot at the same size as the candidate thumbnails. Labelled **Cover Art** beneath the image. If no image is assigned, the panel is empty.
 
-The left panel reflects only what is saved. It does not update when the user focuses a candidate — it updates only after [Save].
+The left panel shows a preview of the currently focused candidate. When the user moves focus to a candidate, the left panel updates immediately to show that image. On [Save] the previewed image becomes the permanent assignment; on [Cancel] the left panel reverts to the previously saved image.
 
 ## Right Panel — Candidates
 

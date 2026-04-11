@@ -110,7 +110,7 @@ Each slot shows the image currently saved for that slot at the same size as the 
 
 One slot is always highlighted as the **current slot** — the assignment target. Assigning a candidate applies it to the current slot. On first entry, the Loading slot is highlighted.
 
-The left panel reflects only what is saved. Slot contents update only after [Save].
+The left panel shows a preview of the current assignment for each slot. When the user assigns a candidate to the current slot (by pressing Enter in the Candidates panel), that slot's image updates immediately to show the assigned candidate. On [Save] all assignments become permanent; on [Cancel] all slot images revert to their previously saved state.
 
 ## Right Panel — Candidates
 
