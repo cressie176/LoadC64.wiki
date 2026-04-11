@@ -9,7 +9,7 @@ Confirm or edit the catalogue entry ID and trigger a fetch of metadata and media
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > <Title> > Game Info > Catalogues > <Catalogue Name>  [Back]  │
+│  Import Games > <Title> > Game Details > Catalogues > <Catalogue>    [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -30,12 +30,12 @@ Confirm or edit the catalogue entry ID and trigger a fetch of metadata and media
 
 ### Simple edit mode
 
-Reached from [Game Catalogue Selection screen](Game-Catalogue-Selection-Screen) when editing from Game Management.
+Reached from [Catalogue Selection screen](Catalogue-Selection-Screen) when editing from Game Management.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Game Info > Catalogues > <Catalogue Name>            [Back]  │
+│  <Game Title> > Game Details > Catalogues > <Catalogue Name>         [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -71,13 +71,13 @@ While the fetch is in progress the form is non-interactive and the bottom bar sh
 **Interactive:** [Back] CTA<br/>
 **Purpose:** Show navigation context and provide a back action<br/>
 
-- In import mode the title is `Import Games > <Title> > Game Info > Catalogues > <Catalogue Name>`.
-- In simple edit mode the title is `<Game Title> > Game Info > Catalogues > <Catalogue Name>`.
+- In import mode the title is `Import Games > <Title> > Game Details > Catalogues > <Catalogue Name>`.
+- In simple edit mode the title is `<Game Title> > Game Details > Catalogues > <Catalogue Name>`.
 - See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
 
 ### [Back] CTA
 
-Returns to the [Game Catalogue Selection screen](Game-Catalogue-Selection-Screen).
+Returns to the [Catalogue Selection screen](Catalogue-Selection-Screen).
 
 ## FORM
 
@@ -92,8 +92,8 @@ If the user edits the ID and [Fetch] succeeds, the new ID is saved as the catalo
 
 ### [Fetch] / [Cancel]
 
-- [Fetch] validates the ID, then triggers a fetch from the selected catalogue using the Pattern B async operation (see [User Experience](User-Experience)). On success, returns to the [Game Info Edit screen](Game-Info-Edit-Screen) with the fetched values loaded into the imported column.
-- [Cancel] discards any edits and returns to the [Game Catalogue Selection screen](Game-Catalogue-Selection-Screen).
+- [Fetch] validates the ID, then triggers a fetch from the selected catalogue using the Pattern B async operation (see [User Experience](User-Experience)). On success, returns to the [Game Details Edit screen](Game-Details-Edit-Screen) with the fetched values loaded into the imported column.
+- [Cancel] discards any edits and returns to the [Catalogue Selection screen](Catalogue-Selection-Screen).
 
 ## BOTTOM BAR
 

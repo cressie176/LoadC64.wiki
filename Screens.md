@@ -17,15 +17,18 @@ Index of all Load!64 screens grouped by category.
 - [Media Slots Screen](Media-Slots-Screen) - Select a media slot to view or edit its assigned image
 - [Media List Screen](Media-List-Screen) - Edit media assets for a game
 - [Media Add Screen](Media-Add-Screen) - Add an image to the candidate grid from a local file or URL
-- [Game Catalogue Sources List Screen](Game-Catalogue-Sources-List-Screen) - View and manage sources for a game
-- [Game Catalogue Source Add Screen](Game-Catalogue-Source-Add-Screen) - Link a game to a third party catalogue
-- [Game Catalogue Selection Screen](Game-Catalogue-Selection-Screen) - Pick a catalogue to fetch metadata and media from
-- [Game Catalogue Fetch Screen](Game-Catalogue-Fetch-Screen) - Confirm or edit a catalogue entry ID and trigger a fetch
 - [Game Control List Screen](Game-Control-List-Screen) - View controls defined for a game
 - [Game General Control List Screen](Game-General-Control-List-Screen) - View general controls for a game
 - [Game General Control Edit Screen](Game-General-Control-Edit-Screen) - Add or edit a general control
 - [Game Player Control List Screen](Game-Player-Control-List-Screen) - View player controls for a game
 - [Game Player Control Edit Screen](Game-Player-Control-Edit-Screen) - Add or edit a player control
+## Catalogues
+
+- [Catalogue Sources List Screen](Catalogue-Sources-List-Screen) - View and manage sources for a game
+- [Catalogue Source Add Screen](Catalogue-Source-Add-Screen) - Link a game to a third party catalogue
+- [Catalogue Selection Screen](Catalogue-Selection-Screen) - Pick a catalogue to fetch metadata and media from
+- [Catalogue Fetch Screen](Catalogue-Fetch-Screen) - Confirm or edit a catalogue entry ID and trigger a fetch
+
 ## Compilations
 
 - [Compilation List Screen](Compilation-List-Screen) - List and manage compilations

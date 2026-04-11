@@ -51,7 +51,7 @@ In standard mode the title is `<Game Title> > Sources > Add`. In import mode the
 
 ### [Back] CTA
 
-Returns to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen) without saving.
+Returns to the [Catalogue Sources List screen](Catalogue-Sources-List-Screen) without saving.
 
 ## FORM
 
@@ -67,11 +67,11 @@ Returns to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-
 
 ### [Save] CTA
 
-Saves the catalogue link and returns to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen).
+Saves the catalogue link and returns to the [Catalogue Sources List screen](Catalogue-Sources-List-Screen).
 
 ### [Cancel] CTA
 
-Discards changes and returns to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen).
+Discards changes and returns to the [Catalogue Sources List screen](Catalogue-Sources-List-Screen).
 
 ## BOTTOM BAR
 

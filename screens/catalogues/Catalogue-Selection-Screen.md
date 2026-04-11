@@ -1,6 +1,6 @@
 ## Primary Purpose
 
-Select a third-party catalogue to fetch metadata and media from during a game info edit or import flow.
+Select a third-party catalogue to fetch metadata and media from during a game details edit or import flow.
 
 ## Main Screen Design
 
@@ -9,7 +9,7 @@ Select a third-party catalogue to fetch metadata and media from during a game in
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > <Title> > Game Info > Catalogues                     [Back]  │
+│  Import Games > <Title> > Game Details > Catalogues                  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -25,12 +25,12 @@ Select a third-party catalogue to fetch metadata and media from during a game in
 
 ### Simple edit mode
 
-Reached from [Game Info Edit screen](Game-Info-Edit-Screen) via [Fetch] when editing from Game Management.
+Reached from [Game Details Edit screen](Game-Details-Edit-Screen) via [Fetch] when editing from Game Management.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Game Info > Catalogues                               [Back]  │
+│  <Game Title> > Game Details > Catalogues                            [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  LIST                                                                        │
@@ -50,13 +50,13 @@ Reached from [Game Info Edit screen](Game-Info-Edit-Screen) via [Fetch] when edi
 **Interactive:** [Back] CTA<br/>
 **Purpose:** Show navigation context and provide a back action<br/>
 
-- In import mode the title is `Import Games > <Title> > Game Info > Catalogues`.
-- In simple edit mode the title is `<Game Title> > Game Info > Catalogues`.
+- In import mode the title is `Import Games > <Title> > Game Details > Catalogues`.
+- In simple edit mode the title is `<Game Title> > Game Details > Catalogues`.
 - See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
 
 ### [Back] CTA
 
-Returns to the [Game Info Edit screen](Game-Info-Edit-Screen).
+Returns to the [Game Details Edit screen](Game-Details-Edit-Screen).
 
 ## LIST
 
@@ -68,7 +68,7 @@ Returns to the [Game Info Edit screen](Game-Info-Edit-Screen).
 
 Lists all supported catalogues, whether or not a source ID is already known for this game. Each row shows the catalogue name only.
 
-Selecting a catalogue navigates to the [Game Catalogue Fetch screen](Game-Catalogue-Fetch-Screen) for that catalogue.
+Selecting a catalogue navigates to the [Catalogue Fetch screen](Catalogue-Fetch-Screen) for that catalogue.
 
 ## BOTTOM BAR
 

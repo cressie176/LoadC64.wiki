@@ -55,15 +55,19 @@
 - [Media Slots Screen](Media-Slots-Screen)
 - [Media List Screen](Media-List-Screen)
 - [Media Add Screen](Media-Add-Screen)
-- [Game Catalogue Sources List Screen](Game-Catalogue-Sources-List-Screen)
-- [Game Catalogue Source Add Screen](Game-Catalogue-Source-Add-Screen)
-- [Game Catalogue Selection Screen](Game-Catalogue-Selection-Screen)
-- [Game Catalogue Fetch Screen](Game-Catalogue-Fetch-Screen)
 - [Game Control List Screen](Game-Control-List-Screen)
 - [Game General Control List Screen](Game-General-Control-List-Screen)
 - [Game General Control Edit Screen](Game-General-Control-Edit-Screen)
 - [Game Player Control List Screen](Game-Player-Control-List-Screen)
 - [Game Player Control Edit Screen](Game-Player-Control-Edit-Screen)
+
+**Screens — Catalogues**
+
+- [Catalogue Sources List Screen](Catalogue-Sources-List-Screen)
+- [Catalogue Source Add Screen](Catalogue-Source-Add-Screen)
+- [Catalogue Selection Screen](Catalogue-Selection-Screen)
+- [Catalogue Fetch Screen](Catalogue-Fetch-Screen)
+
 **Screens — Compilations**
 
 - [Compilation List Screen](Compilation-List-Screen)

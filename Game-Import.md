@@ -63,7 +63,7 @@ For each candidate game:
 
 1. **Candidate** — Load!64 presents what is known about the game. For recognised games, title, publisher, year, and ROM count from the Load!64 Catalogue are shown. For unrecognised games, only the filename and ROM count are shown. The user confirms they want to import the game, or skips it. See [Import Candidate screen](Import-Candidate-Screen).
 
-2. **Game info** — The user reviews and edits title, publisher, year, colour encoding, true drive emulation, and notes. A [Fetch] CTA opens the Catalogues picker, where the user selects a catalogue, confirms or edits the ID, and triggers a fetch. Fetched values are shown alongside current values for field-by-field acceptance. Fetching is optional — the user may skip it and proceed directly. See [Game Info Edit screen](Game-Info-Edit-Screen).
+2. **Game details** — The user reviews and edits title, publisher, year, colour encoding, true drive emulation, and notes. A [Fetch] CTA opens the Catalogues picker, where the user selects a catalogue, confirms or edits the ID, and triggers a fetch. Fetched values are shown alongside current values for field-by-field acceptance. Fetching is optional — the user may skip it and proceed directly. See [Game Details Edit screen](Game-Details-Edit-Screen).
 
 3. **Media** — The user reviews cover, loading screen, title screen, and gameplay screen. If a fetch was performed, fetched images are available for each slot. See [Import Media screen](Import-Media-Screen).
 
@@ -82,11 +82,12 @@ For each candidate game:
 
 - [Audit](Audit)
 - [ID Strategy](ID-Strategy)
-- [Game ROM Edit screen](Game-ROM-Edit-Screen)
+- [ROM Add screen](ROM-Add-Screen)
+- [ROM Edit screen](ROM-Edit-Screen)
 - [Import Candidate screen](Import-Candidate-Screen)
-- [Game Info Edit screen](Game-Info-Edit-Screen)
-- [Game Catalogue Selection screen](Game-Catalogue-Selection-Screen)
-- [Game Catalogue Fetch screen](Game-Catalogue-Fetch-Screen)
+- [Game Details Edit screen](Game-Details-Edit-Screen)
+- [Catalogue Selection screen](Catalogue-Selection-Screen)
+- [Catalogue Fetch screen](Catalogue-Fetch-Screen)
 - [Import Controls screen](Import-Controls-Screen)
 - [Import Profiles screen](Import-Profiles-Screen)
 - [Import Compilations screen](Import-Compilations-Screen)

@@ -72,7 +72,7 @@ The title is `<Game Title> > Sources`.
 
 ### [Add] CTA
 
-Navigates to the [Game Catalogue Source Add screen](Game-Catalogue-Source-Add-Screen). Only shown when at least one supported catalogue is not yet linked to this game.
+Navigates to the [Catalogue Source Add screen](Catalogue-Source-Add-Screen). Only shown when at least one supported catalogue is not yet linked to this game.
 
 ### [Back] CTA
 
