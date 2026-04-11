@@ -30,7 +30,7 @@ For example: `GameBase64: 243` or `MobyGames: 1234`.
 
 Note: always include a space after the colon. `GameBase64:243` (no space) is not correct.
 
-This appears in titles such as `Import – Game Info - <Source>` and `Import – <Slot Name> - <Source>`.
+This appears in titles such as `Import – Game Details - <Source>` and `Import – <Slot Name> - <Source>`.
 
 ## Date and Time Display
 
@@ -175,7 +175,7 @@ Screens whose sole purpose is to present a navigation menu — with no content o
 The purely navigational screens are:
 
 - **Admin Hub** — omit from children's breadcrumbs (e.g. `Profiles` not `Admin > Profiles`); shown as `Admin` when it is the only segment
-- **Game Management** — omit from children's breadcrumbs (e.g. `<Game Title> > Game Info` not `<Game Title> > Manage > Game Info`)
+- **Game Management** — omit from children's breadcrumbs (e.g. `<Game Title> > Game Details` not `<Game Title> > Manage > Game Details`)
 
 ### Rules
 
@@ -193,7 +193,7 @@ The purely navigational screens are:
 | Profile rename | `Profiles > Multiplayer ` |
 | Profile add | `Profiles > Add ` |
 | Game details (launched from carousel) | `<Game Title>` |
-| Game info edit (Game Management omitted) | `<Game Title> > Game Info` |
+| Game details edit (Game Management omitted) | `<Game Title> > Game Details` |
 | Game ROM add | `<Game Title> > ROMs > Add` |
 | Import per-game controls step | `Import Games > <Game Title> > Controls` |
 
@@ -379,8 +379,7 @@ While in reorder mode:
 | D-Pad Up     | Up       | Move the held item one position up   |
 | D-Pad Down   | Down     | Move the held item one position down |
 | Button South | Enter    | Confirm and place the item           |
-
-To abort a reorder, move the item back to its original position before confirming with Button South.
+| Back         | Escape   | Cancel reorder; discard changes      |
 
 The held item must have a distinct visual treatment to make reorder mode unambiguous. The exact visual treatment is an implementation decision.
 
