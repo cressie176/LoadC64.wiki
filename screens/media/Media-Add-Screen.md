@@ -1,6 +1,6 @@
 ## Primary Purpose
 
-Add an image from a local file or remote URL to the candidate grid on the [Game Media Edit screen](Game-Media-Edit-Screen).
+Add an image from a local file or remote URL to the candidate grid on the [Media List screen](Media-List-Screen).
 
 ## Main Screen Design
 
@@ -73,15 +73,17 @@ Both file mode and URL mode use `<Game Title> > Media > <Slot Name> > Add`.
 
 Shown when `File` is selected. The path to a local image file. Can be typed directly or selected via the OS file picker opened by `[Browse]`. Accepts JPEG and PNG files.
 
+Load!64 copies the selected file into the game's media directory. The source file is not modified or moved.
+
 #### URL field
 
-A text input for the remote image URL. Load!64 downloads the image when `[Download]` is pressed.
+A text input for the remote image URL. Load!64 downloads the image and stores it in the game's media directory when `[Download]` is pressed.
 
 ### [Select] / [Download] / [Cancel]
 
-- [Select] loads the image from the file system and returns to the [Game Media Edit screen](Game-Media-Edit-Screen), where the image is appended to the candidate grid and focused. If loading fails, the error is shown in the bottom bar and the screen remains open.
-- [Download] downloads the image from the URL and returns to the [Game Media Edit screen](Game-Media-Edit-Screen), where the image is appended to the candidate grid and focused. If the download fails, the error is shown in the bottom bar and the screen remains open. 
-- [Cancel] discards any input and returns to the [Game Media Edit screen](Game-Media-Edit-Screen).
+- [Select] loads the image from the file system and returns to the [Media List screen](Media-List-Screen), where the image is appended to the candidate grid and focused. If loading fails, the error is shown in the bottom bar and the screen remains open.
+- [Download] downloads the image from the URL and returns to the [Media List screen](Media-List-Screen), where the image is appended to the candidate grid and focused. If the download fails, the error is shown in the bottom bar and the screen remains open. 
+- [Cancel] discards any input and returns to the [Media List screen](Media-List-Screen).
 
 ### BOTTOM BAR
 
