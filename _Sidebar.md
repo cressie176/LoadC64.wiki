@@ -47,13 +47,14 @@
 **Screens — Games**
 
 - [Game Details Screen](Game-Details-Screen)
-- [Game Info Edit Screen](Game-Info-Edit-Screen)
+- [Game Details Edit Screen](Game-Details-Edit-Screen)
 - [Game Management Screen](Game-Management-Screen)
 - [Game ROM List Screen](Game-ROM-List-Screen)
-- [Game ROM Edit Screen](Game-ROM-Edit-Screen)
-- [Game Media Slots Screen](Game-Media-Slots-Screen)
-- [Game Media Edit Screen](Game-Media-Edit-Screen)
-- [Game Media Add Screen](Game-Media-Add-Screen)
+- [ROM Add Screen](ROM-Add-Screen)
+- [ROM Edit Screen](ROM-Edit-Screen)
+- [Media Slots Screen](Media-Slots-Screen)
+- [Media List Screen](Media-List-Screen)
+- [Media Add Screen](Media-Add-Screen)
 - [Game Catalogue Sources List Screen](Game-Catalogue-Sources-List-Screen)
 - [Game Catalogue Source Add Screen](Game-Catalogue-Source-Add-Screen)
 - [Game Catalogue Selection Screen](Game-Catalogue-Selection-Screen)
@@ -63,8 +64,6 @@
 - [Game General Control Edit Screen](Game-General-Control-Edit-Screen)
 - [Game Player Control List Screen](Game-Player-Control-List-Screen)
 - [Game Player Control Edit Screen](Game-Player-Control-Edit-Screen)
-- [Game Profiles Selection Screen](Game-Profiles-Selection-Screen)
-
 **Screens — Compilations**
 
 - [Compilation List Screen](Compilation-List-Screen)
@@ -77,6 +76,7 @@
 - [Profile List Screen](Profile-List-Screen)
 - [Profile Detail Screen](Profile-Detail-Screen)
 - [Profile Edit Screen](Profile-Edit-Screen)
+- [Profile Selection Screen](Profile-Selection-Screen)
 
 **Screens — Controller Families**
 

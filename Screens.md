@@ -9,13 +9,14 @@ Index of all Load!64 screens grouped by category.
 ## Games
 
 - [Game Details Screen](Game-Details-Screen) - View game information and choose how to start a selected game
-- [Game Info Edit Screen](Game-Info-Edit-Screen) - View extended game metadata
+- [Game Details Edit Screen](Game-Details-Edit-Screen) - Edit game details (title, publisher, year, colour encoding, true drive emulation, notes)
 - [Game Management Screen](Game-Management-Screen) - Manage game settings and configuration
 - [Game ROM List Screen](Game-ROM-List-Screen) - View and manage ROMs associated with a game
-- [Game ROM Edit Screen](Game-ROM-Edit-Screen) - Add or edit a ROM entry
-- [Game Media Slots Screen](Game-Media-Slots-Screen) - Select a media slot to view or edit its assigned image
-- [Game Media Edit Screen](Game-Media-Edit-Screen) - Edit media assets for a game
-- [Game Media Add Screen](Game-Media-Add-Screen) - Add an image to the candidate grid from a local file or URL
+- [ROM Add Screen](ROM-Add-Screen) - Add a new ROM entry
+- [ROM Edit Screen](ROM-Edit-Screen) - Edit an existing ROM entry
+- [Media Slots Screen](Media-Slots-Screen) - Select a media slot to view or edit its assigned image
+- [Media List Screen](Media-List-Screen) - Edit media assets for a game
+- [Media Add Screen](Media-Add-Screen) - Add an image to the candidate grid from a local file or URL
 - [Game Catalogue Sources List Screen](Game-Catalogue-Sources-List-Screen) - View and manage sources for a game
 - [Game Catalogue Source Add Screen](Game-Catalogue-Source-Add-Screen) - Link a game to a third party catalogue
 - [Game Catalogue Selection Screen](Game-Catalogue-Selection-Screen) - Pick a catalogue to fetch metadata and media from
@@ -25,8 +26,6 @@ Index of all Load!64 screens grouped by category.
 - [Game General Control Edit Screen](Game-General-Control-Edit-Screen) - Add or edit a general control
 - [Game Player Control List Screen](Game-Player-Control-List-Screen) - View player controls for a game
 - [Game Player Control Edit Screen](Game-Player-Control-Edit-Screen) - Add or edit a player control
-- [Game Profiles Selection Screen](Game-Profiles-Selection-Screen) - Select profiles to apply to a game's launch configuration
-
 ## Compilations
 
 - [Compilation List Screen](Compilation-List-Screen) - List and manage compilations
@@ -39,6 +38,7 @@ Index of all Load!64 screens grouped by category.
 - [Profile List Screen](Profile-List-Screen) - List and manage profiles
 - [Profile Detail Screen](Profile-Detail-Screen) - View the contents of a profile
 - [Profile Edit Screen](Profile-Edit-Screen) - Create or rename a profile
+- [Profile Selection Screen](Profile-Selection-Screen) - Select profiles to apply to a game's launch configuration
 
 ## Controller Families
 

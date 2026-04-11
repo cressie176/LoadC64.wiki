@@ -13,7 +13,7 @@ Manage game configuration and assets.
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │   GAME                                                                 │  │
-│  │ > Game Info                                                            │  │
+│  │ > Details                                                              │  │
 │  │   Catalogue Sources                                                    │  │
 │  │   ROMs                                                                 │  │
 │  │   Snapshots                                                            │  │
@@ -59,13 +59,13 @@ The DANGER ZONE group contains destructive or irreversible actions. It is render
 
 | Item                  | Group         | Behaviour                                                                                |
 |-----------------------|---------------|------------------------------------------------------------------------------------------|
-| Game Info             | GAME          | Navigate to the [Game Info Edit screen](Game-Info-Edit-Screen)                           |
+| Details               | GAME          | Navigate to the [Game Details Edit screen](Game-Details-Edit-Screen)                     |
 | Catalogue Sources     | GAME          | Navigate to the [Game Catalogue Sources List screen](Game-Catalogue-Sources-List-Screen) |
 | ROMs                  | GAME          | Navigate to the [Game ROM List screen](Game-ROM-List-Screen)                             |
 | Snapshots             | GAME          | Navigate to the [Snapshot List screen](Snapshot-List-Screen) in manage mode              |
-| Media                 | GAME          | Navigate to the [Game Media Slots screen](Game-Media-Slots-Screen)                       |
+| Media                 | GAME          | Navigate to the [Media Slots screen](Media-Slots-Screen)                       |
 | Controls              | CONFIGURATION | Navigate to the [Game Control List screen](Game-Control-List-Screen)                     |
-| Profiles              | CONFIGURATION | Navigate to the [Game Profiles Selection screen](Game-Profiles-Selection-Screen)         |
+| Profiles              | CONFIGURATION | Navigate to the [Profile Selection screen](Profile-Selection-Screen)                     |
 | VICE Arguments        | CONFIGURATION | Navigate to the [Vice Argument List screen](Vice-Argument-List-Screen)                   |
 | Key Mappings          | CONFIGURATION | Navigate to the [Key Mapping List screen](Key-Mapping-List-Screen)                       |
 | Environment Variables | CONFIGURATION | Navigate to the [Environment Variable List screen](Environment-Variable-List-Screen)     |
