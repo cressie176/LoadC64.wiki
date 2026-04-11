@@ -61,7 +61,7 @@ The DANGER ZONE group contains destructive or irreversible actions. It is render
 |-----------------------|---------------|------------------------------------------------------------------------------------------|
 | Details               | GAME          | Navigate to the [Game Details Edit screen](Game-Details-Edit-Screen)                     |
 | Catalogue Sources     | GAME          | Navigate to the [Catalogue Sources List screen](Catalogue-Sources-List-Screen)           |
-| ROMs                  | GAME          | Navigate to the [Game ROM List screen](Game-ROM-List-Screen)                             |
+| ROMs                  | GAME          | Navigate to the [ROM List screen](ROM-List-Screen)                                       |
 | Snapshots             | GAME          | Navigate to the [Snapshot List screen](Snapshot-List-Screen) in manage mode              |
 | Media                 | GAME          | Navigate to the [Media Slots screen](Media-Slots-Screen)                       |
 | Controls              | CONFIGURATION | Navigate to the [Game Control List screen](Game-Control-List-Screen)                     |

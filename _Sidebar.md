@@ -49,7 +49,7 @@
 - [Game Details Screen](Game-Details-Screen)
 - [Game Details Edit Screen](Game-Details-Edit-Screen)
 - [Game Management Screen](Game-Management-Screen)
-- [Game ROM List Screen](Game-ROM-List-Screen)
+- [ROM List Screen](ROM-List-Screen)
 - [ROM Add Screen](ROM-Add-Screen)
 - [ROM Edit Screen](ROM-Edit-Screen)
 - [Media Slots Screen](Media-Slots-Screen)

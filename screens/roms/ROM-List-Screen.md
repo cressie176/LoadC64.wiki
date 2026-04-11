@@ -46,7 +46,7 @@ If no ROMs have been added:
 
 ### [Add] CTA
 
-Navigates to the [Game ROM Edit screen](Game-ROM-Edit-Screen) with empty fields.
+Navigates to the [ROM Add screen](ROM-Add-Screen).
 
 ### [Back] CTA
 
@@ -65,7 +65,7 @@ Each row shows:
 - Label (e.g. `Disk 1`, `Side A`)
 - Filename
 
-Selecting a row navigates to the [Game ROM Edit screen](Game-ROM-Edit-Screen) pre-populated with its values.
+Selecting a row navigates to the [Game ROM Edit screen](ROM-Edit-Screen) pre-populated with its values.
 
 ### Context Menu
 
@@ -73,6 +73,14 @@ Selecting a row navigates to the [Game ROM Edit screen](Game-ROM-Edit-Screen) pr
 |---------|------------------------------------------------------------------------------------|
 | Reorder | Enters reorder mode for the focused ROM. See [Reorder Mode](User-Experience#reorder-mode). |
 | Remove  | Opens a confirmation overlay before removing the focused ROM.                      |
+
+### Reorder Mode
+
+While in reorder mode, Escape cancels the reorder without making any changes and returns focus to the list.
+
+| Controller | Keyboard | Behaviour                       |
+|------------|----------|---------------------------------|
+| Back       | Escape   | Cancel reorder; discard changes |
 
 Remove confirmation overlay:
 
