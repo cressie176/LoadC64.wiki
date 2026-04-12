@@ -95,7 +95,7 @@ In import mode, returns to the [Game Details Edit screen](Game-Details-Edit-Scre
 
 A vertical panel on the left side of the screen, separated from the candidates by a vertical divider. Displays the image currently saved to the `cover_thumbnail` slot at the same size as the candidate thumbnails. Labelled **Cover Art** beneath the image. If no image is assigned, the panel is empty.
 
-The left panel shows a preview of the currently focused candidate. When the user moves focus to a candidate, the left panel updates immediately to show that image. On [Save] the previewed image becomes the permanent assignment; on [Cancel] the left panel reverts to the previously saved image.
+The left panel shows a preview of the currently selected candidate. When the user selects a candidate (by pressing Enter or clicking), the left panel updates immediately to show that image. On [Save] the previewed image becomes the permanent assignment; on [Cancel] the left panel reverts to the previously saved image.
 
 ## Right Panel — Candidates
 
@@ -195,10 +195,32 @@ After a fetch error:
 
 ## [Save] / [Cancel]
 
-- [Save] assigns the currently focused candidate to the `cover_thumbnail` slot. If no candidate is focused, the slot is unchanged. Returns to the previous screen.
+- [Save] assigns the currently selected candidate to the `cover_thumbnail` slot. If no candidate has been selected, the slot is unchanged. Returns to the previous screen.
 - [Cancel] discards any candidate additions or removals and returns to the previous screen without changing the slot.
 
 In import mode, [Save] navigates to the [Screenshots screen](Screenshots-Screen).
+
+## Navigation
+
+The screen has two focus regions: the **Candidates** panel and the **Actions** row ([Fetch] / [Save] / [Cancel]). Tab cycles between them and the [Back] CTA in the top bar.
+
+**Tab order:** Candidates → Actions → [Back] → Candidates
+
+### Candidates panel
+
+| Input                    | Behaviour                                          |
+|--------------------------|----------------------------------------------------|
+| Up / Down / Left / Right | Move focus between candidate thumbnails            |
+| Enter                    | Select the focused candidate (updates left panel)  |
+| Tab                      | Move focus to the Actions row                      |
+
+### Actions row
+
+| Input       | Behaviour                                    |
+|-------------|----------------------------------------------|
+| Left / Right | Move focus between [Fetch], [Save], [Cancel] |
+| Enter        | Activate the focused action                  |
+| Tab          | Move focus to the [Back] CTA in the top bar  |
 
 ## BOTTOM BAR
 

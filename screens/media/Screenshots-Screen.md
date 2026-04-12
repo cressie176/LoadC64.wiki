@@ -225,21 +225,31 @@ In import mode, [Save] navigates to the [Import Controls screen](Import-Controls
 
 ## Navigation
 
-The screen has two focus regions: the **Slots** panel (left) and the **Candidates** panel (right). Tab moves focus between them.
+The screen has three focus regions: the **Slots** panel (left), the **Candidates** panel (right), and the **Actions** row ([Fetch] / [Save] / [Cancel]). Tab cycles between them and the [Back] CTA in the top bar.
+
+**Tab order:** Slots → Candidates → Actions → [Back] → Slots
 
 ### Slots panel
 
-| Input       | Behaviour                               |
-|-------------|-----------------------------------------|
-| Up / Down   | Move highlight to the previous / next slot |
-| Tab         | Move focus to the Candidates panel      |
+| Input     | Behaviour                                  |
+|-----------|--------------------------------------------|
+| Up / Down | Move highlight to the previous / next slot |
+| Tab       | Move focus to the Candidates panel         |
 
 ### Candidates panel
 
-| Input             | Behaviour                                                          |
-|-------------------|--------------------------------------------------------------------|
-| Up / Down / Left / Right | Move focus between candidate thumbnails                   |
-| Enter             | Assign the focused candidate to the current slot                   |
-| Tab               | Move focus to the Slots panel                                      |
+| Input                    | Behaviour                                        |
+|--------------------------|--------------------------------------------------|
+| Up / Down / Left / Right | Move focus between candidate thumbnails          |
+| Enter                    | Assign the focused candidate to the current slot |
+| Tab                      | Move focus to the Actions row                    |
+
+### Actions row
+
+| Input        | Behaviour                                    |
+|--------------|----------------------------------------------|
+| Left / Right | Move focus between [Fetch], [Save], [Cancel] |
+| Enter        | Activate the focused action                  |
+| Tab          | Move focus to the [Back] CTA in the top bar  |
 
 Assigning a candidate to a slot does not automatically advance the current slot highlight. The user must move to the next slot manually via the Slots panel.

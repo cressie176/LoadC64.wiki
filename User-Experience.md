@@ -253,7 +253,7 @@ Rules:
 
 ### Tab
 
-Tab moves between focus regions and top-bar CTAs. It never cycles through individual list items.
+Tab moves between focus regions and CTAs. It never cycles through individual list items or form fields.
 
 | Keyboard  | Behaviour                                      |
 |-----------|------------------------------------------------|
@@ -262,9 +262,11 @@ Tab moves between focus regions and top-bar CTAs. It never cycles through indivi
 
 **Entry focus:** On entering a screen, focus always lands on the primary content region (the main list, form, or carousel), not on the top-bar CTAs.
 
-**Tab order:** Primary content region first, then top-bar CTAs left to right. Shift+Tab reverses this. Focus wraps — tabbing past the last CTA returns to the primary content region.
+**Tab order:** Primary content region first, then form-area CTAs (e.g. [Fetch], [Save], [Cancel]) left to right if present, then top-bar CTAs left to right. Shift+Tab reverses this. Focus wraps — tabbing past the last top-bar CTA returns to the primary content region.
 
 Every screen except the Carousel has at least one top-bar CTA ([Back]) so Tab always reaches the top bar.
+
+On screens with form-area CTAs, Tab from the primary content region reaches the first form-area CTA before the top-bar CTAs. This ensures keyboard users can activate [Save], [Cancel], [Fetch], and similar buttons without using arrow keys.
 
 ### Text Inputs
 

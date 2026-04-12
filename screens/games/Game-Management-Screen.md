@@ -19,7 +19,8 @@ Manage game configuration and assets.
 │  │   Snapshots                                                            │  │
 │  │                                                                        │  │
 │  │   MEDIA                                                                │  │
-│  │   Media                                                                │  │
+│  │   Cover Art                                                            │  │
+│  │   Screenshots                                                          │  │
 │  │                                                                        │  │
 │  │   CONFIGURATION                                                        │  │
 │  │   Controls                                                             │  │
@@ -65,7 +66,8 @@ The DANGER ZONE group contains destructive or irreversible actions. It is render
 | Catalogues            | GAME          | Navigate to the [Game Catalogue Links screen](Game-Catalogue-Links-Screen)               |
 | ROMs                  | GAME          | Navigate to the [ROM List screen](ROM-List-Screen)                                       |
 | Snapshots             | GAME          | Navigate to the [Snapshot List screen](Snapshot-List-Screen) in manage mode              |
-| Media                 | MEDIA         | Navigate to the [Media Slots screen](Media-Slots-Screen)                                 |
+| Cover Art             | MEDIA         | Navigate to the [Cover Art screen](Cover-Art-Screen)                                     |
+| Screenshots           | MEDIA         | Navigate to the [Screenshots screen](Screenshots-Screen)                                 |
 | Controls              | CONFIGURATION | Navigate to the [Game Control List screen](Game-Control-List-Screen)                     |
 | Profiles              | CONFIGURATION | Navigate to the [Profile Selection screen](Profile-Selection-Screen)                     |
 | VICE Arguments        | CONFIGURATION | Navigate to the [Vice Argument List screen](Vice-Argument-List-Screen)                   |

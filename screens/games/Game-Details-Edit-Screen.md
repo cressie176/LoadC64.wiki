@@ -11,7 +11,7 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Game Details                                [Fetch]  [Back]  │
+│  <Game Title> > Game Details                                         [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -48,7 +48,7 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 │  │  │                         │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
-│  │  [Save]   [Cancel]                                                     │  │
+│  │  [Fetch]   [Save]   [Cancel]                                           │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -63,7 +63,7 @@ Used when reached from the import flow before any fetch has been performed. The 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > <Title> > Game Details              [Fetch]  [Next]  [Back]  │
+│  Import Games > <Title> > Game Details                        [Next]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -100,7 +100,7 @@ Used when reached from the import flow before any fetch has been performed. The 
 │  │  │                         │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
-│  │  [Save]   [Cancel]                                                     │  │
+│  │  [Fetch]                                                               │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -115,7 +115,7 @@ After a fetch has been performed, the breadcrumb updates to include the source a
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > <Title> > Game Details > <Source>   [Fetch]  [Next]  [Back]  │
+│  Import Games > <Title> > Game Details > <Source>             [Next]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -152,7 +152,7 @@ After a fetch has been performed, the breadcrumb updates to include the source a
 │  │  │                         │       │                         │         │  │
 │  │  └─────────────────────────┘       └─────────────────────────┘         │  │
 │  │                                                                        │  │
-│  │  [Save]   [Cancel]                                                     │  │
+│  │  [Fetch]                                                               │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -162,8 +162,8 @@ After a fetch has been performed, the breadcrumb updates to include the source a
 
 ## TOP BAR
 
-**Focusable:** [Fetch] and [Back] CTAs (simple edit mode); [Fetch], [Next], and [Back] CTAs (import mode)<br/>
-**Interactive:** [Fetch] and [Back] CTAs (simple edit mode); [Fetch], [Next], and [Back] CTAs (import mode)<br/>
+**Focusable:** [Back] CTA (simple edit mode); [Next] and [Back] CTAs (import mode)<br/>
+**Interactive:** [Back] CTA (simple edit mode); [Next] and [Back] CTAs (import mode)<br/>
 **Purpose:** Identify the screen and the current mode<br/>
 
 - In simple edit mode the title is `<Game Title> > Game Details`.
@@ -171,32 +171,6 @@ After a fetch has been performed, the breadcrumb updates to include the source a
 - In import mode after a fetch the title is `Import Games > <Title> > Game Details > <Source>`.
 - See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
 - See [User Experience](User-Experience) for the `<Source>` format.
-
-### [Fetch] CTA
-
-Available in both simple edit mode and import mode. Opens a context menu listing the catalogues currently linked to this game:
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                    ┌──────────────────────────────┐                          │
-│                    │ Fetch from                   │                          │
-│                    │                              │                          │
-│                    │   > GameBase64               │                          │
-│                    │     MobyGames                │                          │
-│                    └──────────────────────────────┘                          │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-Selecting a catalogue fetches game details from that catalogue using the Pattern B async operation (see [User Experience](User-Experience)). On success, the imported column is populated with the fetched values and the breadcrumb updates to include the source. [Fetch] remains available after a fetch has been performed, allowing the user to re-fetch from the same or a different catalogue.
-
-If no catalogues are linked to the game, [Fetch] is disabled. When [Fetch] is focused, the bottom bar shows:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  No catalogues linked. Add a catalogue link to enable fetch.                 │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
 
 ### [Next] CTA
 
@@ -247,6 +221,32 @@ Import mode only. Appears between the current and imported inputs for each field
 
 Long imported values (e.g. Notes) are truncated in the imported input with a trailing `…`. The full value is copied when `[<]` is pressed.
 
+### [Fetch] button
+
+Available in both simple edit mode and import mode. Located in the form footer alongside [Save] and [Cancel] (simple mode) or alone (import mode). Opens a context menu listing the catalogues currently linked to this game:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Fetch from                   │                          │
+│                    │                              │                          │
+│                    │   > GameBase64               │                          │
+│                    │     MobyGames                │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+Selecting a catalogue fetches game details from that catalogue using the Pattern B async operation (see [User Experience](User-Experience)). On success, the imported column is populated with the fetched values and the breadcrumb updates to include the source. [Fetch] remains available after a fetch has been performed, allowing the user to re-fetch from the same or a different catalogue.
+
+If no catalogues are linked to the game, [Fetch] is disabled. When [Fetch] is focused, the bottom bar shows:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  No catalogues linked. Add a catalogue link to enable fetch.                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
 ### [Save] / [Cancel]
 
 Simple edit mode only.
@@ -272,7 +272,7 @@ When [Fetch] is focused and no catalogues are linked:
 While fetching:
 
 ```
-├──────────────────────────────────────────────────────────────────────────────┤
+├────────────────────────────────────────────────────────���─────────────────────┤
 │ BOTTOM BAR                                                                   │
 │  Fetching from <Catalogue Name>…                                             │
 └──────────────────────────────────────────────────────────────────────────────┘
