@@ -60,13 +60,11 @@
 
 **Screens — Media**
 
-- [Media Slots Screen](Media-Slots-Screen)
-- [Media List Screen](Media-List-Screen)
-- [Cover Art Screen](Cover-Art-Screen)
-- [Screenshots Screen](Screenshots-Screen)
-- [Get from Catalogue Screen](Get-From-Catalogue-Screen)
-- [Get from File Screen](Get-From-File-Screen)
-- [Get from URL Screen](Get-From-URL-Screen)
+- [Media Cover Art Selection Screen](Media-Cover-Art-Selection-Screen)
+- [Media Screenshots Selection Screen](Media-Screenshots-Selection-Screen)
+- [Catalogue Get Entry Screen](Catalogue-Get-Entry-Screen)
+- [Media Get from File Screen](Media-Get-From-File-Screen)
+- [Media Get from URL Screen](Media-Get-From-URL-Screen)
 
 **Screens — Compilations**
 

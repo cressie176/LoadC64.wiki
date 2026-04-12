@@ -177,8 +177,8 @@ If the user edits the ID and [Get] succeeds, the new ID is saved as the catalogu
 
 - [Get] validates the ID, then triggers a fetch from the selected catalogue using the Pattern B async operation (see [User Experience](User-Experience)). On success, returns to the calling screen with results applied:
   - **Details flow** — returns to the [Game Details Edit screen](Game-Details-Edit-Screen) with fetched values loaded into the second column.
-  - **Cover Art flow** — returns to the [Cover Art screen](Cover-Art-Screen) with fetched images added to the candidates grid.
-  - **Screenshots flow** — returns to the [Screenshots screen](Screenshots-Screen) with fetched images added to the candidates grid.
+  - **Cover Art flow** — returns to the [Cover Art screen](Media-Cover-Art-Selection-Screen) with fetched images added to the candidates grid.
+  - **Screenshots flow** — returns to the [Screenshots screen](Media-Screenshots-Selection-Screen) with fetched images added to the candidates grid.
 - [Cancel] discards any edits and returns to the calling screen without fetching.
 
 ## BOTTOM BAR

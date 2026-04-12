@@ -22,8 +22,8 @@ Reached from the [Game Management screen](Game-Management-Screen).
 │  │                  │ │                                                      │
 │  └──────────────────┘ │                                                      │
 │  Cover Art            │                                                      │
-│                                                                              │
-│  [Save]   [Cancel]              [Get Media]                                  │
+│                       │                                                      │
+│  [Save]   [Cancel]    │ [Get Media]                                          │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -46,8 +46,8 @@ Reached from the [Game Management screen](Game-Management-Screen).
 │  │                  │ │                                                      │
 │  └──────────────────┘ │                                                      │
 │  Cover Art            │                                                      │
-│                                                                              │
-│  [Save]   [Cancel]              [Get Media]                                  │
+│                       │                                                      │
+│  [Save]   [Cancel]    │ [Get Media]                                          │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -68,8 +68,8 @@ When no candidates have been added, the right panel is empty:
 │  │                  │ │                                                      │
 │  └──────────────────┘ │                                                      │
 │  Cover Art            │                                                      │
-│                                                                              │
-│  [Save]   [Cancel]              [Get Media]                                  │
+│                       │                                                      │
+│  [Save]   [Cancel]    │  [Get Media]                                         │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -151,9 +151,9 @@ Located in the actions row, left-aligned to the start of the candidates column. 
 
 | Option          | Behaviour                                                                                          |
 |-----------------|----------------------------------------------------------------------------------------------------|
-| From catalogue  | Navigates to the [Get from Catalogue screen](Get-From-Catalogue-Screen) in the Cover Art flow.     |
-| From URL        | Navigates to the [Get from URL screen](Get-From-URL-Screen) in the Cover Art context.              |
-| From file       | Navigates to the [Get from File screen](Get-From-File-Screen) in the Cover Art context.            |
+| From catalogue  | Navigates to the [Get from Catalogue screen](Catalogue-Get-Entry-Screen) in the Cover Art flow.     |
+| From URL        | Navigates to the [Get from URL screen](Media-Get-From-URL-Screen) in the Cover Art context.              |
+| From file       | Navigates to the [Get from File screen](Media-Get-From-File-Screen) in the Cover Art context.            |
 
 [Get Media] is disabled when 8 candidates are already present.
 
@@ -162,7 +162,7 @@ Located in the actions row, left-aligned to the start of the candidates column. 
 - [Save] assigns the currently selected candidate to the `cover_thumbnail` slot. If no candidate has been selected, the slot is unchanged. Returns to the previous screen.
 - [Cancel] discards any candidate additions or removals and returns to the previous screen without changing the slot.
 
-In import mode, [Save] navigates to the [Screenshots screen](Screenshots-Screen).
+In import mode, [Save] navigates to the [Screenshots screen](Media-Screenshots-Selection-Screen).
 
 ## Navigation
 

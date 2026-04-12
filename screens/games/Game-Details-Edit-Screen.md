@@ -174,7 +174,7 @@ After a fetch has been performed, the breadcrumb updates to include the source a
 
 ### [Next] CTA
 
-Import mode only. Saves the current field values to the game record, records acceptance or rejection of each imported value for confidence tracking, and navigates to the [Cover Art screen](Cover-Art-Screen) in import mode.
+Import mode only. Saves the current field values to the game record, records acceptance or rejection of each imported value for confidence tracking, and navigates to the [Cover Art screen](Media-Cover-Art-Selection-Screen) in import mode.
 
 ### [Back] CTA
 
@@ -223,7 +223,7 @@ Long imported values (e.g. Notes) are truncated in the imported input with a tra
 
 ### [Get Details] button
 
-Available in both simple edit mode and import mode. Located in the form footer, right-aligned to the second column. Navigates to the [Get from Catalogue screen](Get-From-Catalogue-Screen) in the Details flow.
+Available in both simple edit mode and import mode. Located in the form footer, right-aligned to the second column. Navigates to the [Get from Catalogue screen](Catalogue-Get-Entry-Screen) in the Details flow.
 
 On return from a successful fetch, the second column is populated with the fetched values and the breadcrumb updates to include the source. [Get Details] remains available after a fetch, allowing the user to fetch again from the same or a different catalogue.
 

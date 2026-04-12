@@ -21,13 +21,11 @@ Index of all Load!64 screens grouped by category.
 - [Game Player Control Edit Screen](Game-Player-Control-Edit-Screen) - Add or edit a player control
 ## Media
 
-- [Media Slots Screen](Media-Slots-Screen) - Select a media slot to view or change the assigned image
-- [Media List Screen](Media-List-Screen) - Select an image for a media slot from candidates or a local/remote source
-- [Cover Art Screen](Cover-Art-Screen) - Assign cover art to a game
-- [Screenshots Screen](Screenshots-Screen) - Assign loading, title, and gameplay screenshots to a game
-- [Get from Catalogue Screen](Get-From-Catalogue-Screen) - Select a catalogue and ID to fetch metadata or media
-- [Get from File Screen](Get-From-File-Screen) - Add a candidate image from a local file
-- [Get from URL Screen](Get-From-URL-Screen) - Add a candidate image from a remote URL
+- [Media Cover Art Selection Screen](Media-Cover-Art-Selection-Screen) - Assign cover art to a game
+- [Media Screenshots Selection Screen](Media-Screenshots-Selection-Screen) - Assign loading, title, and gameplay screenshots to a game
+- [Catalogue Get Entry Screen](Catalogue-Get-Entry-Screen) - Select a catalogue and ID to fetch metadata or media
+- [Get from File Screen](Media-Get-From-File-Screen) - Add a candidate image from a local file
+- [Get from URL Screen](Media-Get-From-URL-Screen) - Add a candidate image from a remote URL
 
 ## Compilations
 

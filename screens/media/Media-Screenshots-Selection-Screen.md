@@ -32,8 +32,8 @@ Reached from the [Game Management screen](Game-Management-Screen). The left pane
 │  │                  │ │                                                      │
 │  └──────────────────┘ │                                                      │
 │  Gameplay             │                                                      │
-│                                                                              │
-│  [Save]   [Cancel]              [Get Media]                                  │
+│                       │                                                      │
+│  [Save]   [Cancel]    │ [Get Media]                                          │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -68,8 +68,8 @@ Reached from the [Game Management screen](Game-Management-Screen). The left pane
 │  │                  │ │                                                      │
 │  └──────────────────┘ │                                                      │
 │  Gameplay             │                                                      │
-│                                                                              │
-│  [Save]   [Cancel]              [Get Media]                                  │
+│                       │                                                      │
+│  [Save]   [Cancel]    │ [Get Media]                                          │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -90,7 +90,7 @@ Reached from the [Game Management screen](Game-Management-Screen). The left pane
 
 In standard mode, returns to the [Game Management screen](Game-Management-Screen).
 
-In import mode, returns to the [Cover Art screen](Cover-Art-Screen).
+In import mode, returns to the [Cover Art screen](Media-Cover-Art-Selection-Screen).
 
 ## Left Panel — Slots
 
@@ -164,9 +164,9 @@ Located in the actions row, left-aligned to the start of the candidates column. 
 
 | Option          | Behaviour                                                                                              |
 |-----------------|--------------------------------------------------------------------------------------------------------|
-| From catalogue  | Navigates to the [Get from Catalogue screen](Get-From-Catalogue-Screen) in the Screenshots flow.       |
-| From URL        | Navigates to the [Get from URL screen](Get-From-URL-Screen) in the Screenshots context.                |
-| From file       | Navigates to the [Get from File screen](Get-From-File-Screen) in the Screenshots context.              |
+| From catalogue  | Navigates to the [Get from Catalogue screen](Catalogue-Get-Entry-Screen) in the Screenshots flow.       |
+| From URL        | Navigates to the [Get from URL screen](Media-Get-From-URL-Screen) in the Screenshots context.                |
+| From file       | Navigates to the [Get from File screen](Media-Get-From-File-Screen) in the Screenshots context.              |
 
 Because some catalogues do not distinguish between loading, title, and gameplay screenshots, all fetched images land in the shared candidates grid. The user visually identifies each image and assigns it to the appropriate slot.
 
