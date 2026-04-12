@@ -83,9 +83,7 @@ Each row shows:
 - A screenshot thumbnail, or an empty placeholder if none was captured
 - The timestamp in the user's local time
 
-In launch mode, selecting a row launches VICE from that snapshot.
-
-In manage mode, selecting a row focuses it without taking action.
+Selecting a row launches VICE from that snapshot in both launch and manage mode. In manage mode this allows the user to inspect a snapshot before deciding whether to delete it.
 
 ### SNAPSHOTS Context Menu (manage mode only)
 
