@@ -20,7 +20,7 @@ Add an image from a remote URL to the candidate grid on the [Cover Art screen](M
 │  │  │ _                                                                │  │  │
 │  │  └──────────────────────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
-│  │  [Download]   [Cancel]                                                 │  │
+│  │  [Download]                                                             │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -45,7 +45,7 @@ Add an image from a remote URL to the candidate grid on the [Cover Art screen](M
 │  │  │ _                                                                │  │  │
 │  │  └──────────────────────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
-│  │  [Download]   [Cancel]                                                 │  │
+│  │  [Download]                                                             │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -87,10 +87,9 @@ See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivat
 
 A text input for the remote image URL. Load!64 downloads the image and stores it in the game's media directory when [Download] is pressed.
 
-### [Download] / [Cancel]
+### [Download]
 
-- [Download] downloads the image from the URL and returns to the calling screen, where the image is appended to the candidates grid and focused. If the download fails, the error is shown in the bottom bar and the screen remains open.
-- [Cancel] discards any input and returns to the calling screen without adding any candidates.
+Downloads the image from the URL and returns to the calling screen, where the image is appended to the candidates grid and focused. If the download fails, the error is shown in the bottom bar and the screen remains open.
 
 ## BOTTOM BAR
 

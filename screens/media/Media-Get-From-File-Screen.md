@@ -20,7 +20,7 @@ Add an image from a local file to the candidate grid on the [Cover Art screen](M
 │  │  │ _                                            │  [Browse]            │  │
 │  │  └──────────────────────────────────────────────┘                      │  │
 │  │                                                                        │  │
-│  │  [Select]   [Cancel]                                                   │  │
+│  │  [Select]                                                               │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -45,7 +45,7 @@ Add an image from a local file to the candidate grid on the [Cover Art screen](M
 │  │  │ _                                            │  [Browse]            │  │
 │  │  └──────────────────────────────────────────────┘                      │  │
 │  │                                                                        │  │
-│  │  [Select]   [Cancel]                                                   │  │
+│  │  [Select]                                                               │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -89,10 +89,9 @@ The path to a local image file. Can be typed directly or selected via the OS fil
 
 Load!64 copies the selected file into the game's media directory. The source file is not modified or moved.
 
-### [Select] / [Cancel]
+### [Select]
 
-- [Select] loads the image from the file system and returns to the calling screen, where the image is appended to the candidates grid and focused. If loading fails, the error is shown in the bottom bar and the screen remains open.
-- [Cancel] discards any input and returns to the calling screen without adding any candidates.
+Loads the image from the file system and returns to the calling screen, where the image is appended to the candidates grid and focused. If loading fails, the error is shown in the bottom bar and the screen remains open.
 
 ## BOTTOM BAR
 

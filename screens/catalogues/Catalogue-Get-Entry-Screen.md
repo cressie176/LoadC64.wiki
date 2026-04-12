@@ -25,7 +25,7 @@ Select a catalogue and confirm or enter the catalogue entry ID, then fetch metad
 │  │  │ 243_                    │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
-│  │  [Get]   [Cancel]                                                      │  │
+│  │  [Get]                                                                  │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -54,7 +54,7 @@ Select a catalogue and confirm or enter the catalogue entry ID, then fetch metad
 │  │  │ 243_                    │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
-│  │  [Get]   [Cancel]                                                      │  │
+│  │  [Get]                                                                  │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -83,7 +83,7 @@ Select a catalogue and confirm or enter the catalogue entry ID, then fetch metad
 │  │  │ 243_                    │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
-│  │  [Get]   [Cancel]                                                      │  │
+│  │  [Get]                                                                  │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -112,7 +112,7 @@ Select a catalogue and confirm or enter the catalogue entry ID, then fetch metad
 │  │  │ 243_                    │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
-│  │  [Get]   [Cancel]                                                      │  │
+│  │  [Get]                                                                  │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -173,13 +173,13 @@ When the Catalogue selection changes, the ID field updates to show the known ID 
 
 If the user edits the ID and [Get] succeeds, the new ID is saved as the catalogue source for this game and catalogue, replacing any previously stored value. If no source record existed, one is created.
 
-### [Get] / [Cancel]
+### [Get]
 
-- [Get] validates the ID, then triggers a fetch from the selected catalogue using the Pattern B async operation (see [User Experience](User-Experience)). On success, returns to the calling screen with results applied:
-  - **Details flow** — returns to the [Game Details Edit screen](Game-Details-Edit-Screen) with fetched values loaded into the second column.
-  - **Cover Art flow** — returns to the [Cover Art screen](Media-Cover-Art-Selection-Screen) with fetched images added to the candidates grid.
-  - **Screenshots flow** — returns to the [Screenshots screen](Media-Screenshots-Selection-Screen) with fetched images added to the candidates grid.
-- [Cancel] discards any edits and returns to the calling screen without fetching.
+Validates the ID, then triggers a fetch from the selected catalogue using the Pattern B async operation (see [User Experience](User-Experience)). On success, returns to the calling screen with results applied:
+
+- **Details flow** — returns to the [Game Details Edit screen](Game-Details-Edit-Screen) with fetched values loaded into the second column.
+- **Cover Art flow** — returns to the [Cover Art screen](Media-Cover-Art-Selection-Screen) with fetched images added to the candidates grid.
+- **Screenshots flow** — returns to the [Screenshots screen](Media-Screenshots-Selection-Screen) with fetched images added to the candidates grid.
 
 ## BOTTOM BAR
 
