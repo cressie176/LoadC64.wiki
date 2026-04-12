@@ -4,9 +4,9 @@ Edit game info fields, and optionally review and apply values fetched from a thi
 
 ## Main Screen Design
 
-### Simple edit mode
+### Simple edit mode — no fetch yet
 
-Used when reached from [Game Management screen](Game-Management-Screen).
+Used when reached from [Game Management screen](Game-Management-Screen) before any fetch has been performed.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -47,6 +47,58 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 │  │  │ _                       │                                           │  │
 │  │  │                         │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
+│  │  [Save]   [Cancel]                          [Get Details]              │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Simple edit mode — after fetch
+
+After a fetch, the breadcrumb updates to include the source and the second column shows fetched values for fields where the fetched value differs from the current value.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Game Title> > Details > <Source>                                   [Back]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  FORM                                                                        │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │                                                                        │  │
+│  │  Title                                                                 │  │
+│  │  ┌─────────────────────────┐       ┌─────────────────────────┐         │  │
+│  │  │ The Last Ninja_         │  [<]  │ Last Ninja, The         │         │  │
+│  │  └─────────────────────────┘       └─────────────────────────┘         │  │
+│  │                                                                        │  │
+│  │  Publisher                                                             │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ System 3_               │                                           │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
+│  │  Year                                                                  │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ 1987_                   │                                           │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
+│  │  Colour Encoding                                                       │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ PAL                  \/ │                                           │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
+│  │  True Drive Emulation                                                  │  │
+│  │  ┌─────────────────────────┐                                           │  │
+│  │  │ No                   \/ │                                           │  │
+│  │  └─────────────────────────┘                                           │  │
+│  │                                                                        │  │
+│  │  Notes                                                                 │  │
+│  │  ┌─────────────────────────┐       ┌─────────────────────────┐         │  │
+│  │  │ _                       │  [<]  │ Classic arcade…         │         │  │
+│  │  │                         │       │                         │         │  │
+│  │  └─────────────────────────┘       └─────────────────────────┘         │  │
 │  │                                                                        │  │
 │  │  [Save]   [Cancel]                          [Get Details]              │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
@@ -100,7 +152,7 @@ Used when reached from the import flow before any fetch has been performed. The 
 │  │  │                         │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
-│  │                                                 [Get Details]          │  │
+│  │                                    [Get Details]                       │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -152,7 +204,7 @@ After a fetch has been performed, the breadcrumb updates to include the source a
 │  │  │                         │       │                         │         │  │
 │  │  └─────────────────────────┘       └─────────────────────────┘         │  │
 │  │                                                                        │  │
-│  │                                                 [Get Details]          │  │
+│  │                                    [Get Details]                       │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -166,7 +218,8 @@ After a fetch has been performed, the breadcrumb updates to include the source a
 **Interactive:** [Back] CTA (simple edit mode); [Next] and [Back] CTAs (import mode)<br/>
 **Purpose:** Identify the screen and the current mode<br/>
 
-- In simple edit mode the title is `<Game Title> > Details`.
+- In simple edit mode before a fetch the title is `<Game Title> > Details`.
+- In simple edit mode after a fetch the title is `<Game Title> > Details > <Source>`.
 - In import mode before a fetch the title is `Import Games > <Title> > Details`.
 - In import mode after a fetch the title is `Import Games > <Title> > Details > <Source>`.
 - See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
