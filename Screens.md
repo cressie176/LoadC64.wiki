@@ -14,14 +14,19 @@ Index of all Load!64 screens grouped by category.
 - [ROM List Screen](ROM-List-Screen) - View and manage ROMs associated with a game
 - [ROM Add Screen](ROM-Add-Screen) - Add a new ROM entry
 - [ROM Edit Screen](ROM-Edit-Screen) - Edit an existing ROM entry
-- [Cover Art Screen](Cover-Art-Screen) - Assign or replace the cover art image for a game
-- [Screenshots Screen](Screenshots-Screen) - Assign loading, title, and gameplay screenshots for a game
-- [Media Add Screen](Media-Add-Screen) - Add an image to the candidate grid from a local file or URL
 - [Game Control List Screen](Game-Control-List-Screen) - View controls defined for a game
 - [Game General Control List Screen](Game-General-Control-List-Screen) - View general controls for a game
 - [Game General Control Edit Screen](Game-General-Control-Edit-Screen) - Add or edit a general control
 - [Game Player Control List Screen](Game-Player-Control-List-Screen) - View player controls for a game
 - [Game Player Control Edit Screen](Game-Player-Control-Edit-Screen) - Add or edit a player control
+## Media
+
+- [Media Slots Screen](Media-Slots-Screen) - Select a media slot to view or change the assigned image
+- [Media List Screen](Media-List-Screen) - Select an image for a media slot from candidates or a local/remote source
+- [Media Add Screen](Media-Add-Screen) - Add an image to the candidate grid from a local file or URL
+- [Cover Art Screen](Cover-Art-Screen) - Assign cover art during game import
+- [Screenshots Screen](Screenshots-Screen) - Assign loading, title, and gameplay screenshots during game import
+
 ## Catalogues
 
 - [Game Catalogue Links Screen](Game-Catalogue-Links-Screen) - View and manage catalogue links for a game

@@ -52,14 +52,19 @@
 - [ROM List Screen](ROM-List-Screen)
 - [ROM Add Screen](ROM-Add-Screen)
 - [ROM Edit Screen](ROM-Edit-Screen)
-- [Cover Art Screen](Cover-Art-Screen)
-- [Screenshots Screen](Screenshots-Screen)
-- [Media Add Screen](Media-Add-Screen)
 - [Game Control List Screen](Game-Control-List-Screen)
 - [Game General Control List Screen](Game-General-Control-List-Screen)
 - [Game General Control Edit Screen](Game-General-Control-Edit-Screen)
 - [Game Player Control List Screen](Game-Player-Control-List-Screen)
 - [Game Player Control Edit Screen](Game-Player-Control-Edit-Screen)
+
+**Screens — Media**
+
+- [Media Slots Screen](Media-Slots-Screen)
+- [Media List Screen](Media-List-Screen)
+- [Media Add Screen](Media-Add-Screen)
+- [Cover Art Screen](Cover-Art-Screen)
+- [Screenshots Screen](Screenshots-Screen)
 
 **Screens — Catalogues**
 
