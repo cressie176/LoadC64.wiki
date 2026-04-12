@@ -19,7 +19,7 @@ Launch a game with full context.
 │  │            │  <Game Title>                              │              │  │
 │  │   Cover    │  <Publisher>                               │   Screens    │  │
 │  │            │  <Year>                                    │              │  │
-│  │            │  <Sources>                                 └──────────────┘  │
+│  │            │                                            └──────────────┘  │
 │  └────────────┘                                                              │
 │  <Notes>                                                                     │
 │                                                                              │
@@ -54,7 +54,7 @@ Navigates to the [Game Management screen](Game-Management-Screen).
 **Interactive:** No<br/>
 **Purpose:** Display game details<br/>
 
-Shows cover thumbnail, title, publisher, year, linked catalogue sources, and notes.
+Shows cover thumbnail, title, publisher, year, and notes.
 
 The screenshots panel cycles automatically through available screenshots in this order: Loading Screen, Title Screen, Gameplay Screen. Only screenshots that are present are shown. If no screenshots are available, the panel is left empty. See [Media](Media) for expected dimensions per slot.
 
