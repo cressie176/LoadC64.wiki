@@ -63,9 +63,9 @@ For each candidate game:
 
 1. **Candidate** — Load!64 presents what is known about the game. For recognised games, title, publisher, year, and ROM count from the Load!64 Catalogue are shown. For unrecognised games, only the filename and ROM count are shown. The user confirms they want to import the game, or skips it. See [Import Candidate screen](Import-Candidate-Screen).
 
-2. **Game details** — The user reviews and edits title, publisher, year, colour encoding, true drive emulation, and notes. A [Fetch] CTA opens the Catalogues picker, where the user selects a catalogue, confirms or edits the ID, and triggers a fetch. Fetched values are shown alongside current values for field-by-field acceptance. Fetching is optional — the user may skip it and proceed directly. See [Game Details Edit screen](Game-Details-Edit-Screen).
+2. **Details** — The user reviews and edits title, publisher, year, colour encoding, true drive emulation, and notes. A [Get Details] button navigates to the [Get from Catalogue screen](Get-From-Catalogue-Screen), where the user selects a catalogue, confirms or edits the ID, and triggers a fetch. Fetched values are shown alongside current values for field-by-field acceptance. Fetching is optional — the user may skip it and proceed directly. See [Game Details Edit screen](Game-Details-Edit-Screen).
 
-3. **Media** — The user reviews cover, loading screen, title screen, and gameplay screen. If a fetch was performed, fetched images are available for each slot. See [Import Media screen](Import-Media-Screen).
+3. **Media** — The user assigns cover art and screenshots. [Get Media] navigates to a source selector (From catalogue, From URL, or From file), and returned images are added to the candidates grid for selection. See [Cover Art screen](Cover-Art-Screen) and [Screenshots screen](Screenshots-Screen).
 
 4. **Controls** — The user reviews and configures players and controls. Player count is seeded from the `multiplayer_mode` supplied by the Load!64 Catalogue for recognised games; the user may add or remove players. See [Import Controls screen](Import-Controls-Screen).
 
@@ -86,8 +86,9 @@ For each candidate game:
 - [ROM Edit screen](ROM-Edit-Screen)
 - [Import Candidate screen](Import-Candidate-Screen)
 - [Game Details Edit screen](Game-Details-Edit-Screen)
-- [Catalogue Selection screen](Catalogue-Selection-Screen)
-- [Catalogue Fetch screen](Catalogue-Fetch-Screen)
+- [Get from Catalogue screen](Get-From-Catalogue-Screen)
+- [Cover Art screen](Cover-Art-Screen)
+- [Screenshots screen](Screenshots-Screen)
 - [Import Controls screen](Import-Controls-Screen)
 - [Import Profiles screen](Import-Profiles-Screen)
 - [Import Compilations screen](Import-Compilations-Screen)

@@ -1,40 +1,15 @@
 ## Primary Purpose
 
-Add an image from a local file or remote URL to the candidate grid on the [Media List screen](Media-List-Screen).
+Add an image from a remote URL to the candidate grid on the [Cover Art screen](Cover-Art-Screen) or [Screenshots screen](Screenshots-Screen).
 
 ## Main Screen Design
 
-### File mode
+### Cover Art
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Media > <Slot Name> > Add                                    │
-├──────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  FORM                                                                        │
-│  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                                                                        │  │
-│  │  File *                                                                │  │
-│  │  ┌──────────────────────────────────────────────┐                      │  │
-│  │  │ _                                            │  [Browse]            │  │
-│  │  └──────────────────────────────────────────────┘                      │  │
-│  │                                                                        │  │
-│  │  [Select]   [Cancel]                                                   │  │
-│  └────────────────────────────────────────────────────────────────────────┘  │
-│                                                                              │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│                                                                              │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-### URL mode
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  <Game Title> > Media > <Slot Name> > Add                                    │
+│  <Game Title> > Media > Cover Art > From URL                                 │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -54,42 +29,74 @@ Add an image from a local file or remote URL to the candidate grid on the [Media
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### TOP BAR
+### Screenshots
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Game Title> > Media > Screenshots > From URL                               │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  FORM                                                                        │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │                                                                        │  │
+│  │  URL *                                                                 │  │
+│  │  ┌──────────────────────────────────────────────────────────────────┐  │  │
+│  │  │ _                                                                │  │  │
+│  │  └──────────────────────────────────────────────────────────────────┘  │  │
+│  │                                                                        │  │
+│  │  [Download]   [Cancel]                                                 │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Import mode
+
+In import mode the breadcrumb is prefixed with `Import Games >`:
+
+- `Import Games > <Title> > Media > Cover Art > From URL`
+- `Import Games > <Title> > Media > Screenshots > From URL`
+
+## TOP BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Identify the screen and the source type<br/>
+**Purpose:** Identify the screen and the calling context<br/>
 
-Both file mode and URL mode use `<Game Title> > Media > <Slot Name> > Add`.
+| Context     | Mode     | Title                                                           |
+|-------------|----------|-----------------------------------------------------------------|
+| Cover Art   | Standard | `<Game Title> > Media > Cover Art > From URL`                   |
+| Cover Art   | Import   | `Import Games > <Title> > Media > Cover Art > From URL`         |
+| Screenshots | Standard | `<Game Title> > Media > Screenshots > From URL`                 |
+| Screenshots | Import   | `Import Games > <Title> > Media > Screenshots > From URL`       |
 
-### FORM
+See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
+
+## FORM
 
 **Type:** Form<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Purpose:** Choose a source type and provide the file path or URL for the image to add<br/>
+**Purpose:** Provide a remote image URL to download and add to the candidates grid<br/>
 
-#### File field
+### URL field
 
-Shown when `File` is selected. The path to a local image file. Can be typed directly or selected via the OS file picker opened by `[Browse]`. Accepts JPEG and PNG files.
+A text input for the remote image URL. Load!64 downloads the image and stores it in the game's media directory when [Download] is pressed.
 
-Load!64 copies the selected file into the game's media directory. The source file is not modified or moved.
+### [Download] / [Cancel]
 
-#### URL field
+- [Download] downloads the image from the URL and returns to the calling screen, where the image is appended to the candidates grid and focused. If the download fails, the error is shown in the bottom bar and the screen remains open.
+- [Cancel] discards any input and returns to the calling screen without adding any candidates.
 
-A text input for the remote image URL. Load!64 downloads the image and stores it in the game's media directory when `[Download]` is pressed.
-
-### [Select] / [Download] / [Cancel]
-
-- [Select] loads the image from the file system and returns to the [Media List screen](Media-List-Screen), where the image is appended to the candidate grid and focused. If loading fails, the error is shown in the bottom bar and the screen remains open.
-- [Download] downloads the image from the URL and returns to the [Media List screen](Media-List-Screen), where the image is appended to the candidate grid and focused. If the download fails, the error is shown in the bottom bar and the screen remains open. 
-- [Cancel] discards any input and returns to the [Media List screen](Media-List-Screen).
-
-### BOTTOM BAR
+## BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display errors when the image cannot be loaded<br/>
+**Purpose:** Display errors when the image cannot be downloaded<br/>
 
 After an error:
 
@@ -102,7 +109,6 @@ After an error:
 
 ## Validation Rules
 
-| Name | Type   | Required | Notes                              |
-|------|--------|----------|------------------------------------|
-| File | String | Yes      | Required when Source is File       |
-| URL  | String | Yes      | Required when Source is URL        |
+| Name | Type   | Required | Notes              |
+|------|--------|----------|--------------------|
+| URL  | String | Yes      | Must not be empty. |

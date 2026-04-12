@@ -1,99 +1,106 @@
 ## Primary Purpose
 
-Edit the ID for an existing catalogue link.
+Add an image from a local file to the candidate grid on the [Cover Art screen](Cover-Art-Screen) or [Screenshots screen](Screenshots-Screen).
 
 ## Main Screen Design
 
-### Standard mode
+### Cover Art
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Catalogues > <Catalogue Name>                        [Back]  │
+│  <Game Title> > Media > Cover Art > From File                                │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │                                                                        │  │
-│  │  ID                                                                    │  │
-│  │  ┌─────────────────────────┐                                           │  │
-│  │  │ 243_                    │                                           │  │
-│  │  └─────────────────────────┘                                           │  │
+│  │  File *                                                                │  │
+│  │  ┌──────────────────────────────────────────────┐                      │  │
+│  │  │ _                                            │  [Browse]            │  │
+│  │  └──────────────────────────────────────────────┘                      │  │
 │  │                                                                        │  │
-│  │  [Save]   [Cancel]                                                     │  │
+│  │  [Select]   [Cancel]                                                   │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Screenshots
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Game Title> > Media > Screenshots > From File                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  FORM                                                                        │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │                                                                        │  │
+│  │  File *                                                                │  │
+│  │  ┌──────────────────────────────────────────────┐                      │  │
+│  │  │ _                                            │  [Browse]            │  │
+│  │  └──────────────────────────────────────────────┘                      │  │
+│  │                                                                        │  │
+│  │  [Select]   [Cancel]                                                   │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│                                                                              │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Import mode
 
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ TOP BAR                                                                      │
-│  Import Games > <Title> > Catalogues > <Catalogue Name>              [Back]  │
-├──────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  FORM                                                                        │
-│  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                                                                        │  │
-│  │  ID                                                                    │  │
-│  │  ┌─────────────────────────┐                                           │  │
-│  │  │ 243_                    │                                           │  │
-│  │  └─────────────────────────┘                                           │  │
-│  │                                                                        │  │
-│  │  [Save]   [Cancel]                                                     │  │
-│  └────────────────────────────────────────────────────────────────────────┘  │
-│                                                                              │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
+In import mode the breadcrumb is prefixed with `Import Games >`:
+
+- `Import Games > <Title> > Media > Cover Art > From File`
+- `Import Games > <Title> > Media > Screenshots > From File`
 
 ## TOP BAR
 
-**Focusable:** [Back] CTA only<br/>
-**Interactive:** [Back] CTA only<br/>
-**Purpose:** Identify the game, the catalogue being edited, and provide a back action<br/>
+**Focusable:** No<br/>
+**Interactive:** No<br/>
+**Purpose:** Identify the screen and the calling context<br/>
 
-- In standard mode the title is `<Game Title> > Catalogues > <Catalogue Name>`.
-- In import mode the title is `Import Games > <Title> > Catalogues > <Catalogue Name>`.
-- See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
+| Context     | Mode     | Title                                                           |
+|-------------|----------|-----------------------------------------------------------------|
+| Cover Art   | Standard | `<Game Title> > Media > Cover Art > From File`                  |
+| Cover Art   | Import   | `Import Games > <Title> > Media > Cover Art > From File`        |
+| Screenshots | Standard | `<Game Title> > Media > Screenshots > From File`                |
+| Screenshots | Import   | `Import Games > <Title> > Media > Screenshots > From File`      |
 
-### [Back] CTA
-
-Returns to the [Game Catalogue Links screen](Game-Catalogue-Links-Screen) without saving.
+See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
 
 ## FORM
 
 **Type:** Form<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Purpose:** Edit the ID for the existing catalogue link<br/>
+**Purpose:** Choose a local image file to add to the candidates grid<br/>
 
-The catalogue name is fixed and shown in the breadcrumb only. The ID field is pre-populated with the current value.
+### File field
 
-| Field | Type | Required | Notes              |
-|-------|------|----------|--------------------|
-| ID    | Text | Yes      | Must not be empty. |
+The path to a local image file. Can be typed directly or selected via the OS file picker opened by [Browse]. Accepts JPEG and PNG files. Multiple files may be selected at once via [Browse]; each selected file is added to the candidates grid.
 
-### [Save] CTA
+Load!64 copies the selected file into the game's media directory. The source file is not modified or moved.
 
-Saves the updated ID and returns to the [Game Catalogue Links screen](Game-Catalogue-Links-Screen).
+### [Select] / [Cancel]
 
-### [Cancel] CTA
-
-Discards changes and returns to the [Game Catalogue Links screen](Game-Catalogue-Links-Screen).
+- [Select] loads the image from the file system and returns to the calling screen, where the image is appended to the candidates grid and focused. If loading fails, the error is shown in the bottom bar and the screen remains open.
+- [Cancel] discards any input and returns to the calling screen without adding any candidates.
 
 ## BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display validation errors<br/>
+**Purpose:** Display errors when the image cannot be loaded<br/>
 
-After a validation error:
+After an error:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -104,6 +111,6 @@ After a validation error:
 
 ## Validation Rules
 
-| Name | Type   | Required | Notes              |
-|------|--------|----------|--------------------|
-| ID   | String | Yes      | Must not be empty. |
+| Name | Type   | Required | Notes                        |
+|------|--------|----------|------------------------------|
+| File | String | Yes      | Must not be empty.           |

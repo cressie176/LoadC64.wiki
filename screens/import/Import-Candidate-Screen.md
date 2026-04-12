@@ -72,7 +72,7 @@ The title displays `Import Games > <Title>` where `<Title>` is:
 
 ### [Next] CTA
 
-Confirms intent to import this game. Navigates to the [Game Catalogue Links screen](Game-Catalogue-Links-Screen) in import mode.
+Confirms intent to import this game. Navigates to the [Game Details Edit screen](Game-Details-Edit-Screen) in import mode.
 
 ### [Skip] CTA
 

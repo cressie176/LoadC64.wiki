@@ -9,7 +9,7 @@ Index of all Load!64 screens grouped by category.
 ## Games
 
 - [Game Details Screen](Game-Details-Screen) - View game information and choose how to start a selected game
-- [Game Details Edit Screen](Game-Details-Edit-Screen) - Edit game details (title, publisher, year, colour encoding, true drive emulation, notes)
+- [Game Details Edit Screen](Game-Details-Edit-Screen) - Edit game details (title, publisher, year, colour encoding, true drive emulation, notes) and fetch values from a catalogue
 - [Game Management Screen](Game-Management-Screen) - Manage game settings and configuration
 - [ROM List Screen](ROM-List-Screen) - View and manage ROMs associated with a game
 - [ROM Add Screen](ROM-Add-Screen) - Add a new ROM entry
@@ -23,15 +23,11 @@ Index of all Load!64 screens grouped by category.
 
 - [Media Slots Screen](Media-Slots-Screen) - Select a media slot to view or change the assigned image
 - [Media List Screen](Media-List-Screen) - Select an image for a media slot from candidates or a local/remote source
-- [Media Add Screen](Media-Add-Screen) - Add an image to the candidate grid from a local file or URL
-- [Cover Art Screen](Cover-Art-Screen) - Assign cover art during game import
-- [Screenshots Screen](Screenshots-Screen) - Assign loading, title, and gameplay screenshots during game import
-
-## Catalogues
-
-- [Game Catalogue Links Screen](Game-Catalogue-Links-Screen) - View and manage catalogue links for a game
-- [Game Catalogue Link Add Screen](Game-Catalogue-Link-Add-Screen) - Link a game to a third-party catalogue
-- [Game Catalogue Link Edit Screen](Game-Catalogue-Link-Edit-Screen) - Edit the ID for an existing catalogue link
+- [Cover Art Screen](Cover-Art-Screen) - Assign cover art to a game
+- [Screenshots Screen](Screenshots-Screen) - Assign loading, title, and gameplay screenshots to a game
+- [Get from Catalogue Screen](Get-From-Catalogue-Screen) - Select a catalogue and ID to fetch metadata or media
+- [Get from File Screen](Get-From-File-Screen) - Add a candidate image from a local file
+- [Get from URL Screen](Get-From-URL-Screen) - Add a candidate image from a remote URL
 
 ## Compilations
 
@@ -94,7 +90,6 @@ Index of all Load!64 screens grouped by category.
 - [Import Games Screen](Import-Games-Screen) - Start a game import
 - [Import Discovery Screen](Import-Discovery-Screen) - Review import discovery results
 - [Import Candidate Screen](Import-Candidate-Screen) - Review and accept game identity suggestions
-- [Import Catalogues Screen](Game-Catalogue-Links-Screen) - Link the imported game to third-party catalogues
 - [Import Controls Screen](Import-Controls-Screen) - Review and import control mappings
 - [Import Compilations Screen](Import-Compilations-Screen) - Assign the imported game to compilations
 - [Import Summary Screen](Import-Summary-Screen) - Review the outcome of a completed import

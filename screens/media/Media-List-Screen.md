@@ -16,7 +16,7 @@ Used when reached from the [Media Slots screen](Media-Slots-Screen).
 │                                                                              │
 │  ┌────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌───────────────┐  │
 │  │                │ │ │              │  │              │  │               │  │
-│  │    Current     │ │ │              │  │              │  │     [Add]     │  │
+│  │    Current     │ │ │              │  │              │  │     [Get Media]     │  │
 │  │                │ │ │              │  │              │  │               │  │
 │  └────────────────┘ │ └──────────────┘  └──────────────┘  └───────────────┘  │
 │       Current       │                                                        │
@@ -28,7 +28,7 @@ Used when reached from the [Media Slots screen](Media-Slots-Screen).
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-The example above shows 2 candidates. [Add] follows immediately after the last candidate with no empty cells in between.
+The example above shows 2 candidates. [Get Media] follows immediately after the last candidate with no empty cells in between.
 
 ### Import mode
 
@@ -42,7 +42,7 @@ Used when reached from the import flow.
 │                                                                              │
 │  ┌────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌───────────────┐  │
 │  │                │ │ │              │  │              │  │               │  │
-│  │    Current     │ │ │              │  │              │  │     [Add]     │  │
+│  │    Current     │ │ │              │  │              │  │     [Get Media]     │  │
 │  │                │ │ │              │  │              │  │               │  │
 │  └────────────────┘ │ └──────────────┘  └──────────────┘  └───────────────┘  │
 │       Current       │                                                        │
@@ -56,7 +56,7 @@ Used when reached from the import flow.
 
 ### At maximum (8 candidates)
 
-When 8 candidates are present, [Add] is shown but disabled.
+When 8 candidates are present, [Get Media] is shown but disabled.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -72,7 +72,7 @@ When 8 candidates are present, [Add] is shown but disabled.
 │                     │ └──────────────┘  └──────────────┘  └───────────────┘  │
 │                     │ ┌──────────────┐  ┌──────────────┐  ┌───────────────┐  │
 │                     │ │              │  │              │  │               │  │
-│                     │ │              │  │              │  │  [Add] (max)  │  │
+│                     │ │              │  │              │  │  [Get Media] (max)  │  │
 │                     │ │              │  │              │  │               │  │
 │                     │ └──────────────┘  └──────────────┘  └───────────────┘  │
 └──────────────────────────────────────────────────────────────────────────────┘
@@ -95,11 +95,11 @@ The leftmost panel shows the image currently assigned to this slot at the same s
 
 ### CANDIDATES
 
-A 3-column grid of thumbnail images to the right of the divider. Each thumbnail represents a candidate image — either fetched from the third party catalogue in import mode, or added via [Add]. Thumbnails are displayed at the aspect ratio for this slot — see [Media](Media).
+A 3-column grid of thumbnail images to the right of the divider. Each thumbnail represents a candidate image — either fetched from the third party catalogue in import mode, or added via [Get Media]. Thumbnails are displayed at the aspect ratio for this slot — see [Media](Media).
 
-Candidates fill the grid left-to-right, top-to-bottom. Only cells with an actual candidate image are shown — there are no empty placeholder cells. The [Add] cell appears immediately after the last candidate. A newly added image is inserted before [Add], which always remains last.
+Candidates fill the grid left-to-right, top-to-bottom. Only cells with an actual candidate image are shown — there are no empty placeholder cells. The [Get Media] cell appears immediately after the last candidate. A newly added image is inserted before [Get Media], which always remains last.
 
-The grid holds a maximum of 8 candidate images. Once 8 candidates are present, [Add] is shown but disabled.
+The grid holds a maximum of 8 candidate images. Once 8 candidates are present, [Get Media] is shown but disabled.
 
 Focusing a thumbnail highlights it. The focused thumbnail does not automatically become the selected image — [Save] commits the choice.
 
@@ -109,7 +109,7 @@ Selecting an `Unknown` (uncategorised) image from the third party catalogue and 
 
 ### Context Menu
 
-Only available on candidate thumbnails (not the current image or the [Add] cell). Opens a menu overlay:
+Only available on candidate thumbnails (not the current image or the [Get Media] cell). Opens a menu overlay:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -125,22 +125,27 @@ Only available on candidate thumbnails (not the current image or the [Add] cell)
 |--------|----------------------------------------------------------------------|
 | Remove | Removes the candidate from the grid. No confirmation required.       |
 
-### [Add]
+### [Get Media]
 
 Opens a choice overlay:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                    ┌──────────────────────────────┐                          │
-│                    │ Add image                    │                          │
+│                    │ Get media                    │                          │
 │                    │                              │                          │
-│                    │   > From file                │                          │
+│                    │   > From catalogue           │                          │
 │                    │     From URL                 │                          │
+│                    │     From file                │                          │
 │                    └──────────────────────────────┘                          │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-On selection navigates to the [Media Add screen](Media-Add-Screen).
+| Option          | Behaviour                                                                                    |
+|-----------------|----------------------------------------------------------------------------------------------|
+| From catalogue  | Navigates to the [Get from Catalogue screen](Get-From-Catalogue-Screen) for this slot.       |
+| From URL        | Navigates to the [Get from URL screen](Get-From-URL-Screen) for this slot.                   |
+| From file       | Navigates to the [Get from File screen](Get-From-File-Screen) for this slot.                 |
 
 ### [Save] / [Cancel]
 

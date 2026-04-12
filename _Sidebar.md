@@ -62,15 +62,11 @@
 
 - [Media Slots Screen](Media-Slots-Screen)
 - [Media List Screen](Media-List-Screen)
-- [Media Add Screen](Media-Add-Screen)
 - [Cover Art Screen](Cover-Art-Screen)
 - [Screenshots Screen](Screenshots-Screen)
-
-**Screens — Catalogues**
-
-- [Game Catalogue Links Screen](Game-Catalogue-Links-Screen)
-- [Game Catalogue Link Add Screen](Game-Catalogue-Link-Add-Screen)
-- [Game Catalogue Link Edit Screen](Game-Catalogue-Link-Edit-Screen)
+- [Get from Catalogue Screen](Get-From-Catalogue-Screen)
+- [Get from File Screen](Get-From-File-Screen)
+- [Get from URL Screen](Get-From-URL-Screen)
 
 **Screens — Compilations**
 
@@ -133,7 +129,6 @@
 - [Import Games Screen](Import-Games-Screen)
 - [Import Discovery Screen](Import-Discovery-Screen)
 - [Import Candidate Screen](Import-Candidate-Screen)
-- [Import Catalogues Screen](Game-Catalogue-Links-Screen)
 - [Import Controls Screen](Import-Controls-Screen)
 - [Import Compilations Screen](Import-Compilations-Screen)
 - [Import Summary Screen](Import-Summary-Screen)

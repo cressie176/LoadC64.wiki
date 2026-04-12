@@ -1,6 +1,6 @@
 ## Primary Purpose
 
-Edit game info fields, and optionally review and apply values imported from a third party catalogue.
+Edit game info fields, and optionally review and apply values fetched from a third party catalogue.
 
 ## Main Screen Design
 
@@ -11,17 +11,17 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Game Details                                         [Back]  │
+│  <Game Title> > Details                                              [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │                                                                        │  │
 │  │  Title                                                                 │  │
-│  │  ┌─────────────────────────┐                                           │  │
-│  │  │ The Last Ninja_         │                                           │  │
-│  │  └─────────────────────────┘                                           │  │
-│  │                                                                        │  │
+│  │  ┌─────────────────────────┐       ┌─────────────────────────┐         │  │
+│  │  │ The Last Ninja_         │       │ Use [Get Details] to    │         │  │
+│  │  └─────────────────────────┘       │ fetch catalogue values. │         │  │
+│  │                                    └─────────────────────────┘         │  │
 │  │  Publisher                                                             │  │
 │  │  ┌─────────────────────────┐                                           │  │
 │  │  │ System 3_               │                                           │  │
@@ -48,7 +48,7 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 │  │  │                         │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
-│  │  [Fetch]   [Save]   [Cancel]                                           │  │
+│  │  [Save]   [Cancel]                          [Get Details]              │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -58,22 +58,22 @@ Used when reached from [Game Management screen](Game-Management-Screen).
 
 ### Import mode — no fetch yet
 
-Used when reached from the import flow before any fetch has been performed. The form shows only current values; no imported column is visible.
+Used when reached from the import flow before any fetch has been performed. The form shows only current values; the second column shows a prompt message.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > <Title> > Game Details                        [Next]  [Back]  │
+│  Import Games > <Title> > Details                            [Next]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │                                                                        │  │
 │  │  Title                                                                 │  │
-│  │  ┌─────────────────────────┐                                           │  │
-│  │  │ The Last Ninja_         │                                           │  │
-│  │  └─────────────────────────┘                                           │  │
-│  │                                                                        │  │
+│  │  ┌─────────────────────────┐       ┌─────────────────────────┐         │  │
+│  │  │ The Last Ninja_         │       │ Use [Get Details] to    │         │  │
+│  │  └─────────────────────────┘       │ fetch catalogue values. │         │  │
+│  │                                    └─────────────────────────┘         │  │
 │  │  Publisher                                                             │  │
 │  │  ┌─────────────────────────┐                                           │  │
 │  │  │ System 3_               │                                           │  │
@@ -100,7 +100,7 @@ Used when reached from the import flow before any fetch has been performed. The 
 │  │  │                         │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
-│  │  [Fetch]                                                               │  │
+│  │                                                 [Get Details]          │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -110,12 +110,12 @@ Used when reached from the import flow before any fetch has been performed. The 
 
 ### Import mode — after fetch
 
-After a fetch has been performed, the breadcrumb updates to include the source and the imported column appears for fields where the fetched value differs from the current value.
+After a fetch has been performed, the breadcrumb updates to include the source and the second column shows fetched values for fields where the fetched value differs from the current value.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > <Title> > Game Details > <Source>             [Next]  [Back]  │
+│  Import Games > <Title> > Details > <Source>                 [Next]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -152,7 +152,7 @@ After a fetch has been performed, the breadcrumb updates to include the source a
 │  │  │                         │       │                         │         │  │
 │  │  └─────────────────────────┘       └─────────────────────────┘         │  │
 │  │                                                                        │  │
-│  │  [Fetch]                                                               │  │
+│  │                                                 [Get Details]          │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -166,9 +166,9 @@ After a fetch has been performed, the breadcrumb updates to include the source a
 **Interactive:** [Back] CTA (simple edit mode); [Next] and [Back] CTAs (import mode)<br/>
 **Purpose:** Identify the screen and the current mode<br/>
 
-- In simple edit mode the title is `<Game Title> > Game Details`.
-- In import mode before a fetch the title is `Import Games > <Title> > Game Details`.
-- In import mode after a fetch the title is `Import Games > <Title> > Game Details > <Source>`.
+- In simple edit mode the title is `<Game Title> > Details`.
+- In import mode before a fetch the title is `Import Games > <Title> > Details`.
+- In import mode after a fetch the title is `Import Games > <Title> > Details > <Source>`.
 - See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
 - See [User Experience](User-Experience) for the `<Source>` format.
 
@@ -180,14 +180,14 @@ Import mode only. Saves the current field values to the game record, records acc
 
 In simple edit mode, returns to the [Game Management screen](Game-Management-Screen).
 
-In import mode, returns to the [Game Catalogue Links screen](Game-Catalogue-Links-Screen).
+In import mode, returns to the [Import Candidate screen](Import-Candidate-Screen).
 
 ## FORM
 
 **Type:** Form<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Purpose:** Edit game details fields, and in import mode review and apply imported values field by field<br/>
+**Purpose:** Edit game details fields, and in import mode review and apply fetched values field by field<br/>
 
 | Field                | Type             | Required | Notes                                       |
 |----------------------|------------------|----------|---------------------------------------------|
@@ -198,7 +198,7 @@ In import mode, returns to the [Game Catalogue Links screen](Game-Catalogue-Link
 | True Drive Emulation | Dropdown         | Yes      | Yes or No. Defaults to No.                  |
 | Notes                | Multi-line input | No       |                                             |
 
-In import mode after a fetch, fields where the fetched value differs from the current value show a read-only imported input to the right and a `[<]` button between them. Fields that already match show only the current input. Colour Encoding and True Drive Emulation are not supplied by third party catalogues and are never shown in the two-column import layout.
+The second column is always shown. Before a fetch it displays a prompt message in place of field values. After a fetch, fields where the fetched value differs from the current value show a read-only fetched input in the second column and a `[<]` button between them. Fields that already match show only the current input with the second column area empty. Colour Encoding and True Drive Emulation are not supplied by third party catalogues and are never shown in the two-column layout.
 
 ### Colour Encoding values
 
@@ -221,31 +221,11 @@ Import mode only. Appears between the current and imported inputs for each field
 
 Long imported values (e.g. Notes) are truncated in the imported input with a trailing `…`. The full value is copied when `[<]` is pressed.
 
-### [Fetch] button
+### [Get Details] button
 
-Available in both simple edit mode and import mode. Located in the form footer alongside [Save] and [Cancel] (simple mode) or alone (import mode). Opens a context menu listing the catalogues currently linked to this game:
+Available in both simple edit mode and import mode. Located in the form footer, right-aligned to the second column. Navigates to the [Get from Catalogue screen](Get-From-Catalogue-Screen) in the Details flow.
 
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                    ┌──────────────────────────────┐                          │
-│                    │ Fetch from                   │                          │
-│                    │                              │                          │
-│                    │   > GameBase64               │                          │
-│                    │     MobyGames                │                          │
-│                    └──────────────────────────────┘                          │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-Selecting a catalogue fetches game details from that catalogue using the Pattern B async operation (see [User Experience](User-Experience)). On success, the imported column is populated with the fetched values and the breadcrumb updates to include the source. [Fetch] remains available after a fetch has been performed, allowing the user to re-fetch from the same or a different catalogue.
-
-If no catalogues are linked to the game, [Fetch] is disabled. When [Fetch] is focused, the bottom bar shows:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  No catalogues linked. Add a catalogue link to enable fetch.                 │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
+On return from a successful fetch, the second column is populated with the fetched values and the breadcrumb updates to include the source. [Get Details] remains available after a fetch, allowing the user to fetch again from the same or a different catalogue.
 
 ### [Save] / [Cancel]
 
@@ -258,34 +238,7 @@ Simple edit mode only.
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display fetch hints and validation errors<br/>
-
-When [Fetch] is focused and no catalogues are linked:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  No catalogues linked. Add a catalogue link to enable fetch.                 │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-While fetching:
-
-```
-├────────────────────────────────────────────────────────���─────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  Fetching from <Catalogue Name>…                                             │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-After a fetch error:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  Could not fetch from <Catalogue Name>. Check the ID and try again.          │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
+**Purpose:** Display validation errors<br/>
 
 After a validation error:
 

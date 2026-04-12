@@ -14,7 +14,6 @@ Manage game configuration and assets.
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │   GAME                                                                 │  │
 │  │ > Details                                                              │  │
-│  │   Catalogues                                                           │  │
 │  │   ROMs                                                                 │  │
 │  │   Snapshots                                                            │  │
 │  │                                                                        │  │
@@ -63,7 +62,6 @@ The DANGER ZONE group contains destructive or irreversible actions. It is render
 | Item                  | Group         | Behaviour                                                                                |
 |-----------------------|---------------|------------------------------------------------------------------------------------------|
 | Details               | GAME          | Navigate to the [Game Details Edit screen](Game-Details-Edit-Screen)                     |
-| Catalogues            | GAME          | Navigate to the [Game Catalogue Links screen](Game-Catalogue-Links-Screen)               |
 | ROMs                  | GAME          | Navigate to the [ROM List screen](ROM-List-Screen)                                       |
 | Snapshots             | GAME          | Navigate to the [Snapshot List screen](Snapshot-List-Screen) in manage mode              |
 | Cover Art             | MEDIA         | Navigate to the [Cover Art screen](Cover-Art-Screen)                                     |

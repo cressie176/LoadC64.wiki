@@ -11,7 +11,7 @@ Reached from the [Game Management screen](Game-Management-Screen). The left pane
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Screenshots                                          [Back]  │
+│  <Game Title> > Media > Screenshots                                  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ┌──────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
@@ -20,7 +20,7 @@ Reached from the [Game Management screen](Game-Management-Screen). The left pane
 │  │ ░░░░░░░░░░░░░░░░ │ │ └──────────────┘  └──────────────┘  └─────────────┘  │
 │  └──────────────────┘ │ ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
 │  Loading              │ │              │  │              │  │             │  │
-│  ┌──────────────────┐ │ │              │  │              │  │   [Add]     │  │
+│  ┌──────────────────┐ │ │              │  │              │  │             │  │
 │  │                  │ │ │              │  │              │  │             │  │
 │  │                  │ │ └──────────────┘  └──────────────┘  └─────────────┘  │
 │  │                  │ │                                                      │
@@ -33,7 +33,7 @@ Reached from the [Game Management screen](Game-Management-Screen). The left pane
 │  └──────────────────┘ │                                                      │
 │  Gameplay             │                                                      │
 │                                                                              │
-│  [Fetch]   [Save]   [Cancel]                                                 │
+│  [Save]   [Cancel]              [Get Media]                                  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -47,7 +47,7 @@ Reached from the [Game Management screen](Game-Management-Screen). The left pane
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > <Title> > Screenshots                                [Back]  │
+│  Import Games > <Title> > Media > Screenshots                        [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ┌──────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
@@ -56,7 +56,7 @@ Reached from the [Game Management screen](Game-Management-Screen). The left pane
 │  │ ░░░░░░░░░░░░░░░░ │ │ └──────────────┘  └──────────────┘  └─────────────┘  │
 │  └──────────────────┘ │ ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
 │  Loading              │ │              │  │              │  │             │  │
-│  ┌──────────────────┐ │ │              │  │              │  │   [Add]     │  │
+│  ┌──────────────────┐ │ │              │  │              │  │             │  │
 │  │                  │ │ │              │  │              │  │             │  │
 │  │                  │ │ └──────────────┘  └──────────────┘  └─────────────┘  │
 │  │                  │ │                                                      │
@@ -69,7 +69,7 @@ Reached from the [Game Management screen](Game-Management-Screen). The left pane
 │  └──────────────────┘ │                                                      │
 │  Gameplay             │                                                      │
 │                                                                              │
-│  [Fetch]   [Save]   [Cancel]                                                 │
+│  [Save]   [Cancel]              [Get Media]                                  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -82,8 +82,8 @@ Reached from the [Game Management screen](Game-Management-Screen). The left pane
 **Interactive:** [Back] CTA only<br/>
 **Purpose:** Identify the game and provide a back action<br/>
 
-- In standard mode the title is `<Game Title> > Screenshots`.
-- In import mode the title is `Import Games > <Title> > Screenshots`.
+- In standard mode the title is `<Game Title> > Media > Screenshots`.
+- In import mode the title is `Import Games > <Title> > Media > Screenshots`.
 - See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
 
 ### [Back] CTA
@@ -120,9 +120,9 @@ The left panel shows a preview of the current assignment for each slot. When the
 
 A 3-column grid of thumbnail images to the right of the divider. Candidates are shared across all three slots — the same grid is used regardless of which slot is current.
 
-Candidates fill the grid left-to-right, top-to-bottom. Only cells with an actual candidate image are shown — there are no empty placeholder cells. The [Add] cell appears immediately after the last candidate and always remains last.
+Candidates fill the grid left-to-right, top-to-bottom. Only cells with an actual candidate image are shown — there are no empty placeholder cells.
 
-The grid holds a maximum of 8 candidate images. Once 8 candidates are present, [Add] is shown but disabled.
+The grid holds a maximum of 8 candidate images.
 
 Thumbnails are displayed at the screenshot aspect ratio (1280 × 800). See [Media](Media) for expected dimensions.
 
@@ -130,7 +130,7 @@ Regardless of the source image dimensions, Load!64 resizes the selected image to
 
 ### Context Menu
 
-Only available on candidate thumbnails (not the [Add] cell). Opens a menu overlay:
+Only available on candidate thumbnails. Opens a menu overlay:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -144,71 +144,33 @@ Only available on candidate thumbnails (not the [Add] cell). Opens a menu overla
 
 | Action | Behaviour                                                                                                                                                                   |
 |--------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Remove | Removes the candidate from the grid. No confirmation required. Focus moves to the next candidate in the grid; if the removed candidate was the last, focus moves to the new last candidate; if the grid is now empty, focus moves to [Add]. |
+| Remove | Removes the candidate from the grid. No confirmation required. Focus moves to the next candidate in the grid; if the removed candidate was the last, focus moves to the new last candidate; if the grid is now empty, focus remains in the candidates panel. |
 
-### [Add]
+## [Get Media]
 
-Opens a choice overlay:
+Located in the actions row, left-aligned to the start of the candidates column. Opens a choice overlay:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                    ┌──────────────────────────────┐                          │
-│                    │ Add image                    │                          │
+│                    │ Get media                    │                          │
 │                    │                              │                          │
-│                    │   > From file                │                          │
+│                    │   > From catalogue           │                          │
 │                    │     From URL                 │                          │
+│                    │     From file                │                          │
 │                    └──────────────────────────────┘                          │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-- **From file** — opens the OS file picker. Multiple files may be selected at once; each selected file is added to the candidates grid.
-- **From URL** — navigates to the [Media Add screen](Media-Add-Screen) in URL mode.
-
-## [Fetch]
-
-Opens a context menu listing the catalogues currently linked to this game:
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                    ┌──────────────────────────────┐                          │
-│                    │ Fetch from                   │                          │
-│                    │                              │                          │
-│                    │   > GameBase64               │                          │
-│                    │     MobyGames                │                          │
-│                    └──────────────────────────────┘                          │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-Selecting a catalogue fetches screenshots from that catalogue and adds the results to the candidates grid. A single fetch may return multiple candidates. The fetch uses the Pattern B async operation (see [User Experience](User-Experience)). While fetching, the bottom bar shows a progress message.
+| Option          | Behaviour                                                                                              |
+|-----------------|--------------------------------------------------------------------------------------------------------|
+| From catalogue  | Navigates to the [Get from Catalogue screen](Get-From-Catalogue-Screen) in the Screenshots flow.       |
+| From URL        | Navigates to the [Get from URL screen](Get-From-URL-Screen) in the Screenshots context.                |
+| From file       | Navigates to the [Get from File screen](Get-From-File-Screen) in the Screenshots context.              |
 
 Because some catalogues do not distinguish between loading, title, and gameplay screenshots, all fetched images land in the shared candidates grid. The user visually identifies each image and assigns it to the appropriate slot.
 
-If no catalogues are linked to the game, [Fetch] is disabled. When [Fetch] is focused, the bottom bar shows:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  No catalogues linked. Add a catalogue link to enable fetch.                 │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-While fetching:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  Fetching from <Catalogue Name>…                                             │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-After a fetch error:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  Could not fetch from <Catalogue Name>. Check the ID and try again.          │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
+[Get Media] is disabled when 8 candidates are already present.
 
 ## [Save] / [Cancel]
 
@@ -221,11 +183,11 @@ In import mode, [Save] navigates to the [Import Controls screen](Import-Controls
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display fetch progress, errors, and hints<br/>
+**Purpose:** Structural consistency with other screens. No messages are shown on this screen.<br/>
 
 ## Navigation
 
-The screen has three focus regions: the **Slots** panel (left), the **Candidates** panel (right), and the **Actions** row ([Fetch] / [Save] / [Cancel]). Tab cycles between them and the [Back] CTA in the top bar.
+The screen has three focus regions: the **Slots** panel (left), the **Candidates** panel (right), and the **Actions** row ([Save] / [Cancel] / [Get Media]). Tab cycles between them and the [Back] CTA in the top bar.
 
 **Tab order:** Slots → Candidates → Actions → [Back] → Slots
 
@@ -246,10 +208,10 @@ The screen has three focus regions: the **Slots** panel (left), the **Candidates
 
 ### Actions row
 
-| Input        | Behaviour                                    |
-|--------------|----------------------------------------------|
-| Left / Right | Move focus between [Fetch], [Save], [Cancel] |
-| Enter        | Activate the focused action                  |
-| Tab          | Move focus to the [Back] CTA in the top bar  |
+| Input        | Behaviour                                             |
+|--------------|-------------------------------------------------------|
+| Left / Right | Move focus between [Save], [Cancel], [Get Media]      |
+| Enter        | Activate the focused action                           |
+| Tab          | Move focus to the [Back] CTA in the top bar           |
 
 Assigning a candidate to a slot does not automatically advance the current slot highlight. The user must move to the next slot manually via the Slots panel.
