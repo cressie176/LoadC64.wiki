@@ -89,10 +89,11 @@ In manage mode, selecting a row focuses it without taking action.
 
 ### SNAPSHOTS Context Menu (manage mode only)
 
-| Action        | Behaviour                                                                     |
-|---------------|-------------------------------------------------------------------------------|
-| Delete        | Opens a confirmation overlay before deleting the focused snapshot             |
-| Delete Others | Opens a confirmation overlay before deleting the other snapshots in the group |
+| Action            | Condition                                      | Behaviour                                                                          |
+|-------------------|------------------------------------------------|------------------------------------------------------------------------------------|
+| Delete            | Always shown                                   | Opens a confirmation overlay before deleting the focused snapshot                  |
+| Delete Others     | Only shown when the group has 2+ snapshots     | Opens a confirmation overlay before deleting all other snapshots in the group      |
+| Delete Subsequent | Only shown when the focused snapshot is not the last in the group | Opens a confirmation overlay before deleting all older snapshots in the group |
 
 Delete confirmation overlay:
 
@@ -115,12 +116,12 @@ Delete confirmation overlay:
 | Yes    | Delete the snapshot and its screenshot; return focus to SNAPSHOTS |
 | No     | Close the overlay and return focus to SNAPSHOTS                   |
 
-Delete confirmation overlay:
+Delete Others confirmation overlay:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                   ┌────────────────────────────────┐                         │
-│                   │ Delete <n> other snapshots(s)? │                         │
+│                   │ Delete <n> other snapshot(s)?  │                         │
 │                   │                                │                         │
 │                   │   > Yes                        │                         │
 │                   │     No                         │                         │
@@ -128,10 +129,28 @@ Delete confirmation overlay:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Option | Behaviour                                                                               |
-|--------|-----------------------------------------------------------------------------------------|
-| Yes    | Delete the other snapshot in the group and their screenshots; return focus to SNAPSHOTS |
-| No     | Close the overlay and return focus to SNAPSHOTS                                         |
+| Option | Behaviour                                                                                |
+|--------|------------------------------------------------------------------------------------------|
+| Yes    | Delete the other snapshots in the group and their screenshots; return focus to SNAPSHOTS |
+| No     | Close the overlay and return focus to SNAPSHOTS                                          |
+
+Delete Subsequent confirmation overlay:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│               ┌────────────────────────────────────────┐                     │
+│               │ Delete <n> subsequent snapshot(s)?     │                     │
+│               │                                        │                     │
+│               │   > Yes                                │                     │
+│               │     No                                 │                     │
+│               └────────────────────────────────────────┘                     │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Option | Behaviour                                                                                     |
+|--------|-----------------------------------------------------------------------------------------------|
+| Yes    | Delete all older snapshots in the group and their screenshots; return focus to SNAPSHOTS      |
+| No     | Close the overlay and return focus to SNAPSHOTS                                               |
 
 ### BOTTOM BAR
 
@@ -148,7 +167,7 @@ After deleting a snapshot:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-After deleting other snapshots:
+After deleting other snapshots (Delete Others or Delete Subsequent):
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
