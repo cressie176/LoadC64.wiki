@@ -1,5 +1,5 @@
 <div align="center">
-<img src="assets/Load64.png" alt="Load!64 Logo" width="200">
+<img src="assets/LoadC64.png" alt="Load!64 Logo" width="200">
 </div>
 
 **[Home](Home)**
@@ -14,8 +14,8 @@
 
 **Domain**
 
-- [Load!64 Configuration](Load64-Configuration)
-- [Machines](Machines)
+- [Load!64 Configuration](LoadC64-Configuration)
+- [Systems](Systems)
 - [Games](Games)
 - [ROMs](ROMs)
 - [Media](Media)
@@ -27,8 +27,7 @@
 - [Profiles](Profiles)
 - [Launch Configuration](Launch-Configuration)
 - [Game Controls](Game-Controls)
-- [Player Controls](Player-Controls)
-- [Control Assignments](Control-Assignments)
+- [Controller Control Assignments](Controller-Control-Assignments)
 - [Controller Families](Controller-Families)
 - [Controllers](Controllers)
 - [Controller Controls](Controller-Controls)
@@ -135,7 +134,7 @@
 
 - [Admin Hub Screen](Admin-Hub-Screen)
 - [General Settings Screen](General-Settings-Screen)
-- [Load!64 Catalogue Update Screen](Load64-Catalogue-Update-Screen)
+- [Load!64 Catalogue Update Screen](LoadC64-Catalogue-Update-Screen)
 - [Binary List Screen](Binary-List-Screen)
 - [Binary Edit Screen](Binary-Edit-Screen)
 - [Binary Discover Screen](Binary-Discover-Screen)

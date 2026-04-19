@@ -19,7 +19,7 @@ When adding a new mapping:
 │  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │                   ┌─────────────────────────────────────────────────┐  │  │
-│  │  Machine Key      │ —                                            \/ │  │  │
+│  │  System Key       │ —                                            \/ │  │  │
 │  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │  [Save]   [Cancel]                                                     │  │
@@ -45,7 +45,7 @@ When editing an existing mapping:
 │  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │                   ┌─────────────────────────────────────────────────┐  │  │
-│  │  Machine Key      │ RUN/STOP                                     \/ │  │  │
+│  │  System Key       │ RUN/STOP                                     \/ │  │  │
 │  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │  [Save]   [Cancel]                                                     │  │
@@ -75,7 +75,7 @@ When editing an existing mapping:
 **Type:** Form<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Purpose:** Select the host key and the machine key it maps to<br/>
+**Purpose:** Select the host key and the system key it maps to<br/>
 
 Fields are pre-populated when editing an existing mapping, or unset when adding a new one.
 
@@ -85,9 +85,9 @@ Dropdown of available host keys displayed using their human-readable labels (e.g
 
 When adding a new mapping, host keys already mapped by the current owner are excluded from the dropdown. When editing an existing mapping, the current host key remains available.
 
-#### Machine Key
+#### System Key
 
-Dropdown of all machine keys displayed using their human-readable labels (e.g. `RUN/STOP`, `CRSR LEFT`, `C=`). This is the machine key that VICE will register. Keys are listed in five groups: Special Keys, Function Keys, Letter Keys, Number Keys, Symbol Keys.
+Dropdown of all system keys displayed using their human-readable labels (e.g. `RUN/STOP`, `CRSR LEFT`, `C=`). This is the system key that VICE will register. Keys are listed in five groups: Special Keys, Function Keys, Letter Keys, Number Keys, Symbol Keys.
 
 ### [Save] / [Cancel]
 
@@ -120,4 +120,4 @@ After a validation error:
 | Name        | Type     | Required | Notes                    |
 |-------------|----------|----------|--------------------------|
 | Host Key    | Dropdown | Yes      | Must be selected.        |
-| Machine Key | Dropdown | Yes      | Must be selected.        |
+| System Key  | Dropdown | Yes      | Must be selected.        |

@@ -13,7 +13,7 @@ Load!64 addresses the complexity of bridging modern gaming controllers with C64 
 
 ## Getting Started
 
-1. **[Load!64 Configuration](Load64-Configuration)** - Configure VICE binaries and data directories
+1. **[Load!64 Configuration](LoadC64-Configuration)** - Configure VICE binaries and data directories
 2. **[Controller Families](Controller-Families)** - Define reusable templates for controller brands or series
 3. **[Controllers](Controllers)** - Set up specific controller devices
 4. **[Controller Controls](Controller-Controls)** - Button and axis mappings for controller families and controllers
@@ -34,7 +34,7 @@ This separation makes controller mappings predictable, portable, and maintainabl
 
 ### Game Features
 
-- **[Machines](Machines)** - Supported Commodore platforms and VICE binaries
+- **[Systems](Systems)** - Supported Commodore platforms and VICE binaries
 - **[Games](Games)** - Game library entries with metadata, media, and launch configuration
 - **[ROMs](ROMs)** - ROM sets and multi-disk support with runtime swapping
 - **[Media](Media)** - Screenshots and game artwork
@@ -42,9 +42,8 @@ This separation makes controller mappings predictable, portable, and maintainabl
 
 ### Controls & Configuration
 
-- **[Game Controls](Game-Controls)** - Named inputs a game exposes for controller mapping
-- **[Player Controls](Player-Controls)** - Assignment of game controls to players and joystick ports
-- **[Control Assignments](Control-Assignments)** - Physical controller button bindings for game and player controls
+- **[Game Controls](Game-Controls)** - Named inputs a game exposes for controller mapping, including per-player controls
+- **[Controller Control Assignments](Controller-Control-Assignments)** - Physical controller button bindings for game and player controls
 - **[Profiles](Profiles)** - Reusable launch configuration shared across games
 - **[Launch Configuration](Launch-Configuration)** - Per-game emulator settings, controller assignments, and VICE arguments
 - **[VICE Arguments](Vice-Arguments)** - VICE command line arguments defined on profiles and launch configurations

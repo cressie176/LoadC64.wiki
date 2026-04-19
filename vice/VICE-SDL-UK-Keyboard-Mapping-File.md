@@ -39,8 +39,8 @@ Where:
 |--------|---------|----------------------------------|
 | `0x0000` | `0`   | No shift                         |
 | `0x0001` | `1`   | Combined with shift              |
-| `0x0002` | `2`   | Left shift on emulated machine   |
-| `0x0004` | `4`   | Right shift on emulated machine  |
+| `0x0002` | `2`   | Left shift on emulated system    |
+| `0x0004` | `4`   | Right shift on emulated system   |
 | `0x0008` | `8`   | Key may be shifted or not        |
 | `0x0010` | `16`  | Deshift key                      |
 | `0x0020` | `32`  | Another definition follows       |
@@ -50,8 +50,8 @@ Where:
 | `0x0400` | `1024` | Host Ctrl required              |
 | `0x0800` | `2048` | Combined with CBM               |
 | `0x1000` | `4096` | Combined with Ctrl              |
-| `0x2000` | `8192` | Left CBM on emulated machine    |
-| `0x4000` | `16384` | Left Ctrl on emulated machine  |
+| `0x2000` | `8192` | Left CBM on emulated system     |
+| `0x4000` | `16384` | Left Ctrl on emulated system   |
 
 
 ## 2.3 Negative Row Values

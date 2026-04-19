@@ -14,7 +14,7 @@ When the owner is a launch configuration (can inherit from profiles):
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │   Host Key         Machine Key     Source                              │  │
+│  │   Host Key         System Key      Source                              │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > Esc              RUN/STOP        —                                   │  │
 │  │   Left Arrow       CRSR LEFT       —                                   │  │
@@ -36,7 +36,7 @@ When the owner is a profile (no inheritance; Source column is omitted):
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │   Host Key         Machine Key                                         │  │
+│  │   Host Key         System Key                                          │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > Esc              RUN/STOP                                            │  │
 │  │   Left Arrow       CRSR LEFT                                           │  │
@@ -94,7 +94,7 @@ Returns to the previous screen.
 
 Each row shows:
 - Host Key — the physical key pressed (e.g. `Esc`, `Left Arrow`)
-- Machine Key — the machine key it maps to (e.g. `RUN/STOP`, `CRSR LEFT`)
+- System Key — the system key it maps to (e.g. `RUN/STOP`, `CRSR LEFT`)
 - Source (launch configuration owners only): `—` if defined on the current owner, or `<Name> (Profile)` if inherited. Omitted when the owner is a profile, as profiles have no parent to inherit from.
 
 Selecting a row owned by the current owner navigates to the [Key Mapping Edit screen](Key-Mapping-Edit-Screen) pre-populated with its values.

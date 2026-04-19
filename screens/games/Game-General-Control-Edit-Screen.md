@@ -1,6 +1,6 @@
 ## Primary Purpose
 
-Add or edit a general control for a game, including its machine input and host input assignments.
+Add or edit a general control for a game, including its system input and host input assignments.
 
 ## Secondary Purpose
 
@@ -23,7 +23,7 @@ When adding a new control:
 │  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │                   ┌─────────────────────────────────────────────────┐  │  │
-│  │  Machine Input    │ —                                            \/ │  │  │
+│  │  System Input     │ —                                            \/ │  │  │
 │  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │                   ┌──────────────────────────────────┐                 │  │
@@ -53,7 +53,7 @@ When editing an existing control:
 │  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │                   ┌─────────────────────────────────────────────────┐  │  │
-│  │  Machine Input    │ F1                                           \/ │  │  │
+│  │  System Input     │ F1                                           \/ │  │  │
 │  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │                   ┌──────────────────────────────────┐                 │  │
@@ -79,7 +79,7 @@ When editing an existing control:
 **Type:** Form<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Purpose:** Define the control description, machine input, and host input assignments<br/>
+**Purpose:** Define the control description, system input, and host input assignments<br/>
 
 Fields are pre-populated when editing an existing control, or empty when adding a new one.
 
@@ -87,12 +87,12 @@ Fields are pre-populated when editing an existing control, or empty when adding 
 
 Free-text label describing what this control does (e.g. `Start 1 Player`, `Pause`). Shown to the user on the Game Controls screen.
 
-#### Machine Input
+#### System Input
 
 Dropdown of all available inputs, listed in groups:
 
 1. **Joystick actions** — `Up`, `Down`, `Left`, `Right`, `Fire`, `Space`. Only actions not already used by another general control for this game are shown.
-2. **Machine keys** — all machine keys in human-readable form, sub-grouped as Special Keys, Function Keys, Letter Keys, Number Keys, Symbol Keys (e.g. `F1`, `RUN/STOP`, `.`). Only keys not already used by another general control for this game are shown.
+2. **System keys** — all system keys in human-readable form, sub-grouped as Special Keys, Function Keys, Letter Keys, Number Keys, Symbol Keys (e.g. `F1`, `RUN/STOP`, `.`). Only keys not already used by another general control for this game are shown.
 
 #### Host Input
 
@@ -155,4 +155,4 @@ After a validation error:
 | Name          | Type     | Required | Notes                                                                           |
 |---------------|----------|----------|---------------------------------------------------------------------------------|
 | Description   | String   | Yes      | Must not be empty.                                                              |
-| Machine Input | Dropdown | Yes      | Must be selected. Must not duplicate an existing general control for this game. |
+| System Input  | Dropdown | Yes      | Must be selected. Must not duplicate an existing general control for this game. |

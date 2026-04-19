@@ -55,7 +55,7 @@ generated_at = "2026-04-04T00:00:00Z"
 One file per abstract game. Each file contains the game metadata, known third-party catalogue IDs, and all known ROMSets for the game.
 
 ```toml
-load64_global_id = "abc123"
+LoadC64_global_id = "abc123"
 title = "The Last Ninja"
 publisher = "System 3"
 year = 1987
@@ -98,7 +98,7 @@ sha1 = "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
 
 | Field                  | Type    | Required | Description                                                      |
 |------------------------|---------|----------|------------------------------------------------------------------|
-| `load64_global_id`     | string  | yes      | Permanent unique identifier for this abstract game               |
+| `LoadC64_global_id`    | string  | yes      | Permanent unique identifier for this abstract game               |
 | `title`                | string  | yes      | Display title of the game                                        |
 | `publisher`            | string  | no       | Publisher name                                                   |
 | `year`                 | integer | no       | Year of release                                                  |
@@ -122,20 +122,20 @@ Optional map of third-party catalogue keys to their identifiers for this game.
 
 One entry per known ROMSet for this game. Many ROMSets may map to the same abstract game (e.g. PAL release, NTSC release, trained crack).
 
-| Field   | Type   | Required | Description                                                 |
-|---------|--------|----------|-------------------------------------------------------------|
-| `rsid`  | string | yes      | ROMSet ID — SHA-256 derived from the ROM file hashes        |
+| Field   | Type   | Required | Description                                                |
+|---------|--------|----------|------------------------------------------------------------|
+| `rsid`  | string | yes      | ROMSet ID — SHA-256 derived from the ROM file hashes       |
 | `label` | string | yes      | Human-readable label for this variant (e.g. "PAL release") |
 
 #### [[romsets.roms]]
 
 One entry per ROM file in the ROMSet.
 
-| Field   | Type    | Required | Description                                                  |
-|---------|---------|----------|--------------------------------------------------------------|
+| Field   | Type    | Required | Description                                                 |
+|---------|---------|----------|-------------------------------------------------------------|
 | `label` | string  | yes      | Human-readable label for this ROM (e.g. "Disk 1", "Side A") |
-| `order` | integer | yes      | Playback order (1-based)                                     |
-| `sha1`  | string  | yes      | SHA-1 hash of the ROM file contents                          |
+| `order` | integer | yes      | Playback order (1-based)                                    |
+| `sha1`  | string  | yes      | SHA-1 hash of the ROM file contents                         |
 
 ---
 
@@ -144,17 +144,17 @@ One entry per ROM file in the ROMSet.
 The filename (without extension) follows the same slugification rules as local game folders, replacing the rsid suffix with the Load!64 Global ID:
 
 ```
-<sort-title-slug>--<publisher-slug>--<year>--<load64-global-id>
+<sort-title-slug>--<publisher-slug>--<year>--<LoadC64-global-id>
 ```
 
 Publisher and year are omitted when not set, matching the local convention:
 
-| title           | publisher | year | load64_global_id | filename                                      |
-|-----------------|-----------|------|------------------|-----------------------------------------------|
-| The Last Ninja  | System 3  | 1987 | abc123           | `last-ninja-the--system-3--1987--abc123.toml` |
-| Atic Atac       | Ultimate  | 1983 | def456           | `atic-atac--ultimate--1983--def456.toml`      |
-| Kung-Fu Master  |           |      | ghi789           | `kung-fu-master--ghi789.toml`                 |
-| 1942            | Capcom    | 1985 | jkl012           | `1942--capcom--1985--jkl012.toml`             |
+| title           | publisher | year | LoadC64_global_id | filename                                      |
+|-----------------|-----------|------|-------------------|-----------------------------------------------|
+| The Last Ninja  | System 3  | 1987 | abc123            | `last-ninja-the--system-3--1987--abc123.toml` |
+| Atic Atac       | Ultimate  | 1983 | def456            | `atic-atac--ultimate--1983--def456.toml`      |
+| Kung-Fu Master  |           |      | ghi789            | `kung-fu-master--ghi789.toml`                 |
+| 1942            | Capcom    | 1985 | jkl012            | `1942--capcom--1985--jkl012.toml`             |
 
 The file lives in the subdirectory named after the first character of the slug (`a`–`z`, or `0-9` for digits).
 

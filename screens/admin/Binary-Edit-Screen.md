@@ -1,6 +1,6 @@
 ## Primary Purpose
 
-Set or clear the VICE binary path for a specific machine platform.
+Set or clear the VICE binary path for a specific system platform.
 
 ## Main Screen Design
 
@@ -52,7 +52,7 @@ When no path is configured:
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Identify the machine platform being configured<br/>
+**Purpose:** Identify the system platform being configured<br/>
 
 ### FORM
 
@@ -63,7 +63,7 @@ When no path is configured:
 
 Pre-populated with the current path if configured, or empty if not. Can be typed directly or selected via the OS file picker opened by [Browse].
 
-Leaving the field empty and saving clears the configured path, setting the machine to `Not configured`.
+Leaving the field empty and saving clears the configured path, setting the system to `Not configured`.
 
 ### [Save] / [Cancel]
 

@@ -321,7 +321,7 @@ PC PC
 |-------|-----------------------------------|
 | PC    | Current program counter (2 bytes) |
 
-**Effect**: Restores complete machine state, emulator paused in monitor mode. Use Exit (0xaa) to resume.
+**Effect**: Restores complete system state, emulator paused in monitor mode. Use Exit (0xaa) to resume.
 
 **Minimum VICE version**: 3.5
 

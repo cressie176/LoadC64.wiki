@@ -27,7 +27,7 @@ When all settings are configured:
 │  │                     └─────────────────────────────────────┘            │  │
 │  │                                                                        │  │
 │  │                     ┌───────────────────────────────────────────────┐  │  │
-│  │  Catalogue URL      │ https://github.com/load64/catalogue/rel…_     │  │  │
+│  │  Catalogue URL      │ https://github.com/LoadC64/catalogue/rel…_     │  │  │
 │  │                     └───────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │  Show Splashscreen  [On]                                               │  │
@@ -93,7 +93,7 @@ When no catalogue URL is configured:
 **Interactive:** Yes<br/>
 **Purpose:** Edit all application-level settings in one place<br/>
 
-Fields are pre-populated with current values when already configured. Games Directory defaults to `~/Documents/Load64/games` if not yet configured.
+Fields are pre-populated with current values when already configured. Games Directory defaults to `~/Documents/LoadC64/games` if not yet configured.
 
 ### Games Directory
 

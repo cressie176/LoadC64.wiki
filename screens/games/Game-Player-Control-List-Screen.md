@@ -48,13 +48,13 @@ Returns to the previous screen.
 **Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** Fixed (joystick action controls first in default order, then machine key controls alphabetically by key label)<br/>
+**Order:** Fixed (joystick action controls first in default order, then system key controls alphabetically by key label)<br/>
 **Purpose:** View and edit control assignments for this player<br/>
 
 All game controls for this player are always shown, whether assigned or not. Each row shows:
 - Control description (e.g. `Move Up`, `Attack`, `Start 1 Player`)
 - Controller button labels — all assigned canonical buttons comma-separated (e.g. `Button South, Button West`); shown as `—` if none
-- Keyboard key label — the assigned machine key if any (e.g. `F1`, `Space`); shown as `—` if none
+- Keyboard key label — the assigned system key if any (e.g. `F1`, `Space`); shown as `—` if none
 
 Selecting a row opens the [Game Player Control Edit screen](Game-Player-Control-Edit-Screen) pre-populated with its current assignments.
 

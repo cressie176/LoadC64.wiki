@@ -96,7 +96,7 @@ Index of all Load!64 screens grouped by category.
 
 - [Admin Hub Screen](Admin-Hub-Screen) - Central access point for administration functions
 - [General Settings Screen](General-Settings-Screen) - Edit games directory, catalogue URL, and splash screen settings
-- [Load!64 Catalogue Update Screen](Load64-Catalogue-Update-Screen) - Download and import the latest Load!64 Catalogue
+- [Load!64 Catalogue Update Screen](LoadC64-Catalogue-Update-Screen) - Download and import the latest Load!64 Catalogue
 - [Binary List Screen](Binary-List-Screen) - View and configure VICE binary paths
 - [Binary Edit Screen](Binary-Edit-Screen) - Set or clear a specific VICE binary path
 - [Binary Discover Screen](Binary-Discover-Screen) - Discover VICE binary paths by scanning a supplied directory

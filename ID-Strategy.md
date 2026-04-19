@@ -36,7 +36,7 @@ Load!64 Local ID      one per library entry, allocated on import
 | ROM Hash          | ROM file       | Computed locally  | Identify a specific ROM file by content        |
 | ROMSet ID (rsid)  | ROM collection | Computed locally  | Identify a specific variant or multi-disk set  |
 | Load!64 Global ID | Catalogue      | Load!64 Catalogue | Identify the abstract game across all variants |
-| Load!64 Local ID  | Installation   | Allocated locally | Identify a library entry on this machine       |
+| Load!64 Local ID  | Installation   | Allocated locally | Identify a library entry on this system        |
 
 ## 3. ROM Hash
 
@@ -77,7 +77,7 @@ The Load!64 Catalogue associates each Load!64 Global ID with identifiers from th
 
 ## 6. Load!64 Local ID
 
-The rsid is a 64-character hex string — precise and stable, but unwieldy for day-to-day use. The Load!64 Local ID is a positive integer allocated on import, incrementing with each new game added to the library. It has no meaning outside the local machine.
+The rsid is a 64-character hex string — precise and stable, but unwieldy for day-to-day use. The Load!64 Local ID is a positive integer allocated on import, incrementing with each new game added to the library. It has no meaning outside the local system.
 
 ## 7. Folder Naming
 
@@ -93,6 +93,6 @@ For example:
 last-ninja-the-1987--a3f9c2d1/
 ```
 
-The short rsid provides sufficient uniqueness for a personal library while remaining readable. It is content-derived, so it is stable across machines for the same ROM collection.
+The short rsid provides sufficient uniqueness for a personal library while remaining readable. It is content-derived, so it is stable across systems for the same ROM collection.
 
 The folder path (relative to the games directory) is stored in the database. Load!64 uses this stored path to locate game assets. The folder name itself has no special meaning to Load!64 after import — it is not parsed or validated at runtime.

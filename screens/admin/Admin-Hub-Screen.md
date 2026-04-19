@@ -74,7 +74,7 @@ The DANGER ZONE group contains destructive or irreversible actions. It is render
 | Profiles                    | GAMING CONFIGURATION | Navigate to the [Profile List screen](Profile-List-Screen)                                       |
 | Compilations                | GAMING CONFIGURATION | Navigate to the [Compilation List screen](Compilation-List-Screen)                               |
 | Import Games                | TOOLS                | Navigate to the [Import Games screen](Import-Games-Screen)                                       |
-| Update Load!64 Catalogue    | TOOLS                | Navigate to the [Load!64 Catalogue Update screen](Load64-Catalogue-Update-Screen)                |
+| Update Load!64 Catalogue    | TOOLS                | Navigate to the [Load!64 Catalogue Update screen](LoadC64-Catalogue-Update-Screen)                |
 | Audit                       | TOOLS                | Navigate to the [Audit screen](Audit-Screen)                                                     |
 | Quit Load!64                | DANGER ZONE          | Opens the Quit confirmation overlay                                                               |
 

@@ -39,7 +39,7 @@ Controller Button => Canonical Control                   Game Control => Canonic
 └────────────────────────┬────────────────────────┘      │   description = "Attack"                │
                          │                               │                                         │
                          ▼                               │ GameControl                             │
-┌─────────────────────────────────────────────────┐      │   machine_key = "space"                 │
+┌─────────────────────────────────────────────────┐      │   system_key = "space"                  │
 │ Layer 2: OS / Driver                            │      │   description = "Pick Up / Drop"        │
 │                                                 │      └────────────────────┬────────────────────┘
 │ Device GUID: 030000005e040000...                │                           │
@@ -159,9 +159,9 @@ These parameters can be configured via VICE command line arguments (e.g., `-joyt
 
 Load!64 is responsible for the stable, emulator-independent representation of both controllers and games.
 
-**Controllers** are modelled through [Controller Families](Controller-Families) and [Controllers](Controllers). A controller family defines the canonical button names and OS event identifiers for a brand or series. Individual controllers can override specific events where the driver reports them differently. Load!64 uses a fixed set of [canonical control names](Control-Assignments#2-canonical-control-names) to represent controller inputs in an emulator-independent way.
+**Controllers** are modelled through [Controller Families](Controller-Families) and [Controllers](Controllers). A controller family defines the canonical button names and OS event identifiers for a brand or series. Individual controllers can override specific events where the driver reports them differently. Load!64 uses a fixed set of [canonical control names](Controller-Control-Assignments#2-canonical-control-names) to represent controller inputs in an emulator-independent way.
 
-**Games** are modelled through [Games](Games), [Game Controls](Game-Controls), [Players](Player-Controls), and [Launch Configurations](Launch-Configuration). A game's controls are defined as either joystick actions (e.g. `fire`, `up`) or machine keys (e.g. `f1`, `space`). Players define which joystick ports a game uses. [Control Assignments](Control-Assignments) map canonical controller buttons to game controls, allowing the same physical button to mean different things in different games.
+**Games** are modelled through [Games](Games), [Game Controls](Game-Controls), and [Launch Configurations](Launch-Configuration). A game's controls are defined as either joystick actions (e.g. `fire`, `up`) or system keys (e.g. `f1`, `space`). Players define which joystick ports a game uses. [Controller Control Assignments](Controller-Control-Assignments) map canonical controller buttons to game controls, allowing the same physical button to mean different things in different games.
 
 **Profiles** define reusable launch settings — autosave schedules, VICE arguments, key remappings, environment variables, and controller assignments — that can be shared across multiple games. See [Profiles](Profiles) for details. A [Launch Configuration](Launch-Configuration) ties everything together for a specific game, referencing profiles and defining any game-specific overrides.
 
@@ -194,7 +194,7 @@ Load!64 generates VJM (VICE Joystick Mapping) files at launch time based on the 
 
 ### 6.4. Key Remapping
 
-Some games use Commodore-specific keys (`RUN/STOP`, `RESTORE`, `C=`) or unconventional key bindings that are awkward on a modern keyboard. Load!64 generates a keyboard mapping file (`.kvm`) at launch time to remap host keys to machine keys as defined in the game's [Key Mappings](Key-Mappings). This allows, for example, `Escape` to act as `RUN/STOP` or `Left Arrow` to act as `CRSR LEFT` without the user having to reconfigure VICE manually.
+Some games use Commodore-specific keys (`RUN/STOP`, `RESTORE`, `C=`) or unconventional key bindings that are awkward on a modern keyboard. Load!64 generates a keyboard mapping file (`.kvm`) at launch time to remap host keys to system keys as defined in the game's [Key Mappings](Key-Mappings). This allows, for example, `Escape` to act as `RUN/STOP` or `Left Arrow` to act as `CRSR LEFT` without the user having to reconfigure VICE manually.
 
 ### 6.5. Disk Swapping
 

@@ -4,7 +4,7 @@ View and manage the general controls for a game.
 
 ## Secondary Purpose
 
-General controls are machine key controls that apply regardless of player — typically meta-actions such as starting the game, pausing, or selecting options.
+General controls are system key controls that apply regardless of player — typically meta-actions such as starting the game, pausing, or selecting options.
 
 ## Main Screen Design
 
@@ -68,7 +68,7 @@ Navigates to the [Game General Control Edit screen](Game-General-Control-Edit-Sc
 All general controls are always shown, whether assigned or not. Each row shows:
 - Control description (e.g. `Start 1 Player`, `Pause`)
 - Controller button labels — all assigned canonical buttons comma-separated; shown as `—` if none
-- Keyboard key label — the assigned machine key if any; shown as `—` if none
+- Keyboard key label — the assigned system key if any; shown as `—` if none
 
 Selecting a row opens the [Game General Control Edit screen](Game-General-Control-Edit-Screen) pre-populated with its current assignments.
 

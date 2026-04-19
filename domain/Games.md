@@ -2,7 +2,7 @@
 ```
 ┌─────────────────────────────┐                                                                                   ┌───────────────────────────────┐
 │                             │╲                                                                                 ╱│                               │
-│           Machine           │──┼────────────────────┐                                   ┌─────────────────────○─│   ThirdPartyCatalogueEntry    │
+│           System            │──┼────────────────────┐                                   ┌─────────────────────○─│   ThirdPartyCatalogueEntry    │
 │                             │╱                      │                                   │                      ╲│                               │
 └─────────────────────────────┘                       │                                   │                       └───────────────────────────────┘
                                                       ○                                   │
@@ -116,7 +116,7 @@ The rsid suffix ensures uniqueness even when all other parts are identical. The 
 | title                | text              |     |    |          |        | Human-readable display title (e.g. `"The Last Ninja"`).                                  |
 | sort_title           | text              |     |    |          |        | Article-normalised title. Derived by the application from `title`; not user-facing.      |
 | sort_key             | text              |     |    |          | yes    | Generated column combining `sort_title`, `publisher`, `year`, `colour_encoding`, rsid.   |
-| slug                 | text              |     |    |          | yes    | Unique identifier and folder name (e.g. `last-ninja-the--system-3--1987--b4e8f1c2`).    |
+| slug                 | text              |     |    |          | yes    | Unique identifier and folder name (e.g. `last-ninja-the--system-3--1987--b4e8f1c2`).     |
 | year                 | integer           |     |    | yes      |        | Year of original publication.                                                            |
 | publisher            | text              |     |    | yes      |        | Name of the original publisher.                                                          |
 | colour_encoding      | colour_encodings  |     |    |          |        | The TV colour encoding standard the game requires.                                       |
@@ -148,7 +148,7 @@ Computed arguments are generated at launch time from `colour_encoding` and `true
 
 ## 5. Import Defaults
 
-The number of [Player](Player-Controls) records created at import is determined by the game's `multiplayer_mode` as supplied by the Load!64 Catalogue. The player count is not stored on the Game entity — it is derived from the Player records.
+The number of [Player](Game-Controls) records created at import is determined by the game's `multiplayer_mode` as supplied by the Load!64 Catalogue. The player count is not stored on the Game entity — it is derived from the Player records.
 
 | multiplayer_mode  | Players created |
 |-------------------|-----------------|

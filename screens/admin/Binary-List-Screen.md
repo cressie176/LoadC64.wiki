@@ -50,7 +50,7 @@ Navigates to the [Binary Discover screen](Binary-Discover-Screen).
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
 **Order:** Fixed — Commodore 64, C64 DTV, Commodore 128, VIC-20, Commodore Plus/4, Commodore PET, CBM-II, CBM 5x0, SuperCPU 64<br/>
-**Purpose:** View and edit the binary path for each supported machine (and potentially other binaries in future)<br/>
+**Purpose:** View and edit the binary path for each supported system (and potentially other binaries in future)<br/>
 
 Each row shows:
 - Binary name
