@@ -118,7 +118,7 @@ Optional map of third-party catalogue keys to their identifiers for this game.
 | `csdb`       | CSDb       |
 | `tosec`      | TOSEC      |
 
-#### [[romsets]]
+#### [romsets]
 
 One entry per known ROMSet for this game. Many ROMSets may map to the same abstract game (e.g. PAL release, NTSC release, trained crack).
 
@@ -127,7 +127,7 @@ One entry per known ROMSet for this game. Many ROMSets may map to the same abstr
 | `rsid`  | string | yes      | ROMSet ID — SHA-256 derived from the ROM file hashes       |
 | `label` | string | yes      | Human-readable label for this variant (e.g. "PAL release") |
 
-#### [[romsets.roms]]
+#### [romsets.roms]
 
 One entry per ROM file in the ROMSet.
 
