@@ -128,9 +128,29 @@ Only available on a slot image (when one is assigned). Opens a menu overlay:
 
 Where `<Slot>` is the slot label: `Loading`, `Title`, or `Gameplay` — e.g. `Delete Loading image`.
 
-| Action               | Behaviour                                                                  |
-|----------------------|----------------------------------------------------------------------------|
-| Delete `<Slot>` image | Clears the assignment for the slot. The slot area becomes empty. No confirmation required. |
+| Action                | Behaviour                                                           |
+|-----------------------|---------------------------------------------------------------------|
+| Delete `<Slot>` image | Opens a confirmation overlay before clearing the slot assignment.   |
+
+Confirmation overlay:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Delete <Slot> image?         │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+Where `<Slot>` is the slot label: `Loading`, `Title`, or `Gameplay` — e.g. `Delete Loading image?`.
+
+| Option | Behaviour                                                        |
+|--------|------------------------------------------------------------------|
+| Yes    | Clears the assignment for the slot. The slot area becomes empty. |
+| No     | Closes the overlay. The slot assignment is unchanged.            |
 
 ## Right Panel — Candidates
 
