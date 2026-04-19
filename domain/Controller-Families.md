@@ -1,10 +1,10 @@
 ## 1. Overview
 ```
-┌───────────────────────────────┐               ┌────────────────────────────────────────────────────────────────────────────┐
-│                               │              ╱│                                                                            │
-│       ControllerFamily        │─────────────○─│                             ControllerControl                              │
-│                               │              ╲│                                                                            │
-├───────────────────────────────┤               └────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────┐               ┌───────────────────────────────┐
+│                               │              ╱│                               │
+│       ControllerFamily        │─────────────○─│       ControllerControl       │
+│                               │              ╲│                               │
+├───────────────────────────────┤               └───────────────────────────────┘
 │ id: integer [pk]              │
 │ name: text [required, unique] │
 │ default: boolean [required]   │
@@ -14,11 +14,11 @@
                 │
                 ○
                ╱│╲
-    ┌────────────────────────┐
-    │                        │
-    │   EnvironmentVariable  │
-    │                        │
-    └────────────────────────┘
+    ┌───────────────────────┐
+    │                       │
+    │  EnvironmentVariable  │
+    │                       │
+    └───────────────────────┘
 ```
 
 A controller family defines a reusable template for a brand or series of controllers that share common characteristics. It captures the human-readable names for each control (e.g. `"A"`, `"Left Trigger"`), their canonical LoadC64 names, and the OS event identifiers used to detect input.

@@ -1,14 +1,37 @@
 ## 1. Overview
 
 ```
-┌───────────────────────────────┐             ┌───────────────────────────────────────────────────────────────────┐            ┌───────────────────────────────┐
-│                               │╲           ╱│                                                                   │╲          ╱│                               │
-│             Game              │─○─────────○─│                      GameCompilationEntry                         │─○────────○─│        GameCompilation        │
-│                               │╱           ╲│                                                                   │╱          ╲│                               │
-└───────────────────────────────┘             ├───────────────────────────────────────────────────────────────────┤            ├───────────────────────────────┤
-                                              │ game_id: integer [pk, fk(Game), unique(1)]                        │            │ id: integer [pk]              │
-                                              │ game_compilation_id: integer [pk, fk(GameCompilation), unique(1)] │            │ name: text [unique, required] │
-                                              └───────────────────────────────────────────────────────────────────┘            └───────────────────────────────┘
+┌───────────────────────────────┐
+│                               │
+│        GameCompilation        │
+│                               │
+├───────────────────────────────┤
+│ id: integer [pk]              │
+│ name: text [unique, required] │
+└───────────────────────────────┘
+                ┼                
+                │                
+                ○                
+               ╱│╲               
+┌───────────────────────────────┐
+│                               │
+│     GameCompilationEntry      │
+│                               │
+├───────────────────────────────┤
+│ id: integer [pk]              │
+│ game_id: integer [fk]         │
+│ game_compilation_id: integer  │
+└───────────────────────────────┘
+               ╲│╱               
+                ○                
+                │                
+                │                
+                ┼                
+┌───────────────────────────────┐
+│                               │
+│             Game              │
+│                               │
+└───────────────────────────────┘
 ```
 
 Compilations are user-defined named collections of games, used to organise and filter the library. A game may belong to zero or more compilations, and a compilation may contain zero or more games. Games within a compilation are sorted alphabetically by the game's `sort_title`.
@@ -28,8 +51,9 @@ In addition to user-defined compilations, LoadC64 provides a built-in `"All Game
 
 | Field               | Type    | PK  | FK                  | Nullable | Unique | Description                      |
 |---------------------|---------|-----|---------------------|----------|--------|----------------------------------|
-| game_id             | integer | yes | Game.id             |          | 1      | Reference to the game.           |
-| game_compilation_id | integer | yes | GameCompilation.id  |          | 1      | Reference to the compilation.    |
+| id                  | integer | yes |                     |          |        | Surrogate primary key.                                                                                           |
+| game_id             | integer |     | Game.id             |          | 1      | Reference to the game.           |
+| game_compilation_id | integer |     | GameCompilation.id  |          | 1      | Reference to the compilation.    |
 
 ## 4. Example
 
