@@ -15,15 +15,25 @@ With profiles available:
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │ > [x] Fast Load                                                        │  │
-│  │   [x] Multiplayer                                                      │  │
 │  │   [ ] Adventure                                                        │  │
-│  │   [x] Default Profile                                                  │  │
+│  │   [x] Multiplayer                                                      │  │
+│  │                                                                        │  │
+│  │   [x] Default → Fast Load                                              │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 │  [Save]  [Cancel]                                                            │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+With a named profile highlighted that is already included implicitly via the Default row:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Included via default. Select explicitly to pin regardless of default.       │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -37,7 +47,7 @@ With no profiles available:
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > [x] Default Profile                                                  │  │
+│  │ > [x] Default → <default profile name>                                 │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 │  [Save]  [Cancel]                                                            │
@@ -60,15 +70,19 @@ The top bar contains no CTAs. [Cancel] in the form area is the sole way to leave
 **Type:** Multi-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** Default Profile first, then all other profiles alphabetically<br/>
+**Order:** Named profiles alphabetically, then a blank separator row, then the Default row last<br/>
 **Purpose:** Select which profiles are assigned to this game<br/>
 
-The first row is always **Default Profile**, followed by all other profiles in alphabetical order. Each row shows:
+Named profiles appear alphabetically at the top. A blank separator row visually separates them from the **Default** row, which is always last. Each row shows:
 
 - A checkbox indicating current pending state (`[x]` selected, `[ ]` unselected)
 - Profile name
 
-The Default Profile row reflects `inherit_default_profile` on the launch configuration. When checked, the default profile is applied automatically before any explicitly assigned profiles. When unchecked, it is not applied automatically.
+The Default row is labelled `Default → <name>` where `<name>` is the name of the profile currently marked as the default. This makes clear that it is a pointer — selecting it means "apply whatever the default profile is at launch time", not a specific named profile. If no default profile exists, the row is hidden.
+
+The Default row reflects `inherit_default_profile` on the launch configuration. When checked, the default profile is applied automatically before any explicitly assigned profiles. When unchecked, it is not applied automatically.
+
+A named profile that is also the current default can still be selected explicitly. Selecting it explicitly pins that profile regardless of whether the default changes in future. When the highlighted named profile is already included implicitly via the Default row, the bottom bar shows a tip explaining this distinction.
 
 Selecting any row toggles its pending state. No changes are saved until [Save] is activated.
 
@@ -81,10 +95,10 @@ Selecting any row toggles its pending state. No changes are saved until [Save] i
 
 **Focus regions and Tab order:** LIST → [Save] / [Cancel] → LIST
 
-| Region            | Entry focus                              |
-|-------------------|------------------------------------------|
-| LIST              | Default Profile (first row)              |
-| [Save] / [Cancel] | [Save]                                   |
+| Region            | Entry focus                                        |
+|-------------------|----------------------------------------------------|
+| LIST              | First named profile (or Default row if none exist) |
+| [Save] / [Cancel] | [Save]                                             |
 
 Escape returns to the previous screen without saving (equivalent to [Cancel]).
 
@@ -92,4 +106,15 @@ Escape returns to the previous screen without saving (equivalent to [Cancel]).
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Structural consistency with other screens. No messages are shown on this screen.<br/>
+**Purpose:** Show a contextual tip when the highlighted named profile is already included implicitly via the Default row<br/>
+
+When the highlighted named profile is the current default and the Default row is checked:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Included via default. Select explicitly to pin regardless of default.       │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+Otherwise the bottom bar is empty.
