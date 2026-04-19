@@ -113,9 +113,27 @@ Only available on the cover art image (when one is assigned). Opens a menu overl
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Action | Behaviour                                                                                      |
-|--------|------------------------------------------------------------------------------------------------|
-| Delete | Clears the cover art assignment. The left panel becomes empty. No confirmation required. |
+| Action | Behaviour                                                          |
+|--------|--------------------------------------------------------------------|
+| Delete | Opens a confirmation overlay before clearing the cover art assignment. |
+
+Confirmation overlay:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Delete cover art?            │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Option | Behaviour                                                        |
+|--------|------------------------------------------------------------------|
+| Yes    | Clears the cover art assignment. The left panel becomes empty.   |
+| No     | Closes the overlay. The cover art assignment is unchanged.       |
 
 ## Right Panel — Candidates
 

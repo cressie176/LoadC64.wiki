@@ -126,9 +126,29 @@ Only available on a slot image (when one is assigned). Opens a menu overlay:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Action | Behaviour                                                                                                      |
-|--------|----------------------------------------------------------------------------------------------------------------|
-| Delete | Clears the assignment for the focused slot. The slot area becomes empty. No confirmation required. |
+| Action | Behaviour                                                               |
+|--------|-------------------------------------------------------------------------|
+| Delete | Opens a confirmation overlay before clearing the slot assignment.       |
+
+Confirmation overlay:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ┌──────────────────────────────┐                          │
+│                    │ Delete <Slot> screenshot?    │                          │
+│                    │                              │                          │
+│                    │   > Yes                      │                          │
+│                    │     No                       │                          │
+│                    └──────────────────────────────┘                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+Where `<Slot>` is the slot label: `Loading`, `Title`, or `Gameplay`.
+
+| Option | Behaviour                                                           |
+|--------|---------------------------------------------------------------------|
+| Yes    | Clears the assignment for the slot. The slot area becomes empty.    |
+| No     | Closes the overlay. The slot assignment is unchanged.               |
 
 ## Right Panel — Candidates
 
