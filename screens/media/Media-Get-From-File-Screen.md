@@ -87,7 +87,7 @@ See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivat
 
 The path to a local image file. Can be typed directly or selected via the OS file picker opened by [Browse]. Accepts JPEG and PNG files. Multiple files may be selected at once via [Browse]; each selected file is added to the candidates grid.
 
-Load!64 copies the selected file into the game's media directory. The source file is not modified or moved.
+LoadC64 copies the selected file into the game's media directory. The source file is not modified or moved.
 
 ### [Select]
 

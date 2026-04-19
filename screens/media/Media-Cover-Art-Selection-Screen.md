@@ -113,7 +113,7 @@ Focusing a thumbnail highlights it. The focused thumbnail does not automatically
 
 Thumbnails are displayed at the `cover_thumbnail` aspect ratio. See [Media](Media) for expected dimensions.
 
-Regardless of the source image dimensions, Load!64 resizes the selected image to fit the expected slot dimensions on save.
+Regardless of the source image dimensions, LoadC64 resizes the selected image to fit the expected slot dimensions on save.
 
 ### Context Menu
 

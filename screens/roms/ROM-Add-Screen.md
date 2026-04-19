@@ -47,13 +47,13 @@ All fields are empty on entry.
 
 The path to the ROM file on disk. Can be typed directly or selected via the OS file picker opened by [Browse]. When a file is selected, the Label field is automatically populated with a default derived from the filename (see Label below).
 
-Load!64 copies the selected file into the game's ROM directory. The ROM entry stores only the filename (not the original path) — the source file is not modified or moved.
+LoadC64 copies the selected file into the game's ROM directory. The ROM entry stores only the filename (not the original path) — the source file is not modified or moved.
 
 #### Label
 
 The display name shown when selecting or swapping disks (e.g. `Disk 1`, `Side A`, `Save Disk`).
 
-When a file is selected, Load!64 attempts to derive a default label using the following priority:
+When a file is selected, LoadC64 attempts to derive a default label using the following priority:
 
 1. **Filename pattern** — if the filename contains a number (e.g. `disk1.d64`, `Disk_2.d64`, `game-tape2.tap`), the label is derived as `Disk <n>`, `Tape <n>`, or `Cartridge <n>` based on the file extension.
 2. **Single ROM** — if this is the only ROM of its type, the label defaults to `Disk 1`, `Tape 1`, or `Cartridge 1`.

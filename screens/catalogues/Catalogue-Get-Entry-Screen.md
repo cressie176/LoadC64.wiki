@@ -167,7 +167,7 @@ A dropdown listing all supported catalogues. Defaults to the first catalogue alp
 
 ### ID field
 
-A text input for the catalogue entry ID for this game. Pre-populated when an ID is already known — either matched by the Load!64 Catalogue during import discovery, or previously entered by the user. Empty when no ID is known.
+A text input for the catalogue entry ID for this game. Pre-populated when an ID is already known — either matched by the LoadC64 Catalogue during import discovery, or previously entered by the user. Empty when no ID is known.
 
 When the Catalogue selection changes, the ID field updates to show the known ID for the newly selected catalogue, or clears if none is known.
 

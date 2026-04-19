@@ -8,13 +8,13 @@ Even within a single database, game identity is ambiguous:
 - **Variants of the same game**: A single title may exist as an original release, a cracked version, a trained version with cheats, a cartridge port, a tape release, a disk release, a compilation appearance, and regional variants with different language or copyright screens. These are meaningfully different artefacts.
 - **No stable cross-site ID**: A game's identifier on MobyGames has no relationship to its identifier on Lemon64 or GameBase64. Linking them requires manual curation.
 
-Because of this fragmentation, no metadata source can reliably be used as the primary key for a game. The only thing that uniquely and unambiguously identifies a specific game artefact is the ROM itself. Load!64 therefore builds identity upward from the ROM content, using cryptographic hashes as its foundation.
+Because of this fragmentation, no metadata source can reliably be used as the primary key for a game. The only thing that uniquely and unambiguously identifies a specific game artefact is the ROM itself. LoadC64 therefore builds identity upward from the ROM content, using cryptographic hashes as its foundation.
 
 ---
 
 ## 2. Identity Layers
 
-Load!64 separates game identity into four layers.
+LoadC64 separates game identity into four layers.
 
 ```
 ROM files
@@ -26,17 +26,17 @@ ROM Hash              one per ROM file
 ROMSet ID (rsid)      one per ROM collection
    │  catalogue lookup
    ▼
-Load!64 Global ID     one per abstract game in the Load!64 Catalogue
+LoadC64 Global ID     one per abstract game in the LoadC64 Catalogue
 
-Load!64 Local ID      one per library entry, allocated on import
+LoadC64 Local ID      one per library entry, allocated on import
 ```
 
 | Identifier        | Scope          | Assigned by       | Purpose                                        |
 |-------------------|----------------|-------------------|------------------------------------------------|
 | ROM Hash          | ROM file       | Computed locally  | Identify a specific ROM file by content        |
 | ROMSet ID (rsid)  | ROM collection | Computed locally  | Identify a specific variant or multi-disk set  |
-| Load!64 Global ID | Catalogue      | Load!64 Catalogue | Identify the abstract game across all variants |
-| Load!64 Local ID  | Installation   | Allocated locally | Identify a library entry on this system        |
+| LoadC64 Global ID | Catalogue      | LoadC64 Catalogue | Identify the abstract game across all variants |
+| LoadC64 Local ID  | Installation   | Allocated locally | Identify a library entry on this system        |
 
 ## 3. ROM Hash
 
@@ -55,29 +55,29 @@ A ROMSet is the exact collection of ROM files required to run a game. The rsid i
 
 Sorting before hashing ensures the result is stable regardless of import order. Two users who import the same disks in different order produce the same rsid.
 
-## 5. Load!64 Global ID
+## 5. LoadC64 Global ID
 
-The Load!64 Global ID is a permanent, globally unique identifier for an abstract game in the Load!64 Catalogue. It is assigned and curated by the Load!64 Catalogue — not generated locally.
+The LoadC64 Global ID is a permanent, globally unique identifier for an abstract game in the LoadC64 Catalogue. It is assigned and curated by the LoadC64 Catalogue — not generated locally.
 
-When a game is imported, Load!64 looks up the rsid in the Load!64 Catalogue. If the ROMSet is recognised, the corresponding Load!64 Global ID is returned. If the rsid is not recognised, the game remains local-only with no Load!64 Global ID.
+When a game is imported, LoadC64 looks up the rsid in the LoadC64 Catalogue. If the ROMSet is recognised, the corresponding LoadC64 Global ID is returned. If the rsid is not recognised, the game remains local-only with no LoadC64 Global ID.
 
-Because the Load!64 Global ID represents the abstract game rather than a specific ROM variant, many ROMSets may map to the same Load!64 Global ID:
+Because the LoadC64 Global ID represents the abstract game rather than a specific ROM variant, many ROMSets may map to the same LoadC64 Global ID:
 
 ```
 rsid for NTSC release   ─┐
-rsid for PAL release    ─┼──►  Load!64 Global ID
+rsid for PAL release    ─┼──►  LoadC64 Global ID
 rsid for trained crack  ─┘
 ```
 
-An rsid maps to at most one Load!64 Global ID.
+An rsid maps to at most one LoadC64 Global ID.
 
 ### 5.1. Third-Party IDs
 
-The Load!64 Catalogue associates each Load!64 Global ID with identifiers from third-party catalogues (GameBase64, MobyGames, CSDb, TOSEC). These are used to facilitate importing metadata and media. Third-party catalogue IDs are optional — not every game will have an entry in every catalogue.
+The LoadC64 Catalogue associates each LoadC64 Global ID with identifiers from third-party catalogues (GameBase64, MobyGames, CSDb, TOSEC). These are used to facilitate importing metadata and media. Third-party catalogue IDs are optional — not every game will have an entry in every catalogue.
 
-## 6. Load!64 Local ID
+## 6. LoadC64 Local ID
 
-The rsid is a 64-character hex string — precise and stable, but unwieldy for day-to-day use. The Load!64 Local ID is a positive integer allocated on import, incrementing with each new game added to the library. It has no meaning outside the local system.
+The rsid is a 64-character hex string — precise and stable, but unwieldy for day-to-day use. The LoadC64 Local ID is a positive integer allocated on import, incrementing with each new game added to the library. It has no meaning outside the local system.
 
 ## 7. Folder Naming
 
@@ -95,4 +95,4 @@ last-ninja-the-1987--a3f9c2d1/
 
 The short rsid provides sufficient uniqueness for a personal library while remaining readable. It is content-derived, so it is stable across systems for the same ROM collection.
 
-The folder path (relative to the games directory) is stored in the database. Load!64 uses this stored path to locate game assets. The folder name itself has no special meaning to Load!64 after import — it is not parsed or validated at runtime.
+The folder path (relative to the games directory) is stored in the database. LoadC64 uses this stored path to locate game assets. The folder name itself has no special meaning to LoadC64 after import — it is not parsed or validated at runtime.

@@ -304,7 +304,7 @@ After a validation error:
 
 ## Confidence Tracking
 
-Import mode only. When [Next] is pressed, Load!64 records the outcome for each field against the third party catalogue:
+Import mode only. When [Next] is pressed, LoadC64 records the outcome for each field against the third party catalogue:
 
 - Field value matches fetched value → acceptance recorded
 - Field value differs from fetched value (user typed their own) → rejection recorded

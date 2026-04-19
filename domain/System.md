@@ -35,7 +35,7 @@ A system represents a specific Commodore platform (e.g. C64, C128) and the VICE 
 
 ## 4. Binary Auto-Discovery
 
-When the user provides a path to a VICE application in General Settings, Load!64 attempts to auto-discover binaries for all supported systems (see below) rather than requiring each to be configured manually
+When the user provides a path to a VICE application in General Settings, LoadC64 attempts to auto-discover binaries for all supported systems (see below) rather than requiring each to be configured manually
 
 | Value   | Name              | VICE Binary |
 |---------|-------------------|-------------|

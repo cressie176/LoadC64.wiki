@@ -51,7 +51,7 @@ The currently mounted disk is marked with `(current)`. Selecting it has no effec
 
 The file picker defaults to the game's `disks/` directory. The user may navigate elsewhere on the filesystem. After confirming, the selected disk is mounted and the screen returns to [Now Playing](Now-Playing-Screen). If the picker is cancelled, the screen returns to the disk list with no change.
 
-Blank disk images must be created outside of Load!64 and placed in the game's `disks/` directory before use.
+Blank disk images must be created outside of LoadC64 and placed in the game's `disks/` directory before use.
 
 Some games require a save game disk. If needed, place the save disk image in the game's `disks/` directory and select it via "Other…".
 
@@ -109,4 +109,4 @@ After ejecting:
 
 **Multi-tape games** — Multi-tape C64 games are rare and generally have disk equivalents. Tape swapping would require a different mechanism to disk swapping and is not supported. If a game is detected as having multiple tapes, a tape selection screen could be introduced at that point.
 
-**Create disk** — The ability to create a blank disk image from within Load!64 is not currently supported. A [Create Disk] CTA in the top bar is the intended location for this feature when added.
+**Create disk** — The ability to create a blank disk image from within LoadC64 is not currently supported. A [Create Disk] CTA in the top bar is the intended location for this feature when added.

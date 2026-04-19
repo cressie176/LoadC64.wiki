@@ -67,8 +67,8 @@ At most one file may be assigned to each slot per game.
 
 ## 4. Image Scaling
 
-When Load!64 loads images, they are scaled proportionally to fit entirely within the specified bounding box, maintaining the original aspect ratio. Images are letterboxed if necessary and centered both vertically and horizontally. Images smaller than the bounding box are centered and upscaled.
+When LoadC64 loads images, they are scaled proportionally to fit entirely within the specified bounding box, maintaining the original aspect ratio. Images are letterboxed if necessary and centered both vertically and horizontally. Images smaller than the bounding box are centered and upscaled.
 
 ## 5. Supported Formats
 
-Load!64 supports both JPEG and PNG formats.
+LoadC64 supports both JPEG and PNG formats.

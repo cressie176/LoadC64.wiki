@@ -30,7 +30,7 @@ For each game, the audit checks:
 
 ## 5. Media Audit
 
-For each game, the audit checks for the presence of each media file and updates the corresponding `GameState` flag. Files that exist but have incorrect dimensions are logged as warnings — the flag is still set to `true` since the file exists and Load!64 will scale it.
+For each game, the audit checks for the presence of each media file and updates the corresponding `GameState` flag. Files that exist but have incorrect dimensions are logged as warnings — the flag is still set to `true` since the file exists and LoadC64 will scale it.
 
 | File                      | GameState field           |
 |---------------------------|---------------------------|

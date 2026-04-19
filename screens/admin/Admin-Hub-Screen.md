@@ -1,6 +1,6 @@
 ## Primary Purpose
 
-Provide the primary navigation entry point for Load!64 administrative configuration.
+Provide the primary navigation entry point for LoadC64 administrative configuration.
 
 ## Secondary Purpose
 
@@ -31,11 +31,11 @@ The Admin Hub is reached from the [Admin] CTA on the Game Carousel. This screen 
 │  │                                                                        │  │
 │  │   TOOLS                                                                │  │
 │  │   Import Games                                                         │  │
-│  │   Update Load!64 Catalogue                                             │  │
+│  │   Update LoadC64 Catalogue                                             │  │
 │  │   Audit                                                                │  │
 │  │                                                                        │  │
 │  │   DANGER ZONE                                                          │  │
-│  │   Quit Load!64                                                         │  │
+│  │   Quit LoadC64                                                         │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -74,16 +74,16 @@ The DANGER ZONE group contains destructive or irreversible actions. It is render
 | Profiles                    | GAMING CONFIGURATION | Navigate to the [Profile List screen](Profile-List-Screen)                                       |
 | Compilations                | GAMING CONFIGURATION | Navigate to the [Compilation List screen](Compilation-List-Screen)                               |
 | Import Games                | TOOLS                | Navigate to the [Import Games screen](Import-Games-Screen)                                       |
-| Update Load!64 Catalogue    | TOOLS                | Navigate to the [Load!64 Catalogue Update screen](LoadC64-Catalogue-Update-Screen)                |
+| Update LoadC64 Catalogue    | TOOLS                | Navigate to the [LoadC64 Catalogue Update screen](LoadC64-Catalogue-Update-Screen)                |
 | Audit                       | TOOLS                | Navigate to the [Audit screen](Audit-Screen)                                                     |
-| Quit Load!64                | DANGER ZONE          | Opens the Quit confirmation overlay                                                               |
+| Quit LoadC64                | DANGER ZONE          | Opens the Quit confirmation overlay                                                               |
 
-### Quit Load!64
+### Quit LoadC64
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                    ┌──────────────────────────────┐                          │
-│                    │ Quit Load!64?                │                          │
+│                    │ Quit LoadC64?                │                          │
 │                    │                              │                          │
 │                    │   > Yes                      │                          │
 │                    │     No                       │                          │

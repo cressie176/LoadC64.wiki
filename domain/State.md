@@ -21,8 +21,8 @@ Per-game state updated by the [audit](Audit) process and during gameplay. Can be
 |---------------------------|---------|-----|---------|----------|--------|------------------------------------------------------------------------------------------------|
 | game_id                   | integer | yes | Game.id |          |        | The game this state belongs to.                                                                |
 | launch_available          | boolean |     |         |          |        | Whether the game can be launched. `false` if the game directory or ROMs are missing.           |
-| quickstart_available      | boolean |     |         |          |        | Whether a `quickstart.vsf` file exists. Updated by audit and when Load!64 creates/deletes one. |
-| continue_available        | boolean |     |         |          |        | Whether at least one autosave exists. Updated by audit and when Load!64 creates/deletes one.   |
+| quickstart_available      | boolean |     |         |          |        | Whether a `quickstart.vsf` file exists. Updated by audit and when LoadC64 creates/deletes one. |
+| continue_available        | boolean |     |         |          |        | Whether at least one autosave exists. Updated by audit and when LoadC64 creates/deletes one.   |
 | cover_available           | boolean |     |         |          |        | Whether `media/cover-thumbnail.png` exists.                                                    |
 | gameplay_screen_available | boolean |     |         |          |        | Whether `media/gameplay-screen.png` exists.                                                    |
 | loading_screen_available  | boolean |     |         |          |        | Whether `media/loading-screen.png` exists.                                                     |

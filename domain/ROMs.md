@@ -27,7 +27,7 @@ ROM files are stored on disk under the game's `roms/` directory. Each game has e
 
 ## 2. Supported Formats
 
-Load!64 supports VICE-compatible ROM formats including:
+LoadC64 supports VICE-compatible ROM formats including:
 - `.d64` - Commodore 1541 disk image
 - `.d71` - Commodore 1571 disk image
 - `.d81` - Commodore 1581 disk image
@@ -39,7 +39,7 @@ Refer to the VICE documentation for the complete list of supported formats.
 
 ## 3. Multi-Disk Games
 
-Games with multiple disks should store all ROM files in the `roms/` directory. Load!64 attaches only the first ROM at launch. Users can swap disks during gameplay via Load!64's UI using the [VICE TCP Monitor](VICE-TCP-Monitor#8-swap-disks-named-roms) detach/attach commands.
+Games with multiple disks should store all ROM files in the `roms/` directory. LoadC64 attaches only the first ROM at launch. Users can swap disks during gameplay via LoadC64's UI using the [VICE TCP Monitor](VICE-TCP-Monitor#8-swap-disks-named-roms) detach/attach commands.
 
 ## 4. Tables
 

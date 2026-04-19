@@ -1,6 +1,6 @@
 # Screen Documentation Style Guide
 
-This guide defines the standard structure and conventions for documenting Load!64 screens. Every screen document should follow these patterns consistently, in the same way that a Storybook story describes a component: purpose, visual design, region-by-region breakdown, states, behaviour, and validation.
+This guide defines the standard structure and conventions for documenting LoadC64 screens. Every screen document should follow these patterns consistently, in the same way that a Storybook story describes a component: purpose, visual design, region-by-region breakdown, states, behaviour, and validation.
 
 ---
 
@@ -242,7 +242,7 @@ When list rows contain multiple columns, describe each column:
 
 ```markdown
 All canonical controls are always shown, whether mapped or unmapped. Each row shows:
-- Canonical name (Load!64 canonical control, e.g. `button_south`)
+- Canonical name (LoadC64 canonical control, e.g. `button_south`)
 - Control name (label printed on the physical button, e.g. "A") — shown as `—` if unmapped
 - Event identifier (OS event, e.g. `button_0`) — shown as `—` if unmapped
 ```
@@ -421,7 +421,7 @@ The `### Behaviour` section is a bullet list. Each bullet describes one discrete
 ### Behaviour
 
 - Fields are pre-populated with the current values when editing an existing mapping, or empty if unmapped.
-- [Capture] enters capture mode. While in capture mode, normal joystick navigation is suspended and Load!64 listens for the next controller event.
+- [Capture] enters capture mode. While in capture mode, normal joystick navigation is suspended and LoadC64 listens for the next controller event.
 - Both digital events (buttons, d-pad directions) and analog events (thumbstick axes, triggers) are accepted. However, analog events below a minimum threshold are ignored to filter out resting-position noise.
 - The first accepted event populates the Event field and capture mode exits automatically, restoring normal navigation.
 - [Cancel] (shown in place of [Capture] during capture mode) or Escape exits capture mode without changing the Event field.

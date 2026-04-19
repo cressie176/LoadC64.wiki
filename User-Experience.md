@@ -1,6 +1,6 @@
 ## Overview
 
-This document defines general user experience principles and standards that apply across all Load!64 screens and interfaces.
+This document defines general user experience principles and standards that apply across all LoadC64 screens and interfaces.
 
 ## Documentation Notation
 
@@ -43,7 +43,7 @@ All timestamps must be displayed in the user's local timezone as determined by t
 
 ## Controller-First Design
 
-Load!64 is designed for controller-first interaction, but must still work well on a desktop.
+LoadC64 is designed for controller-first interaction, but must still work well on a desktop.
 
 - All navigation and actions must be accessible via controller.
 - Focus states must be clear and unambiguous.
@@ -82,7 +82,7 @@ Navigation menus with 6 or more selectable items should be organised into named 
 
 ### DANGER ZONE group
 
-Destructive or irreversible actions (e.g. Delete Game, Quit Load!64) must be placed in a group named **DANGER ZONE**, always as the last group in the menu. This group header is rendered with a distinct visual treatment — for example, in red or a warning colour — to make the destructive nature immediately obvious. The exact colour and styling are an implementation decision but must be applied consistently across all screens that use this group.
+Destructive or irreversible actions (e.g. Delete Game, Quit LoadC64) must be placed in a group named **DANGER ZONE**, always as the last group in the menu. This group header is rendered with a distinct visual treatment — for example, in red or a warning colour — to make the destructive nature immediately obvious. The exact colour and styling are an implementation decision but must be applied consistently across all screens that use this group.
 
 ### Group names in use
 
@@ -95,7 +95,7 @@ Destructive or irreversible actions (e.g. Delete Game, Quit Load!64) must be pla
 
 ## Inherited Items
 
-Several entities in Load!64 support inheritance, where a child owner's configuration is supplemented by values from a parent owner. The two cases are:
+Several entities in LoadC64 support inheritance, where a child owner's configuration is supplemented by values from a parent owner. The two cases are:
 
 - **Controller → Controller Family**: a controller device inherits control mappings and environment variables from its assigned family. The controller can define its own values that take precedence, but unmapped or unset items fall back to the family.
 - **Launch Configuration → Profiles**: a game's launch configuration inherits autosave schedules, controller mappings, VICE arguments, key mappings, and environment variables from one or more profiles applied in order.
@@ -200,7 +200,7 @@ The purely navigational screens are:
 
 ## General Navigation
 
-Load!64 has a consistent navigation model across all screens. The rules below apply everywhere unless a screen explicitly documents an exception.
+LoadC64 has a consistent navigation model across all screens. The rules below apply everywhere unless a screen explicitly documents an exception.
 
 ### Lists
 
@@ -239,7 +239,7 @@ CAROUSEL SCREEN
   └─ ([Admin] CTA) ────────────────────────> ADMIN HUB SCREEN
      <──────────────────────── (Escape / Back) ────────────────────────────────┘
            │
-           └─ (Quit Load!64) ──────────────> EXIT APPLICATION
+           └─ (Quit LoadC64) ──────────────> EXIT APPLICATION
 ```
 
 Rules:
@@ -247,7 +247,7 @@ Rules:
 - Escape/Back never skips screens in the navigation stack
 - Overlays always close before navigating to the previous screen
 - Escape does nothing on the Carousel — it is the root screen
-- Quitting the application is done via the Quit Load!64 action in the Admin Hub
+- Quitting the application is done via the Quit LoadC64 action in the Admin Hub
 - Sub-views return to their parent view with focus restored
 - When returning to a list screen, the previously selected item is restored so the user does not lose their position
 
@@ -281,7 +281,7 @@ The keyboard shortcuts Enter (save) and Escape (cancel) mirror the controller bi
 
 ### Keyboard Navigation
 
-Load!64 supports keyboard input as a full alternative to controller navigation. Single character keys (0–9, A–Z) are reserved for alphabetical jump on the Game Carousel and must not be used for navigation on other screens.
+LoadC64 supports keyboard input as a full alternative to controller navigation. Single character keys (0–9, A–Z) are reserved for alphabetical jump on the Game Carousel and must not be used for navigation on other screens.
 
 ### Game List Navigation
 

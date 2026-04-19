@@ -6,7 +6,7 @@ Get players into their chosen game with minimal friction.
 
 - Navigate to Game Details for more information and options
 
-The Game Carousel is controller friendly and keyboard efficient. It is the entry screen for Load!64 and opens on the last viewed compilation, defaulting to All Games on first launch.
+The Game Carousel is controller friendly and keyboard efficient. It is the entry screen for LoadC64 and opens on the last viewed compilation, defaulting to All Games on first launch.
 
 ## Main Screen Design
 

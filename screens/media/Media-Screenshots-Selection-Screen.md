@@ -126,7 +126,7 @@ The grid holds a maximum of 8 candidate images.
 
 Thumbnails are displayed at the screenshot aspect ratio (1280 × 800). See [Media](Media) for expected dimensions.
 
-Regardless of the source image dimensions, Load!64 resizes the selected image to fit the expected slot dimensions on save.
+Regardless of the source image dimensions, LoadC64 resizes the selected image to fit the expected slot dimensions on save.
 
 ### Context Menu
 

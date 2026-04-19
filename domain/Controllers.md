@@ -22,7 +22,7 @@
                                             └───────────────────┘   └───────────────────────┘
 ```
 
-A controller defines how a specific physical device maps raw OS input events to Load!64's canonical controls. It is identified by its hardware GUID and may optionally belong to a controller family, inheriting that family's control mappings as a base. Any controls or environment variables defined on the controller override the family values.
+A controller defines how a specific physical device maps raw OS input events to LoadC64's canonical controls. It is identified by its hardware GUID and may optionally belong to a controller family, inheriting that family's control mappings as a base. Any controls or environment variables defined on the controller override the family values.
 
 ## 2. Tables
 
@@ -37,9 +37,9 @@ A controller defines how a specific physical device maps raw OS input events to 
 
 ## 3. GUID and Identical Controllers
 
-The `hardware_guid` is derived from the device's vendor and product IDs. Two physical controllers of the same model will share the same GUID. Load!64 has no reliable way to distinguish between them across sessions — the OS device index changes each time controllers are connected or the application restarts.
+The `hardware_guid` is derived from the device's vendor and product IDs. Two physical controllers of the same model will share the same GUID. LoadC64 has no reliable way to distinguish between them across sessions — the OS device index changes each time controllers are connected or the application restarts.
 
-As a result, per-controller overrides are only meaningful when a given GUID uniquely identifies a single physical device. If two identical controllers are in use, their overrides are indistinguishable and Load!64 cannot guarantee which physical device receives which configuration. In practice, users with multiple identical controllers should configure the shared behaviour at the family level rather than the controller level.
+As a result, per-controller overrides are only meaningful when a given GUID uniquely identifies a single physical device. If two identical controllers are in use, their overrides are indistinguishable and LoadC64 cannot guarantee which physical device receives which configuration. In practice, users with multiple identical controllers should configure the shared behaviour at the family level rather than the controller level.
 
 ## 4. Override Merge Behaviour
 

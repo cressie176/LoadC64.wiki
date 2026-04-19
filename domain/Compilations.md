@@ -13,7 +13,7 @@
 
 Compilations are user-defined named collections of games, used to organise and filter the library. A game may belong to zero or more compilations, and a compilation may contain zero or more games. Games within a compilation are sorted alphabetically by the game's `sort_title`.
 
-In addition to user-defined compilations, Load!64 provides a built-in `"All Games"` compilation which is computed dynamically and contains every game in the library. Load!64 also maintains an `"Untested Games"` compilation: every imported game is automatically added to it, and the user removes games from it manually once satisfied they work correctly. Both names are reserved and cannot be used for user-defined compilations.
+In addition to user-defined compilations, LoadC64 provides a built-in `"All Games"` compilation which is computed dynamically and contains every game in the library. LoadC64 also maintains an `"Untested Games"` compilation: every imported game is automatically added to it, and the user removes games from it manually once satisfied they work correctly. Both names are reserved and cannot be used for user-defined compilations.
 
 ## 2. Tables
 

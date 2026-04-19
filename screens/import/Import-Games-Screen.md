@@ -30,7 +30,7 @@ Shown on first entry, before discovery has been run.
 
 ### Discovering state
 
-Shown while Load!64 is grouping ROMs, computing ROMSet IDs, and looking up the Load!64 Catalogue.
+Shown while LoadC64 is grouping ROMs, computing ROMSet IDs, and looking up the LoadC64 Catalogue.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -76,7 +76,7 @@ The file system path to a ROM file, ZIP file, or directory. Can be typed directl
 
 ### [Discover] CTA
 
-Validates the path and begins discovery. Load!64 groups ROM files, computes ROMSet IDs, looks up the Load!64 Catalogue for known matches, and identifies duplicates already present in the library. While discovery is in progress the form is non-interactive and the bottom bar displays `Discovering…`.
+Validates the path and begins discovery. LoadC64 groups ROM files, computes ROMSet IDs, looks up the LoadC64 Catalogue for known matches, and identifies duplicates already present in the library. While discovery is in progress the form is non-interactive and the bottom bar displays `Discovering…`.
 
 On completion, navigates to the [Import Discovery screen](Import-Discovery-Screen).
 

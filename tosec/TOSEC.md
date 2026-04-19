@@ -1,8 +1,8 @@
 ## Overview
 
-TOSEC (The Old School Emulation Center) is a retrocomputing initiative dedicated to the cataloguing and preservation of software, firmware, and resources for retro systems. The TOSEC DAT files for the Commodore 64 are used to seed the Load!64 Catalogue — matching ROM files by SHA-1 hash and extracting structured metadata from TOSEC filenames.
+TOSEC (The Old School Emulation Center) is a retrocomputing initiative dedicated to the cataloguing and preservation of software, firmware, and resources for retro systems. The TOSEC DAT files for the Commodore 64 are used to seed the LoadC64 Catalogue — matching ROM files by SHA-1 hash and extracting structured metadata from TOSEC filenames.
 
-This page documents the TOSEC Naming Convention (TNC v4, 2015-03-23) as it applies to C64 software, with notes on how each field maps to Load!64 concepts.
+This page documents the TOSEC Naming Convention (TNC v4, 2015-03-23) as it applies to C64 software, with notes on how each field maps to LoadC64 concepts.
 
 The authoritative specification is at https://www.tosecdev.org/tosec-naming-convention.
 
@@ -71,7 +71,7 @@ Optional. Appears immediately after the title, before the first parenthesis.
 | `Rev N`      | `Rev 1`         |
 | `vYYYYMMDD`  | `v20000101`     |
 
-The seeding utility should capture this as part of the title or store it separately for reference, but it does not map to a Load!64 `Game` field.
+The seeding utility should capture this as part of the title or store it separately for reference, but it does not map to a LoadC64 `Game` field.
 
 ## Demo Field
 
@@ -85,7 +85,7 @@ Optional. Appears after version, before the date.
 | `(demo-rolling)`   | Non-interactive rolling demo    |
 | `(demo-slideshow)` | Non-interactive slideshow       |
 
-**Seeding note:** Demo entries should be excluded from the Load!64 Catalogue — they are not complete games.
+**Seeding note:** Demo entries should be excluded from the LoadC64 Catalogue — they are not complete games.
 
 ## Date Field
 
@@ -137,7 +137,7 @@ Optional. Specifies the TV standard when it cannot be inferred from the country.
 
 **Seeding mapping:** Map to `colour_encoding`:
 
-| TOSEC video  | Load!64 colour_encoding |
+| TOSEC video  | LoadC64 colour_encoding |
 |--------------|-------------------------|
 | `PAL`        | `pal`                   |
 | `PAL-60`     | `pal`                   |
@@ -191,7 +191,7 @@ Optional. ISO 639-1 codes, lowercased. Multiple languages in alphabetical order:
 
 English is the default — absence of a language field implies English or language-neutral.
 
-**Seeding note:** Language is not a Load!64 `Game` field. Capture in TOSEC notes only.
+**Seeding note:** Language is not a LoadC64 `Game` field. Capture in TOSEC notes only.
 
 ## Copyright Status Field
 
@@ -207,7 +207,7 @@ Optional.
 | `(SW)` | Shareware              |
 | `(SW-R)` | Shareware Registered |
 
-**Seeding note:** Not a Load!64 field. May be useful for filtering — PD and Freeware titles are unambiguously safe to include.
+**Seeding note:** Not a LoadC64 field. May be useful for filtering — PD and Freeware titles are unambiguously safe to include.
 
 ## Development Status Field
 
@@ -379,9 +379,9 @@ Match each `(value)` token against these patterns in order — use the first mat
 | Matches media type pattern (`Disk \d+ of \d+`, `Tape \d+ of \d+`, `Side [AB]`, etc.) | media type |
 | Any remaining token                                            | media label    |
 
-## Mapping to Load!64 Catalogue Fields
+## Mapping to LoadC64 Catalogue Fields
 
-| TOSEC field       | Load!64 field          | Notes                                                                          |
+| TOSEC field       | LoadC64 field          | Notes                                                                          |
 |-------------------|------------------------|--------------------------------------------------------------------------------|
 | Title             | `title`                | Reverse article normalisation (`, The` → `The `)                               |
 | Date              | `year`                 | Extract 4-digit year; omit if contains `x`                                     |

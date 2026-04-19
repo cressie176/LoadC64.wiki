@@ -1,4 +1,4 @@
-Reference guide for using VICE's binary monitor protocol in Load!64.
+Reference guide for using VICE's binary monitor protocol in LoadC64.
 
 ## Connection Setup
 

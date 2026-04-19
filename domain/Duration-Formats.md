@@ -1,5 +1,5 @@
 ## 1. Overview
-Load!64 uses human-readable duration strings for time-based configuration parameters such as autosave frequency and retention.
+LoadC64 uses human-readable duration strings for time-based configuration parameters such as autosave frequency and retention.
 
 ## 2. Format
 
@@ -21,4 +21,4 @@ Duration strings consist of one or more number-unit pairs where:
 
 ## 4. Implementation
 
-Load!64 uses the [humantime](https://docs.rs/humantime/) Rust library for duration parsing. Refer to the library documentation for complete format specifications and validation details.
+LoadC64 uses the [humantime](https://docs.rs/humantime/) Rust library for duration parsing. Refer to the library documentation for complete format specifications and validation details.

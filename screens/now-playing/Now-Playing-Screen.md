@@ -1,6 +1,6 @@
 ## Primary Purpose
 
-Prevent the user from continuing to use Load!64 while VICE is already running.
+Prevent the user from continuing to use LoadC64 while VICE is already running.
 
 ## Secondary Purpose
 
@@ -13,7 +13,7 @@ Prevent the user from continuing to use Load!64 while VICE is already running.
 The Now Playing screen is an in-session overlay displayed after launching VICE. While this screen has focus:
 
 - VICE is paused
-- All interaction is handled by Load!64
+- All interaction is handled by LoadC64
 
 ## Main Screen Design
 
@@ -62,7 +62,7 @@ Displays the game title.
 
 | Action              | Behaviour                                                               |
 |---------------------|-------------------------------------------------------------------------|
-| Resume Game         | Hide (macOS) or minimise (Linux) Load!64 and unpause VICE               |
+| Resume Game         | Hide (macOS) or minimise (Linux) LoadC64 and unpause VICE               |
 | View controls       | Navigate to the [Controls screen](Controls-Screen)                      |
 | Swap joystick ports | Immediately swap Port 1 and Port 2 mappings                             |
 | Swap disks          | Navigate to the [Disk Selection screen](Now-Playing-Swap-Disks-Screen)  |
@@ -84,7 +84,7 @@ Opens a confirmation overlay before quitting the game session.
 │                    │ Quit game?                   │                          │
 │                    │                              │                          │
 │                    │ VICE will close and you will │                          │
-│                    │ return to Load!64.           │                          │
+│                    │ return to LoadC64.           │                          │
 │                    │                              │                          │
 │                    │   > No                       │                          │
 │                    │     Yes                      │                          │

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## About This Repository
 
-This is a GitHub Wiki for **Load!64**, a C64 game launcher and emulator frontend. The repository contains only Markdown documentation — no code, no build system, no tests.
+This is a GitHub Wiki for **LoadC64**, a C64 game launcher and emulator frontend. The repository contains only Markdown documentation — no code, no build system, no tests.
 
 ## Repository Structure
 

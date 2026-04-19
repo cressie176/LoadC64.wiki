@@ -1,6 +1,6 @@
 ## Overview
 
-The Load!64 Catalogue is a set of plain-text files maintained by the Load!64 project. It provides ROMSet lookup, game metadata, and suggested third-party catalogue IDs used during game import.
+The LoadC64 Catalogue is a set of plain-text files maintained by the LoadC64 project. It provides ROMSet lookup, game metadata, and suggested third-party catalogue IDs used during game import.
 
 The catalogue URL is configured in [General Settings](General-Settings-Screen). If not set, catalogue features are unavailable.
 
@@ -141,7 +141,7 @@ One entry per ROM file in the ROMSet.
 
 ## Slug Format
 
-The filename (without extension) follows the same slugification rules as local game folders, replacing the rsid suffix with the Load!64 Global ID:
+The filename (without extension) follows the same slugification rules as local game folders, replacing the rsid suffix with the LoadC64 Global ID:
 
 ```
 <sort-title-slug>--<publisher-slug>--<year>--<LoadC64-global-id>
@@ -162,9 +162,9 @@ The file lives in the subdirectory named after the first character of the slug (
 
 ## Release and Import
 
-The source files are maintained in a Git repository. A GitHub Actions workflow publishes a release containing a ZIP archive of the catalogue whenever a new version is tagged. This is the artifact that Load!64 downloads.
+The source files are maintained in a Git repository. A GitHub Actions workflow publishes a release containing a ZIP archive of the catalogue whenever a new version is tagged. This is the artifact that LoadC64 downloads.
 
-When the user triggers a catalogue update from the Admin Hub, Load!64:
+When the user triggers a catalogue update from the Admin Hub, LoadC64:
 
 1. Downloads the ZIP from the configured Catalogue URL
 2. Expands the archive
@@ -177,7 +177,7 @@ Once imported, all catalogue lookups are performed against the local database.
 
 ## Seeding from TOSEC
 
-The initial Load!64 Catalogue is seeded from TOSEC DAT files. TOSEC DAT files are XML documents that enumerate ROM images for a given system, each with a SHA-1 hash and a structured filename encoding metadata about the image.
+The initial LoadC64 Catalogue is seeded from TOSEC DAT files. TOSEC DAT files are XML documents that enumerate ROM images for a given system, each with a SHA-1 hash and a structured filename encoding metadata about the image.
 
 The seeding process:
 
@@ -186,8 +186,8 @@ The seeding process:
 3. Apply exclusion rules to skip demos, compilations, bad dumps, data disks, and other non-game entries
 4. Group multi-disk/multi-tape entries into ROMSets by matching on title, publisher, date, and non-media flags
 5. For each ROMSet, compute the rsid from the SHA-1 hashes of its ROM files
-6. Map TOSEC fields to Load!64 Catalogue fields — see the mapping table in [TOSEC](TOSEC)
-7. Assign a new Load!64 Global ID to each abstract game (grouping ROMSets that represent variants of the same game)
+6. Map TOSEC fields to LoadC64 Catalogue fields — see the mapping table in [TOSEC](TOSEC)
+7. Assign a new LoadC64 Global ID to each abstract game (grouping ROMSets that represent variants of the same game)
 8. Write one `.toml` file per abstract game
 
 Step 7 — grouping ROMSets into abstract games — requires human curation. The seeding utility creates one abstract game per distinct (title, publisher) pair as a starting point, but variants (PAL/NTSC, cracked, trained) must be reviewed and merged or split manually.
@@ -198,6 +198,6 @@ The `third_party_ids.tosec` field stores the canonical TOSEC filename (without e
 
 ## Lookup Behaviour
 
-When Load!64 imports a game it computes a [ROMSet ID](ID-Strategy) from the ROM files and looks up the rsid in the local catalogue database. If found, the corresponding game record seeds the import suggestion with title, publisher, year, colour encoding, true drive emulation setting, player count, and any associated third-party catalogue IDs.
+When LoadC64 imports a game it computes a [ROMSet ID](ID-Strategy) from the ROM files and looks up the rsid in the local catalogue database. If found, the corresponding game record seeds the import suggestion with title, publisher, year, colour encoding, true drive emulation setting, player count, and any associated third-party catalogue IDs.
 
 If no match is found, the game is treated as unrecognised and only filename information is available.

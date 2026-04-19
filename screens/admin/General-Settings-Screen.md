@@ -1,11 +1,11 @@
 ## Primary Purpose
 
-Configure application-level settings for Load!64.
+Configure application-level settings for LoadC64.
 
 ## Secondary Purpose
 
 - Set the games directory path
-- Configure the Load!64 Catalogue URL
+- Configure the LoadC64 Catalogue URL
 - Enable or disable the splash screen
 
 The General Settings screen is reached from the Admin Hub.
@@ -97,15 +97,15 @@ Fields are pre-populated with current values when already configured. Games Dire
 
 ### Games Directory
 
-Path to the directory where Load!64 looks for games. Can be typed directly or selected via the OS file picker opened by [Browse]. A valid games directory is required for Load!64 to function.
+Path to the directory where LoadC64 looks for games. Can be typed directly or selected via the OS file picker opened by [Browse]. A valid games directory is required for LoadC64 to function.
 
 ### Catalogue URL
 
-URL of the Load!64 Catalogue ZIP. Leaving this field empty disables catalogue features (ROMSet lookup, metadata seeding, suggested third-party catalogue IDs).
+URL of the LoadC64 Catalogue ZIP. Leaving this field empty disables catalogue features (ROMSet lookup, metadata seeding, suggested third-party catalogue IDs).
 
 ### Show Splashscreen
 
-Toggle controlling whether the Load!64 splash screen is shown at startup. Pressing confirm toggles between `[On]` and `[Off]`.
+Toggle controlling whether the LoadC64 splash screen is shown at startup. Pressing confirm toggles between `[On]` and `[Off]`.
 
 ### [Save] / [Cancel]
 

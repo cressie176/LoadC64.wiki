@@ -7,7 +7,7 @@ View and manage controller configurations for connected and previously configure
 - Clear a controller configuration back to unconfigured state
 - Delete a controller configuration
 
-The Controllers screen is reached from the Admin Hub. Each row represents a controller model identified by its hardware GUID, not an individual physical device. If two controllers of the same model are connected, they share one configuration row. The Count column reflects how many physical devices of that model Load!64 is aware of.
+The Controllers screen is reached from the Admin Hub. Each row represents a controller model identified by its hardware GUID, not an individual physical device. If two controllers of the same model are connected, they share one configuration row. The Count column reflects how many physical devices of that model LoadC64 is aware of.
 
 ## Main Screen Design
 
@@ -75,7 +75,7 @@ The list updates automatically as controllers are connected or disconnected.
 Each row shows:
 - Device name
 - Family: the assigned controller family name, or `—` if none
-- Count: total count of physical devices of this model Load!64 is aware of
+- Count: total count of physical devices of this model LoadC64 is aware of
 - Connected: number of devices of this model currently detected via HID
 - Configured: `Yes` if a configuration exists for this device, `No` otherwise
 

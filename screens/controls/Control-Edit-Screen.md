@@ -104,7 +104,7 @@ SDL event identifier as reported at runtime (e.g. `button_0`). This is the strin
 Enters capture mode. While active:
 
 - The entire form is non-interactive. No field other than the Event row can be focused or edited.
-- Load!64 listens for the next controller input.
+- LoadC64 listens for the next controller input.
 - Both digital (buttons, d-pad) and analog (sticks, triggers) events are accepted. Analog events below a minimum threshold are ignored to filter resting-position noise.
 - The first accepted event populates the Event field and exits capture mode automatically, restoring normal form interaction.
 - [Cancel] (shown in place of [Capture] while active) or Escape exits capture mode without changing the Event field and restores normal form interaction.

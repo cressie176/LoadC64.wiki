@@ -29,7 +29,7 @@
 └───────────────────────────────┘             └───────────────────────────────────────────┘
 ```
 
-A `ControllerControl` maps a physical button or axis on a controller to Load!64's canonical control names (e.g. `button_south`, `dpad_up`). It belongs to either a [Controller Family](Controller-Families) or a [Controller](Controllers) — exactly one of `controller_family_id` or `controller_id` must be set (check constraint).
+A `ControllerControl` maps a physical button or axis on a controller to LoadC64's canonical control names (e.g. `button_south`, `dpad_up`). It belongs to either a [Controller Family](Controller-Families) or a [Controller](Controllers) — exactly one of `controller_family_id` or `controller_id` must be set (check constraint).
 
 When a controller belongs to a family, its `ControllerControl` rows are merged with the family's by `name`. Controller-level rows override family-level rows for matching names; unmatched family rows are inherited unchanged. See [Controllers](Controllers#3-override-merge-behaviour) for merge rules.
 
@@ -48,7 +48,7 @@ Exactly one of `controller_family_id` or `controller_id` must be set (check cons
 | controller_id        | integer                 |     | Controller.id       | yes      |                                                     | The controller this control belongs to. Null if owned by a controller family.    |
 | name                 | text                    |     |                     |          | unique(controller_family_id), unique(controller_id) | Label printed on the physical button (e.g. `"A"`).                               |
 | event                | text                    |     |                     |          |                                                     | OS event identifier (e.g. `"button_0"`). May vary between devices in the family. |
-| canonical_name       | canonical_control_names |     |                     |          |                                                     | Load!64 canonical control name (e.g. `"button_south"`).                          |
+| canonical_name       | canonical_control_names |     |                     |          |                                                     | LoadC64 canonical control name (e.g. `"button_south"`).                          |
 
 ## 3. Example
 

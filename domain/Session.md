@@ -1,6 +1,6 @@
 ## 1. Overview
 
-The session stores runtime state scoped to the current application execution. Session data is not persisted to disk and is cleared when Load!64 exits.
+The session stores runtime state scoped to the current application execution. Session data is not persisted to disk and is cleared when LoadC64 exits.
 
 ## 2. Fields
 

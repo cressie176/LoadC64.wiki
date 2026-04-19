@@ -48,7 +48,7 @@ Every game is added to the `"Untested Games"` compilation on import. The user re
 
 ROM files, media, snapshots, and additional disk images are stored on disk under the game's directory. The directory name is the game's slug (e.g. `last-ninja-the--b4e8f1c2`). See [ID Strategy](../ID-Strategy) for details on folder naming and re-association.
 
-The `disks/` directory is the default location for additional disk images, including blank disks created outside of Load!64. It is not created automatically — Load!64 creates it on first use when the user selects "Other disk…" and saves a file there.
+The `disks/` directory is the default location for additional disk images, including blank disks created outside of LoadC64. It is not created automatically — LoadC64 creates it on first use when the user selects "Other disk…" and saves a file there.
 
 ## 2. Ordering
 
@@ -148,7 +148,7 @@ Computed arguments are generated at launch time from `colour_encoding` and `true
 
 ## 5. Import Defaults
 
-The number of [Player](Game-Controls) records created at import is determined by the game's `multiplayer_mode` as supplied by the Load!64 Catalogue. The player count is not stored on the Game entity — it is derived from the Player records.
+The number of [Player](Game-Controls) records created at import is determined by the game's `multiplayer_mode` as supplied by the LoadC64 Catalogue. The player count is not stored on the Game entity — it is derived from the Player records.
 
 | multiplayer_mode  | Players created |
 |-------------------|-----------------|

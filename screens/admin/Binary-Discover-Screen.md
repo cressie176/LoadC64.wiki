@@ -45,7 +45,7 @@ The VICE Path field accepts a typed path or a path chosen via the OS file picker
 
 ### [Discover] CTA
 
-Runs auto-discovery against the supplied path. Load!64 scans for known VICE binary names and updates any matching `System.binary` values. See [Systems](Systems) for the discovery process.
+Runs auto-discovery against the supplied path. LoadC64 scans for known VICE binary names and updates any matching `System.binary` values. See [Systems](Systems) for the discovery process.
 
 After discovery completes, returns to the [Binary List screen](Binary-List-Screen) with a confirmation message in the bottom bar:
 

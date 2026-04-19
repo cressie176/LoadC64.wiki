@@ -1,10 +1,10 @@
-# Load!64 Wiki
+# LoadC64 Wiki
 
-Welcome to the Load!64 wiki. Load!64 is a C64 game launcher and emulator frontend that simplifies controller configuration, game management, and VICE emulator integration.
+Welcome to the LoadC64 wiki. LoadC64 is a C64 game launcher and emulator frontend that simplifies controller configuration, game management, and VICE emulator integration.
 
-## What is Load!64?
+## What is LoadC64?
 
-Load!64 addresses the complexity of bridging modern gaming controllers with C64 emulation. It provides:
+LoadC64 addresses the complexity of bridging modern gaming controllers with C64 emulation. It provides:
 
 - **Stable controller configuration** across reconnections and system restarts
 - **Flexible game management** with support for multi-disk games and snapshots
@@ -13,7 +13,7 @@ Load!64 addresses the complexity of bridging modern gaming controllers with C64 
 
 ## Getting Started
 
-1. **[Load!64 Configuration](LoadC64-Configuration)** - Configure VICE binaries and data directories
+1. **[LoadC64 Configuration](LoadC64-Configuration)** - Configure VICE binaries and data directories
 2. **[Controller Families](Controller-Families)** - Define reusable templates for controller brands or series
 3. **[Controllers](Controllers)** - Set up specific controller devices
 4. **[Controller Controls](Controller-Controls)** - Button and axis mappings for controller families and controllers
@@ -23,11 +23,11 @@ Load!64 addresses the complexity of bridging modern gaming controllers with C64 
 
 ### Configuration Architecture
 
-Load!64 uses a [layered architecture](Architecture) to separate concerns:
+LoadC64 uses a [layered architecture](Architecture) to separate concerns:
 
 - **Layer 1: Controller Hardware** - Physical buttons and controls
 - **Layer 2: OS / Driver** - Device GUIDs, indices, and event streams
-- **Layer 3: Load!64** - Canonical controls and game models
+- **Layer 3: LoadC64** - Canonical controls and game models
 - **Layer 4: Emulator Integration** - VJM files and VICE command line arguments
 
 This separation makes controller mappings predictable, portable, and maintainable.

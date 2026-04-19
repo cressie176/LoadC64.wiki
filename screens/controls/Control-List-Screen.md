@@ -94,7 +94,7 @@ Returns to the previous screen. The destination is context-dependent:
 
 All canonical controls are always shown, whether mapped or unmapped. Each row shows:
 - Control Name (label printed on the physical button, e.g. `A`) — shown as `—` if unmapped
-- Canonical Name (Load!64 canonical control, e.g. `Button South`)
+- Canonical Name (LoadC64 canonical control, e.g. `Button South`)
 - Event (OS event identifier, e.g. `button_1`) — shown as `—` if unmapped
 - Source (controller context only): `—` if defined on this controller, or `<Family Name>` if inherited from the assigned family
 

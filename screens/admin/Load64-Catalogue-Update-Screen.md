@@ -1,13 +1,13 @@
 ## Primary Purpose
 
-Download and import the latest Load!64 Catalogue from the configured Catalogue URL.
+Download and import the latest LoadC64 Catalogue from the configured Catalogue URL.
 
 ## Secondary Purpose
 
 - Show the current catalogue version and import timestamp
 - Report success or failure of the update
 
-The Load!64 Catalogue Update screen is reached from the [Admin Hub](Admin-Hub-Screen). It is not available when no Catalogue URL is configured in [General Settings](General-Settings-Screen).
+The LoadC64 Catalogue Update screen is reached from the [Admin Hub](Admin-Hub-Screen). It is not available when no Catalogue URL is configured in [General Settings](General-Settings-Screen).
 
 ## Main Screen Design
 
@@ -16,7 +16,7 @@ Before update is triggered:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Update Load!64 Catalogue                                  [Update]  [Back]  │
+│  Update LoadC64 Catalogue                                  [Update]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  DETAILS                                                                     │
@@ -36,7 +36,7 @@ While the update is in progress:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Update Load!64 Catalogue                                            [Back]  │
+│  Update LoadC64 Catalogue                                            [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  DETAILS                                                                     │
@@ -57,7 +57,7 @@ After a successful update:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Update Load!64 Catalogue                                  [Update]  [Back]  │
+│  Update LoadC64 Catalogue                                  [Update]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  DETAILS                                                                     │
@@ -87,7 +87,7 @@ When no Catalogue URL is configured:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Update Load!64 Catalogue                                            [Back]  │
+│  Update LoadC64 Catalogue                                            [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  DETAILS                                                                     │

@@ -2,7 +2,7 @@
 
 Confirm whether to import the current game or skip it.
 
-This is the first per-game step in the import flow. What is shown depends on whether the ROMSet was recognised by the Load!64 Catalogue.
+This is the first per-game step in the import flow. What is shown depends on whether the ROMSet was recognised by the LoadC64 Catalogue.
 
 ## Main Screen Design
 
@@ -52,7 +52,7 @@ This is the first per-game step in the import flow. What is shown depends on whe
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Not found in the Load!64 Catalogue — Add details on the next screens.       │
+│  Not found in the LoadC64 Catalogue — Add details on the next screens.       │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -66,7 +66,7 @@ ROM Labels are assigned in the filenames alphabetical order based on the file ty
 
 The title displays `Import Games > <Title>` where `<Title>` is:
 
-- **Recognised games** — the game title from the Load!64 Catalogue
+- **Recognised games** — the game title from the LoadC64 Catalogue
 - **Unrecognised, single ROM** — the ROM filename without extension
 - **Unrecognised, multiple ROMs** — the common filename prefix without extension (e.g. `last-ninja-1.d64` / `last-ninja-2.d64` → `last-ninja`)
 
@@ -107,7 +107,7 @@ Opens a confirmation overlay before abandoning the import session.
 **Interactive:** No<br/>
 **Purpose:** Show what is known about the game so the user can make an informed decision<br/>
 
-Shown for recognised games only. Displays Title, Publisher, and Year from the Load!64 Catalogue. Not shown for unrecognised games — the ROMS list is the only available information.
+Shown for recognised games only. Displays Title, Publisher, and Year from the LoadC64 Catalogue. Not shown for unrecognised games — the ROMS list is the only available information.
 
 ## ROMS
 
@@ -128,7 +128,7 @@ For unrecognised games:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Not found in the Load!64 Catalogue — Add details on the next screens.       │
+│  Not found in the LoadC64 Catalogue — Add details on the next screens.       │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

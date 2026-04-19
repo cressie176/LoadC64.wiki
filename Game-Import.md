@@ -8,7 +8,7 @@ Import is reached from the Admin Hub via Import Games.
 
 ## Input Types
 
-Load!64 accepts the following inputs:
+LoadC64 accepts the following inputs:
 
 | Input                         | Notes                                                 |
 |-------------------------------|-------------------------------------------------------|
@@ -22,11 +22,11 @@ Load!64 accepts the following inputs:
 
 ## Discovery Phase
 
-Before presenting candidates, Load!64 discovers the input and infers the most likely interpretation.
+Before presenting candidates, LoadC64 discovers the input and infers the most likely interpretation.
 
 ### ROM grouping heuristics
 
-ROMs of the same type (e.g. `.d64`, `.tap`) within the same directory are compared by filename. If two or more filenames are the same length and differ by exactly one character, Load!64 treats them as multiple disks or tapes for the same game (e.g. `disk1.d64` / `disk2.d64`, `disc1.d64` / `disc2.d64`).
+ROMs of the same type (e.g. `.d64`, `.tap`) within the same directory are compared by filename. If two or more filenames are the same length and differ by exactly one character, LoadC64 treats them as multiple disks or tapes for the same game (e.g. `disk1.d64` / `disk2.d64`, `disc1.d64` / `disc2.d64`).
 
 This heuristic is not applied to cartridges (`.crt`) since multiple cartridges for the same game are not a supported use case.
 
@@ -34,7 +34,7 @@ Where the heuristic would incorrectly group unrelated games (e.g. `turrican2.d64
 
 ### ROMSet lookup
 
-Before presenting candidates, Load!64 computes a ROMSet ID for each candidate group and looks it up in the Load!64 Catalogue. If a match is found, the known title, publisher, year, colour encoding, true drive emulation setting, and any associated catalogue IDs are included in the suggestion. The user may accept, override, or skip.
+Before presenting candidates, LoadC64 computes a ROMSet ID for each candidate group and looks it up in the LoadC64 Catalogue. If a match is found, the known title, publisher, year, colour encoding, true drive emulation setting, and any associated catalogue IDs are included in the suggestion. The user may accept, override, or skip.
 
 ### Non-ROM files
 
@@ -61,13 +61,13 @@ Files that are not recognised ROM formats and not ZIP files are ignored. A summa
 
 For each candidate game:
 
-1. **Candidate** — Load!64 presents what is known about the game. For recognised games, title, publisher, year, and ROM count from the Load!64 Catalogue are shown. For unrecognised games, only the filename and ROM count are shown. The user confirms they want to import the game, or skips it. See [Import Candidate screen](Import-Candidate-Screen).
+1. **Candidate** — LoadC64 presents what is known about the game. For recognised games, title, publisher, year, and ROM count from the LoadC64 Catalogue are shown. For unrecognised games, only the filename and ROM count are shown. The user confirms they want to import the game, or skips it. See [Import Candidate screen](Import-Candidate-Screen).
 
 2. **Details** — The user reviews and edits title, publisher, year, colour encoding, true drive emulation, and notes. A [Get Details] button navigates to the [Get from Catalogue screen](Catalogue-Get-Entry-Screen), where the user selects a catalogue, confirms or edits the ID, and triggers a fetch. Fetched values are shown alongside current values for field-by-field acceptance. Fetching is optional — the user may skip it and proceed directly. See [Game Details Edit screen](Game-Details-Edit-Screen).
 
 3. **Media** — The user assigns cover art and screenshots. [Get Media] navigates to a source selector (From catalogue, From URL, or From file), and returned images are added to the candidates grid for selection. See [Cover Art screen](Media-Cover-Art-Selection-Screen) and [Screenshots screen](Media-Screenshots-Selection-Screen).
 
-4. **Controls** — The user reviews and configures players and controls. Player count is seeded from the `multiplayer_mode` supplied by the Load!64 Catalogue for recognised games; the user may add or remove players. See [Import Controls screen](Import-Controls-Screen).
+4. **Controls** — The user reviews and configures players and controls. Player count is seeded from the `multiplayer_mode` supplied by the LoadC64 Catalogue for recognised games; the user may add or remove players. See [Import Controls screen](Import-Controls-Screen).
 
 5. **Profiles** — The user reviews the default profile inheritance setting and optionally assigns additional profiles to the game's launch configuration. See [Import Profiles screen](Import-Profiles-Screen).
 
