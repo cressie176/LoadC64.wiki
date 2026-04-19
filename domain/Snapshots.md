@@ -32,7 +32,3 @@ They can be created from either:
 - **VICE directly** — using VICE's built-in snapshot save
 
 Multiple manual snapshots can exist for a game simultaneously. To delete a manual snapshot, use the file system directly.
-
-## 4. Autosave Snapshots
-
-The Manual Snapshot feature can be extended to automatically continue taking snapshots at regular intervals after the first manual snapshot by specifying a frequency. See [Duration Formats](Duration-Formats). The user must explicitly stop taking automated snapshots or exit the game for the process to stop.
