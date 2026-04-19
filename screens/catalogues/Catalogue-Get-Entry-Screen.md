@@ -9,7 +9,7 @@ Select a catalogue and confirm or enter the catalogue entry ID, then fetch metad
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Details > From Catalogue                             [Back]  │
+│  <Game Title> > Details > From Catalogue                                     │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -25,7 +25,7 @@ Select a catalogue and confirm or enter the catalogue entry ID, then fetch metad
 │  │  │ 243_                    │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
-│  │  [Get]                                                                  │  │
+│  │  [Fetch]  [Cancel]                                                     │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -38,7 +38,7 @@ Select a catalogue and confirm or enter the catalogue entry ID, then fetch metad
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > <Title> > Details > From Catalogue                   [Back]  │
+│  Import Games > <Title> > Details > From Catalogue                           │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -54,7 +54,7 @@ Select a catalogue and confirm or enter the catalogue entry ID, then fetch metad
 │  │  │ 243_                    │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
-│  │  [Get]                                                                  │  │
+│  │  [Fetch]  [Cancel]                                                     │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -67,7 +67,7 @@ Select a catalogue and confirm or enter the catalogue entry ID, then fetch metad
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Media > Cover Art > From Catalogue                   [Back]  │
+│  <Game Title> > Media > Cover Art > From Catalogue                           │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -83,7 +83,7 @@ Select a catalogue and confirm or enter the catalogue entry ID, then fetch metad
 │  │  │ 243_                    │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
-│  │  [Get]                                                                  │  │
+│  │  [Fetch]  [Cancel]                                                     │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -96,7 +96,7 @@ Select a catalogue and confirm or enter the catalogue entry ID, then fetch metad
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Media > Screenshots > From Catalogue                 [Back]  │
+│  <Game Title> > Media > Screenshots > From Catalogue                         │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -112,7 +112,7 @@ Select a catalogue and confirm or enter the catalogue entry ID, then fetch metad
 │  │  │ 243_                    │                                           │  │
 │  │  └─────────────────────────┘                                           │  │
 │  │                                                                        │  │
-│  │  [Get]                                                                  │  │
+│  │  [Fetch]  [Cancel]                                                     │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -133,9 +133,7 @@ While the fetch is in progress the form is non-interactive and the bottom bar sh
 
 ## TOP BAR
 
-**Focusable:** [Back] CTA only<br/>
-**Interactive:** [Back] CTA only<br/>
-**Purpose:** Show navigation context and provide a back action<br/>
+**Purpose:** Show navigation context<br/>
 
 The breadcrumb reflects both the flow (Details or Media) and the mode (standard or import):
 
@@ -149,10 +147,6 @@ The breadcrumb reflects both the flow (Details or Media) and the mode (standard 
 | Screenshots | Import   | `Import Games > <Title> > Media > Screenshots > From Catalogue`    |
 
 See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
-
-### [Back] CTA
-
-Returns to the previous screen without fetching.
 
 ## FORM
 
@@ -173,7 +167,7 @@ When the Catalogue selection changes, the ID field updates to show the known ID 
 
 If the user edits the ID and [Get] succeeds, the new ID is saved as the catalogue source for this game and catalogue, replacing any previously stored value. If no source record existed, one is created.
 
-### [Get]
+### [Fetch]
 
 Validates the ID, then triggers a fetch from the selected catalogue using the Pattern B async operation (see [User Experience](User-Experience)). On success, returns to the calling screen with results applied:
 

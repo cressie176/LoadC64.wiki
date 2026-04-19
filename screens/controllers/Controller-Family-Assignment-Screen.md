@@ -7,7 +7,7 @@ Assign or remove the controller family for a specific device.
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Controllers > <Device Name> > Controller Family                     [Back]  │
+│  Controllers > <Device Name> > Controller Family                             │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
@@ -23,13 +23,7 @@ Assign or remove the controller family for a specific device.
 
 ### TOP BAR
 
-**Focusable:** [Back] CTA only<br/>
-**Interactive:** [Back] CTA only<br/>
 **Purpose:** Identify the current screen<br/>
-
-### [Back] CTA
-
-Returns to the previous screen without saving.
 
 ### FORM
 

@@ -11,7 +11,7 @@ Used when reached from [Game Management screen](Game-Management-Screen) before a
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Details                                              [Back]  │
+│  <Game Title> > Details                                                      │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -63,7 +63,7 @@ After a fetch, the breadcrumb updates to include the source and the second colum
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Details > <Source>                                   [Back]  │
+│  <Game Title> > Details > <Source>                                           │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │

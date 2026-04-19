@@ -295,6 +295,8 @@ A form is a focus region containing fields (text inputs, checkboxes, selects) an
 
 Within a form region, Up/Down navigates between all interactive elements in order: fields and CTAs alike. Tab exits the form region entirely and moves to the next region (typically the top bar).
 
+When a form includes a [Cancel] CTA, the top bar must not include a [Back] CTA. [Cancel] is the sole way to leave without committing. This keeps exit behaviour consistent: the user always uses the same control regardless of whether they are using a controller or a keyboard.
+
 ### Text Inputs
 
 When a text input is active:
