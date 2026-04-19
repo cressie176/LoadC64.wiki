@@ -4,27 +4,20 @@ Assign and order the profiles that apply to this game's launch configuration.
 
 ## Main Screen Design
 
-With profiles available:
+With profiles assigned:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Profiles                                                     │
+│  <Game Title> > Profiles                                              [Add]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  [x] Inherit from default profile                                            │
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │                                                                        │  │
-│  │ Automatically inherit configuration from the following profiles:       │  │
-│  │                                                                        │  │
-│  │ > [x] Fast Load                                                        │  │
-│  │   [ ] Adventure                                                        │  │
-│  │   [x] Multiplayer                                                      │  │
-│  │                                                                        │  │
-│  │ Automatically inherit configuration from the default profiles:         │  │
-│  │                                                                        │  │
-│  │   [x] Default → Fast Load                                              │  │
-│  │                                                                        │  │
+│  │ > 1   Fast Load                                                        │  │
+│  │   2   Multiplayer                                                      │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 │  [Save]  [Cancel]                                                            │
@@ -34,36 +27,17 @@ With profiles available:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-With a named profile highlighted that is already included implicitly via the Default row:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  Included via default. Select explicitly to inherit regardless of default.   │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-With the default option highlighted:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│ BOTTOM BAR                                                                   │
-│  Inherited configuration will change if the default profile changes.         │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-With no profiles available:
+With no profiles assigned:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Profiles                                                     │
+│  <Game Title> > Profiles                                              [Add]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  LIST                                                                        │
-│  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │ > [x] Default → <default profile name>                                 │  │
-│  └────────────────────────────────────────────────────────────────────────┘  │
+│  [x] Inherit from default profile                                            │
+│                                                                              │
+│  Select Add to assign a profile to this game.                                │
 │                                                                              │
 │  [Save]  [Cancel]                                                            │
 │                                                                              │
@@ -74,46 +48,84 @@ With no profiles available:
 
 ## TOP BAR
 
-**Focusable:** No CTAs<br/>
-**Interactive:** No<br/>
-**Purpose:** Display the game name<br/>
+**Focusable:** [Add] only<br/>
+**Interactive:** [Add] only<br/>
+**Purpose:** Display the game name and provide a profile add action<br/>
 
-The top bar contains no CTAs. [Cancel] in the form area is the sole way to leave without saving.
+### [Add] CTA
+
+Disabled when all profiles have already been assigned. When active, opens a picker overlay showing all profiles not already assigned to this game in alphabetical order. Selecting a profile appends it to the end of the list.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  <Game Title> > Profiles                                              [Add]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│                    ┌──────────────────────────────┐                          │
+│                    │ > Adventure                  │                          │
+│                    │   Multiplayer                │                          │
+│                    └──────────────────────────────┘                          │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+When [Add] is focused but disabled (all profiles assigned):
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  All profiles are already assigned.                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+## INHERIT FROM DEFAULT PROFILE
+
+**Focusable:** Yes<br/>
+**Interactive:** Yes<br/>
+**Purpose:** Control whether the default profile is automatically applied before any assigned profiles<br/>
+
+Always visible. Reflects the current value of `inherit_default_profile` on the launch configuration. When checked, the default profile is applied automatically before any profiles in the list. When unchecked, the default profile is not applied automatically; it may still be added explicitly via [Add], in which case it applies at its position in the list.
 
 ## LIST
 
-**Type:** Multi-selection vertical list<br/>
+**Type:** Single-selection vertical list<br/>
 **Focusable:** Yes (primary focus region)<br/>
 **Interactive:** Yes<br/>
-**Order:** Named profiles alphabetically, then a blank separator row, then the Default row last<br/>
-**Purpose:** Select which profiles are assigned to this game<br/>
+**Order:** User-defined; determines the order profiles are applied<br/>
+**Purpose:** View and reorder the profiles explicitly assigned to this game<br/>
 
-Named profiles appear alphabetically at the top. A blank separator row visually separates them from the **Default** row, which is always last. Each row shows:
+Each row shows:
 
-- A checkbox indicating current pending state (`[x]` selected, `[ ]` unselected)
+- Position number
 - Profile name
 
-The Default row is labelled `Default → <name>` where `<name>` is the name of the profile currently marked as the default. This makes clear that it is a pointer — selecting it means "apply whatever the default profile is at launch time", not a specific named profile. If no default profile exists, the row is hidden.
+Profiles are applied in order — later profiles override earlier ones where conflicts occur. When `inherit_default_profile` is `true`, the default profile is applied first, ahead of any profiles in this list.
 
-The Default row reflects `inherit_default_profile` on the launch configuration. When checked, the default profile is applied automatically before any explicitly assigned profiles. When unchecked, it is not applied automatically.
+### Context Menu
 
-A named profile that is also the current default can still be selected explicitly. Selecting it explicitly pins that profile regardless of whether the default changes in future. When the highlighted named profile is already included implicitly via the Default row, the bottom bar shows a tip explaining this distinction.
-
-Selecting any row toggles its pending state. No changes are saved until [Save] is activated.
+| Action  | Behaviour                                                                          |
+|---------|------------------------------------------------------------------------------------|
+| Reorder | Enters reorder mode for the focused profile. See [Reorder Mode](User-Experience#reorder-mode). |
+| Remove  | Removes the focused profile from the list immediately. No confirmation required.   |
 
 ## [Save] / [Cancel]
 
-- [Save] updates the game's assigned profiles to match the checked state and returns to the previous screen.
+- [Save] updates the game's assigned profiles (order and membership) and the `inherit_default_profile` value, then returns to the previous screen.
 - [Cancel] discards all pending changes and returns to the previous screen.
 
 ## Navigation
 
-**Focus regions and Tab order:** LIST → [Save] / [Cancel] → LIST
+**Focus regions and Tab order:** [Add] (top bar) → INHERIT FROM DEFAULT PROFILE → LIST → [Save] / [Cancel] → [Add] (top bar)
 
-| Region            | Entry focus                                        |
-|-------------------|----------------------------------------------------|
-| LIST              | First named profile (or Default row if none exist) |
-| [Save] / [Cancel] | [Save]                                             |
+| Region                       | Entry focus                                  |
+|------------------------------|----------------------------------------------|
+| [Add] (top bar)              | [Add]                                        |
+| INHERIT FROM DEFAULT PROFILE | The checkbox                                 |
+| LIST                         | First profile row (or empty state if no rows) |
+| [Save] / [Cancel]            | [Save]                                       |
 
 Escape returns to the previous screen without saving (equivalent to [Cancel]).
 
@@ -121,14 +133,23 @@ Escape returns to the previous screen without saving (equivalent to [Cancel]).
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Show a contextual tip when the highlighted named profile is already included implicitly via the Default row<br/>
+**Purpose:** Display contextual hints and confirmation messages<br/>
 
-When the highlighted named profile is the current default and the Default row is checked:
+After adding a profile:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Included via default. Select explicitly to pin regardless of default.       │
+│  <Profile Name> added                                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+After removing a profile:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Profile Name> removed                                                      │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

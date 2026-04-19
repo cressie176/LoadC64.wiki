@@ -65,6 +65,15 @@ At most one profile may be marked as the default. When a launch configuration ha
 | name    | text    |     |     |          | yes    | Display name for the profile (e.g. `"multiplayer"`).                |
 | default | boolean |     |     |          |        | Whether this is the default profile. At most one row may be `true`. |
 
+### ProfileSelection
+
+| Field                   | Type    | PK  | FK  | Nullable | Unique                        | Description                                                             |
+|-------------------------|---------|-----|-----|----------|-------------------------------|-------------------------------------------------------------------------|
+| id                      | integer | yes |     |          |                               | Surrogate primary key.                                                  |
+| launch_configuration_id | integer |     | yes |          |                               | The launch configuration this selection belongs to.                     |
+| profile_id              | integer |     | yes |          |                               | The profile being assigned.                                             |
+| order                   | integer |     |     |          | yes (per launch_configuration) | Application order. Lower values are applied first; later profiles win. |
+
 ## 3. Example
 
 **profile**
@@ -74,3 +83,10 @@ At most one profile may be marked as the default. When a launch configuration ha
 | 1  | default     | true    |
 | 2  | multiplayer | false   |
 | 3  | shmups      | false   |
+
+**profile_selection** (game 42 has Fast Load then Multiplayer applied in order)
+
+| id | launch_configuration_id | profile_id | order |
+|----|-------------------------|------------|-------|
+| 1  | 42                      | 1          | 1     |
+| 2  | 42                      | 2          | 2     |
