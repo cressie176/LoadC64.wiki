@@ -14,11 +14,17 @@ With profiles available:
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │                                                                        │  │
+│  │ Automatically inherit configuration from the following profiles:       │  │
+│  │                                                                        │  │
 │  │ > [x] Fast Load                                                        │  │
 │  │   [ ] Adventure                                                        │  │
 │  │   [x] Multiplayer                                                      │  │
 │  │                                                                        │  │
+│  │ Automatically inherit configuration from the default profiles:         │  │
+│  │                                                                        │  │
 │  │   [x] Default → Fast Load                                              │  │
+│  │                                                                        │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 │  [Save]  [Cancel]                                                            │
@@ -33,7 +39,16 @@ With a named profile highlighted that is already included implicitly via the Def
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Included via default. Select explicitly to pin regardless of default.       │
+│  Included via default. Select explicitly to inherit regardless of default.   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+With the default option highlighted:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Inherited configuration will change if the default profile changes.         │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
