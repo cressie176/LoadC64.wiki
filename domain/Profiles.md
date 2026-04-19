@@ -1,39 +1,52 @@
 ## 1. Overview
 
 ```
-             ┌───────────────────────┐
-             │                       │
-             │  LaunchConfiguration  │
-             │                       │
-             └───────────────────────┘
-                        │
-                        │
-                        │
-                        ○
-                       ╱│╲
-        ┌───────────────────────────────┐         ┌──────────────────────┐
-        │                               │        ╱│                      │
-        │            Profile            │┼──────○─│     ViceArgument     │
-        │                               │        ╲│                      │
-        ├───────────────────────────────┤         └──────────────────────┘
-        │                               │
-        │ id: integer [pk]              │
-        │ name: text [unique, required] │
-        │ default: boolean [required]   │
-        │                               │
-        └───────────────────────────────┘
-              ┼                    ┼
-              │                    │
-              │                    │
-          ┌───┘                    └──┐
-          │                           │
-          ○                           ○
-         ╱│╲                         ╱│╲
-┌──────────────────┐      ┌───────────────────────┐
-│                  │      │                       │
-│    KeyMapping    │      │  EnvironmentVariable  │
-│                  │      │                       │
-└──────────────────┘      └───────────────────────┘
+              ┌───────────────────────────┐
+              │                           │
+              │    LaunchConfiguration    │
+              │                           │
+              ├───────────────────────────┤
+              │ game_id: integer [pk, fk] │
+              └───────────────────────────┘
+                            ┼
+                            ○
+                            │
+                            │
+                            ○
+                           ╱│╲
+┌───────────────────────────────────────────────────────┐
+│                                                       │
+│                   ProfileSelection                    │
+│                                                       │
+├───────────────────────────────────────────────────────┤
+│                                                       │
+│ id: integer [pk]                                      │
+│ launch_configuration_id: id [fk, required]            │
+│ profile_id: integer [fk, required]                    │
+│ order: integer [required, unique(LaunchConfiguration) │
+│                                                       │
+└───────────────────────────────────────────────────────┘
+                           ╲│╱
+                            ○
+                            │
+                            │
+                            ┼
+     ┌────────────────────────────────────────────┐            ┌─────────────────────┐
+     │                                            │           ╱│                     │
+     │                  Profile                   │┼○────────○─│    ViceArgument     │
+     │                                            │           ╲│                     │
+     ├────────────────────────────────────────────┤            └─────────────────────┘
+     │                                            │            ┌─────────────────────┐
+     │ id: integer [pk]                           │           ╱│                     │
+     │ name: text [unique, required]              │┼○────────○─│     KeyMapping      │
+     │ default: boolean [required]                │           ╲│                     │
+     │                                            │            └─────────────────────┘
+     ├────────────────────────────────────────────┤            ┌─────────────────────┐
+     │                                            │           ╱│                     │
+     │ There can be at most one default profile   │┼○────────○─│ EnvironmentVariable │
+     │                                            │           ╲│                     │
+     │                                            │            └─────────────────────┘
+     └────────────────────────────────────────────┘
 ```
 
 Profiles define reusable configuration that can be applied to one or more games, avoiding duplication when many games share the same key mappings, environment variables, or VICE arguments.
