@@ -12,13 +12,15 @@ With profiles assigned:
 │  <Game Title> > Profiles                                              [Add]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  [x] Inherit from default profile                                            │
+│  Profiles are applied in order. Use Reorder to change the sequence.          │
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │ > 1   Fast Load                                                        │  │
 │  │   2   Multiplayer                                                      │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+│  [x] Inherit from default profile                                            │
 │                                                                              │
 │  [Save]  [Cancel]                                                            │
 │                                                                              │
@@ -35,9 +37,9 @@ With no profiles assigned:
 │  <Game Title> > Profiles                                              [Add]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  [x] Inherit from default profile                                            │
-│                                                                              │
 │  Select Add to assign a profile to this game.                                │
+│                                                                              │
+│  [x] Inherit from default profile                                            │
 │                                                                              │
 │  [Save]  [Cancel]                                                            │
 │                                                                              │
@@ -118,13 +120,13 @@ Profiles are applied in order — later profiles override earlier ones where con
 
 ## Navigation
 
-**Focus regions and Tab order:** [Add] (top bar) → INHERIT FROM DEFAULT PROFILE → LIST → [Save] / [Cancel] → [Add] (top bar)
+**Focus regions and Tab order:** [Add] (top bar) → LIST → INHERIT FROM DEFAULT PROFILE → [Save] / [Cancel] → [Add] (top bar)
 
 | Region                       | Entry focus                                  |
 |------------------------------|----------------------------------------------|
 | [Add] (top bar)              | [Add]                                        |
-| INHERIT FROM DEFAULT PROFILE | The checkbox                                 |
 | LIST                         | First profile row (or empty state if no rows) |
+| INHERIT FROM DEFAULT PROFILE | The checkbox                                 |
 | [Save] / [Cancel]            | [Save]                                       |
 
 Escape returns to the previous screen without saving (equivalent to [Cancel]).
