@@ -118,37 +118,19 @@ Only available on a slot image (when one is assigned). Opens a menu overlay:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│                              ┌──────────────┐                                │
-│                              │              │                                │
-│                              │   > Delete   │                                │
-│                              │              │                                │
-│                              └──────────────┘                                │
+│                      ┌────────────────────────────┐                          │
+│                      │                            │                          │
+│                      │   > Delete <Slot> image    │                          │
+│                      │                            │                          │
+│                      └────────────────────────────┘                          │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Action | Behaviour                                                               |
-|--------|-------------------------------------------------------------------------|
-| Delete | Opens a confirmation overlay before clearing the slot assignment.       |
+Where `<Slot>` is the slot label: `Loading`, `Title`, or `Gameplay` — e.g. `Delete Loading image`.
 
-Confirmation overlay:
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                    ┌──────────────────────────────┐                          │
-│                    │ Delete <Slot> screenshot?    │                          │
-│                    │                              │                          │
-│                    │   > Yes                      │                          │
-│                    │     No                       │                          │
-│                    └──────────────────────────────┘                          │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-Where `<Slot>` is the slot label: `Loading`, `Title`, or `Gameplay`.
-
-| Option | Behaviour                                                           |
-|--------|---------------------------------------------------------------------|
-| Yes    | Clears the assignment for the slot. The slot area becomes empty.    |
-| No     | Closes the overlay. The slot assignment is unchanged.               |
+| Action               | Behaviour                                                                  |
+|----------------------|----------------------------------------------------------------------------|
+| Delete `<Slot>` image | Clears the assignment for the slot. The slot area becomes empty. No confirmation required. |
 
 ## Right Panel — Candidates
 
