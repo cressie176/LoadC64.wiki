@@ -107,7 +107,7 @@ sha1 = "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
 | `multiplayer_mode`     | string  | yes      | `single`, `two_player_simultaneous`, or `two_player_alternating` |
 | `notes`                | string  | no       | Free-text notes                                                  |
 
-#### [third_party_ids]
+#### third_party_ids
 
 Optional map of third-party catalogue keys to their identifiers for this game.
 
@@ -118,7 +118,7 @@ Optional map of third-party catalogue keys to their identifiers for this game.
 | `csdb`       | CSDb       |
 | `tosec`      | TOSEC      |
 
-#### [romsets]
+#### romsets
 
 One entry per known ROMSet for this game. Many ROMSets may map to the same abstract game (e.g. PAL release, NTSC release, trained crack).
 
@@ -127,7 +127,7 @@ One entry per known ROMSet for this game. Many ROMSets may map to the same abstr
 | `rsid`  | string | yes      | ROMSet ID — SHA-256 derived from the ROM file hashes       |
 | `label` | string | yes      | Human-readable label for this variant (e.g. "PAL release") |
 
-#### [romsets.roms]
+#### romsets.roms
 
 One entry per ROM file in the ROMSet.
 
