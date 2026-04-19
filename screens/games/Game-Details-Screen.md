@@ -99,6 +99,17 @@ When ROM files are missing:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+## Navigation
+
+**Focus regions and Tab order:** LAUNCH → TOP BAR → LAUNCH
+
+| Region  | Entry focus          |
+|---------|----------------------|
+| LAUNCH  | Quickstart (first)   |
+| TOP BAR | leftmost CTA         |
+
+Within LAUNCH, Left/Right moves between the four action buttons.
+
 ## Unlaunchable Games
 
 If the game has no ROM files, Quickstart, Continue, and Load ROM are disabled. The user can still select a snapshot via Load Snapshot if snapshots exist, and can manage the game via [Manage].

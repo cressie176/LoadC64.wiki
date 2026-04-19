@@ -16,24 +16,24 @@ Reached from the [Game Management screen](Game-Management-Screen). The left pane
 │                                                                              │
 │  ┌──────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
 │  │ ░░░░░░░░░░░░░░░░ │ │ │              │  │              │  │             │  │
-│  │ ░░░░ current ░░░ │ │ │              │  │              │  │             │  │
+│  │ ░░░ current  ░░░ │ │ │              │  │              │  │             │  │
 │  │ ░░░░░░░░░░░░░░░░ │ │ │              │  │              │  │             │  │
 │  └──────────────────┘ │ └──────────────┘  └──────────────┘  └─────────────┘  │
-│  Loading              │ ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
+│       Loading         │ ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
 │  ┌──────────────────┐ │ │              │  │              │  │             │  │
 │  │                  │ │ │              │  │              │  │             │  │
 │  │                  │ │ │              │  │              │  │             │  │
 │  │                  │ │ └──────────────┘  └──────────────┘  └─────────────┘  │
 │  └──────────────────┘ │                                                      │
-│  Title                │                                                      │
+│       Title           │                                                      │
 │  ┌──────────────────┐ │                                                      │
 │  │                  │ │                                                      │
 │  │                  │ │                                                      │
 │  │                  │ │                                                      │
 │  └──────────────────┘ │                                                      │
-│  Gameplay             │                                                      │
+│       Gameplay        │                                                      │
 │                       │                                                      │
-│  [Save]   [Cancel]    │ [Get Media]                                          │
+│                       │ [Get Media]  [Save]  [Cancel]                        │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -69,7 +69,7 @@ Reached from the [Game Management screen](Game-Management-Screen). The left pane
 │  └──────────────────┘ │                                                      │
 │  Gameplay             │                                                      │
 │                       │                                                      │
-│  [Save]   [Cancel]    │ [Get Media]                                          │
+│                       │ [Get Media]  [Save]  [Cancel]                        │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -187,31 +187,33 @@ In import mode, [Save] navigates to the [Import Controls screen](Import-Controls
 
 ## Navigation
 
-The screen has three focus regions: the **Slots** panel (left), the **Candidates** panel (right), and the **Actions** row ([Save] / [Cancel] / [Get Media]). Tab cycles between them and the [Back] CTA in the top bar.
+**Focus regions and Tab order:** Slots → Candidates → Actions → TOP BAR → Slots
 
-**Tab order:** Slots → Candidates → Actions → [Back] → Slots
+| Region     | Entry focus                    |
+|------------|--------------------------------|
+| Slots      | Loading (first slot)           |
+| Candidates | first candidate thumbnail      |
+| Actions    | [Get Media] (leftmost button)  |
+| TOP BAR    | leftmost CTA                   |
 
-### Slots panel
+### Slots
 
 | Input     | Behaviour                                  |
 |-----------|--------------------------------------------|
 | Up / Down | Move highlight to the previous / next slot |
-| Tab       | Move focus to the Candidates panel         |
 
-### Candidates panel
+### Candidates
 
 | Input                    | Behaviour                                        |
 |--------------------------|--------------------------------------------------|
 | Up / Down / Left / Right | Move focus between candidate thumbnails          |
 | Enter                    | Assign the focused candidate to the current slot |
-| Tab                      | Move focus to the Actions row                    |
 
-### Actions row
+### Actions
 
-| Input        | Behaviour                                             |
-|--------------|-------------------------------------------------------|
-| Left / Right | Move focus between [Save], [Cancel], [Get Media]      |
-| Enter        | Activate the focused action                           |
-| Tab          | Move focus to the [Back] CTA in the top bar           |
+| Input        | Behaviour                                        |
+|--------------|--------------------------------------------------|
+| Left / Right | Move focus between [Get Media], [Save], [Cancel] |
+| Enter        | Activate the focused action                      |
 
 Assigning a candidate to a slot does not automatically advance the current slot highlight. The user must move to the next slot manually via the Slots panel.

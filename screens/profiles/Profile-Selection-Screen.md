@@ -11,14 +11,14 @@ With profiles assigned:
 │ TOP BAR                                                                      │
 │  <Game Title> > Profiles                                      [Add]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  [x] Inherit from default profile                                            │
-│                                                                              │
+│                                                                              │                                                                             │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │ > 1   Fast Load                                                        │  │
 │  │   2   Multiplayer                                                      │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+│  [x] Inherit from default profile                                            │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -111,6 +111,18 @@ Profiles are applied in order — later profiles override earlier ones where con
 |---------|-----------------------------------------------------------------------------|
 | Reorder | Enters reorder mode for the focused profile. See [Reorder Mode](User-Experience#reorder-mode). |
 | Remove  | Removes the focused profile from the list immediately. No confirmation required. |
+
+## Navigation
+
+**Focus regions and Tab order:** LIST → Inherit from default profile → TOP BAR → LIST
+
+| Region                        | Entry focus            |
+|-------------------------------|------------------------|
+| LIST                          | first assigned profile |
+| Inherit from default profile  | the checkbox           |
+| TOP BAR                       | leftmost CTA           |
+
+When no profiles are assigned, LIST is skipped in the Tab order: Inherit from default profile → TOP BAR → Inherit from default profile.
 
 ### BOTTOM BAR
 

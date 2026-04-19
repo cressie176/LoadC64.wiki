@@ -169,6 +169,16 @@ Delete Older confirmation overlay:
 | Yes    | Delete all older snapshots in the group and their screenshots; return focus to SNAPSHOTS |
 | No     | Close the overlay and return focus to SNAPSHOTS                                          |
 
+## Navigation
+
+**Focus regions and Tab order:** GROUPS → SNAPSHOTS → TOP BAR → GROUPS
+
+| Region    | Entry focus       |
+|-----------|-------------------|
+| GROUPS    | first group       |
+| SNAPSHOTS | first snapshot    |
+| TOP BAR   | leftmost CTA      |
+
 ### BOTTOM BAR
 
 **Focusable:** No<br/>

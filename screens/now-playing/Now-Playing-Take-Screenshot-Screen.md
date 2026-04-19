@@ -130,6 +130,12 @@ Returns to [Now Playing](Now-Playing-Screen) on success.
 
 Discards the captured screenshot without saving. No media slots are updated. Returns to [Now Playing](Now-Playing-Screen).
 
+## Navigation
+
+This screen has one focus region: FORM. The top bar has no CTAs and is not a focus region. Tab has no effect.
+
+Within FORM, Up/Down moves between the Name field, the three checkboxes, and the [Save]/[Cancel] buttons.
+
 ### BOTTOM BAR
 
 **Focusable:** No<br/>

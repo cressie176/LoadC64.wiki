@@ -103,6 +103,12 @@ Because the timestamp is appended to the filename, collisions are unlikely. If a
 
 Discards the captured snapshot without saving. Returns to [Now Playing](Now-Playing-Screen).
 
+## Navigation
+
+This screen has one focus region: FORM. The top bar has no CTAs and is not a focus region. Tab has no effect.
+
+Within FORM, Up/Down moves between the Name field and the [Save]/[Cancel] buttons.
+
 ### BOTTOM BAR
 
 **Focusable:** No<br/>

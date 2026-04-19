@@ -251,22 +251,49 @@ Rules:
 - Sub-views return to their parent view with focus restored
 - When returning to a list screen, the previously selected item is restored so the user does not lose their position
 
+### In-Screen Navigation Principle
+
+Two complementary bindings govern all in-screen navigation:
+
+- **Tab / Shift+Tab** — jump between focus regions
+- **Arrow keys / D-Pad** — navigate between interactive items within the active region
+
+This principle applies everywhere. Tab never moves within a region; arrow keys never jump between regions.
+
+### Focus Regions
+
+Every screen defines its own set of focus regions. The default regions are:
+
+- **Primary Content** — the main list, form, or carousel
+- **Top Bar** — the top-bar CTAs
+
+Some screens subdivide the primary content into multiple regions (e.g. a filter panel alongside a list). When a screen does this, its specification defines the regions and their Tab order explicitly.
+
 ### Tab
 
-Tab moves between focus regions and CTAs. It never cycles through individual list items or form fields.
+Tab moves focus between regions. It never cycles through individual list items, form fields, or CTAs within a region.
 
-| Keyboard  | Behaviour                                      |
-|-----------|------------------------------------------------|
-| Tab       | Move focus forward to next region or CTA       |
-| Shift+Tab | Move focus backward to previous region or CTA |
+| Keyboard  | Behaviour                                  |
+|-----------|--------------------------------------------|
+| Tab       | Move focus forward to the next region      |
+| Shift+Tab | Move focus backward to the previous region |
 
-**Entry focus:** On entering a screen, focus always lands on the primary content region (the main list, form, or carousel), not on the top-bar CTAs.
+**Entry focus:** On entering a screen, focus always lands on the primary content region, not on the top-bar CTAs.
 
-**Tab order:** Primary content region first, then form-area CTAs (e.g. [Fetch], [Save], [Cancel]) left to right if present, then top-bar CTAs left to right. Shift+Tab reverses this. Focus wraps — tabbing past the last top-bar CTA returns to the primary content region.
+**Focus landing position:** When Tab moves focus into a region, it lands on a specific item within that region:
+
+- **Top Bar** — focus lands on the leftmost CTA
+- **Any other region** — focus lands on the first interactive element (first list item, first form field, etc.)
+
+**Default Tab order:** Primary content first, then top bar. Shift+Tab reverses this. Focus wraps — tabbing past the last region returns to the first. Screens with additional regions define their own Tab order in their specification.
 
 Every screen except the Carousel has at least one top-bar CTA ([Back]) so Tab always reaches the top bar.
 
-On screens with form-area CTAs, Tab from the primary content region reaches the first form-area CTA before the top-bar CTAs. This ensures keyboard users can activate [Save], [Cancel], [Fetch], and similar buttons without using arrow keys.
+### Forms
+
+A form is a focus region containing fields (text inputs, checkboxes, selects) and its own CTAs (e.g. [Save], [Cancel]). The form CTAs are part of the same region as the fields — they are not a separate Tab stop.
+
+Within a form region, Up/Down navigates between all interactive elements in order: fields and CTAs alike. Tab exits the form region entirely and moves to the next region (typically the top bar).
 
 ### Text Inputs
 
@@ -348,14 +375,12 @@ This section defines how controller buttons interact with lists, context menus, 
 
 ### Focus Regions and Top-Bar CTAs
 
-| Controller   | Keyboard  | Behaviour                                                                             |
-|--------------|-----------|---------------------------------------------------------------------------------------|
-| Button North | Tab       | Cycle focus forward to the next region (primary content → top bar → primary content) |
-| D-Pad Left   | Shift+Tab | Move focus to the previous top-bar CTA (when focus is in top bar)                    |
-| D-Pad Right  | Tab       | Move focus to the next top-bar CTA (when focus is in top bar)                        |
-| Button South | Enter     | Activate the focused top-bar CTA (when focus is in top bar)                          |
-
-Every screen except the Carousel has at least one top-bar CTA ([Back]), so Button North always reaches the top bar.
+| Controller   | Keyboard | Behaviour                                                                             |
+|--------------|----------|---------------------------------------------------------------------------------------|
+| Button North | Tab      | Cycle focus forward to the next region (primary content → top bar → primary content) |
+| D-Pad Left   | Left     | Move focus to the previous CTA within the top bar (when focus is in top bar)         |
+| D-Pad Right  | Right    | Move focus to the next CTA within the top bar (when focus is in top bar)             |
+| Button South | Enter    | Activate the focused top-bar CTA (when focus is in top bar)                          |
 
 On entering a screen, focus lands on the primary content region, not the top bar.
 

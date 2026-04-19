@@ -21,9 +21,9 @@ Reached from the [Game Management screen](Game-Management-Screen).
 │  │                  │ │ └──────────────┘  └──────────────┘  └─────────────┘  │
 │  │                  │ │                                                      │
 │  └──────────────────┘ │                                                      │
-│  Cover Art            │                                                      │
+│       Cover Art       │                                                      │
 │                       │                                                      │
-│  [Save]   [Cancel]    │ [Get Media]                                          │
+│                       │ [Get Media]  [Save]  [Cancel]                        │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -45,9 +45,9 @@ Reached from the [Game Management screen](Game-Management-Screen).
 │  │                  │ │ └──────────────┘  └──────────────┘  └─────────────┘  │
 │  │                  │ │                                                      │
 │  └──────────────────┘ │                                                      │
-│  Cover Art            │                                                      │
+│       Cover Art       │                                                      │
 │                       │                                                      │
-│  [Save]   [Cancel]    │ [Get Media]                                          │
+│                       │ [Get Media]  [Save]  [Cancel]                        │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -67,9 +67,9 @@ When no candidates have been added, the right panel is empty:
 │  │                  │ │                                                      │
 │  │                  │ │                                                      │
 │  └──────────────────┘ │                                                      │
-│  Cover Art            │                                                      │
+│       Cover Art       │                                                      │
 │                       │                                                      │
-│  [Save]   [Cancel]    │  [Get Media]                                         │
+│                       │ [Get Media]  [Save]  [Cancel]                        │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -166,25 +166,29 @@ In import mode, [Save] navigates to the [Screenshots screen](Media-Screenshots-S
 
 ## Navigation
 
-The screen has two focus regions: the **Candidates** panel and the **Actions** row ([Save] / [Cancel] / [Get Media]). Tab cycles between them and the [Back] CTA in the top bar.
+**Focus regions and Tab order:** Candidates → Actions → TOP BAR → Candidates
 
-**Tab order:** Candidates → Actions → [Back] → Candidates
+| Region     | Entry focus                    |
+|------------|--------------------------------|
+| Candidates | first candidate thumbnail      |
+| Actions    | [Get Media] (leftmost button)  |
+| TOP BAR    | leftmost CTA                   |
 
-### Candidates panel
+The left panel (Cover Art) is non-interactive and is not a focus region.
 
-| Input                    | Behaviour                                          |
-|--------------------------|----------------------------------------------------|
-| Up / Down / Left / Right | Move focus between candidate thumbnails            |
-| Enter                    | Select the focused candidate (updates left panel)  |
-| Tab                      | Move focus to the Actions row                      |
+### Candidates
 
-### Actions row
+| Input                    | Behaviour                                         |
+|--------------------------|---------------------------------------------------|
+| Up / Down / Left / Right | Move focus between candidate thumbnails           |
+| Enter                    | Select the focused candidate (updates left panel) |
 
-| Input        | Behaviour                                             |
-|--------------|-------------------------------------------------------|
-| Left / Right | Move focus between [Save], [Cancel], [Get Media]      |
-| Enter        | Activate the focused action                           |
-| Tab          | Move focus to the [Back] CTA in the top bar           |
+### Actions
+
+| Input        | Behaviour                                        |
+|--------------|--------------------------------------------------|
+| Left / Right | Move focus between [Get Media], [Save], [Cancel] |
+| Enter        | Activate the focused action                      |
 
 ## BOTTOM BAR
 

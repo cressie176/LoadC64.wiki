@@ -107,6 +107,10 @@ No is the default selection to prevent accidental quits.
 
 Displays the game's gameplay screenshot, or a neutral placeholder if none has been assigned. Always displayed at 4:3 aspect ratio.
 
+## Navigation
+
+This screen has one focus region: ACTIONS. The top bar has no CTAs and is not a focus region. Tab has no effect.
+
 ### BOTTOM BAR
 
 **Focusable:** No<br/>
