@@ -112,6 +112,24 @@ One slot is always highlighted as the **current slot** — the assignment target
 
 The left panel shows a preview of the current assignment for each slot. When the user assigns a candidate to the current slot (by pressing Enter in the Candidates panel), that slot's image updates immediately to show the assigned candidate. On [Save] all assignments become permanent; on [Cancel] all slot images revert to their previously saved state.
 
+### Context Menu
+
+Only available on a slot image (when one is assigned). Opens a menu overlay:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                              ┌──────────────┐                                │
+│                              │              │                                │
+│                              │   > Delete   │                                │
+│                              │              │                                │
+│                              └──────────────┘                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Action | Behaviour                                                                                                      |
+|--------|----------------------------------------------------------------------------------------------------------------|
+| Delete | Clears the assignment for the focused slot. The slot area becomes empty. No confirmation required. |
+
 ## Right Panel — Candidates
 
 **Focusable:** Yes (one of two focus regions; see Navigation below)<br/>
@@ -198,9 +216,10 @@ In import mode, [Save] navigates to the [Import Controls screen](Import-Controls
 
 ### Slots
 
-| Input     | Behaviour                                  |
-|-----------|--------------------------------------------|
-| Up / Down | Move highlight to the previous / next slot |
+| Input     | Behaviour                                                                          |
+|-----------|------------------------------------------------------------------------------------|
+| Up / Down | Move highlight to the previous / next slot                                         |
+| Enter     | Open the context menu for the focused slot (only when the slot has an image assigned) |
 
 ### Candidates
 

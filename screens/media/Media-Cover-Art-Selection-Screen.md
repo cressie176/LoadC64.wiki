@@ -91,13 +91,31 @@ In import mode, returns to the [Game Details Edit screen](Game-Details-Edit-Scre
 
 ## Left Panel — Cover Art
 
-**Focusable:** No<br/>
-**Interactive:** No<br/>
+**Focusable:** Yes (when a cover art image is assigned)<br/>
+**Interactive:** Yes (context menu available when a cover art image is assigned)<br/>
 **Purpose:** Show the currently assigned cover art image<br/>
 
 A vertical panel on the left side of the screen, separated from the candidates by a vertical divider. Displays the image currently saved to the `cover_thumbnail` slot at the same size as the candidate thumbnails. Labelled **Cover Art** beneath the image. If no image is assigned, the panel is empty.
 
 The left panel shows a preview of the currently selected candidate. When the user selects a candidate (by pressing Enter or clicking), the left panel updates immediately to show that image. On [Save] the previewed image becomes the permanent assignment; on [Cancel] the left panel reverts to the previously saved image.
+
+### Context Menu
+
+Only available on the cover art image (when one is assigned). Opens a menu overlay:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                              ┌──────────────┐                                │
+│                              │              │                                │
+│                              │   > Delete   │                                │
+│                              │              │                                │
+│                              └──────────────┘                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+| Action | Behaviour                                                                                      |
+|--------|------------------------------------------------------------------------------------------------|
+| Delete | Clears the cover art assignment. The left panel becomes empty. No confirmation required. |
 
 ## Right Panel — Candidates
 
@@ -166,15 +184,22 @@ In import mode, [Save] navigates to the [Screenshots screen](Media-Screenshots-S
 
 ## Navigation
 
-**Focus regions and Tab order:** Candidates → Actions → TOP BAR → Candidates
+**Focus regions and Tab order:** Cover Art → Candidates → Actions → TOP BAR → Cover Art
 
-| Region     | Entry focus                    |
-|------------|--------------------------------|
-| Candidates | first candidate thumbnail      |
-| Actions    | [Get Media] (leftmost button)  |
-| TOP BAR    | leftmost CTA                   |
+| Region     | Entry focus                                                    |
+|------------|----------------------------------------------------------------|
+| Cover Art  | the cover art image (only when an image is assigned)           |
+| Candidates | first candidate thumbnail                                      |
+| Actions    | [Get Media] (leftmost button)                                  |
+| TOP BAR    | leftmost CTA                                                   |
 
-The left panel (Cover Art) is non-interactive and is not a focus region.
+When no cover art image is assigned, the Cover Art panel is skipped in the Tab order.
+
+### Cover Art
+
+| Input  | Behaviour                  |
+|--------|----------------------------|
+| Enter  | Open the context menu      |
 
 ### Candidates
 
