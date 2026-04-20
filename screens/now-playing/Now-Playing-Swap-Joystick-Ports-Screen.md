@@ -10,7 +10,7 @@ Display the current joystick port assignments and allow the user to swap them du
 │  Now Playing > <Game Title> > Swap Joystick Ports                    [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  PORTS                                                                       │
+│  JOYSTICKS                                                                   │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │   Port    Joystick                                                     │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
