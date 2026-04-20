@@ -27,7 +27,7 @@ Shown when all discovered games are new to the library. No tab bar is shown — 
 │  │  [x] The Last Ninja                   System 3                  1987   │  │
 │  │  [x] Turrican                         Rainbow Arts              1990   │  │
 │  │  [x] Wizball                          Ocean                     1987   │  │
-│  │  [x] game-tape2                       —                             —  │  │
+│  │  [x] game-tape2                       —                            —   │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -180,12 +180,12 @@ The tab bar appears only when there are both new and already-imported games. Whe
 
 Only shown when both new and already-imported games are present.
 
-| Controller  | Keyboard | Behaviour                      |
-|-------------|----------|--------------------------------|
-| D-Pad Up    | Up       | No effect (top of list)        |
+| Controller  | Keyboard | Behaviour                        |
+|-------------|----------|----------------------------------|
+| D-Pad Up    | Up       | No effect (top of list)          |
 | D-Pad Down  | Down     | Move focus to Selection Controls |
-| D-Pad Left  | Left     | Switch to New tab              |
-| D-Pad Right | Right    | Switch to Already Imported tab |
+| D-Pad Left  | Left     | Switch to New tab                |
+| D-Pad Right | Right    | Switch to Already Imported tab   |
 
 The active tab is visually distinguished. The inactive tab label is shown without decoration. Switching tabs does not affect selections — games remain selected or deselected regardless of which tab is visible.
 
@@ -193,13 +193,13 @@ The active tab is visually distinguished. The inactive tab label is shown withou
 
 Select All and Select None appear in their own zone between the tab bar (or top of the list) and the game rows. They are scoped to the currently visible tab.
 
-| Controller  | Keyboard | Behaviour                         |
-|-------------|----------|-----------------------------------|
+| Controller  | Keyboard | Behaviour                          |
+|-------------|----------|------------------------------------|
 | D-Pad Up    | Up       | Move focus to Tab Bar (if present) |
-| D-Pad Down  | Down     | Move focus to first game row      |
-| D-Pad Left  | Left     | Focus Select All                  |
-| D-Pad Right | Right    | Focus Select None                 |
-| A / Select  | Enter    | Activate focused control          |
+| D-Pad Down  | Down     | Move focus to first game row       |
+| D-Pad Left  | Left     | Focus Select All                   |
+| D-Pad Right | Right    | Focus Select None                  |
+| A / Select  | Enter    | Activate focused control           |
 
 ### Game rows
 
@@ -210,13 +210,13 @@ Each row shows:
 - Publisher — from the LoadC64 Catalogue, or `—` if unrecognised
 - Year — from the LoadC64 Catalogue, or `—` if unrecognised
 
-| Controller  | Keyboard | Behaviour                             |
-|-------------|----------|---------------------------------------|
+| Controller  | Keyboard | Behaviour                                               |
+|-------------|----------|---------------------------------------------------------|
 | D-Pad Up    | Up       | Move up one row; from row 0, move to Selection Controls |
-| D-Pad Down  | Down     | Move down one row                     |
-| D-Pad Left  | Left     | No effect                             |
-| D-Pad Right | Right    | No effect                             |
-| A / Select  | Enter    | Toggle selection of focused row       |
+| D-Pad Down  | Down     | Move down one row                                       |
+| D-Pad Left  | Left     | No effect                                               |
+| D-Pad Right | Right    | No effect                                               |
+| A / Select  | Enter    | Toggle selection of focused row                         |
 
 The list scrolls vertically. There is no pagination.
 
