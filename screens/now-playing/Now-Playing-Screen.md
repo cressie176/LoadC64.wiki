@@ -64,7 +64,7 @@ Displays the game title.
 |---------------------|-------------------------------------------------------------------------|
 | Resume Game         | Hide (macOS) or minimise (Linux) LoadC64 and unpause VICE               |
 | View controls       | Navigate to the [Controls screen](Controls-Screen)                      |
-| Swap joystick ports | Immediately swap Port 1 and Port 2 mappings                             |
+| Swap joystick ports | Navigate to the [Swap Joystick Ports screen](Now-Playing-Swap-Joystick-Ports-Screen) |
 | Swap disks          | Navigate to the [Disk Selection screen](Now-Playing-Swap-Disks-Screen)  |
 | Take screenshot     | Navigate to the [Screenshot screen](Now-Playing-Take-Screenshot-Screen) |
 | Take snapshot       | Navigate to the [Snapshot screen](Now-Playing-Take-Snapshot-Screen)     |
@@ -121,13 +121,13 @@ This screen has one focus region: ACTIONS. The top bar has no CTAs and is not a 
 |---------------------|-----------------------------------------------------|
 | Resume Game         |                                                     |
 | View controls       |                                                     |
-| Swap joystick ports | `Port 1: <DeviceName A>  ◆  Port 2: <DeviceName B>` |
+| Swap joystick ports |                                                     |
 | Swap disks          | `Current: <Disk Label>`                             |
 | Take screenshot     |                                                     |
 | Take snapshot       |                                                     |
 | Quit Game           |                                                     |
 
-After swapping joystick ports the message updates immediately to reflect the new mapping:
+After returning from [Swap Joystick Ports](Now-Playing-Swap-Joystick-Ports-Screen) having confirmed the swap:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤

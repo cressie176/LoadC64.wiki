@@ -12,13 +12,15 @@ With profiles assigned:
 │  Import Games > <Title> > Profiles                    [Add]  [Next]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  [x] Inherit from default profile                                            │
+│  Profiles are applied in order. Use Reorder to change the sequence.          │
 │                                                                              │
 │  LIST                                                                        │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │ > 1   Fast Load                                                        │  │
 │  │   2   Multiplayer                                                      │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+│  [x] Inherit from default profile                                            │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -30,7 +32,7 @@ With no profiles assigned:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > <Title> > Profiles                [Add]  [Next]  [Back]  │
+│  Import Games > <Title> > Profiles                    [Add]  [Next]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  [x] Inherit from default profile                                            │
@@ -57,7 +59,7 @@ Disabled when all profiles have already been assigned. When active, opens the Pr
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > <Title> > Profiles                [Add]  [Next]  [Back]  │
+│  Import Games > <Title> > Profiles                    [Add]  [Next]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │                    ┌──────────────────────────────┐                          │

@@ -17,7 +17,7 @@ When all settings are configured:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  General Settings                                                    [Back]  │
+│  General Settings                                                            │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -27,7 +27,7 @@ When all settings are configured:
 │  │                     └─────────────────────────────────────┘            │  │
 │  │                                                                        │  │
 │  │                     ┌───────────────────────────────────────────────┐  │  │
-│  │  Catalogue URL      │ https://github.com/LoadC64/catalogue/rel…_     │  │  │
+│  │  Catalogue URL      │ https://github.com/LoadC64/catalogue/rel…_    │  │  │
 │  │                     └───────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │  Show Splashscreen  [On]                                               │  │
@@ -80,11 +80,7 @@ When no catalogue URL is configured:
 
 ### TOP BAR
 
-**Focusable:** [Back] CTA only (when a games directory is already configured)<br/>
-**Interactive:** [Back] CTA only (when a games directory is already configured)<br/>
 **Purpose:** Identify the current screen<br/>
-
-[Back] is only shown when a valid games directory is already configured. When no games directory is configured, the top bar has no CTAs and the user cannot leave without saving a valid path.
 
 ### FORM
 

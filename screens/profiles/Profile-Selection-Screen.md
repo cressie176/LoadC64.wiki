@@ -20,7 +20,7 @@ With profiles assigned:
 │  │   2   Multiplayer                                                      │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
-│  [x] Inherit from default profile                                            │
+│  [x] Inherit from the default profile (if configured)                        │
 │                                                                              │
 │  [Save]  [Cancel]                                                            │
 │                                                                              │
@@ -39,7 +39,7 @@ With no profiles assigned:
 │                                                                              │
 │  Select Add to assign a profile to this game.                                │
 │                                                                              │
-│  [x] Inherit from default profile                                            │
+│  [x] Inherit from the default profile (if configured)                        │
 │                                                                              │
 │  [Save]  [Cancel]                                                            │
 │                                                                              │

@@ -21,7 +21,7 @@ Before update is triggered:
 │                                                                              │
 │  DETAILS                                                                     │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │  Catalogue URL   https://github.com/LoadC64/catalogue/rel…              │  │
+│  │  Catalogue URL   https://github.com/LoadC64/catalogue/rel…             │  │
 │  │  Version         1.4.2                                                 │  │
 │  │  Last updated    14 Mar 2026 at 09:22                                  │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
@@ -41,7 +41,7 @@ While the update is in progress:
 │                                                                              │
 │  DETAILS                                                                     │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │  Catalogue URL   https://github.com/LoadC64/catalogue/rel…              │  │
+│  │  Catalogue URL   https://github.com/LoadC64/catalogue/rel…             │  │
 │  │  Version         1.4.2                                                 │  │
 │  │  Last updated    14 Mar 2026 at 09:22                                  │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
@@ -62,7 +62,7 @@ After a successful update:
 │                                                                              │
 │  DETAILS                                                                     │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │  Catalogue URL   https://github.com/LoadC64/catalogue/rel…              │  │
+│  │  Catalogue URL   https://github.com/LoadC64/catalogue/rel…             │  │
 │  │  Version         1.5.0                                                 │  │
 │  │  Last updated    6 Apr 2026 at 14:05                                   │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │

@@ -424,6 +424,12 @@
       "type_id" : 12
     },
     {
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "object_id" : "118C35BF-6509-41FF-BDFB-165482075166",
+      "rect_position" : 19,
+      "type_id" : 12
+    },
+    {
       "content_tixmap_ref" : "FBC09E8B-F16C-4A83-AE33-356845D64045",
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "name" : "Line 8",
@@ -1246,6 +1252,12 @@
     },
     {
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "object_id" : "341CFB3F-0FE2-419D-85B2-073E75F3FAAE",
+      "rect_position" : 16,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "object_id" : "34ECE6FF-F1A9-4FAE-ADE6-28EDAB243CD0",
       "type_id" : 18
     },
@@ -1477,6 +1489,12 @@
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "object_id" : "3FC68C81-C6BD-4A34-B36B-67B3F3A54232",
       "type_id" : 18
+    },
+    {
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "object_id" : "3FCEA2FB-6302-41B1-8C5E-BDF7BA686B8A",
+      "rect_position" : 19,
+      "type_id" : 12
     },
     {
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
@@ -2570,6 +2588,12 @@
       "type_id" : 18
     },
     {
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "object_id" : "6B45ABCE-311A-40B8-AE5A-269FCDEBA2A8",
+      "point" : "-3,5",
+      "type_id" : 11
+    },
+    {
       "direction" : 1,
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "object_id" : "6B676F0C-B325-407F-B615-A0C9535ABF81",
@@ -2871,11 +2895,37 @@
       "type_id" : 12
     },
     {
+      "border_tixels" : "FCB9A868-2BDB-446A-BC25-0B032835C483",
+      "content_offset" : "34,0",
+      "content_tixels" : "FA4639D9-70D2-4431-B431-2B25B7B0D96F",
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "frame_anchor_ref" : "E81B7371-28D5-4BF0-B3DD-87BC055B49FD",
+      "frame_size" : "42,7",
+      "model_text" : "C67CD455-3662-430B-9134-DA1891213B70",
+      "name" : "version: text [required]\nupdated_at:…",
+      "object_id" : "7905AAA1-75C3-44B7-88B3-FB3F6133412E",
+      "origin" : "56,0",
+      "position_refs" : [
+        "E81B7371-28D5-4BF0-B3DD-87BC055B49FD",
+        "E521C85F-3A0A-46F8-86D2-C156A0C90D03",
+        "DD574599-3F70-4A5B-A853-50B7B5B77E5C",
+        "79A43D02-1127-4A6F-8F7A-670738FDA541",
+        "3FCEA2FB-6302-41B1-8C5E-BDF7BA686B8A"
+      ],
+      "type_id" : 20
+    },
+    {
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "head_type" : 14,
       "object_id" : "790CC321-DCB7-4777-BF24-0C24E1B9ABB0",
       "position_ref" : "AAD51871-B1DC-4FD4-8D4A-C31B6013358A",
       "type_id" : 10
+    },
+    {
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "object_id" : "79A43D02-1127-4A6F-8F7A-670738FDA541",
+      "rect_position" : 16,
+      "type_id" : 12
     },
     {
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
@@ -3034,6 +3084,11 @@
         "B42077F6-607A-4CD6-9930-E94B1CE3C9AD"
       ],
       "type_id" : 5
+    },
+    {
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "object_id" : "804E2FC6-484A-4B3D-BA09-2D8A72121075",
+      "type_id" : 18
     },
     {
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
@@ -3234,6 +3289,12 @@
         "B9C12E82-F776-4F8C-8BF3-8A773A95CE28"
       ],
       "type_id" : 5
+    },
+    {
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "object_id" : "8A28A37D-D790-45EF-91E3-15FB0A5C02A4",
+      "rect_position" : 12,
+      "type_id" : 12
     },
     {
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
@@ -3560,6 +3621,11 @@
     },
     {
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "object_id" : "9A4E4BCB-022A-4F8D-998A-0CCB40B6865E",
+      "type_id" : 18
+    },
+    {
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "object_id" : "9AD5461B-1CF2-41F6-8D38-7C64F1849510",
       "type_id" : 18
     },
@@ -3712,6 +3778,12 @@
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "object_id" : "A3D14AD0-5C78-403A-A670-B0DFBB75A5CA",
       "type_id" : 18
+    },
+    {
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "object_id" : "A3DC769E-AC33-457D-BDDC-897C8233DFF7",
+      "text" : "LoadC64Catalogue",
+      "type_id" : 27
     },
     {
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
@@ -4198,6 +4270,26 @@
       "type_id" : 10
     },
     {
+      "border_tixels" : "804E2FC6-484A-4B3D-BA09-2D8A72121075",
+      "content_offset" : "34,0",
+      "content_tixels" : "9A4E4BCB-022A-4F8D-998A-0CCB40B6865E",
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "frame_anchor_ref" : "6B45ABCE-311A-40B8-AE5A-269FCDEBA2A8",
+      "frame_size" : "42,5",
+      "model_text" : "A3DC769E-AC33-457D-BDDC-897C8233DFF7",
+      "name" : "LoadC64Catalogue",
+      "object_id" : "B4B3A434-2BDB-4CCC-AB00-42BC94786556",
+      "origin" : "56,-4",
+      "position_refs" : [
+        "6B45ABCE-311A-40B8-AE5A-269FCDEBA2A8",
+        "8A28A37D-D790-45EF-91E3-15FB0A5C02A4",
+        "D074AC1D-8086-4B4A-9FF9-FB95046C5353",
+        "341CFB3F-0FE2-419D-85B2-073E75F3FAAE",
+        "118C35BF-6509-41FF-BDFB-165482075166"
+      ],
+      "type_id" : 20
+    },
+    {
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "object_id" : "B4CA6060-225B-436A-84EA-69A862CA304B",
       "type_id" : 18
@@ -4523,6 +4615,18 @@
       "type_id" : 12
     },
     {
+      "alignment" : 0,
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "inset_bottom" : 1,
+      "inset_left" : 1,
+      "inset_right" : 1,
+      "inset_top" : 1,
+      "object_id" : "C67CD455-3662-430B-9134-DA1891213B70",
+      "position" : 0,
+      "text" : "version: text [required]\nupdated_at: Date\n",
+      "type_id" : 27
+    },
+    {
       "content_point" : "8,7",
       "dirset" : 0,
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
@@ -4741,6 +4845,12 @@
       "object_id" : "D0516341-C940-4346-B1FF-5D48B6D01A94",
       "point" : "17,5",
       "type_id" : 11
+    },
+    {
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "object_id" : "D074AC1D-8086-4B4A-9FF9-FB95046C5353",
+      "rect_position" : 15,
+      "type_id" : 12
     },
     {
       "alignment" : 0,
@@ -5013,6 +5123,12 @@
       "type_id" : 27
     },
     {
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "object_id" : "DD574599-3F70-4A5B-A853-50B7B5B77E5C",
+      "rect_position" : 15,
+      "type_id" : 12
+    },
+    {
       "direction" : 1,
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "object_id" : "DDA86E9E-336E-4E91-A3F4-91FAF219A0D0",
@@ -5180,6 +5296,12 @@
     },
     {
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "object_id" : "E521C85F-3A0A-46F8-86D2-C156A0C90D03",
+      "rect_position" : 12,
+      "type_id" : 12
+    },
+    {
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "object_id" : "E52616FD-6205-4F2B-B4D1-A5722F493046",
       "type_id" : 18
     },
@@ -5246,6 +5368,12 @@
       "object_id" : "E7C1FF09-1802-4D11-A22D-B84564E74FEC",
       "rect_position" : 16,
       "type_id" : 12
+    },
+    {
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "object_id" : "E81B7371-28D5-4BF0-B3DD-87BC055B49FD",
+      "point" : "-3,5",
+      "type_id" : 11
     },
     {
       "alignment" : 0,
@@ -5494,6 +5622,8 @@
       "name" : "Canvas 1",
       "object_id" : "F42A5D77-D398-49DB-B16D-569A09553D18",
       "subshape_refs" : [
+        "7905AAA1-75C3-44B7-88B3-FB3F6133412E",
+        "B4B3A434-2BDB-4CCC-AB00-42BC94786556",
         "9D72DDDB-EDCE-4219-B547-D73552A07A56",
         "3B8136D1-0FB4-4918-96DD-A71B09694B61",
         "0058A650-B197-4D92-87AF-178AA18B6302",
@@ -5742,6 +5872,11 @@
       "type_id" : 12
     },
     {
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "object_id" : "FA4639D9-70D2-4431-B431-2B25B7B0D96F",
+      "type_id" : 18
+    },
+    {
       "border_tixels" : "820E080B-464A-479C-8205-0EE6E68AC0CC",
       "content_tixels" : "A9A16DC8-724A-4608-8C60-C453FF2958EC",
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
@@ -5778,6 +5913,11 @@
       "object_id" : "FC9A3D7D-5779-4326-A41F-E6ED5018262C",
       "rect_position" : 16,
       "type_id" : 12
+    },
+    {
+      "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
+      "object_id" : "FCB9A868-2BDB-446A-BC25-0B032835C483",
+      "type_id" : 18
     },
     {
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
