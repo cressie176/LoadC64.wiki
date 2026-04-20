@@ -1,47 +1,74 @@
 ## Primary Purpose
 
-Review the discovery summary and begin the per-game import flow.
+Review discovered games, select which to import, and begin the per-game import flow.
 
 ## Main Screen Design
 
 ### Games found
 
-Shown when at least one game is ready to import. A fixed sample of up to five suggestions is shown; the full import queue is processed sequentially once the user starts.
+Shown when at least one game was discovered. Games are grouped into two sections: **NEW** (not yet in the library) and **ALREADY IMPORTED** (ROMSet ID already present in the library). New games are pre-selected; already-imported games are deselected by default. The ALREADY IMPORTED section is collapsed by default.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > Discover                                     [Next]  [Back]  │
+│  Import Games > Discover    [Select All]  [Select None]  [Import <n> Games]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  SUMMARY                                                                     │
+│  GAME LIST                                                                   │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │  Games          312                                                    │  │
-│  │  Recognised     285                                                    │  │
-│  │  Unrecognised    27                                                    │  │
-│  │  Duplicates      14                                                    │  │
-│  │  Unsuported      53                                                    │  │
-│  │                                                                        │  │
-│  │  Sample                                                                │  │
-│  │  ┌──────────────────────────────────────────────────────────────────┐  │  │
-│  │  │   Title                  Publisher        Year   ROMs            │  │  │
-│  │  ├──────────────────────────────────────────────────────────────────┤  │  │
-│  │  │   The Last Ninja         System 3         1987   3               │  │  │
-│  │  │   Turrican               Rainbow Arts     1990   1               │  │  │
-│  │  │   Wizball                Ocean            1987   1               │  │  │
-│  │  │   game-tape2             —                —      2               │  │  │
-│  │  │   turrican2              —                —      1               │  │  │
-│  │  └──────────────────────────────────────────────────────────────────┘  │  │
+│  │  NEW  (42)                                                             │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │    ✓  Bubble Bobble                                               New  │  │
+│  │    ✓  Commando                                                    New  │  │
+│  │    ✓  Defender                                                    New  │  │
+│  │    ✓  Montezuma's Revenge                                         New  │  │
+│  │    ✓  The Last Ninja                                              New  │  │
+│  │    ✓  Turrican                                                    New  │  │
+│  │    ✓  Wizball                                                     New  │  │
+│  │    ✓  game-tape2                                                  New  │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │  ALREADY IMPORTED  (25)  [ show ]                                      │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
+│  42 of 67 selected                                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+With the ALREADY IMPORTED section expanded:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  Import Games > Discover    [Select All]  [Select None]  [Import <n> Games]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  GAME LIST                                                                   │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │  NEW  (42)                                                             │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │    ✓  Bubble Bobble                                               New  │  │
+│  │    ✓  Commando                                                    New  │  │
+│  │    …                                                                   │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │  ALREADY IMPORTED  (25)  [ hide ]                                      │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │    —  International Soccer                                   Imported  │  │
+│  │    —  Jet Set Willy                                          Imported  │  │
+│  │    —  Paradroid                                              Imported  │  │
+│  │    …                                                                   │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  42 of 67 selected                                                           │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Nothing to import
 
-Shown when no games are queued for import (all were duplicates, unsupported, or the path contained no ROM files).
+Shown when no games were discovered (e.g. the path contained no recognised ROM files).
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -49,64 +76,79 @@ Shown when no games are queued for import (all were duplicates, unsupported, or 
 │  Import Games > Discover                                             [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  SUMMARY                                                                     │
-│  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │  Games            0                                                    │  │
-│  │  Recognised       0                                                    │  │
-│  │  Unrecognised     0                                                    │  │
-│  │  Duplicates      14                                                    │  │
-│  │  Unsuported      53                                                    │  │
-│  └────────────────────────────────────────────────────────────────────────┘  │
-│                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
 │  Nothing to import.                                                          │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-[Next] is not shown. Escape returns to the [Import Games screen](Import-Games-Screen) to select a different path.
+[Import N Games] is not shown. Escape returns to the [Import Games screen](Import-Games-Screen) to select a different path.
 
 ## TOP BAR
 
-**Focusable:** [Next] and [Back] CTAs (games found); [Back] CTA only (nothing to import)<br/>
-**Interactive:** [Next] and [Back] CTAs (games found); [Back] CTA only (nothing to import)<br/>
-**Purpose:** Identify the current screen and, when games are ready, start the per-game import flow<br/>
+**Focusable:** [Select All], [Select None], and [Import N Games] CTAs (games found); [Back] CTA only (nothing to import)<br/>
+**Interactive:** [Select All], [Select None], and [Import N Games] CTAs (games found); [Back] CTA only (nothing to import)<br/>
+**Purpose:** Identify the current screen and provide selection controls and the import action<br/>
 
 ### [Back] CTA
 
-Returns to the previous screen.
+Only shown in the nothing-to-import state. Returns to the [Import Games screen](Import-Games-Screen).
 
-### [Next] CTA
+### [Select All] CTA
 
-Only shown when the Games count is greater than zero. Begins the sequential per-game import flow, starting with the first suggestion on the [Import Candidate screen](Import-Candidate-Screen). Each game is processed in turn; when all games have been imported or skipped, returns to the [Import Games screen](Import-Games-Screen).
+Selects all games in both sections, including already-imported games.
 
-## SUMMARY
+### [Select None] CTA
 
-**Focusable:** No<br/>
-**Interactive:** No<br/>
-**Purpose:** Show discovery results before committing to import<br/>
+Deselects all games in both sections.
 
-The summary always shows:
+### [Import N Games] CTA
 
-- **Games** — number of games that will be processed (excludes duplicates)
-- **Recognised** — number of games whose ROMSet was found in the LoadC64 Catalogue
-- **Unrecognised** — number of games whose ROMSet was not found; only the filename is available until the user links an third party catalogue
-- **Duplicates** — number of games whose ROMSet already exists in the library; these are excluded from the import queue
-- **Ignored** — number of files that were not recognised ROM formats and were not processed
+Only shown when at least one game is selected. The label reflects the current selection count (e.g. `[Import 42 Games]`). When exactly one game is selected the label reads `[Import 1 Game]`.
 
-The **Sample** section is shown only when Games is greater than zero. It shows up to five entries from the import queue, in the order they will be processed. Each row shows the title (from the LoadC64 Catalogue), publisher, year, and ROM count for recognised games. 
+Begins the sequential per-game import flow, starting with the first selected game on the [Import Candidate screen](Import-Candidate-Screen). Games are processed in list order (NEW section first, then ALREADY IMPORTED). Deselected games are skipped entirely. When all selected games have been imported, returns to the [Import Games screen](Import-Games-Screen).
 
-Unrecognised games derive the `<Title>` from the filename , and `—` for publisher and year. See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
+## GAME LIST
 
-The sample is for orientation only; the full queue is worked through during the per-game flow.
+**Type:** Multi-selection vertical list<br/>
+**Focusable:** Yes (primary focus region)<br/>
+**Interactive:** Yes<br/>
+**Order:** Alphabetically by title within each section<br/>
+**Purpose:** Show all discovered games and allow the user to choose which to import<br/>
+
+The list is divided into two sections:
+
+- **NEW** — games whose ROMSet ID was not found in the library. Pre-selected by default. The section count shows the total number of new games.
+- **ALREADY IMPORTED** — games whose ROMSet ID is already present in the library. Deselected by default. The section count shows the total number of already-imported games. This section is collapsed by default; selecting the `[ show ]` toggle expands it, and `[ hide ]` collapses it again.
+
+Each row shows:
+
+- A checkbox indicator: `✓` (selected) or `—` (deselected)
+- The game title — for recognised games, the title from the LoadC64 Catalogue; for unrecognised games, the title derived from the filename (see [Import Candidate screen](Import-Candidate-Screen) for the derivation rule)
+- A status label: `New` or `Imported`, right-aligned
+
+Activating a row toggles its selection.
+
+The list populates incrementally as discovery progresses. Games appear as their ROMSet ID is computed and matched against the library. The [Import N Games] CTA is disabled until discovery is complete.
+
+The list scrolls vertically. There is no pagination.
 
 ## BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display the nothing-to-import condition<br/>
+**Purpose:** Display the current selection count and the nothing-to-import condition<br/>
 
-When nothing is queued for import:
+While games are present, the bottom bar shows the selection count:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  42 of 67 selected                                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+When nothing was discovered:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -117,6 +159,12 @@ When nothing is queued for import:
 
 ## Behaviour
 
-- Running discovery on the same path a second time re-runs from scratch. Games imported in a prior session appear as duplicates.
-- Returning from a cancelled per-game import resumes from the next unprocessed suggestion.
-- When all suggestions have been imported or skipped, returns to the [Import Games screen](Import-Games-Screen).
+- New games are pre-selected on arrival; already-imported games are deselected.
+- The ALREADY IMPORTED section is collapsed by default. The user expands it with `[ show ]` and collapses it with `[ hide ]`.
+- The selection count in the bottom bar and the [Import N Games] label update immediately when the user toggles a row, uses [Select All], or uses [Select None].
+- [Select All] includes already-imported games regardless of whether the section is expanded.
+- [Select None] deselects everything regardless of section state.
+- If an already-imported game is selected and imported, the existing library record is updated (upserted) rather than duplicated. The ROMSet ID is the stable key used to identify the existing record.
+- The list populates incrementally during discovery. The [Import N Games] CTA is disabled and labelled `Scanning…` until discovery is complete.
+- Returning from a cancelled per-game import resumes from the next unprocessed selected game.
+- When all selected games have been imported or skipped, returns to the [Import Games screen](Import-Games-Screen).

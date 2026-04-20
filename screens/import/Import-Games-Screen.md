@@ -30,7 +30,7 @@ Shown on first entry, before discovery has been run.
 
 ### Discovering state
 
-Shown while LoadC64 is grouping ROMs, computing ROMSet IDs, and looking up the LoadC64 Catalogue.
+Shown while LoadC64 is grouping ROMs, computing ROMSet IDs, and looking up the LoadC64 Catalogue. The bottom bar shows incremental scanning progress, updating as each ROM is hashed.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -49,7 +49,7 @@ Shown while LoadC64 is grouping ROMs, computing ROMSet IDs, and looking up the L
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Discovering…                                                                │
+│  Scanning ROMs… <n> of <total>                                               │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -93,9 +93,11 @@ While discovering:
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-│  Discovering…                                                                │
+│  Scanning ROMs… <n> of <total>                                               │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
+
+The progress message updates incrementally as each ROM is hashed. When the source contains very few ROMs or hashing completes quickly, the message may not be visible before the screen transitions.
 
 After an discovery error:
 

@@ -34,7 +34,16 @@ Where the heuristic would incorrectly group unrelated games (e.g. `turrican2.d64
 
 ### ROMSet lookup
 
-Before presenting candidates, LoadC64 computes a ROMSet ID for each candidate group and looks it up in the LoadC64 Catalogue. If a match is found, the known title, publisher, year, colour encoding, true drive emulation setting, and any associated catalogue IDs are included in the suggestion. The user may accept, override, or skip.
+Before presenting candidates, LoadC64 computes a ROMSet ID for each candidate group. This involves hashing each ROM file; progress is shown in the bottom bar of the [Import Games screen](Import-Games-Screen) as `Scanning ROMs… <n> of <total>`, updating incrementally as each ROM is hashed.
+
+Once the ROMSet ID is computed, LoadC64 checks the LoadC64 Catalogue for a known match and also checks the library to determine whether the game has already been imported. If a catalogue match is found, the known title, publisher, year, colour encoding, true drive emulation setting, and any associated catalogue IDs are included in the suggestion. The user may accept, override, or skip.
+
+Games are classified as:
+
+- **New** — ROMSet ID not found in the library
+- **Already imported** — ROMSet ID already present in the library
+
+The [Import Discovery screen](Import-Discovery-Screen) shows all discovered games in two sections. New games are pre-selected; already-imported games are deselected by default. If the user selects and re-imports an already-imported game, the existing library record is updated (upserted) using the ROMSet ID as the stable key. No duplicate record is created.
 
 ### Non-ROM files
 
@@ -59,7 +68,9 @@ Files that are not recognised ROM formats and not ZIP files are ignored. A summa
 
 ## Import Flow
 
-For each candidate game:
+Before the per-game flow begins, the user reviews all discovered games on the [Import Discovery screen](Import-Discovery-Screen) and selects which to import. New games are pre-selected; already-imported games are deselected by default. The user may adjust the selection before proceeding.
+
+For each selected game:
 
 1. **Candidate** — LoadC64 presents what is known about the game. For recognised games, title, publisher, year, and ROM count from the LoadC64 Catalogue are shown. For unrecognised games, only the filename and ROM count are shown. The user confirms they want to import the game, or skips it. See [Import Candidate screen](Import-Candidate-Screen).
 
