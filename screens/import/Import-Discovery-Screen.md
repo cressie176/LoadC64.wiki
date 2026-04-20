@@ -4,28 +4,57 @@ Review discovered games, select which to import, and begin the per-game import f
 
 ## Main Screen Design
 
-### Games found
+### New games only
 
-Shown when at least one game was discovered. Games are grouped into two sections: **NEW** (not yet in the library) and **ALREADY IMPORTED** (ROMSet ID already present in the library). New games are pre-selected; already-imported games are deselected by default. The ALREADY IMPORTED section is collapsed by default.
+Shown when all discovered games are new to the library (none already imported).
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > Discover    [Select All]  [Select None]  [Import <n> Games]  │
+│  Import Games > Discover                         [Import <n> Games]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  GAME LIST                                                                   │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │  NEW  (42)                                                             │  │
+│  │  NEW  (42)                                [Select All]  [Select None]  │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │    ✓  Bubble Bobble                                               New  │  │
-│  │    ✓  Commando                                                    New  │  │
-│  │    ✓  Defender                                                    New  │  │
-│  │    ✓  Montezuma's Revenge                                         New  │  │
-│  │    ✓  The Last Ninja                                              New  │  │
-│  │    ✓  Turrican                                                    New  │  │
-│  │    ✓  Wizball                                                     New  │  │
-│  │    ✓  game-tape2                                                  New  │  │
+│  │       Title                              Publisher               Year  │  │
+│  │  ────────────────────────────────────────────────────────────────────  │  │
+│  │    ✓  Bubble Bobble                      Firebird                1987  │  │
+│  │    ✓  Commando                           Elite Systems           1985  │  │
+│  │    ✓  Montezuma's Revenge                Parker Brothers         1984  │  │
+│  │    ✓  The Last Ninja                     System 3                1987  │  │
+│  │    ✓  Turrican                           Rainbow Arts            1990  │  │
+│  │    ✓  Wizball                            Ocean                   1987  │  │
+│  │    ✓  game-tape2                         —                          —  │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  42 of 42 selected                                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+### New and already-imported games
+
+Shown when the source contains both new and already-imported games. The ALREADY IMPORTED section is collapsed by default.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  Import Games > Discover                         [Import <n> Games]  [Back]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  GAME LIST                                                                   │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │  NEW  (42)                                [Select All]  [Select None]  │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │       Title                              Publisher               Year  │  │
+│  │  ────────────────────────────────────────────────────────────────────  │  │
+│  │    ✓  Bubble Bobble                      Firebird                1987  │  │
+│  │    ✓  The Last Ninja                     System 3                1987  │  │
+│  │    ✓  Turrican                           Rainbow Arts            1990  │  │
+│  │    …                                                                   │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │  ALREADY IMPORTED  (25)  [ show ]                                      │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
@@ -41,22 +70,26 @@ With the ALREADY IMPORTED section expanded:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > Discover    [Select All]  [Select None]  [Import <n> Games]  │
+│  Import Games > Discover                         [Import <n> Games]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  GAME LIST                                                                   │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │  NEW  (42)                                                             │  │
+│  │  NEW  (42)                                [Select All]  [Select None]  │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │    ✓  Bubble Bobble                                               New  │  │
-│  │    ✓  Commando                                                    New  │  │
+│  │       Title                              Publisher               Year  │  │
+│  │  ────────────────────────────────────────────────────────────────────  │  │
+│  │    ✓  Bubble Bobble                      Firebird                1987  │  │
+│  │    ✓  The Last Ninja                     System 3                1987  │  │
 │  │    …                                                                   │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │  ALREADY IMPORTED  (25)  [ hide ]                                      │  │
+│  │  ALREADY IMPORTED  (25)  [ hide ]         [Select All]  [Select None]  │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
-│  │    —  International Soccer                                   Imported  │  │
-│  │    —  Jet Set Willy                                          Imported  │  │
-│  │    —  Paradroid                                              Imported  │  │
+│  │       Title                              Publisher               Year  │  │
+│  │  ────────────────────────────────────────────────────────────────────  │  │
+│  │    —  International Soccer               Commodore               1983  │  │
+│  │    —  Jet Set Willy                      Software Projects       1984  │  │
+│  │    —  Paradroid                          Hewson                  1985  │  │
 │  │    …                                                                   │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
@@ -66,9 +99,39 @@ With the ALREADY IMPORTED section expanded:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+### Already-imported games only
+
+Shown when every discovered game is already in the library. All games are deselected by default.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TOP BAR                                                                      │
+│  Import Games > Discover                         [Import <n> Games]  [Back]  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  GAME LIST                                                                   │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │  ALREADY IMPORTED  (67)                   [Select All]  [Select None]  │  │
+│  ├────────────────────────────────────────────────────────────────────────┤  │
+│  │       Title                              Publisher               Year  │  │
+│  │  ────────────────────────────────────────────────────────────────────  │  │
+│  │    —  International Soccer               Commodore               1983  │  │
+│  │    —  Jet Set Willy                      Software Projects       1984  │  │
+│  │    —  Paradroid                          Hewson                  1985  │  │
+│  │    …                                                                   │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Nothing new to import.                                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+[Import N Games] is shown but disabled until the user selects at least one game.
+
 ### Nothing to import
 
-Shown when no games were discovered (e.g. the path contained no recognised ROM files).
+Shown when no ROM files were found at the source path.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -82,29 +145,23 @@ Shown when no games were discovered (e.g. the path contained no recognised ROM f
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-[Import N Games] is not shown. Escape returns to the [Import Games screen](Import-Games-Screen) to select a different path.
+[Import N Games] is not shown.
 
 ## TOP BAR
 
-**Focusable:** [Select All], [Select None], and [Import N Games] CTAs (games found); [Back] CTA only (nothing to import)<br/>
-**Interactive:** [Select All], [Select None], and [Import N Games] CTAs (games found); [Back] CTA only (nothing to import)<br/>
-**Purpose:** Identify the current screen and provide selection controls and the import action<br/>
+**Focusable:** [Import N Games] and [Back] CTAs (games found); [Back] CTA only (nothing to import)<br/>
+**Interactive:** [Import N Games] and [Back] CTAs (games found); [Back] CTA only (nothing to import)<br/>
+**Purpose:** Identify the current screen and provide the import action<br/>
 
 ### [Back] CTA
 
-Only shown in the nothing-to-import state. Returns to the [Import Games screen](Import-Games-Screen).
-
-### [Select All] CTA
-
-Selects all games in both sections, including already-imported games.
-
-### [Select None] CTA
-
-Deselects all games in both sections.
+Returns to the [Import Games screen](Import-Games-Screen).
 
 ### [Import N Games] CTA
 
-Only shown when at least one game is selected. The label reflects the current selection count (e.g. `[Import 42 Games]`). When exactly one game is selected the label reads `[Import 1 Game]`.
+Shown whenever at least one game was discovered (including the already-imported-only state). Disabled until discovery is complete and until at least one game is selected.
+
+The label reflects the current selection count: `[Import 42 Games]`. When exactly one game is selected the label reads `[Import 1 Game]`. When no games are selected the label reads `[Import 0 Games]` and the CTA is disabled.
 
 Begins the sequential per-game import flow, starting with the first selected game on the [Import Candidate screen](Import-Candidate-Screen). Games are processed in list order (NEW section first, then ALREADY IMPORTED). Deselected games are skipped entirely. When all selected games have been imported, returns to the [Import Games screen](Import-Games-Screen).
 
@@ -116,16 +173,19 @@ Begins the sequential per-game import flow, starting with the first selected gam
 **Order:** Alphabetically by title within each section<br/>
 **Purpose:** Show all discovered games and allow the user to choose which to import<br/>
 
-The list is divided into two sections:
+The list contains up to two sections, each shown only when its count is greater than zero:
 
-- **NEW** — games whose ROMSet ID was not found in the library. Pre-selected by default. The section count shows the total number of new games.
-- **ALREADY IMPORTED** — games whose ROMSet ID is already present in the library. Deselected by default. The section count shows the total number of already-imported games. This section is collapsed by default; selecting the `[ show ]` toggle expands it, and `[ hide ]` collapses it again.
+- **NEW** — games whose ROMSet ID was not found in the library. Pre-selected by default.
+- **ALREADY IMPORTED** — games whose ROMSet ID is already present in the library. Deselected by default. This section is collapsed by default when the NEW section is also present; it is shown expanded when it is the only section. Selecting `[ show ]` expands it; `[ hide ]` collapses it.
+
+Each section header contains the section name, the game count, and — when the section is expanded — [Select All] and [Select None] controls scoped to that section. The controls are not shown when the section is collapsed.
 
 Each row shows:
 
 - A checkbox indicator: `✓` (selected) or `—` (deselected)
-- The game title — for recognised games, the title from the LoadC64 Catalogue; for unrecognised games, the title derived from the filename (see [Import Candidate screen](Import-Candidate-Screen) for the derivation rule)
-- A status label: `New` or `Imported`, right-aligned
+- Title — for recognised games, from the LoadC64 Catalogue; for unrecognised games, derived from the filename (see [Import Candidate screen](Import-Candidate-Screen))
+- Publisher — from the LoadC64 Catalogue, or `—` if unrecognised
+- Year — from the LoadC64 Catalogue, or `—` if unrecognised
 
 Activating a row toggles its selection.
 
@@ -137,9 +197,9 @@ The list scrolls vertically. There is no pagination.
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display the current selection count and the nothing-to-import condition<br/>
+**Purpose:** Display the current selection count or a status message<br/>
 
-While games are present, the bottom bar shows the selection count:
+When games are present:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -148,7 +208,16 @@ While games are present, the bottom bar shows the selection count:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When nothing was discovered:
+When all discovered games are already imported (none new):
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Nothing new to import.                                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+When no ROM files were found:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -160,11 +229,10 @@ When nothing was discovered:
 ## Behaviour
 
 - New games are pre-selected on arrival; already-imported games are deselected.
-- The ALREADY IMPORTED section is collapsed by default. The user expands it with `[ show ]` and collapses it with `[ hide ]`.
-- The selection count in the bottom bar and the [Import N Games] label update immediately when the user toggles a row, uses [Select All], or uses [Select None].
-- [Select All] includes already-imported games regardless of whether the section is expanded.
-- [Select None] deselects everything regardless of section state.
+- The ALREADY IMPORTED section is collapsed by default when the NEW section is present, and expanded by default when it is the only section.
+- [Select All] and [Select None] in a section header are scoped to that section only.
+- The selection count in the bottom bar and the [Import N Games] label update immediately when the user toggles a row or uses a section-level selection control.
 - If an already-imported game is selected and imported, the existing library record is updated (upserted) rather than duplicated. The ROMSet ID is the stable key used to identify the existing record.
-- The list populates incrementally during discovery. The [Import N Games] CTA is disabled and labelled `Scanning…` until discovery is complete.
+- The list populates incrementally during discovery. The [Import N Games] CTA is disabled until discovery is complete.
 - Returning from a cancelled per-game import resumes from the next unprocessed selected game.
 - When all selected games have been imported or skipped, returns to the [Import Games screen](Import-Games-Screen).
