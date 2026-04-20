@@ -4,9 +4,9 @@ Edit game info fields, and optionally review and apply values fetched from a thi
 
 ## Main Screen Design
 
-### Simple edit mode — no fetch yet
+### Simple edit mode
 
-Used when reached from [Game Management screen](Game-Management-Screen) before any fetch has been performed.
+Used when reached from [Game Management screen](Game-Management-Screen).
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -58,12 +58,12 @@ Used when reached from [Game Management screen](Game-Management-Screen) before a
 
 ### Simple edit mode — after fetch
 
-After a fetch, the breadcrumb updates to include the source and the second column shows fetched values for fields where the fetched value differs from the current value.
+After a fetch, the second column shows fetched values for fields where the fetched value differs from the current value. The breadcrumb does not change.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Details > <Source>                                           │
+│  <Game Title> > Details                                                      │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -100,17 +100,18 @@ After a fetch, the breadcrumb updates to include the source and the second colum
 │  │  │                         │       │                         │         │  │
 │  │  └─────────────────────────┘       └─────────────────────────┘         │  │
 │  │                                                                        │  │
-│  │  [Save]   [Cancel]                 [Get Details]                       │  │
+│  │  [Save]   [Cancel]                 [Get Details]   [Apply All]         │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
+│  Details from <Source>                                                       │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Import mode — no fetch yet
+### Import mode
 
-Used when reached from the import flow before any fetch has been performed. The form shows only current values; the second column shows a prompt message.
+Used when reached from the import flow. The form shows only current values; the second column shows a prompt message.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -162,12 +163,12 @@ Used when reached from the import flow before any fetch has been performed. The 
 
 ### Import mode — after fetch
 
-After a fetch has been performed, the breadcrumb updates to include the source and the second column shows fetched values for fields where the fetched value differs from the current value.
+After a fetch, the second column shows fetched values for fields where the fetched value differs from the current value. The breadcrumb does not change.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Import Games > <Title> > Details > <Source>                 [Next]  [Back]  │
+│  Import Games > <Title> > Details                            [Next]  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -204,11 +205,12 @@ After a fetch has been performed, the breadcrumb updates to include the source a
 │  │  │                         │       │                         │         │  │
 │  │  └─────────────────────────┘       └─────────────────────────┘         │  │
 │  │                                                                        │  │
-│  │                                    [Get Details]                       │  │
+│  │                                    [Get Details]   [Apply All]         │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
+│  Details from <Source>                                                       │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -218,12 +220,10 @@ After a fetch has been performed, the breadcrumb updates to include the source a
 **Interactive:** [Back] CTA (simple edit mode); [Next] and [Back] CTAs (import mode)<br/>
 **Purpose:** Identify the screen and the current mode<br/>
 
-- In simple edit mode before a fetch the title is `<Game Title> > Details`.
-- In simple edit mode after a fetch the title is `<Game Title> > Details > <Source>`.
-- In import mode before a fetch the title is `Import Games > <Title> > Details`.
-- In import mode after a fetch the title is `Import Games > <Title> > Details > <Source>`.
+- In simple edit mode the title is `<Game Title> > Details`.
+- In import mode the title is `Import Games > <Title> > Details`.
+- The breadcrumb does not change when a fetch is performed.
 - See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivation rule.
-- See [User Experience](User-Experience) for the `<Source>` format.
 
 ### [Next] CTA
 
@@ -270,15 +270,21 @@ The second column is always shown. Before a fetch it displays a prompt message i
 
 ### [<] button
 
-Import mode only. Appears between the current and imported inputs for each field where the values differ. Pressing it copies the imported value into the current input. Focus moves to the current input after copying, allowing immediate editing.
+Appears between the current and imported inputs for each field where the values differ. Pressing it copies the imported value into the current input. Focus moves to the current input after copying, allowing immediate editing.
 
 Long imported values (e.g. Notes) are truncated in the imported input with a trailing `…`. The full value is copied when `[<]` is pressed.
+
+### [Apply All] button
+
+Appears to the right of [Get Details] after a successful fetch, but only when at least one fetched value differs from the current value. Copies all differing fetched values into their respective current inputs simultaneously, as if each `[<]` had been pressed in sequence. Focus moves to the first affected field.
+
+After [Apply All] is pressed, all fetched values match the current inputs: the second column inputs, `[<]` buttons, and `[Apply All]` itself all disappear.
 
 ### [Get Details] button
 
 Available in both simple edit mode and import mode. Located in the form footer, right-aligned to the second column. Navigates to the [Get from Catalogue screen](Catalogue-Get-Entry-Screen) in the Details flow.
 
-On return from a successful fetch, the second column is populated with the fetched values and the breadcrumb updates to include the source. [Get Details] remains available after a fetch, allowing the user to fetch again from the same or a different catalogue.
+On return from a successful fetch, the second column is populated with the fetched values. [Get Details] remains available after a fetch, allowing the user to fetch again from the same or a different catalogue.
 
 ### [Save] / [Cancel]
 
@@ -291,7 +297,22 @@ Simple edit mode only.
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display validation errors<br/>
+**Purpose:** Display fetch source attribution and validation errors<br/>
+
+| State              | Message                         |
+|--------------------|---------------------------------|
+| After a fetch      | `Details from <Source>`         |
+| After save error   | `<Error message>`               |
+| Idle               | (empty)                         |
+
+After a fetch:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  Details from <Source>                                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
 
 After a validation error:
 
