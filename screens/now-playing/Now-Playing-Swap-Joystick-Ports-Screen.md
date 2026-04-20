@@ -7,7 +7,7 @@ Display the current joystick port assignments and allow the user to swap them du
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  Now Playing > <Game Title> > Swap Joystick Ports                            │
+│  Now Playing > <Game Title> > Swap Joystick Ports                    [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  PORTS                                                                       │
@@ -18,7 +18,7 @@ Display the current joystick port assignments and allow the user to swap them du
 │  │   Port 2  <DeviceName B>                                               │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
-│  [Swap]  [Cancel]                                                            │
+│  [Swap]                                                                      │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -27,9 +27,9 @@ Display the current joystick port assignments and allow the user to swap them du
 
 ### TOP BAR
 
-**Focusable:** No<br/>
-**Interactive:** No<br/>
-**Purpose:** Identify the game and current screen<br/>
+**Focusable:** [Back] CTA only<br/>
+**Interactive:** [Back] CTA only<br/>
+**Purpose:** Identify the game and current screen, and provide navigation back to Now Playing<br/>
 
 ### PORTS
 
@@ -37,26 +37,26 @@ Display the current joystick port assignments and allow the user to swap them du
 **Interactive:** No<br/>
 **Purpose:** Display the current joystick port assignments<br/>
 
-A read-only two-column table showing the current device assigned to each port. The table is not interactive; the user navigates to [Swap] or [Cancel] to act.
+A read-only two-column table showing the current device assigned to each port. The table is not interactive; the user navigates to [Swap] to act.
 
 ### [Swap]
 
-Swaps the Port 1 and Port 2 assignments and returns to [Now Playing](Now-Playing-Screen). The bottom bar on that screen updates immediately to reflect the new assignments.
+Swaps the Port 1 and Port 2 assignments and updates the PORTS table in place. The screen remains open; the user must press [Back] to return to [Now Playing](Now-Playing-Screen).
 
-### [Cancel]
+### [Back]
 
-Returns to [Now Playing](Now-Playing-Screen) with no change.
+A nav link in the top bar. Returns to [Now Playing](Now-Playing-Screen) with no change to port assignments (or with any swap already applied).
 
 ## Navigation
 
-This screen has one focus region: the [Swap] and [Cancel] buttons. The top bar has no CTAs and is not a focus region. Tab has no effect.
+This screen has two focusable regions: the [Swap] button in the content area, and the [Back] CTA in the top bar.
 
 Focus lands on [Swap] on entry.
 
-Escape behaves as [Cancel]: returns to [Now Playing](Now-Playing-Screen) with no change.
+Escape returns to [Now Playing](Now-Playing-Screen) with no change to port assignments (or with any swap already applied).
 
 ### BOTTOM BAR
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Structural consistency with other screens. Swap outcome is reflected in the bottom bar on the [Now Playing screen](Now-Playing-Screen) after returning.<br/>
+**Purpose:** Structural consistency with other screens.<br/>

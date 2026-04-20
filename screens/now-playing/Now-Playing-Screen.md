@@ -127,15 +127,6 @@ This screen has one focus region: ACTIONS. The top bar has no CTAs and is not a 
 | Take snapshot       |                                                     |
 | Quit Game           |                                                     |
 
-After returning from [Swap Joystick Ports](Now-Playing-Swap-Joystick-Ports-Screen) having confirmed the swap:
-
-```
-├──────────────────────────────────────────────────────────────────────────────┤
-│  BOTTOM BAR                                                                  │
-│  Port 1: <DeviceName B>  ◆  Port 2: <DeviceName A>                           │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
 After saving a snapshot:
 
 ```
