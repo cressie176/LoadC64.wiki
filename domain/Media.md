@@ -13,15 +13,20 @@
                                              └────────────────────────────────────────────┘
 ```
 
-Media files for a game are stored in the game's media directory. Filenames are user-defined. The assignment of a file to a media slot (e.g. loading screen, gameplay screen) is recorded in the Media table.
+Media files for a game are stored in the game's media directory, organised into subfolders by type. Filenames are user-defined. The assignment of a file to a media slot (e.g. loading screen, gameplay screen) is recorded in the Media table.
+
+Cover images are stored under `media/cover/` and screenshot images under `media/screenshots/`. LoadC64 scans these subfolders when the relevant selection screen is displayed to build the list of candidate images. Candidates are ordered by file creation timestamp, oldest first.
 
 ```
 games/
 └── <game-slug>--<id>/
     └── media/
-        ├── <user-defined>.png
-        ├── <user-defined>.jpg
-        └── ...
+        ├── cover/
+        │   ├── <user-defined>.png
+        │   └── ...
+        └── screenshots/
+            ├── <user-defined>.png
+            └── ...
 ```
 
 For example, a game with slug `knight-lore` and id `42` might have:
@@ -30,10 +35,12 @@ For example, a game with slug `knight-lore` and id `42` might have:
 games/
 └── knight-lore--42/
     └── media/
-        ├── knight-lore-loading.png
-        ├── knight-lore-title.png
-        ├── knight-lore-gameplay.png
-        └── knight-lore-cover.jpg
+        ├── cover/
+        │   └── knight-lore-cover.jpg
+        └── screenshots/
+            ├── knight-lore-loading.png
+            ├── knight-lore-title.png
+            └── knight-lore-gameplay.png
 ```
 
 With corresponding Media records:

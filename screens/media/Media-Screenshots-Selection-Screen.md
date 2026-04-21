@@ -14,26 +14,22 @@ Reached from the [Game Management screen](Game-Management-Screen). The left pane
 │  <Game Title> > Media > Screenshots                                  [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  ┌──────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
-│  │ ░░░░░░░░░░░░░░░░ │ │ │              │  │              │  │             │  │
-│  │ ░░░ current  ░░░ │ │ │              │  │              │  │             │  │
-│  │ ░░░░░░░░░░░░░░░░ │ │ │              │  │              │  │             │  │
-│  └──────────────────┘ │ └──────────────┘  └──────────────┘  └─────────────┘  │
-│       Loading         │ ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
-│  ┌──────────────────┐ │ │              │  │              │  │             │  │
-│  │                  │ │ │              │  │              │  │             │  │
-│  │                  │ │ │              │  │              │  │             │  │
-│  │                  │ │ └──────────────┘  └──────────────┘  └─────────────┘  │
-│  └──────────────────┘ │                                                      │
-│       Title           │                                                      │
-│  ┌──────────────────┐ │                                                      │
-│  │                  │ │                                                      │
-│  │                  │ │                                                      │
-│  │                  │ │                                                      │
-│  └──────────────────┘ │                                                      │
-│       Gameplay        │                                                      │
-│                       │                                                      │
-│                       │ [Get Media]  [Save]  [Cancel]                        │
+│  ┌─────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
+│  │ ░░░░░░░░░░░░░░░ │ │ │              │  │              │  │              │  │
+│  │ ░░░ Loading  ░░ │ │ │              │  │              │  │              │  │
+│  └─────────────────┘ │ │              │  │              │  │              │  │
+│       Loading        │ └──────────────┘  └──────────────┘  └──────────────┘  │
+│  ┌─────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  └─────────────────┘ │ │              │  │              │  │              │  │
+│       Title          │ └──────────────┘  └──────────────┘  └──────────────┘  │
+│  ┌─────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  └─────────────────┘ │ └──────────────┘  └──────────────┘  └──────────────┘  │
+│       Gameplay       │                                                       │
+│                      │ [Get Media]  [Save]  [Cancel]                         │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -50,26 +46,22 @@ Reached from the [Game Management screen](Game-Management-Screen). The left pane
 │  Import Games > <Title> > Media > Screenshots                        [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  ┌──────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
-│  │ ░░░░░░░░░░░░░░░░ │ │ │              │  │              │  │             │  │
-│  │ ░░░░ current ░░░ │ │ │              │  │              │  │             │  │
-│  │ ░░░░░░░░░░░░░░░░ │ │ │              │  │              │  │             │  │
-│  └──────────────────┘ │ └──────────────┘  └──────────────┘  └─────────────┘  │
-│  Loading              │ ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
-│  ┌──────────────────┐ │ │              │  │              │  │             │  │
-│  │                  │ │ │              │  │              │  │             │  │
-│  │                  │ │ │              │  │              │  │             │  │
-│  │                  │ │ └──────────────┘  └──────────────┘  └─────────────┘  │
-│  └──────────────────┘ │                                                      │
-│  Title                │                                                      │
-│  ┌──────────────────┐ │                                                      │
-│  │                  │ │                                                      │
-│  │                  │ │                                                      │
-│  │                  │ │                                                      │
-│  └──────────────────┘ │                                                      │
-│  Gameplay             │                                                      │
-│                       │                                                      │
-│                       │ [Get Media]  [Save]  [Cancel]                        │
+│  ┌─────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
+│  │ ░░░░░░░░░░░░░░░ │ │ │              │  │              │  │              │  │
+│  │ ░░░ Loading  ░░ │ │ │              │  │              │  │              │  │
+│  └─────────────────┘ │ │              │  │              │  │              │  │
+│       Loading        │ └──────────────┘  └──────────────┘  └──────────────┘  │
+│  ┌─────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  └─────────────────┘ │ │              │  │              │  │              │  │
+│       Title          │ └──────────────┘  └──────────────┘  └──────────────┘  │
+│  ┌─────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  └─────────────────┘ │ └──────────────┘  └──────────────┘  └──────────────┘  │
+│       Gameplay       │                                                       │
+│                      │ [Get Media]  [Save]  [Cancel]                         │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -158,11 +150,13 @@ Where `<Slot>` is the slot label: `Loading`, `Title`, or `Gameplay` — e.g. `De
 **Interactive:** Yes<br/>
 **Purpose:** Show candidate images available for assignment to the current slot<br/>
 
-A 3-column grid of thumbnail images to the right of the divider. Candidates are shared across all three slots — the same grid is used regardless of which slot is current.
+A 3-column × 3-row visible grid of thumbnail images to the right of the divider. Candidates are shared across all three slots — the same grid is used regardless of which slot is current.
 
-Candidates fill the grid left-to-right, top-to-bottom. Only cells with an actual candidate image are shown — there are no empty placeholder cells.
+Candidates are scanned from the `media/screenshots/` subfolder of the game's media directory when the screen is displayed, ordered by file creation timestamp (oldest first).
 
-The grid holds a maximum of 8 candidate images.
+Candidates fill the grid left-to-right, top-to-bottom. The grid always shows exactly 3 rows of 3 cells. Cells without a candidate image are displayed as empty placeholder boxes, indistinguishable in shape from occupied cells. There is no hard cap on the total number of candidates.
+
+The grid scrolls vertically. When the user navigates to the bottom row and presses Down, the grid scrolls one row so the next row becomes visible. Pressing Up from the top row does not scroll — it moves focus out of the grid.
 
 Thumbnails are displayed at the screenshot aspect ratio (1280 × 800). See [Media](Media) for expected dimensions.
 
@@ -210,8 +204,6 @@ Located in the actions row, left-aligned to the start of the candidates column. 
 
 Because some catalogues do not distinguish between loading, title, and gameplay screenshots, all fetched images land in the shared candidates grid. The user visually identifies each image and assigns it to the appropriate slot.
 
-[Get Media] is disabled when 8 candidates are already present.
-
 ## [Save] / [Cancel]
 
 - [Save] commits all current slot assignments. Any slot that had a candidate assigned to it during this session is updated; slots that were not touched are unchanged. Returns to the previous screen.
@@ -245,10 +237,11 @@ In import mode, [Save] navigates to the [Import Controls screen](Import-Controls
 
 ### Candidates
 
-| Input                    | Behaviour                                        |
-|--------------------------|--------------------------------------------------|
-| Up / Down / Left / Right | Move focus between candidate thumbnails          |
-| Enter                    | Assign the focused candidate to the current slot |
+| Input                    | Behaviour                                                             |
+|--------------------------|-----------------------------------------------------------------------|
+| Up / Down / Left / Right | Move focus between candidate thumbnails                               |
+| Down (at bottom row)     | Scroll the grid down one row, keeping focus on the bottom row         |
+| Enter                    | Assign the focused candidate to the current slot                      |
 
 ### Actions
 

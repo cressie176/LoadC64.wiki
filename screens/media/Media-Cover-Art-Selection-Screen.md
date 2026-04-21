@@ -14,16 +14,18 @@ Reached from the [Game Management screen](Game-Management-Screen).
 │  <Game Title> > Media > Cover Art                                    [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  ┌──────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
-│  │                  │ │ │              │  │              │  │             │  │
-│  │                  │ │ │              │  │              │  │             │  │
-│  │                  │ │ │              │  │              │  │             │  │
-│  │                  │ │ └──────────────┘  └──────────────┘  └─────────────┘  │
-│  │                  │ │                                                      │
-│  └──────────────────┘ │                                                      │
-│       Cover Art       │                                                      │
-│                       │                                                      │
-│                       │ [Get Media]  [Save]  [Cancel]                        │
+│  ┌─────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  │                 │ │ └──────────────┘  └──────────────┘  └──────────────┘  │
+│  │                 │ │ ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  └─────────────────┘ │ │              │  │              │  │              │  │
+│       Cover Art      │ │              │  │              │  │              │  │
+│                      │ └──────────────┘  └──────────────┘  └──────────────┘  │
+│                      │                                                       │
+│                      │ [Get Media]  [Save]  [Cancel]                         │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
@@ -38,38 +40,21 @@ Reached from the [Game Management screen](Game-Management-Screen).
 │  Import Games > <Title> > Media > Cover Art                          [Back]  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  ┌──────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
-│  │                  │ │ │              │  │              │  │             │  │
-│  │                  │ │ │              │  │              │  │             │  │
-│  │                  │ │ │              │  │              │  │             │  │
-│  │                  │ │ └──────────────┘  └──────────────┘  └─────────────┘  │
-│  │                  │ │                                                      │
-│  └──────────────────┘ │                                                      │
-│       Cover Art       │                                                      │
-│                       │                                                      │
-│                       │ [Get Media]  [Save]  [Cancel]                        │
+│  ┌─────────────────┐ │ ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  │                 │ │ └──────────────┘  └──────────────┘  └──────────────┘  │
+│  │                 │ │ ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
+│  │                 │ │ │              │  │              │  │              │  │
+│  └─────────────────┘ │ │              │  │              │  │              │  │
+│       Cover Art      │ │              │  │              │  │              │  │
+│                      │ └──────────────┘  └──────────────┘  └──────────────┘  │
+│                      │                                                       │
+│                      │ [Get Media]  [Save]  [Cancel]                         │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-### No candidates
-
-When no candidates have been added, the right panel is empty:
-
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│  ┌──────────────────┐ │                                                      │
-│  │                  │ │                                                      │
-│  │                  │ │                                                      │
-│  │                  │ │                                                      │
-│  │                  │ │                                                      │
-│  │                  │ │                                                      │
-│  └──────────────────┘ │                                                      │
-│       Cover Art       │                                                      │
-│                       │                                                      │
-│                       │ [Get Media]  [Save]  [Cancel]                        │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -141,9 +126,11 @@ Confirmation overlay:
 **Interactive:** Yes<br/>
 **Purpose:** Show candidate images to assign to the cover art slot<br/>
 
-A 3-column grid of thumbnail images to the right of the divider. Candidates fill the grid left-to-right, top-to-bottom. Only cells with an actual candidate image are shown — there are no empty placeholder cells.
+A 3-column × 2-row visible grid of thumbnail images to the right of the divider. Candidates are scanned from the `media/cover/` subfolder of the game's media directory when the screen is displayed, ordered by file creation timestamp (oldest first).
 
-The grid holds a maximum of 8 candidate images.
+Candidates fill the grid left-to-right, top-to-bottom. The grid always shows exactly 2 rows of 3 cells. Cells without a candidate image are displayed as empty placeholder boxes, indistinguishable in shape from occupied cells. There is no hard cap on the total number of candidates.
+
+The grid scrolls vertically. When the user navigates to the bottom row and presses Down, the grid scrolls one row so the next row becomes visible. Pressing Up from the top row does not scroll — it moves focus out of the grid.
 
 Focusing a thumbnail highlights it. The focused thumbnail does not automatically become the selected image — [Save] commits the choice.
 
@@ -191,8 +178,6 @@ Located in the actions row, left-aligned to the start of the candidates column. 
 | From URL        | Navigates to the [Get from URL screen](Media-Get-From-URL-Screen) in the Cover Art context.              |
 | From file       | Navigates to the [Get from File screen](Media-Get-From-File-Screen) in the Cover Art context.            |
 
-[Get Media] is disabled when 8 candidates are already present.
-
 ## [Save] / [Cancel]
 
 - [Save] assigns the currently selected candidate to the `cover_thumbnail` slot. If no candidate has been selected, the slot is unchanged. Returns to the previous screen.
@@ -221,10 +206,11 @@ When no cover art image is assigned, the Cover Art panel is skipped in the Tab o
 
 ### Candidates
 
-| Input                    | Behaviour                                         |
-|--------------------------|---------------------------------------------------|
-| Up / Down / Left / Right | Move focus between candidate thumbnails           |
-| Enter                    | Select the focused candidate (updates left panel) |
+| Input                    | Behaviour                                                                              |
+|--------------------------|----------------------------------------------------------------------------------------|
+| Up / Down / Left / Right | Move focus between candidate thumbnails                                                |
+| Down (at bottom row)     | Scroll the grid down one row, keeping focus on the bottom row                          |
+| Enter                    | Select the focused candidate (updates left panel)                                      |
 
 ### Actions
 
