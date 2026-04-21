@@ -150,7 +150,7 @@ Where `<Slot>` is the slot label: `Loading`, `Title`, or `Gameplay` — e.g. `De
 **Interactive:** Yes<br/>
 **Purpose:** Show candidate images available for assignment to the current slot<br/>
 
-A 3-column × 3-row visible grid of thumbnail images to the right of the divider. Candidates are shared across all three slots — the same grid is used regardless of which slot is current.
+A 3-column × 2-row visible grid of thumbnail images to the right of the divider. Candidates are shared across all three slots — the same grid is used regardless of which slot is current.
 
 Candidates are scanned from the `media/screenshots/` subfolder of the game's media directory when the screen is displayed, ordered by file creation timestamp (oldest first).
 
