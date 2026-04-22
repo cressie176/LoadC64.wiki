@@ -20,8 +20,6 @@ View and manage the control assignments for a specific player in a game.
 │  │   Move Right        D-Pad Right                    —                   │  │
 │  │   Attack            Button South, Button West      Space               │  │
 │  │   Pick Up / Drop    Button East                    —                   │  │
-│  │   Start 1 Player    —                              F1                  │  │
-│  │   Start 2 Player    —                              -                   │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -88,14 +86,23 @@ To remove only the controller button or host key assignments while keeping the c
 
 **Focusable:** No<br/>
 **Interactive:** No<br/>
-**Purpose:** Display confirmation messages after adding or deleting a control<br/>
+**Purpose:** Display confirmation messages after saving or deleting a control<br/>
 
-After saving:
+After adding:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ BOTTOM BAR                                                                   │
 │  <Control Name> added                                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+After editing:
+
+```
+├──────────────────────────────────────────────────────────────────────────────┤
+│ BOTTOM BAR                                                                   │
+│  <Control Name> saved                                                        │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

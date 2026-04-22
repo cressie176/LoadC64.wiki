@@ -39,7 +39,7 @@ When editing an existing control:
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ TOP BAR                                                                      │
-│  <Game Title> > Controls > Player <n> Controls > <Canonical Name>            │
+│  <Game Title> > Controls > Player <n> Controls > <Description>               │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  FORM                                                                        │
@@ -90,7 +90,7 @@ Dropdown of all available inputs for this player, listed in groups:
 1. **Joystick actions** — `Up`, `Down`, `Left`, `Right`, `Fire`. Only actions not already used by another control for this player are shown.
 2. **System keys** — all system keys in human-readable form, sub-grouped as Special Keys, Function Keys, Letter Keys, Number Keys, Symbol Keys (e.g. `F1`, `RUN/STOP`, `.`). Only keys not already used by another control for this player are shown.
 
-#### Host Input
+#### Host Inputs
 
 Displays the currently assigned controller buttons and host keys as a comma-separated list (e.g. `Button South, Enter`). Shows `—` if none assigned.
 
@@ -100,7 +100,7 @@ Displays the currently assigned controller buttons and host keys as a comma-sepa
 
 ### [Save] / [Cancel]
 
-- [Save] saves the control definition, updates all `ControlAssignment` rows, and updates `KeyMapping` rows on the launch configuration; then returns to the [Game Player Control List screen](Game-Player-Control-List-Screen).
+- [Save] saves the control definition, updates all `GameControlAssignment` rows, and updates `KeyMapping` rows on the launch configuration; then returns to the [Game Player Control List screen](Game-Player-Control-List-Screen).
 - [Cancel] discards changes and returns to the [Game Player Control List screen](Game-Player-Control-List-Screen).
 
 ### BOTTOM BAR

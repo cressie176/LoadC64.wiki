@@ -104,7 +104,7 @@ Displays the currently assigned controller buttons and host keys as a comma-sepa
 
 ### [Save] / [Cancel]
 
-- [Save] saves the control definition, updates all `ControlAssignment` rows, and updates `KeyMapping` rows on the launch configuration; then returns to the [Game General Control List screen](Game-General-Control-List-Screen).
+- [Save] saves the control definition, updates all `GameControlAssignment` rows, and updates `KeyMapping` rows on the launch configuration; then returns to the [Game General Control List screen](Game-General-Control-List-Screen).
 - [Cancel] discards changes and returns to the [Game General Control List screen](Game-General-Control-List-Screen).
 
 ### BOTTOM BAR
