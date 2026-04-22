@@ -2167,7 +2167,7 @@
       "content_tixels" : "C13305D6-4FC5-4963-93BF-21D72E38C685",
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
       "frame_anchor_ref" : "492C6B15-BB0A-4629-BEF7-EEA5DB8D9BBE",
-      "frame_size" : "50,13",
+      "frame_size" : "50,14",
       "model_text" : "8608A83B-BA28-4CC7-A00C-0327C7D64CD0",
       "name" : "id: integer [pk]\ntitle: text…",
       "object_id" : "582EEDDE-344B-433C-BE14-805AE1973AFC",
@@ -3238,7 +3238,7 @@
       "inset_top" : 1,
       "object_id" : "8608A83B-BA28-4CC7-A00C-0327C7D64CD0",
       "position" : 0,
-      "text" : "id: integer [pk]\ntitle: text [required]\nsort_title: text [required]\nslug: text [unique, required]\nyear: integer\npublisher: text\nnotes: text\ncolour_encoding: colour_encodings [required]\ntrue_drive_emulation: boolean [required]",
+      "text" : "id: integer [pk]\ntitle: text [required]\nsort_title: text [required]\nslug: text [unique, required]\nyear: integer\npublisher: text\nnotes: text\nsystem_id: integer [fk, required]\ncolour_encoding: colour_encodings [required]\ntrue_drive_emulation: boolean [required]",
       "type_id" : 27
     },
     {
@@ -3672,7 +3672,7 @@
     },
     {
       "doc_ref" : "F771A860-7857-4645-9A64-0736F76AD3BA",
-      "head_type" : 18,
+      "head_type" : 14,
       "object_id" : "9EEC3CA0-9E87-4546-B404-3C7B3DECE252",
       "position_ref" : "AC09EC23-F7EF-4128-8C89-903BAF389FF3",
       "type_id" : 10
