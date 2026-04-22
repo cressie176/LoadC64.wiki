@@ -27,7 +27,7 @@ When adding a new control:
 │  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │                   ┌──────────────────────────────────┐                 │  │
-│  │  Host Input       │ —                                │ [Capture]  [X]  │  │
+│  │  Host Inputs      │ —                                │ [Capture]  [X]  │  │
 │  │                   └──────────────────────────────────┘                 │  │
 │  │                                                                        │  │
 │  │  [Save]   [Cancel]                                                     │  │
@@ -57,7 +57,7 @@ When editing an existing control:
 │  │                   └─────────────────────────────────────────────────┘  │  │
 │  │                                                                        │  │
 │  │                   ┌──────────────────────────────────┐                 │  │
-│  │  Host Input       │ Start, F1                        │ [Capture]  [X]  │  │
+│  │  Host Inputs      │ Start, F1                        │ [Capture]  [X]  │  │
 │  │                   └──────────────────────────────────┘                 │  │
 │  │                                                                        │  │
 │  │  [Save]   [Cancel]                                                     │  │
@@ -94,7 +94,7 @@ Dropdown of all available inputs, listed in groups:
 1. **Joystick actions** — `Up`, `Down`, `Left`, `Right`, `Fire`. Only actions not already used by another general control for this game are shown.
 2. **System keys** — all system keys in human-readable form, sub-grouped as Special Keys, Function Keys, Letter Keys, Number Keys, Symbol Keys (e.g. `F1`, `RUN/STOP`, `.`). Only keys not already used by another general control for this game are shown.
 
-#### Host Input
+#### Host Inputs
 
 Displays the currently assigned controller buttons and host keys as a comma-separated list (e.g. `Start, F1`). Shows `—` if none assigned.
 

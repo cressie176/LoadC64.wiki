@@ -50,7 +50,7 @@ Returns to the previous screen.
 **Purpose:** View and edit control assignments for this player<br/>
 
 All game controls for this player are always shown, whether assigned or not. Each row shows:
-- Control description (e.g. `Move Up`, `Attack`, `Start 1 Player`)
+- Control description (e.g. `Move Up`, `Attack`, `Pick Up / Drop`)
 - Controller button labels — all assigned canonical buttons comma-separated (e.g. `Button South, Button West`); shown as `—` if none
 - Keyboard key label — the assigned system key if any (e.g. `F1`, `Space`); shown as `—` if none
 
@@ -106,7 +106,7 @@ After editing:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-After clearing:
+After deleting:
 
 ```
 ├──────────────────────────────────────────────────────────────────────────────┤
