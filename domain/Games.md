@@ -41,7 +41,7 @@ games/
     └── snapshots/
 ```
 
-A game represents a single C64 title in the library. Each game has exactly one [ROMSet](ROMs), one [LaunchConfiguration](Launch-Configuration), and belongs to zero or more [Compilations](Compilations). Games may also be associated with one or more [ThirdPartyCatalogueEntry](Third-Party-Catalogues) records linking to third party catalogues such as GameBase64.
+A game represents a single title in the library. Each game targets exactly one [System](Systems) — the platform it will be launched on. Each game also has exactly one [ROMSet](ROMs), one [LaunchConfiguration](Launch-Configuration), and belongs to zero or more [Compilations](Compilations). Games may also be associated with one or more [ThirdPartyCatalogueEntry](Third-Party-Catalogues) records linking to third party catalogues such as GameBase64.
 
 Every game is added to the `"Untested Games"` compilation on import. The user removes it from that compilation once they have verified the game works correctly.
 
@@ -112,6 +112,7 @@ The rsid suffix ensures uniqueness even when all other parts are identical. The 
 | Field                | Type              | PK  | FK | Nullable | Unique | Description                                                                              |
 |----------------------|-------------------|-----|----|----------|--------|------------------------------------------------------------------------------------------|
 | id                   | integer           | yes |    |          |        | Surrogate primary key.                                                                   |
+| system_id            | integer           |     | System.id |   |        | The system this game is launched on.                                                     |
 | title                | text              |     |    |          |        | Human-readable display title (e.g. `"The Last Ninja"`).                                  |
 | sort_title           | text              |     |    |          |        | Article-normalised title. Derived by the application from `title`; not user-facing.      |
 | sort_key             | text              |     |    |          | yes    | Generated column combining `sort_title`, `publisher`, `year`, `colour_encoding`, rsid.   |
@@ -163,6 +164,6 @@ Joystick players are created with the default game controls (up, down, left, rig
 
 **game**
 
-| id | title          | sort_title      | slug                                        | year | publisher | colour_encoding | true_drive_emulation | notes |
-|----|----------------|-----------------|---------------------------------------------|------|-----------|-----------------|----------------------|-------|
-| 1  | The Last Ninja | Last Ninja, The | last-ninja-the--system-3--1987--b4e8f1c2    | 1987 | System 3  | pal             | false                |       |
+| id | system_id | title          | sort_title      | slug                                        | year | publisher | colour_encoding | true_drive_emulation | notes |
+|----|-----------|----------------|-----------------|---------------------------------------------|------|-----------|-----------------|----------------------|-------|
+| 1  | 1         | The Last Ninja | Last Ninja, The | last-ninja-the--system-3--1987--b4e8f1c2    | 1987 | System 3  | pal             | false                |       |
