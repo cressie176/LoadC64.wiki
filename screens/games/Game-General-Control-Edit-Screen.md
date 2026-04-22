@@ -91,14 +91,14 @@ Free-text label describing what this control does (e.g. `Start 1 Player`, `Pause
 
 Dropdown of all available inputs, listed in groups:
 
-1. **Joystick actions** — `Up`, `Down`, `Left`, `Right`, `Fire`, `Space`. Only actions not already used by another general control for this game are shown.
+1. **Joystick actions** — `Up`, `Down`, `Left`, `Right`, `Fire`. Only actions not already used by another general control for this game are shown.
 2. **System keys** — all system keys in human-readable form, sub-grouped as Special Keys, Function Keys, Letter Keys, Number Keys, Symbol Keys (e.g. `F1`, `RUN/STOP`, `.`). Only keys not already used by another general control for this game are shown.
 
 #### Host Input
 
 Displays the currently assigned controller buttons and host keys as a comma-separated list (e.g. `Start, F1`). Shows `—` if none assigned.
 
-[Capture] enters capture mode. While active, the entire form is non-interactive. LoadC64 detects the next controller button pressed or keyboard key pressed, resolves it to its canonical name or keyboard key, and adds it to the list if not already present. Any input is a valid capture target — including Escape — so there is no cancel mechanism; press [Cancel] (form footer) to discard the whole form, or use [X] after exiting capture mode to clear unwanted additions. If the detected input is already mapped to any other control in this game — across all general controls and all player controls — it is rejected, the bottom bar shows the conflict message, and capture mode remains active waiting for the next input. Capture mode exits automatically after each accepted capture, restoring normal form interaction.
+[Capture] enters capture mode. While active, the entire form is non-interactive. LoadC64 detects the next controller button pressed or keyboard key pressed, resolves it to its canonical name or keyboard key, and adds it to the list if not already present. Any input is a valid capture target — including Escape — so there is no cancel mechanism; press [Cancel] (form footer) to discard the whole form, or use [X] after exiting capture mode to clear unwanted additions. If the detected input is a keyboard key and it is already mapped to any other control in this game — across all general controls and all player controls — it is rejected. If the detected input is a controller button and it is already mapped to any other general control for this game — it is rejected. In either case, the bottom bar shows the conflict message and capture mode remains active waiting for the next input. Capture mode exits automatically after each accepted capture, restoring normal form interaction.
 
 [X] removes all host input assignments for this control.
 

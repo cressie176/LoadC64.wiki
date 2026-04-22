@@ -19,7 +19,7 @@ General controls are system key controls that apply regardless of player — typ
 │  │   Control           Controller     Key                                 │  │
 │  ├────────────────────────────────────────────────────────────────────────┤  │
 │  │ > Start 1 Player    Start          F1                                  │  │
-│  │   Start 2 Players   —              F2                                  │  │
+│  │   Start 2 Player    —              F2                                  │  │
 │  │   Pause             —              P                                   │  │
 │  └────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
