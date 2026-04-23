@@ -172,8 +172,8 @@ If the user edits the ID and [Get] succeeds, the new ID is saved as the catalogu
 Validates the ID, then triggers a fetch from the selected catalogue using the Pattern B async operation (see [User Experience](User-Experience)). On success, returns to the calling screen with results applied:
 
 - **Details flow** — returns to the [Game Details Edit screen](Game-Details-Edit-Screen) with fetched values loaded into the second column.
-- **Cover Art flow** — returns to the [Cover Art screen](Media-Cover-Art-Selection-Screen) with fetched images added to the candidates grid.
-- **Screenshots flow** — returns to the [Screenshots screen](Media-Screenshots-Selection-Screen) with fetched images added to the candidates grid.
+- **Cover Art flow** — returns to the [Cover Art screen](Media-Cover-Art-Selection-Screen) with fetched images added to the candidates grid. Images are saved using content-hash filenames (see [Media](Media) filename conventions), so fetching the same image from any catalogue is idempotent — no duplicate file is created.
+- **Screenshots flow** — returns to the [Screenshots screen](Media-Screenshots-Selection-Screen) with fetched images added to the candidates grid. The same content-hash deduplication applies.
 
 ## BOTTOM BAR
 

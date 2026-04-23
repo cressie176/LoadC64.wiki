@@ -13,7 +13,7 @@
                                              └────────────────────────────────────────────┘
 ```
 
-Media files for a game are stored in the game's media directory, organised into subfolders by type. Filenames are user-defined. The assignment of a file to a media slot (e.g. loading screen, gameplay screen) is recorded in the Media table.
+Media files for a game are stored in the game's media directory, organised into subfolders by type. The assignment of a file to a media slot (e.g. loading screen, gameplay screen) is recorded in the Media table. Filenames follow the conventions described in section 6.
 
 Cover images are stored under `media/cover/` and screenshot images under `media/screenshots/`. LoadC64 scans these subfolders when the relevant selection screen is displayed to build the list of candidate images. Candidates are ordered by file creation timestamp, oldest first.
 
@@ -22,10 +22,10 @@ games/
 └── <game-slug>--<id>/
     └── media/
         ├── cover/
-        │   ├── <user-defined>.png
+        │   ├── <filename>.png
         │   └── ...
         └── screenshots/
-            ├── <user-defined>.png
+            ├── <filename>.png
             └── ...
 ```
 
@@ -36,21 +36,21 @@ games/
 └── knight-lore--42/
     └── media/
         ├── cover/
-        │   └── knight-lore-cover.jpg
+        │   └── knight-lore--a3f8c1.jpg
         └── screenshots/
-            ├── knight-lore-loading.png
-            ├── knight-lore-title.png
-            └── knight-lore-gameplay.png
+            ├── knight-lore--b92d04.png
+            ├── knight-lore--c71e3a.png
+            └── knight-lore--d40f82.png
 ```
 
 With corresponding Media records:
 
-| id | game_id | slot            | filename                    |
-|----|---------|-----------------|-----------------------------|
-| 1  | 42      | loading_screen  | knight-lore-loading.png     |
-| 2  | 42      | title_screen    | knight-lore-title.png       |
-| 3  | 42      | gameplay_screen | knight-lore-gameplay.png    |
-| 4  | 42      | cover_thumbnail | knight-lore-cover.jpg       |
+| id | game_id | slot            | filename                  |
+|----|---------|-----------------|---------------------------|
+| 1  | 42      | loading_screen  | knight-lore--b92d04.png   |
+| 2  | 42      | title_screen    | knight-lore--c71e3a.png   |
+| 3  | 42      | gameplay_screen | knight-lore--d40f82.png   |
+| 4  | 42      | cover_thumbnail | knight-lore--a3f8c1.jpg   |
 
 ## 2. Media Table
 
@@ -79,3 +79,13 @@ When LoadC64 loads images, they are scaled proportionally to fit entirely within
 ## 5. Supported Formats
 
 LoadC64 supports both JPEG and PNG formats.
+
+## 6. Filename Conventions
+
+How a file is named depends on how it was added.
+
+**Added from local file** — the original filename is preserved. LoadC64 copies the file into the appropriate media subfolder unchanged. If a file with that name already exists it is overwritten.
+
+**Downloaded from URL or fetched from catalogue** — the filename is derived from the image content: `<game-slug>--<shorthash>.<ext>`, where `<shorthash>` is a short hexadecimal hash of the image bytes and `<ext>` is the file extension of the original image. For example: `knight-lore--a3f8c1.jpg`.
+
+Content-based naming means that the same image obtained from different sources — different catalogues, different URLs — always produces the same filename. Fetching an image that is already present in the media directory is therefore idempotent: the existing file is overwritten in place and no duplicate is created.

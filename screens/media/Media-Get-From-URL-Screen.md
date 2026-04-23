@@ -85,7 +85,7 @@ See [Import Candidate screen](Import-Candidate-Screen) for the `<Title>` derivat
 
 ### URL field
 
-A text input for the remote image URL. LoadC64 downloads the image and stores it in the appropriate media subfolder (`media/cover/` for Cover Art, `media/screenshots/` for Screenshots) when [Download] is pressed.
+A text input for the remote image URL. LoadC64 downloads the image and stores it in the appropriate media subfolder (`media/cover/` for Cover Art, `media/screenshots/` for Screenshots) when [Download] is pressed. The filename is derived from the image content — see [Media](Media) filename conventions. Downloading the same image again, from any URL, is idempotent: the existing file is overwritten and no duplicate appears in the candidates grid.
 
 ### [Download]
 
