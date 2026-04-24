@@ -173,6 +173,7 @@ Enter still opens Game Details for unlaunchable games. Direct launch actions are
 
 ## Behaviour
 
+- If any admin warning condition is true (games directory not set, a system binary not configured, a connected controller not configured, or no games in the library), LoadC64 opens the [Admin Hub screen](Admin-Hub-Screen) instead of the carousel on startup.
 - The carousel opens on the last viewed compilation. On first launch it defaults to All Games.
 - The last known position within each compilation is restored when returning to that compilation.
 - If the library contains no games, the carousel is not shown and a message directs the user to Admin to import games.
